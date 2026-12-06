@@ -30,6 +30,11 @@ The foundation supports webtrees 2.2 and 2.3 and PHP 8.2 or later, subject to th
 requirements of the installed webtrees version. There is no chart to open yet.
 No additional Composer installation is needed inside the module.
 
+Phase 0 supplies the [synthetic test tree](tests/fixtures/README.md), real-core
+integration checks, PHPStan level 8, PHPUnit and the pinned Python reference
+harness. See the [testing guide](docs/testing.md) for commands, verified versions
+and the Gramps import compatibility note. The renderer is a later phase.
+
 Run `php tests/module.php /path/to/webtrees-with-vendor` against each supported
 webtrees version. Regenerate translations with
 `php scripts/update-translations.php /path/to/gettext/bin`.

@@ -1,0 +1,14 @@
+{
+  "name": "hh-contextual-family-tree",
+  "private": true,
+  "scripts": {
+    "lint": "eslint resources/js",
+    "build": "esbuild resources/js/cft.js --bundle --minify --outfile=build/cft.min.js"
+  },
+  "devDependencies": {
+    "eslint": "^10.0.0",
+    "@eslint/js": "^10.0.0",
+    "esbuild": "^0.28.1",
+    "globals": "^16.5.0"
+  }
+}

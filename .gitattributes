@@ -7,3 +7,8 @@
 *.po text eol=lf
 *.pot text eol=lf
 *.mo binary
+*.ged text eol=lf
+*.stub text eol=lf
+*.neon text eol=lf
+*.mjs text eol=lf
+*.cjs text eol=lf

@@ -1,4 +1,5 @@
 /vendor/
+/tests/tools/vendor/
 /node_modules/
 /build/
 *.log

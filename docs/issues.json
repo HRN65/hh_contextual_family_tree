@@ -11,7 +11,7 @@
     ],
     "issueNumber": 1,
     "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/1",
-    "status": "Gerüst lokal fertig; erster Commit/Push und Sichttest offen."
+    "status": "Umgesetzt: Repository, Übersetzungen, Loader und Browser-Sichttest der Modulverwaltung in webtrees 2.2.6/2.3.0-dev."
   },
   {
     "planId": "CFT-02",
@@ -24,7 +24,7 @@
     ],
     "issueNumber": 2,
     "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/2",
-    "status": "Syntax/gettext und reference-harness eingerichtet; Core-Matrix, PHPStan, PHPUnit, ESLint offen."
+    "status": "Umgesetzt: PHP-Syntax/gettext, Core-Matrix, Level-8-PHPStan, PHPUnit, Referenz-Harness; ESLint/Build vorbereitet und bis CFT-12 bedingt deaktiviert."
   },
   {
     "planId": "CFT-03",
@@ -38,7 +38,7 @@
     ],
     "issueNumber": 3,
     "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/3",
-    "status": "Nicht begonnen."
+    "status": "Umgesetzt: 43 Personen/19 Familien, dokumentierte Fallmatrix und echte Core-Importtests. Gramps 6.0.6 mit dokumentiertem Ereignis-RESN-Adapter fehlerfrei importiert."
   },
   {
     "planId": "CFT-04",
@@ -52,7 +52,7 @@
     ],
     "issueNumber": 4,
     "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/4",
-    "status": "Umgesetzt (Claude); schließen nach erstem Push und grünem CI."
+    "status": "Umgesetzt: gepinnter Python-Referenz-Harness, Golden-Output, zwölf Selbsttests und CI."
   },
   {
     "planId": "CFT-05",

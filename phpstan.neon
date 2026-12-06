@@ -1,0 +1,9 @@
+parameters:
+    level: 8
+    paths:
+        - src
+        - module.php
+        - autoload.php
+    scanFiles:
+        - tests/stubs/webtrees.stub
+    tmpDir: build/phpstan

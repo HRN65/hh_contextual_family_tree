@@ -1,0 +1,32 @@
+<?php
+
+// Small analysis-only surface shared by webtrees 2.2/2.3; never loaded at runtime.
+// Real-core integration tests check the implementation against both versions.
+namespace Fisharebest\Webtrees {
+    class I18N {
+        public static function translate(string $message, mixed ...$args): string {}
+    }
+}
+namespace Fisharebest\Webtrees\Module {
+    abstract class AbstractModule {}
+    interface ModuleCustomInterface {
+        /** @return array<string,string> */
+        public function customTranslations(string $language): array;
+    }
+    trait ModuleCustomTrait {}
+}
+namespace Fisharebest\Webtrees\I18N {
+    class Translation {
+        /** @param resource $stream */
+        public static function fromMoStream($stream): self {}
+        /** @return array<string,string> */
+        public function toArray(): array {}
+    }
+}
+namespace Fisharebest\Localization {
+    class Translation {
+        public function __construct(string $filename) {}
+        /** @return array<string,string> */
+        public function asArray(): array {}
+    }
+}

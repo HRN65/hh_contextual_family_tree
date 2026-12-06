@@ -52,6 +52,7 @@ final class ContextualFamilyTreeModule extends AbstractModule implements ModuleC
         return dirname(__DIR__) . '/resources/';
     }
 
+    /** @return array<string,string> */
     public function customTranslations(string $language): array
     {
         if ($language !== 'de') {

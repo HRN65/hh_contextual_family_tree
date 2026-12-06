@@ -7,6 +7,10 @@ Alle Issues haben Phasen-Meilensteine, Themenlabels und Abnahmekriterien.
 
 ## Phase 0
 
+Die vier Grundlagenpakete sind umgesetzt. Prüfverfahren und belegter Umfang
+stehen im [Testkonzept](testing.md). Die Gramps-Abweichung für Ereignis-RESN
+ist im [Fixture-Handbuch](../tests/fixtures/README.md) dokumentiert.
+
 | Plan-ID | Issue | Arbeitspaket |
 |---|---|---|
 | CFT-01 | [#1](https://github.com/hartenthaler/hh_contextual_family_tree/issues/1) | Repository und Modulgerüst |

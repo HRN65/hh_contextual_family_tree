@@ -9,27 +9,69 @@ jobs:
       matrix:
         php: ['8.2', '8.3', '8.4']
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - uses: shivammathur/setup-php@v2
         with:
           php-version: ${{ matrix.php }}
           coverage: none
       - run: sudo apt-get update && sudo apt-get install -y gettext
-      - run: find . -name '*.php' -not -path './vendor/*' -print0 | xargs -0 -n1 php -l
+      - run: find src scripts tests -name '*.php' -not -path 'tests/tools/vendor/*' -print0 | xargs -0 -n1 php -l
+      - run: php -l module.php && php -l autoload.php
       - run: msgfmt --check --check-format -o /tmp/de.mo resources/lang/de.po
       - run: git diff --check
+  php-quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          coverage: none
+          tools: composer:v2
+      - run: composer install --working-dir=tests/tools --no-interaction --prefer-dist
+      - run: php tests/tools/vendor/bin/phpstan analyse --no-progress
+      - run: php tests/tools/vendor/bin/phpunit
+  webtrees-integration:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.3', '8.4']
+        core: ['2.2', '2.3']
+        include:
+          - core: '2.2'
+            ref: a24c8bf3f9ccdeae4d0504135a71fee949cb76c0
+          - core: '2.3'
+            ref: 5db0d582aed2cf7c5e72def6efc74f1b6bccef2e
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/checkout@v6
+        with:
+          repository: fisharebest/webtrees
+          ref: ${{ matrix.ref }}
+          path: build/webtrees
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: curl, gd, intl, mbstring, pdo_sqlite, sqlite3, zip
+          coverage: none
+          tools: composer:v2
+      - run: composer install --working-dir=build/webtrees --no-dev --no-interaction --prefer-dist
+      - run: python3 tests/install-module.py build/webtrees
+      - run: php tests/module.php build/webtrees
+      - run: php tests/integration.php build/webtrees
   reference-harness:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
+      - uses: actions/checkout@v6
         with:
           repository: jlmborges/ContextualFamilyTrees
           ref: c31170180e39a8dad9c0ac0f92847e2b61d234c5
           path: upstream
           sparse-checkout: source/CFTGramplet/cft_preprocessing.py
           sparse-checkout-cone-mode: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
       - name: Verify pinned upstream and run harness self-tests
@@ -38,3 +80,25 @@ jobs:
         run: |
           python3 -I tests/reference/compare.py verify
           python3 -I -m unittest discover -s tests/reference -v
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Detect renderer sources (CFT-12)
+        id: renderer
+        shell: bash
+        run: |
+          if [ -f resources/js/cft.js ]; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ESLint and cft.min.js build prepared; awaiting CFT-12 / renderer decision E-7."
+          fi
+      - uses: actions/setup-node@v6
+        if: steps.renderer.outputs.present == 'true'
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+        if: steps.renderer.outputs.present == 'true'
+      - run: npm run lint && npm run build
+        if: steps.renderer.outputs.present == 'true'

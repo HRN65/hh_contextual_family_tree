@@ -1,38 +1,108 @@
 # Testkonzept
 
-## Bereits geprüft
+## Phase 0: automatisierte Grundlagen
 
-`php tests/module.php <webtrees-root>` lädt das echte Modul mit den installierten
-Core-Abhängigkeiten. Geprüft werden Custom-Module-Registrierung, Metadaten,
-Versionsdatei, Update-URL, deutsches MO-Laden und Rückfall für andere Sprachcodes.
-Erfolgreich ausgeführt mit webtrees 2.2.6 und 2.3.0-dev.
-Das ist kein Sichttest in einer laufenden webtrees-Installation.
+| Prüfung | Umfang |
+|---|---|
+| PHP-Syntax | PHP 8.2, 8.3 und 8.4; Modul, Skripte und Tests |
+| gettext | Deutscher Katalog: `msgfmt --check --check-format` |
+| PHPStan | Level 8, keine Baseline; Produktcode und Einstiegspunkte, Analyse-Stubs für die gemeinsam verwendete webtrees-Oberfläche |
+| PHPUnit | Fixture-Struktur, eindeutige XREFs, reziproke Familienverknüpfungen, Pflichtfälle und eng begrenzte Gramps-Konvertierung |
+| Core-Matrix | webtrees 2.2.6 und 2.3.0-dev jeweils mit PHP 8.3 / 8.4, echte Composer-Abhängigkeiten, Loader und Import/Modul-Discovery |
+| Referenz-Harness | Gepinntes Python-Original, SHA-256, Golden-Output, zwölf Selbsttests |
+| Frontend | ESLint und esbuild vorbereitet; CI aktiviert beide automatisch, sobald `resources/js/cft.js` existiert (CFT-12 / Entscheidung E-7) |
+
+Die Core-Matrix nutzt unveränderliche Referenzen:
+- webtrees 2.2.6: `a24c8bf3f9ccdeae4d0504135a71fee949cb76c0` (Release-Tag).
+- webtrees 2.3.0-dev: `5db0d582aed2cf7c5e72def6efc74f1b6bccef2e`.
+
+Die aktuelle 2.2.6- und 2.3-Core-Syntax benötigt PHP 8.3. Deshalb läuft die
+Core-Matrix ab 8.3; die separate Syntaxprüfung des Moduls schließt 8.2 ein.
+Die kleine webtrees-Stubdatei wird ausschließlich von PHPStan gelesen.
+Die Integrationsprüfung verwendet stets den echten Core, niemals diese Stubs.
+Entwicklungswerkzeuge liegen isoliert unter `tests/tools`; sie werden nicht für
+den Betrieb installiert. Composer- und npm-Lockdateien fixieren die Werkzeuge.
+
+```sh
+composer install --working-dir=tests/tools
+php tests/tools/vendor/bin/phpstan analyse --no-progress
+php tests/tools/vendor/bin/phpunit
+php tests/module.php /path/to/webtrees-with-vendor
+```
+
+Für die Imports einen **frischen, wegwerfbaren Core-Checkout** mit dessen
+Produktionsabhängigkeiten verwenden. Keine konfigurierte Installation verwenden.
+`tests/install-module.py` kopiert ausschließlich das Modul-Payload und setzt eine
+Testmarkierung. `tests/integration.php` verweigert konfigurierte/unmarkierte
+Installationen und nutzt standardmäßig eine SQLite-Datenbank im Arbeitsspeicher.
+
+```sh
+composer install --working-dir=build/webtrees --no-dev
+python3 tests/install-module.py build/webtrees
+php tests/integration.php build/webtrees
+```
+
+Dabei werden das Core-Schema und ein Testbaum erzeugt, die GEDCOM-Datensätze
+über den echten `GedcomImportService` importiert und Datensatz-/Indexanzahlen
+geprüft. PEDI, Julianisch und Datenschutzmarkierungen müssen erhalten bleiben.
+Anschließend muss `ModuleService` das installierte Modul einschließlich Titel
+und echter MO-Übersetzung finden. Der HTTP-Upload-Dialog ist damit nicht getestet.
+
+## Sichtprüfung und Gramps
+
+Am **6. Dezember 2026** wurden zwei isolierte, laufende lokale Installationen
+(webtrees 2.2.6 und der oben gepinnte 2.3.0-dev-Stand, PHP 8.4.21 / SQLite)
+mit synthetischem Administratorkonto im headless Edge geöffnet. In beiden
+Modulverwaltungen erscheint der Moduleintrag mit Titel, Beschreibung, Version
+0.1.0, Autor und Support-Link. Screenshots liegen lokal unter
+`build/screenshots/modules-18822.png` und `modules-18823.png`.
+Dies ist zusätzlich zum Loader-Test ein echter Browser-Sichttest; das Diagramm
+selbst existiert noch nicht.
+
+Reproduktion: zwei frische Test-Checkouts wie oben vorbereiten. Für jede Site
+`CFT_TEST_BASE_URL` auf `http://127.0.0.1:18822` bzw. `:18823` setzen und
+`php tests/integration.php <core> --install` ausführen. Diese Option erzeugt eine
+neue synthetische Datenbank und Konfiguration und verweigert vorhandene Daten.
+Server ausschließlich an Loopback binden:
+
+```sh
+php -S 127.0.0.1:18822 -t build/site22 build/site22/index.php
+php -S 127.0.0.1:18823 -t build/site23 build/site23/index.php
+node tests/browser/module-management.cjs
+```
+
+Der optionale Browser-Smoke-Test benötigt lokal verfügbares Playwright und Edge.
+Er nutzt nur die dokumentierten synthetischen Test-Zugangsdaten, meldet sich normal
+an und prüft den sichtbaren Moduleintrag. Der Browser-Test läuft derzeit lokal;
+die CI-Core-Matrix führt Loader, Import und Discovery ohne Browser aus.
+
+Die Importergebnisse für **Gramps AIO64 6.0.6** und beide webtrees-Versionen sowie
+die ausdrücklich begrenzte Gramps-Anpassung für Ereignis-RESN sind im
+[Fixture-Handbuch](../tests/fixtures/README.md) dokumentiert.
+
+## Referenzvergleich
 
 Der Referenz-Harness (CFT-04, `tests/reference/`) lädt `compute()` aus dem
 gepinnten Upstream-Stand (Prüfsumme), rechnet die synthetische PeopleMap
 `fixtures/sample-people.json` und vergleicht feldweise mit `expected/sample-rows.json`.
 Zwölf Selbsttests decken Vergleichsregeln, Pin-Prüfung und Fehlercodes ab.
 Der PHP-Vergleich wird mit CFT-09 aktiv; das Ein- und Ausgabeformat ist in
-`tests/reference/README.md` festgelegt.
-
-Die erste CI prüft PHP-Syntax auf PHP 8.2–8.4 und gettext-Formate sowie den Referenz-Harness. Die umfangreiche
-Core-Matrix, PHPStan, PHPUnit, ESLint und ein JavaScript-Build bleiben CFT-02.
+`tests/reference/README.md` festgelegt. Die GEDCOM-Fixture wird erst mit dem
+TreeReader in eine zusätzliche Referenz-PeopleMap überführt.
 
 ## Geplante Ebenen
 
-| Ebene | Prüfung |
+| Ebene | PrÃ¼fung |
 |---|---|
 | Datumsnormalisierung | Modifikatoren, fehlende Tages-/Monatsangaben, Kalender und Ersatzereignisse |
 | TreeReader | Gemeinsame GEDCOM-Fixture mit erwarteten PeopleMaps, Wurzelfamilien und Fokuskind |
-| Datenschutz | Gast, Mitglied, Administrator; Namen, Ereignisse und private Verknüpfungen; direkte HTML-/JSON-Anfragen |
-| Preprocessor | Python `compute()` und PHP auf derselben PeopleMap; Differenzen feldweise erklären |
+| Datenschutz | Gast, Mitglied, Administrator; Namen, Ereignisse und private VerknÃ¼pfungen; direkte HTML-/JSON-Anfragen |
+| Preprocessor | Python `compute()` und PHP auf derselben PeopleMap; Differenzen feldweise erklÃ¤ren |
 | Geometrie | Normierte Koordinaten gegen Python, Toleranz 1e-6; Ahnenschwund und mehrdeutige Kanten |
 | Darstellung | SVG-Struktur, Screenshots mit Referenz-Gramps-Export, Themes, Tastatur, Touch und kleine Bildschirme |
-| Export | SVG/PNG/PDF mit denselben erlaubten Daten, ohne UI-Bedienelemente und ohne Abhängigkeit vom Zoom |
-| Leistung | Serverlaufzeit, DB-Abfragen, JSON-Größe, Layout, Textmessung und Renderzeit bei sechs Generationen |
+| Export | SVG/PNG/PDF mit denselben erlaubten Daten, ohne UI-Bedienelemente und ohne AbhÃ¤ngigkeit vom Zoom |
+| Leistung | Serverlaufzeit, DB-Abfragen, JSON-GrÃ¶ÃŸe, Layout, Textmessung und Renderzeit bei sechs Generationen |
 
-Die geplante `cft-test.ged` enthält Ahnenschwund, drei Ehen, Scheidung,
-Annullierung, Paare ohne MARR, Adoption, mehrere biologische Elternpaare,
-ABT/BEF/BET, Kindersterblichkeit, lebende und private Datensätze.
+Der [synthetische GEDCOM-Testdatensatz](../tests/fixtures/README.md) liegt vor.
 Leistung wird schon für das erste lauffähige Diagramm gemessen, nicht erst am Ende.
 Ladezeit-Ergebnisse nennen Hardware, Datenumfang, Rolle und warme/kalte Caches.

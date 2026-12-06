@@ -1,0 +1,10 @@
+{
+    "name": "hartenthaler/cft-test-tools",
+    "description": "Isolated development tools; not part of the installed module.",
+    "license": "GPL-3.0-or-later",
+    "require-dev": {
+        "phpstan/phpstan": "^2.1",
+        "phpunit/phpunit": "^11.5"
+    },
+    "config": {"sort-packages": true}
+}
