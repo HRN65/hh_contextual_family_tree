@@ -1,0 +1,1411 @@
+{
+ "schema": "cft-people-map/1",
+ "description": "Synthetic sample: pedigree collapse (I14/I15 twice), divorce, remarriage, single known parent, child statuses a/g/c/s/m/i/n, estimated and missing dates.",
+ "root": {
+  "h": "I1",
+  "m": "I2"
+ },
+ "generations": 4,
+ "reference_year": 2026,
+ "params": {},
+ "people": {
+  "I23": {
+   "id": "I23",
+   "name": "Michael Weber",
+   "name_parts": [
+    "Michael",
+    "Weber",
+    [
+     [
+      "",
+      "Weber",
+      ""
+     ]
+    ]
+   ],
+   "sex": "M",
+   "birth": {
+    "year": 1815,
+    "month": 0,
+    "day": 0,
+    "end_year": null,
+    "qualifier": "exact",
+    "sort_value": 18150000
+   },
+   "death": {
+    "year": 1880,
+    "month": 0,
+    "day": 0,
+    "end_year": null,
+    "qualifier": "exact",
+    "sort_value": 18800000
+   },
+   "alive": "N",
+   "life_events": [],
+   "father": "",
+   "mother": "",
+   "biological_parent_pairs": [],
+   "has_biological_descendants": true,
+   "marriages": [
+    {
+     "spouse": "I24",
+     "status": "M",
+     "date": {
+      "year": 1842,
+      "month": 0,
+      "day": 0,
+      "end_year": null,
+      "qualifier": "exact",
+      "sort_value": 18420000
+     },
+     "split": null
+    }
+   ]
+  },
+  "I24": {
+   "id": "I24",
+   "name": "Eva Roth",
+   "name_parts": [
+    "Eva",
+    "Roth",
+    [
+     [
+      "",
+      "Roth",
+      ""
+     ]
+    ]
+   ],
+   "sex": "F",
+   "birth": {
+    "year": 1820,
+    "month": 0,
+    "day": 0,
+    "end_year": null,
+    "qualifier": "estimated",
+    "sort_value": 18200000
+   },
+   "death": null,
+   "alive": "Y",
+   "life_events": [],
+   "father": "",
+   "mother": "",
+   "biological_parent_pairs": [],
+   "has_biological_descendants": true,
+   "marriages": [
+    {
+     "spouse": "I23",
+     "status": "M",
+     "date": {
+      "year": 1842,
+      "month": 0,
+      "day": 0,
+      "end_year": null,
+      "qualifier": "exact",
+      "sort_value": 18420000
+     },
+     "split": null
+    }
+   ]
+  },
+  "I14": {
+   "id": "I14",
+   "name": "Georg Weber",
+   "name_parts": [
+    "Georg",
+    "Weber",
+    [
+     [
+      "",
+      "Weber",
+      ""
+     ]
+    ]
+   ],
+   "sex": "M",
+   "birth": {
+    "year": 1845,
+    "month": 3,
+    "day": 2,
+    "end_year": null,
+    "qualifier": "exact",
+    "sort_value": 18450302
+   },
+   "death": {
+    "year": 1910,
+    "month": 0,
+    "day": 0,
+    "end_year": null,
+    "qualifier": "exact",
+    "sort_value": 19100000
+   },
+   "alive": "N",
+   "life_events": [],
+   "father": "I23",
+   "mother": "I24",
+   "biological_parent_pairs": [
+    [
+     "I23",
+     "I24"
+    ]
+   ],
+   "has_biological_descendants": true,
+   "marriages": [
+    {
+     "spouse": "I15",
+     "status": "M",
+     "date": {
+      "year": 1867,
+      "month": 0,
+      "day": 0,
+      "end_year": 1869,
+      "qualifier": "range",
+      "sort_value": 18670000
+     },
+     "split": null
+    }
+   ]
+  },
+  "I15": {
+   "id": "I15",
+   "name": "Sophie Weber",
+   "name_parts": [
+    "Sophie",
+    "Weber",
+    [
+     [
+      "",
+      "Weber",
+      ""
+     ]
+    ]
+   ],
+   "sex": "F",
+   "birth": {
+    "year": 1850,
+    "month": 0,
+    "day": 0,
+    "end_year": null,
+    "qualifier": "exact",
+    "sort_value": 18500000
+   },
+   "death": {
+    "year": 1920,
+    "month": 5,
+    "day": 0,
+    "end_year": null,
+    "qualifier": "exact",
+    "sort_value": 19200500
+   },
+   "alive": "N",
+   "life_events": [],
+   "father": "",
+   "mother": "",
+   "biological_parent_pairs": [],
+   "has_biological_descendants": true,
+   "marriages": [
+    {
+     "spouse": "I14",
+     "status": "M",
+     "date": {
+      "year": 1867,
+      "month": 0,
+      "day": 0,
+      "end_year": 1869,
+      "qualifier": "range",
+      "sort_value": 18670000
+     },
+     "split": null
+    }
+   ]
+  },
+  "I16": {
+   "id": "I16",
+   "name": "Ludwig Braun",
+   "name_parts": [
+    "Ludwig",
+    "Braun",
+    [
+     [
+      "",
+      "Braun",
+      ""
+     ]
+    ]
+   ],
+   "sex": "M",
+   "birth": {
+    "year": 1840,
+    "month": 0,
+    "day": 0,
+    "end_year": null,
+    "qualifier": "exact",
+    "sort_value": 18400000
+   },
+   "death": {
+    "year": 1905,
+    "month": 0,
+    "day": 0,
+    "end_year": null,
+    "qualifier": "before",
+    "sort_value": 19050000
+   },
+   "alive": "N",
+   "life_events": [],
+   "father": "",
+   "mother": "",
+   "biological_parent_pairs": [],
+   "has_biological_descendants": true,
+   "marriages": []
+  },
+  "I3": {
+   "id": "I3",
+   "name": "Johann Schmidt",
+   "name_parts": [
+    "Johann",
+    "Schmidt",
+    [
+     [
+      "",
+      "Schmidt",
+      ""
+     ]
+    ]
+   ],
+   "sex": "M",
+   "birth": {
+    "year": 1870,
+    "month": 6,
+    "day": 0,
+    "end_year": null,
+    "qualifier": "exact",
+    "sort_value": 18700600
+   },
+   "death": {
+    "year": 1940,
+    "month": 0,
+    "day": 0,
+    "end_year": null,
+    "qualifier": "exact",
+    "sort_value": 19400000
+   },
+   "alive": "N",
+   "life_events": [],
+   "father": "",
+   "mother": "",
+   "biological_parent_pairs": [],
+   "has_biological_descendants": true,
+   "marriages": [
+    {
+     "spouse": "I50",
+     "status": "D",
+     "date": {
+      "year": 1895,
+      "month": 0,
+      "day": 0,
+      "end_year": null,
+      "qualifier": "exact",
+      "sort_value": 18950000
+     },
+     "split": {
+      "year": 1897,
+      "month": 0,
+      "day": 0,
+      "end_year": null,
+      "qualifier": "exact",
+      "sort_value": 18970000
+     }
+    },
+    {
+     "spouse": "I4",
+     "status": "M",
+     "date": {
+      "year": 1898,
+      "month": 5,
+      "day": 1,
+      "end_year": null,
+      "qualifier": "exact",
+      "sort_value": 18980501
+     },
+     "split": null
+    }
+   ]
+  },
+  "I50": {
+   "id": "I50",
+   "name": "Berta Lang",
+   "name_parts": [
+    "Berta",
+    "Lang",
+    [
+     [
+      "",
+      "Lang",
+      ""
+     ]
+    ]
+   ],
+   "sex": "F",
+   "birth": {
+    "year": 1872,
+    "month": 0,
+    "day": 0,
+    "end_year": null,
+    "qualifier": "exact",
+    "sort_value": 18720000
+   },
+   "death": {
+    "year": 1930,
+    "month": 0,
+    "day": 0,
+    "end_year": null,
+    "qualifier": "exact",
+    "sort_value": 19300000
+   },
+   "alive": "N",
+   "life_events": [],
+   "father": "",
+   "mother": "",
+   "biological_parent_pairs": [],
+   "has_biological_descendants": false,
+   "marriages": [
+    {
+     "spouse": "I3",
+     "status": "D",
+     "date": {
+      "year": 1895,
+      "month": 0,
+      "day": 0,
+      "end_year": null,
+      "qualifier": "exact",
+      "sort_value": 18950000
+     },
+     "split": {
+      "year": 1897,
+      "month": 0,
+      "day": 0,
+      "end_year": null,
+      "qualifier": "exact",
+      "sort_value": 18970000
+     }
+    }
+   ]
+  },
+  "I4": {
+   "id": "I4",
+   "name": "Maria Schmidt",
+   "name_parts": [
+    "Maria",
+    "Schmidt",
+    [
+     [
+      "",
+      "Schmidt",
+      ""
+     ]
+    ]
+   ],
+   "sex": "F",
+   "birth": {
+    "year": 1875,
+    "month": 1,
+    "day": 0,
+    "end_year": null,
+    "qualifier": "exact",
+    "sort_value": 18750100
+   },
+   "death": {
+    "year": 1950,
+    "month": 0,
+    "day": 0,
+    "end_year": null,
+    "qualifier": "exact",
+    "sort_value": 19500000
+   },
+   "alive": "N",
+   "life_events": [],
+   "father": "I14",
+   "mother": "I15",
+   "biological_parent_pairs": [
+    [
+     "I14",
+     "I15"
+    ]
+   ],
+   "has_biological_descendants": true,
+   "marriages": [
+    {
+     "spouse": "I3",
+     "status": "M",
+     "date": {
+      "year": 1898,
+      "month": 5,
+      "day": 1,
+      "end_year": null,
+      "qualifier": "exact",
+      "sort_value": 18980501
+     },
+     "split": null
+    }
+   ]
+  },
+  "I12": {
+   "id": "I12",
+   "name": "Friedrich Braun",
+   "name_parts": [
+    "Friedrich",
+    "Braun",
+    [
+     [
+      "",
+      "Braun",
+      ""
+     ]
+    ]
+   ],
+   "sex": "M",
+   "birth": null,
+   "death": {
+    "year": 1945,
+    "month": 0,
+    "day": 0,
+    "end_year": null,
+    "qualifier": "exact",
+    "sort_value": 19450000
+   },
+   "alive": "N",
+   "life_events": [],
+   "father": "I16",
+   "mother": "",
+   "biological_parent_pairs": [
+    [
+     "I16",
+     ""
+    ]
+   ],
+   "has_biological_descendants": true,
+   "marriages": [
+    {
+     "spouse": "I13",
+     "status": "M",
+     "date": {
+      "year": 1903,
+      "month": 0,
+      "day": 0,
+      "end_year": null,
+      "qualifier": "exact",
+      "sort_value": 19030000
+     },
+     "split": null
+    }
+   ]
+  },
+  "I13": {
+   "id": "I13",
+   "name": "Klara Braun",
+   "name_parts": [
+    "Klara",
+    "Braun",
+    [
+     [
+      "",
+      "Braun",
+      ""
+     ]
+    ]
+   ],
+   "sex": "F",
+   "birth": {
+    "year": 1880,
+    "month": 0,
+    "day": 0,
+    "end_year": null,
+    "qualifier": "exact",
+    "sort_value": 18800000
+   },
+   "death": {
+    "year": 1960,
+    "month": 0,
+    "day": 0,
+    "end_year": null,
+    "qualifier": "exact",
+    "sort_value": 19600000
+   },
+   "alive": "N",
+   "life_events": [],
+   "father": "I14",
+   "mother": "I15",
+   "biological_parent_pairs": [
+    [
+     "I14",
+     "I15"
+    ]
+   ],
+   "has_biological_descendants": true,
+   "marriages": [
+    {
+     "spouse": "I12",
+     "status": "M",
+     "date": {
+      "year": 1903,
+      "month": 0,
+      "day": 0,
+      "end_year": null,
+      "qualifier": "exact",
+      "sort_value": 19030000
+     },
+     "split": null
+    }
+   ]
+  },
+  "I22": {
+   "id": "I22",
+   "name": "Josef Weber",
+   "name_parts": [
+    "Josef",
+    "Weber",
+    [
+     [
+      "",
+      "Weber",
+      ""
+     ]
+    ]
+   ],
+   "sex": "M",
+   "birth": {
+    "year": 1870,
+    "month": 0,
+    "day": 0,
+    "end_year": null,
+    "qualifier": "exact",
+    "sort_value": 18700000
+   },
+   "death": {
+    "year": 1871,
+    "month": 0,
+    "day": 0,
+    "end_year": null,
+    "qualifier": "exact",
+    "sort_value": 18710000
+   },
+   "alive": "N",
+   "life_events": [],
+   "father": "I14",
+   "mother": "I15",
+   "biological_parent_pairs": [
+    [
+     "I14",
+     "I15"
+    ]
+   ],
+   "has_biological_descendants": false,
+   "marriages": []
+  },
+  "I25": {
+   "id": "I25",
+   "name": "Lina Weber",
+   "name_parts": [
+    "Lina",
+    "Weber",
+    [
+     [
+      "",
+      "Weber",
+      ""
+     ]
+    ]
+   ],
+   "sex": "F",
+   "birth": null,
+   "death": null,
+   "alive": "Y",
+   "life_events": [],
+   "father": "I14",
+   "mother": "I15",
+   "biological_parent_pairs": [
+    [
+     "I14",
+     "I15"
+    ]
+   ],
+   "has_biological_descendants": false,
+   "marriages": []
+  },
+  "I1": {
+   "id": "I1",
+   "name": "Hans Schmidt",
+   "name_parts": [
+    "Hans",
+    "Schmidt",
+    [
+     [
+      "",
+      "Schmidt",
+      ""
+     ]
+    ]
+   ],
+   "sex": "M",
+   "birth": {
+    "year": 1900,
+    "month": 2,
+    "day": 14,
+    "end_year": null,
+    "qualifier": "exact",
+    "sort_value": 19000214
+   },
+   "death": {
+    "year": 1970,
+    "month": 0,
+    "day": 0,
+    "end_year": null,
+    "qualifier": "exact",
+    "sort_value": 19700000
+   },
+   "alive": "N",
+   "life_events": [],
+   "father": "I3",
+   "mother": "I4",
+   "biological_parent_pairs": [
+    [
+     "I3",
+     "I4"
+    ]
+   ],
+   "has_biological_descendants": true,
+   "marriages": [
+    {
+     "spouse": "I2",
+     "status": "M",
+     "date": {
+      "year": 1928,
+      "month": 6,
+      "day": 0,
+      "end_year": null,
+      "qualifier": "exact",
+      "sort_value": 19280600
+     },
+     "split": null
+    }
+   ]
+  },
+  "I2": {
+   "id": "I2",
+   "name": "Anna Braun",
+   "name_parts": [
+    "Anna",
+    "Braun",
+    [
+     [
+      "",
+      "Braun",
+      ""
+     ]
+    ]
+   ],
+   "sex": "F",
+   "birth": {
+    "year": 1905,
+    "month": 0,
+    "day": 0,
+    "end_year": null,
+    "qualifier": "estimated",
+    "sort_value": 19050000
+   },
+   "death": null,
+   "alive": "Y",
+   "life_events": [],
+   "father": "I12",
+   "mother": "I13",
+   "biological_parent_pairs": [
+    [
+     "I12",
+     "I13"
+    ]
+   ],
+   "has_biological_descendants": true,
+   "marriages": [
+    {
+     "spouse": "I1",
+     "status": "M",
+     "date": {
+      "year": 1928,
+      "month": 6,
+      "day": 0,
+      "end_year": null,
+      "qualifier": "exact",
+      "sort_value": 19280600
+     },
+     "split": null
+    },
+    {
+     "spouse": "I21",
+     "status": "M",
+     "date": {
+      "year": 1972,
+      "month": 0,
+      "day": 0,
+      "end_year": null,
+      "qualifier": "exact",
+      "sort_value": 19720000
+     },
+     "split": null
+    }
+   ]
+  },
+  "I21": {
+   "id": "I21",
+   "name": "Ernst Vogel",
+   "name_parts": [
+    "Ernst",
+    "Vogel",
+    [
+     [
+      "",
+      "Vogel",
+      ""
+     ]
+    ]
+   ],
+   "sex": "M",
+   "birth": {
+    "year": 1900,
+    "month": 0,
+    "day": 0,
+    "end_year": null,
+    "qualifier": "exact",
+    "sort_value": 19000000
+   },
+   "death": {
+    "year": 1980,
+    "month": 0,
+    "day": 0,
+    "end_year": null,
+    "qualifier": "exact",
+    "sort_value": 19800000
+   },
+   "alive": "N",
+   "life_events": [],
+   "father": "",
+   "mother": "",
+   "biological_parent_pairs": [],
+   "has_biological_descendants": false,
+   "marriages": [
+    {
+     "spouse": "I2",
+     "status": "M",
+     "date": {
+      "year": 1972,
+      "month": 0,
+      "day": 0,
+      "end_year": null,
+      "qualifier": "exact",
+      "sort_value": 19720000
+     },
+     "split": null
+    }
+   ]
+  },
+  "I6": {
+   "id": "I6",
+   "name": "Karl Schmidt",
+   "name_parts": [
+    "Karl",
+    "Schmidt",
+    [
+     [
+      "",
+      "Schmidt",
+      ""
+     ]
+    ]
+   ],
+   "sex": "M",
+   "birth": {
+    "year": 1902,
+    "month": 0,
+    "day": 0,
+    "end_year": null,
+    "qualifier": "exact",
+    "sort_value": 19020000
+   },
+   "death": {
+    "year": 1903,
+    "month": 0,
+    "day": 0,
+    "end_year": null,
+    "qualifier": "exact",
+    "sort_value": 19030000
+   },
+   "alive": "N",
+   "life_events": [],
+   "father": "I3",
+   "mother": "I4",
+   "biological_parent_pairs": [
+    [
+     "I3",
+     "I4"
+    ]
+   ],
+   "has_biological_descendants": false,
+   "marriages": []
+  },
+  "I7": {
+   "id": "I7",
+   "name": "Lisa Schmidt",
+   "name_parts": [
+    "Lisa",
+    "Schmidt",
+    [
+     [
+      "",
+      "Schmidt",
+      ""
+     ]
+    ]
+   ],
+   "sex": "F",
+   "birth": {
+    "year": 1904,
+    "month": 4,
+    "day": 0,
+    "end_year": null,
+    "qualifier": "exact",
+    "sort_value": 19040400
+   },
+   "death": {
+    "year": 1915,
+    "month": 0,
+    "day": 0,
+    "end_year": null,
+    "qualifier": "exact",
+    "sort_value": 19150000
+   },
+   "alive": "N",
+   "life_events": [],
+   "father": "I3",
+   "mother": "I4",
+   "biological_parent_pairs": [
+    [
+     "I3",
+     "I4"
+    ]
+   ],
+   "has_biological_descendants": false,
+   "marriages": []
+  },
+  "I8": {
+   "id": "I8",
+   "name": "Otto Schmidt",
+   "name_parts": [
+    "Otto",
+    "Schmidt",
+    [
+     [
+      "",
+      "Schmidt",
+      ""
+     ]
+    ]
+   ],
+   "sex": "M",
+   "birth": {
+    "year": 1906,
+    "month": 0,
+    "day": 0,
+    "end_year": null,
+    "qualifier": "exact",
+    "sort_value": 19060000
+   },
+   "death": {
+    "year": 1960,
+    "month": 0,
+    "day": 0,
+    "end_year": null,
+    "qualifier": "exact",
+    "sort_value": 19600000
+   },
+   "alive": "N",
+   "life_events": [],
+   "father": "I3",
+   "mother": "I4",
+   "biological_parent_pairs": [
+    [
+     "I3",
+     "I4"
+    ]
+   ],
+   "has_biological_descendants": false,
+   "marriages": [
+    {
+     "spouse": "I80",
+     "status": "M",
+     "date": {
+      "year": 1930,
+      "month": 0,
+      "day": 0,
+      "end_year": null,
+      "qualifier": "exact",
+      "sort_value": 19300000
+     },
+     "split": null
+    }
+   ]
+  },
+  "I80": {
+   "id": "I80",
+   "name": "Frieda Otto",
+   "name_parts": [
+    "Frieda",
+    "Otto",
+    [
+     [
+      "",
+      "Otto",
+      ""
+     ]
+    ]
+   ],
+   "sex": "F",
+   "birth": {
+    "year": 1908,
+    "month": 0,
+    "day": 0,
+    "end_year": null,
+    "qualifier": "exact",
+    "sort_value": 19080000
+   },
+   "death": {
+    "year": 1975,
+    "month": 0,
+    "day": 0,
+    "end_year": null,
+    "qualifier": "exact",
+    "sort_value": 19750000
+   },
+   "alive": "N",
+   "life_events": [],
+   "father": "",
+   "mother": "",
+   "biological_parent_pairs": [],
+   "has_biological_descendants": false,
+   "marriages": [
+    {
+     "spouse": "I8",
+     "status": "M",
+     "date": {
+      "year": 1930,
+      "month": 0,
+      "day": 0,
+      "end_year": null,
+      "qualifier": "exact",
+      "sort_value": 19300000
+     },
+     "split": null
+    }
+   ]
+  },
+  "I9": {
+   "id": "I9",
+   "name": "Emma Schmidt",
+   "name_parts": [
+    "Emma",
+    "Schmidt",
+    [
+     [
+      "",
+      "Schmidt",
+      ""
+     ]
+    ]
+   ],
+   "sex": "F",
+   "birth": {
+    "year": 1908,
+    "month": 0,
+    "day": 0,
+    "end_year": null,
+    "qualifier": "exact",
+    "sort_value": 19080000
+   },
+   "death": {
+    "year": 1990,
+    "month": 0,
+    "day": 0,
+    "end_year": null,
+    "qualifier": "exact",
+    "sort_value": 19900000
+   },
+   "alive": "N",
+   "life_events": [],
+   "father": "I3",
+   "mother": "I4",
+   "biological_parent_pairs": [
+    [
+     "I3",
+     "I4"
+    ]
+   ],
+   "has_biological_descendants": true,
+   "marriages": [
+    {
+     "spouse": "I91",
+     "status": "M",
+     "date": {
+      "year": 1932,
+      "month": 0,
+      "day": 0,
+      "end_year": null,
+      "qualifier": "exact",
+      "sort_value": 19320000
+     },
+     "split": null
+    }
+   ]
+  },
+  "I91": {
+   "id": "I91",
+   "name": "Kurt Klein",
+   "name_parts": [
+    "Kurt",
+    "Klein",
+    [
+     [
+      "",
+      "Klein",
+      ""
+     ]
+    ]
+   ],
+   "sex": "M",
+   "birth": {
+    "year": 1905,
+    "month": 0,
+    "day": 0,
+    "end_year": null,
+    "qualifier": "exact",
+    "sort_value": 19050000
+   },
+   "death": {
+    "year": 1970,
+    "month": 0,
+    "day": 0,
+    "end_year": null,
+    "qualifier": "exact",
+    "sort_value": 19700000
+   },
+   "alive": "N",
+   "life_events": [],
+   "father": "",
+   "mother": "",
+   "biological_parent_pairs": [],
+   "has_biological_descendants": true,
+   "marriages": [
+    {
+     "spouse": "I9",
+     "status": "M",
+     "date": {
+      "year": 1932,
+      "month": 0,
+      "day": 0,
+      "end_year": null,
+      "qualifier": "exact",
+      "sort_value": 19320000
+     },
+     "split": null
+    }
+   ]
+  },
+  "I90": {
+   "id": "I90",
+   "name": "Rolf Klein",
+   "name_parts": [
+    "Rolf",
+    "Klein",
+    [
+     [
+      "",
+      "Klein",
+      ""
+     ]
+    ]
+   ],
+   "sex": "M",
+   "birth": {
+    "year": 1935,
+    "month": 0,
+    "day": 0,
+    "end_year": null,
+    "qualifier": "exact",
+    "sort_value": 19350000
+   },
+   "death": null,
+   "alive": "Y",
+   "life_events": [],
+   "father": "I91",
+   "mother": "I9",
+   "biological_parent_pairs": [
+    [
+     "I91",
+     "I9"
+    ]
+   ],
+   "has_biological_descendants": false,
+   "marriages": []
+  },
+  "I10": {
+   "id": "I10",
+   "name": "Max Schmidt",
+   "name_parts": [
+    "Max",
+    "Schmidt",
+    [
+     [
+      "",
+      "Schmidt",
+      ""
+     ]
+    ]
+   ],
+   "sex": "M",
+   "birth": {
+    "year": 1910,
+    "month": 0,
+    "day": 0,
+    "end_year": null,
+    "qualifier": "exact",
+    "sort_value": 19100000
+   },
+   "death": null,
+   "alive": "Y",
+   "life_events": [],
+   "father": "I3",
+   "mother": "I4",
+   "biological_parent_pairs": [
+    [
+     "I3",
+     "I4"
+    ]
+   ],
+   "has_biological_descendants": false,
+   "marriages": []
+  },
+  "I11": {
+   "id": "I11",
+   "name": "Paul Schmidt",
+   "name_parts": [
+    "Paul",
+    "Schmidt",
+    [
+     [
+      "",
+      "Schmidt",
+      ""
+     ]
+    ]
+   ],
+   "sex": "M",
+   "birth": {
+    "year": 1912,
+    "month": 0,
+    "day": 0,
+    "end_year": null,
+    "qualifier": "exact",
+    "sort_value": 19120000
+   },
+   "death": null,
+   "alive": "Y",
+   "life_events": [
+    {
+     "year": 1950,
+     "month": 0,
+     "day": 0,
+     "end_year": null,
+     "qualifier": "exact",
+     "sort_value": 19500000
+    },
+    {
+     "year": 1960,
+     "month": 0,
+     "day": 0,
+     "end_year": null,
+     "qualifier": "before",
+     "sort_value": 19600000
+    }
+   ],
+   "father": "I3",
+   "mother": "I4",
+   "biological_parent_pairs": [
+    [
+     "I3",
+     "I4"
+    ]
+   ],
+   "has_biological_descendants": false,
+   "marriages": []
+  },
+  "I17": {
+   "id": "I17",
+   "name": "Fritz Braun",
+   "name_parts": [
+    "Fritz",
+    "Braun",
+    [
+     [
+      "",
+      "Braun",
+      ""
+     ]
+    ]
+   ],
+   "sex": "M",
+   "birth": {
+    "year": 1910,
+    "month": 0,
+    "day": 0,
+    "end_year": null,
+    "qualifier": "before",
+    "sort_value": 19100000
+   },
+   "death": null,
+   "alive": "Y",
+   "life_events": [],
+   "father": "I12",
+   "mother": "I13",
+   "biological_parent_pairs": [
+    [
+     "I12",
+     "I13"
+    ]
+   ],
+   "has_biological_descendants": false,
+   "marriages": []
+  },
+  "I26": {
+   "id": "I26",
+   "name": "Hilde Schmidt",
+   "name_parts": [
+    "Hilde",
+    "Schmidt",
+    [
+     [
+      "",
+      "Schmidt",
+      ""
+     ]
+    ]
+   ],
+   "sex": "F",
+   "birth": {
+    "year": 1896,
+    "month": 0,
+    "day": 0,
+    "end_year": null,
+    "qualifier": "exact",
+    "sort_value": 18960000
+   },
+   "death": {
+    "year": 1985,
+    "month": 0,
+    "day": 0,
+    "end_year": null,
+    "qualifier": "exact",
+    "sort_value": 19850000
+   },
+   "alive": "N",
+   "life_events": [],
+   "father": "I3",
+   "mother": "I50",
+   "biological_parent_pairs": [
+    [
+     "I3",
+     "I50"
+    ]
+   ],
+   "has_biological_descendants": false,
+   "marriages": []
+  },
+  "I19": {
+   "id": "I19",
+   "name": "Peter Schmidt",
+   "name_parts": [
+    "Peter",
+    "Schmidt",
+    [
+     [
+      "",
+      "Schmidt",
+      ""
+     ]
+    ]
+   ],
+   "sex": "M",
+   "birth": {
+    "year": 1935,
+    "month": 0,
+    "day": 0,
+    "end_year": null,
+    "qualifier": "exact",
+    "sort_value": 19350000
+   },
+   "death": null,
+   "alive": "Y",
+   "life_events": [],
+   "father": "I1",
+   "mother": "I2",
+   "biological_parent_pairs": [
+    [
+     "I1",
+     "I2"
+    ]
+   ],
+   "has_biological_descendants": false,
+   "marriages": []
+  },
+  "I20": {
+   "id": "I20",
+   "name": "Ruth Schmidt",
+   "name_parts": [
+    "Ruth",
+    "Schmidt",
+    [
+     [
+      "",
+      "Schmidt",
+      ""
+     ]
+    ]
+   ],
+   "sex": "F",
+   "birth": {
+    "year": 1940,
+    "month": 3,
+    "day": 0,
+    "end_year": null,
+    "qualifier": "exact",
+    "sort_value": 19400300
+   },
+   "death": {
+    "year": 1940,
+    "month": 9,
+    "day": 0,
+    "end_year": null,
+    "qualifier": "exact",
+    "sort_value": 19400900
+   },
+   "alive": "N",
+   "life_events": [],
+   "father": "I1",
+   "mother": "I2",
+   "biological_parent_pairs": [
+    [
+     "I1",
+     "I2"
+    ]
+   ],
+   "has_biological_descendants": false,
+   "marriages": []
+  }
+ }
+}

@@ -1,0 +1,21 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Contextual Family Tree\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-06 01:59+0100\n"
+"PO-Revision-Date: 2026-12-06 00:00+0100\n"
+"Last-Translator: Hermann Hartenthaler\n"
+"Language-Team: German\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: src/ContextualFamilyTreeModule.php:22
+msgid "Contextual family tree"
+msgstr "Kontext-Stammbaum"
+
+#: src/ContextualFamilyTreeModule.php:27
+msgid "Contextual Family Tree for webtrees, based on the design by José Luís Borges. In development."
+msgstr "Kontext-Stammbaum für webtrees nach dem Entwurf von José Luís Borges. In Entwicklung."

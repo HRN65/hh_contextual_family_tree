@@ -1,0 +1,12 @@
+{
+    "name": "hartenthaler/hh_contextual_family_tree",
+    "description": "Contextual Family Tree chart for webtrees, based on the CFT design by José Luís Borges.",
+    "type": "webtrees-module",
+    "license": "GPL-3.0-or-later",
+    "authors": [{"name": "Hermann Hartenthaler", "homepage": "https://github.com/hartenthaler"}],
+    "require": {
+        "php": ">=8.2",
+        "fisharebest/webtrees": "~2.2.0 || ~2.3.0"
+    },
+    "autoload": {"psr-4": {"Hartenthaler\\Webtrees\\Module\\ContextualFamilyTree\\": "src/"}}
+}

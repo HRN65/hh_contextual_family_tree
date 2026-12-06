@@ -1,0 +1,466 @@
+[
+  {
+    "planId": "CFT-01",
+    "phase": 0,
+    "title": "Repository und Modulgerüst",
+    "acceptance": "module.php, Modulklasse mit ModuleCustomInterface, README mit Zitation und LICENSE. Das Modul erscheint in der Modulverwaltung von webtrees 2.2 und 2.3.",
+    "requirements": "N-01",
+    "labels": [
+      "backend",
+      "docs"
+    ],
+    "issueNumber": 1,
+    "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/1",
+    "status": "Gerüst lokal fertig; erster Commit/Push und Sichttest offen."
+  },
+  {
+    "planId": "CFT-02",
+    "phase": 0,
+    "title": "CI einrichten",
+    "acceptance": "GitHub Actions: PHP-Syntax 8.2–8.4, gettext, Loader-Test gegen webtrees 2.2 und 2.3, PHPStan Level 8, PHPUnit, ESLint und Build von cft.min.js (ab CFT-12) sowie der Referenz-Harness.",
+    "requirements": "N-01, N-03",
+    "labels": [
+      "test"
+    ],
+    "issueNumber": 2,
+    "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/2",
+    "status": "Syntax/gettext und reference-harness eingerichtet; Core-Matrix, PHPStan, PHPUnit, ESLint offen."
+  },
+  {
+    "planId": "CFT-03",
+    "phase": 0,
+    "title": "Testdatensatz cft-test.ged",
+    "acceptance": "Importierbare GEDCOM-Fixture tests/fixtures/cft-test.ged für webtrees und Gramps mit Fall-Tabelle (Ahnenschwund, mehrere Ehen, DIV/ANUL, FAM ohne MARR, PEDI adopted/foster, zwei leibliche Elternpaare, Ersatzdaten, unsichere Daten inkl. Julianisch, alle Kindercodes, lebende und RESN-geschützte Datensätze, Teilpaare).",
+    "requirements": "N-06",
+    "labels": [
+      "test",
+      "privacy"
+    ],
+    "issueNumber": 3,
+    "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/3",
+    "status": "Nicht begonnen."
+  },
+  {
+    "planId": "CFT-04",
+    "phase": 0,
+    "title": "Referenz-Harness",
+    "acceptance": "compare.py bindet cft_preprocessing.py am gepinnten Upstream-Commit ein (SHA-256-Prüfung), legt die Formate cft-people-map/1 und cft-rows/1 fest und vergleicht feldweise. Synthetische Fixture mit Golden-Output, Selbsttests und CI-Job. Der PHP-Vergleich ist Abnahmekriterium von CFT-09.",
+    "requirements": "N-06",
+    "labels": [
+      "test",
+      "backend"
+    ],
+    "issueNumber": 4,
+    "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/4",
+    "status": "Umgesetzt (Claude); schließen nach erstem Push und grünem CI."
+  },
+  {
+    "planId": "CFT-05",
+    "phase": 1,
+    "title": "CftDate und Datumsnormalisierung",
+    "acceptance": "Datumsmodifikatoren nach Kapitel 3.3 des Entwurfs zuordnen. Unit-Tests für einfache, geschätzte, offene und begrenzte Daten sowie den Julianischen Kalender ergänzen. Angezeigte Daten von geometrischen Schätzungen trennen.",
+    "requirements": "F-13",
+    "labels": [
+      "backend",
+      "test"
+    ],
+    "issueNumber": 5,
+    "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/5"
+  },
+  {
+    "planId": "CFT-06",
+    "phase": 1,
+    "title": "TreeReader: Wurzelauswahl",
+    "acceptance": "Die vier Fälle aus F-03 umsetzen: übergebene Familie, eigene Familien mit Auswahlliste, biologisches Elternpaar mit Fokuskind, verständlicher Hinweis ohne Diagramm. Nur zugängliche Familien anbieten.",
+    "requirements": "F-02, F-03",
+    "labels": [
+      "backend"
+    ],
+    "issueNumber": 6,
+    "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/6"
+  },
+  {
+    "planId": "CFT-07",
+    "phase": 1,
+    "title": "TreeReader: Vorfahren, Kinder und Ehen",
+    "acceptance": "Biologische Abstammung über PEDI (birth oder fehlend), mehrere Elternpaare mit Warnung, Ehestatus nach E-1, Zusammenfassung wiederholter Ehen und sichtbare Lebenszeichen lesen. Geschützte Verknüpfungen berücksichtigen.",
+    "requirements": "F-10 bis F-15",
+    "labels": [
+      "backend"
+    ],
+    "issueNumber": 7,
+    "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/7"
+  },
+  {
+    "planId": "CFT-08",
+    "phase": 1,
+    "title": "VisibilityPolicy und Datenschutz im Reader",
+    "acceptance": "D-01 bis D-05 mit den tatsächlichen webtrees-Regeln und Einstellungen abgleichen und umsetzen. Personen, Namen, Familien, Ereignisse und Beziehungen prüfen. Private Kinderglyphen dürfen keine vom Core geschützte Existenz verraten. Dieselbe Fixture als Gast, Mitglied und Admin einschließlich direkter JSON-Abfragen prüfen.",
+    "requirements": "D-01 bis D-05",
+    "labels": [
+      "privacy",
+      "backend",
+      "test"
+    ],
+    "issueNumber": 8,
+    "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/8"
+  },
+  {
+    "planId": "CFT-09",
+    "phase": 1,
+    "title": "Preprocessor-Port",
+    "acceptance": "compute() und seine Hilfsfunktionen nachvollziehbar nach PHP übertragen. Der Referenztest aus Arbeitspaket 4 liefert für die gemeinsame Fixture feldgleiche Ergebnisse; beabsichtigte Abweichungen werden dokumentiert.",
+    "requirements": "N-06",
+    "labels": [
+      "backend"
+    ],
+    "issueNumber": 9,
+    "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/9"
+  },
+  {
+    "planId": "CFT-10",
+    "phase": 1,
+    "title": "ChartData-Endpunkt und Scene-JSON",
+    "acceptance": "Versioniertes Scene-Schema implementieren, Eingaben validieren und verständliche Fehlertexte liefern. Zugriff auf Baum, Modul, Wurzelfamilie und Daten in jedem Request prüfen. Ziel: unter 1 s für sechs Generationen auf dokumentierter Referenzumgebung.",
+    "requirements": "N-02, D-01",
+    "labels": [
+      "backend",
+      "privacy"
+    ],
+    "issueNumber": 10,
+    "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/10"
+  },
+  {
+    "planId": "CFT-11",
+    "phase": 1,
+    "title": "ChartPage und Diagramm-Menü",
+    "acceptance": "ModuleChartInterface und chartBoxMenu sowie Formular für Person, Familie und Generationen integrieren. HTML-Seite und JSON-Endpunkt getrennt halten.",
+    "requirements": "F-01, F-02",
+    "labels": [
+      "backend",
+      "frontend"
+    ],
+    "issueNumber": 11,
+    "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/11"
+  },
+  {
+    "planId": "CFT-12",
+    "phase": 1,
+    "title": "Layout-Port",
+    "acceptance": "layout.js und couple.js mit den normierten Koordinaten des Originals implementieren. Ergebnisse für die Fixture mit Python vergleichen; Koordinatentoleranz 1e-6.",
+    "requirements": "F-20",
+    "labels": [
+      "frontend",
+      "test"
+    ],
+    "issueNumber": 12,
+    "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/12"
+  },
+  {
+    "planId": "CFT-13",
+    "phase": 1,
+    "title": "SVG-Renderer",
+    "acceptance": "Paarboxen, Lebensspannen, Ringe, Linien, weitere Ehen, Kinderleiste, Beschriftungen und Pfeile für weitere Eltern als SVG zeichnen. Ausschließlich erlaubte Scene-Daten verwenden.",
+    "requirements": "F-20",
+    "labels": [
+      "frontend"
+    ],
+    "issueNumber": 13,
+    "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/13"
+  },
+  {
+    "planId": "CFT-14",
+    "phase": 1,
+    "title": "Kanten und Grundrouting",
+    "acceptance": "edges.js mit Ahnenschwund und kanonischen Slots implementieren. Grundrouting nach route(), zunächst ohne Feinschliff. Mehrdeutige Kinderzuordnung darf keinen Diagrammabbruch auslösen.",
+    "requirements": "F-20",
+    "labels": [
+      "frontend"
+    ],
+    "issueNumber": 14,
+    "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/14"
+  },
+  {
+    "planId": "CFT-15",
+    "phase": 1,
+    "title": "Viewport und Interaktion",
+    "acceptance": "Zoom, Pan, Anpassen, Personen-Popover und Wechsel der Wurzelfamilie umsetzen. Browser-Zurück und direkte URLs müssen funktionieren; Tastatur und Touch berücksichtigen.",
+    "requirements": "F-04, F-21, F-22",
+    "labels": [
+      "frontend"
+    ],
+    "issueNumber": 15,
+    "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/15"
+  },
+  {
+    "planId": "CFT-16",
+    "phase": 1,
+    "title": "Legende",
+    "acceptance": "Ein- und ausblendbare Legende mit denselben Glyphen wie das Diagramm erstellen. Darstellungs- und Schätzkonventionen erklären und die Zitation aufnehmen.",
+    "requirements": "F-23",
+    "labels": [
+      "frontend",
+      "docs"
+    ],
+    "issueNumber": 16,
+    "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/16"
+  },
+  {
+    "planId": "CFT-17",
+    "phase": 1,
+    "title": "SVG-Export",
+    "acceptance": "SVG unabhängig vom aktuellen Zoom mit Titel und Footer exportieren. Baumname, Datum und Zitation ergänzen. Export darf keine nicht bereits erlaubten Daten enthalten.",
+    "requirements": "F-30",
+    "labels": [
+      "frontend"
+    ],
+    "issueNumber": 17,
+    "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/17"
+  },
+  {
+    "planId": "CFT-18",
+    "phase": 1,
+    "title": "Übersetzungen Deutsch und Englisch",
+    "acceptance": "Nachrichten mit literalen I18N-Aufrufen extrahierbar halten. Vorhandene Gramps-Übersetzungen als Ausgangspunkt prüfen, nicht ungeprüft übernehmen. PO/POT/MO und Platzhalter validieren.",
+    "requirements": "N-05",
+    "labels": [
+      "docs",
+      "test"
+    ],
+    "issueNumber": 18,
+    "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/18"
+  },
+  {
+    "planId": "CFT-37",
+    "phase": 1,
+    "title": "Machbarkeitstest: Original-Renderer per Pyodide (E-7)",
+    "acceptance": "Wegwerf-Prototyp: gepinnter CFT-Code (compute, paint) per lokal ausgeliefertem Pyodide mit cairo/Pango-Stand-ins auf sample-people.json. Einbindung in webtrees 2.2/2.3 (wasm-MIME, assetUrl, CSP), Messwerte (Größe, Start, Neuzeichnen, Speicher, 2/6 Generationen, ältere Hardware), Übersetzung, Interaktionsschicht, Export, Lizenzoptionen für AGPL-Stand-ins. Ergebnis in docs/spike-pyodide.md, Entscheidung E-7 vor CFT-12.",
+    "requirements": "N-02, N-03, N-06, N-08, F-20, F-26",
+    "labels": [
+      "frontend",
+      "test",
+      "upstream"
+    ],
+    "issueNumber": 36,
+    "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/36",
+    "status": "Geplant; Prototyp noch nicht begonnen."
+  },
+  {
+    "planId": "CFT-19",
+    "phase": 2,
+    "title": "Familienseiten-Button: Variante B",
+    "acceptance": "Die Route zuverlässig als Familienseite erkennen und einen Button über ModuleGlobalInterface defensiv einfügen. Familienzugriff prüfen; andere Seiten, Themes und Fehlerseiten dürfen nicht beeinträchtigt werden.",
+    "requirements": "F-05, E-3",
+    "labels": [
+      "backend",
+      "frontend"
+    ],
+    "issueNumber": 19,
+    "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/19"
+  },
+  {
+    "planId": "CFT-20",
+    "phase": 2,
+    "title": "Upstream-Vorschlag für einen Familienseiten-Hook",
+    "acceptance": "Einen Vorschlag mit Begründung und Minimal-Patch für fisharebest/webtrees vorbereiten. ModuleFamilyMenuInterface oder optionales chartUrlFamily prüfen. Übermittlung an Upstream erfolgt erst nach gesondertem Auftrag.",
+    "requirements": "E-3",
+    "labels": [
+      "upstream",
+      "backend"
+    ],
+    "issueNumber": 20,
+    "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/20"
+  },
+  {
+    "planId": "CFT-21",
+    "phase": 2,
+    "title": "Orts-Icon und Orts-Popup",
+    "acceptance": "Icon nur bei sichtbaren Orten anzeigen. Popup mit Geburts-/Tauf-, Heirats-, Sterbe- und Bestattungsorten und vorhandenen Ortslinks; Tastaturbedienung ermöglichen.",
+    "requirements": "F-25, D-04",
+    "labels": [
+      "frontend",
+      "privacy"
+    ],
+    "issueNumber": 21,
+    "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/21"
+  },
+  {
+    "planId": "CFT-22",
+    "phase": 2,
+    "title": "Fokuskind",
+    "acceptance": "Das ausgewählte Kind in der Herkunftsfamilie vergrößern und beschriften. Herkunftsfamilie als Wurzel kenntlich machen, ohne fehlende Ehe aus fehlendem MARR abzuleiten.",
+    "requirements": "F-24",
+    "labels": [
+      "frontend"
+    ],
+    "issueNumber": 22,
+    "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/22"
+  },
+  {
+    "planId": "CFT-23",
+    "phase": 2,
+    "title": "Kurvenrouting-Feinschliff",
+    "acceptance": "arrival_controls und die besonderen Routingzweige des Originals nachvollziehen. Rückwärtsankunft, nahezu senkrechte Linien und einstellbare Kurvenstärke mit Referenzbildern prüfen.",
+    "requirements": "F-26",
+    "labels": [
+      "frontend",
+      "test"
+    ],
+    "issueNumber": 23,
+    "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/23"
+  },
+  {
+    "planId": "CFT-24",
+    "phase": 2,
+    "title": "Administrator- und Nutzereinstellungen",
+    "acceptance": "Admin-Seite und Nutzerdialog, Farben per CSS-Variablen und Wiederherstellung der Standards implementieren. Nutzer dürfen Datenschutzvorgaben nicht lockern. Personen- und Familiendaten nicht dauerhaft im Browser ablegen.",
+    "requirements": "F-40, F-41",
+    "labels": [
+      "backend",
+      "frontend"
+    ],
+    "issueNumber": 24,
+    "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/24"
+  },
+  {
+    "planId": "CFT-25",
+    "phase": 2,
+    "title": "PNG- und PDF-Export",
+    "acceptance": "PNG über Canvas mit Auflösungswahl und PDF als Vektor prüfen und implementieren. Bibliothekslizenz und Paketgröße prüfen, Ressourcen lokal ausliefern und Ausgabe mit Browseransicht vergleichen.",
+    "requirements": "F-31",
+    "labels": [
+      "frontend"
+    ],
+    "issueNumber": 25,
+    "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/25"
+  },
+  {
+    "planId": "CFT-26",
+    "phase": 2,
+    "title": "Tab auf der Personenseite",
+    "acceptance": "Kompakte CFT-Ansicht als Personentab mit verzögertem Laden des JSON bereitstellen. Wurzelauswahl und Zugriffskontrollen mit dem eigenständigen Diagramm teilen.",
+    "requirements": "F-06",
+    "labels": [
+      "backend",
+      "frontend"
+    ],
+    "issueNumber": 26,
+    "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/26"
+  },
+  {
+    "planId": "CFT-28",
+    "phase": 2,
+    "title": "Abgleich mit hh_privacy_assistant",
+    "acceptance": "Die gemeinsamen webtrees-Prüfpfade dokumentieren. Eine Anbindung nur vorsehen, wenn eine geeignete öffentliche Schnittstelle besteht; keine zusätzliche Pflichtabhängigkeit und keine eigenen Datenschutzregeln schaffen.",
+    "requirements": "D-06",
+    "labels": [
+      "privacy",
+      "backend"
+    ],
+    "issueNumber": 27,
+    "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/27"
+  },
+  {
+    "planId": "CFT-29",
+    "phase": 2,
+    "title": "Themes, Dunkelmodus und Barrierearmut",
+    "acceptance": "Alle Standard-Themes, helle/dunkle Darstellung, Kontraste, ARIA, Fokus, Tastatur und Touch testen. SVG-Inhalte dürfen auf schmalen Ansichten keine Bedienelemente verdrängen.",
+    "requirements": "N-04, N-07",
+    "labels": [
+      "frontend",
+      "test"
+    ],
+    "issueNumber": 28,
+    "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/28"
+  },
+  {
+    "planId": "CFT-30",
+    "phase": 3,
+    "title": "Konzept für Adoptiv- und Pflegefamilien",
+    "acceptance": "Varianten für Linienart, alternative Wurzel, Kinderglyphe und umschaltbare Sicht mit Mock-ups ausarbeiten und mit dem Autor abstimmen. Danach Entscheidung E-6 festhalten.",
+    "requirements": "O-1",
+    "labels": [
+      "docs",
+      "upstream"
+    ],
+    "issueNumber": 29,
+    "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/29"
+  },
+  {
+    "planId": "CFT-31",
+    "phase": 3,
+    "title": "Adoptiv- und Pflegefamilien umsetzen",
+    "acceptance": "Nach Entscheidung E-6 Datenmodell und Darstellung erweitern. PEDI und soziale Eltern-Kind-Zuordnung erhalten; biologische und soziale Abstammung nicht vermischen.",
+    "requirements": "O-1",
+    "labels": [
+      "backend",
+      "frontend"
+    ],
+    "issueNumber": 30,
+    "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/30"
+  },
+  {
+    "planId": "CFT-32",
+    "phase": 3,
+    "title": "Optionale Zeitachse",
+    "acceptance": "Mit dem Autor abstimmen, wie eine Kalenderachse neben der Generationenachse und zeitliche Überlappungen sinnvoll dargestellt werden können. Erst danach umsetzen.",
+    "requirements": "F-27, E-4",
+    "labels": [
+      "frontend",
+      "upstream"
+    ],
+    "issueNumber": 31,
+    "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/31"
+  },
+  {
+    "planId": "CFT-33",
+    "phase": 3,
+    "title": "Annotationen",
+    "acceptance": "Freitext mit Position, Breite und Schriftgröße einfügen und in Exporte übernehmen. Text als Daten behandeln und sicher in SVG ausgeben.",
+    "requirements": "F-28",
+    "labels": [
+      "frontend"
+    ],
+    "issueNumber": 32,
+    "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/32"
+  },
+  {
+    "planId": "CFT-34",
+    "phase": 3,
+    "title": "Performance bei großen Bäumen",
+    "acceptance": "Ladezeit, Datenbankabfragen, JSON-Größe, Textmessung, Layout und Renderzeit bei sechs Generationen und starkem Ahnenschwund messen. Das Ziel aus N-02 bereits in Phase 1 prüfen. Cache allenfalls nach Nutzer, Baum, Rechten und Datenstand trennen.",
+    "requirements": "N-02",
+    "labels": [
+      "test",
+      "backend",
+      "frontend"
+    ],
+    "issueNumber": 33,
+    "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/33"
+  },
+  {
+    "planId": "CFT-35",
+    "phase": 4,
+    "title": "Koordination mit dem Autor",
+    "acceptance": "Die inzwischen positive Antwort von José Luís Borges berücksichtigen. Technische Absprachen zu sozialen Familien, Zeitachse und gemeinsamer Weiterentwicklung in docs/coordination.md pflegen; mögliche Upstream-PRs im Fork vorbereiten.",
+    "requirements": "O-2",
+    "labels": [
+      "upstream",
+      "docs"
+    ],
+    "issueNumber": 34,
+    "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/34"
+  },
+  {
+    "planId": "CFT-36",
+    "phase": 4,
+    "title": "Nutzer- und Entwicklerdokumentation",
+    "acceptance": "Nutzerhilfe Deutsch/Englisch mit Legende, Beispielen, Installation, Einstellungen und Export erstellen; Changelog pflegen. Die ursprüngliche Großfamilien-Verlinkung ist aus dem Projektumfang entfernt.",
+    "requirements": "Dokumentation",
+    "labels": [
+      "docs"
+    ],
+    "issueNumber": 35,
+    "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/35"
+  }
+]

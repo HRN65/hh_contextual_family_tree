@@ -1,0 +1,96 @@
+# Referenz-Harness (CFT-04, Issue #4)
+
+Prüft den PHP-Port der CFT-Aufbereitung (`Preprocessor`, CFT-09) gegen die Originalfunktion `compute()` aus `jlmborges/ContextualFamilyTrees`.
+
+Beide Implementierungen verarbeiten **dieselbe PeopleMap**. Ihre Ausgaben werden feldweise verglichen. Damit ist der TreeReader (webtrees → PeopleMap) bewusst vom Test ausgenommen. Er wird über die GEDCOM-Fixture (CFT-03) getestet.
+
+## Gepinnter Stand
+
+| | |
+|---|---|
+| Upstream-Commit | `c31170180e39a8dad9c0ac0f92847e2b61d234c5` (Gramplet beta 0.9.1) |
+| Datei | `source/CFTGramplet/cft_preprocessing.py` |
+| SHA-256 | `2fdfe648357aff93192562fb6b348e3cc984f9424ba781a25d5cd547c32bf133` |
+
+`compare.py` lädt die Datei direkt aus einer Upstream-Checkout. Weicht die Prüfsumme ab, bricht das Skript ab (Exit-Code 2). Einen neueren Stand bewertet man bewusst mit `--allow-unpinned`. Wird er übernommen, werden die Konstanten in `compare.py` und der Eintrag in `docs/upstream.md` aktualisiert und die Änderung im Changelog vermerkt.
+
+Benötigt wird nur Python ≥ 3.10 ohne Zusatzpakete. Das Original hängt in dieser Datei nicht von Gramps ab. Der Python-Code wird **nicht** in das Modulpaket kopiert.
+
+## Aufruf
+
+Die Upstream-Checkout liegt standardmäßig neben `webtrees-modules` in `ContextualFamilyTrees`. Ein anderer Ort wird mit `--upstream` oder `CFT_UPSTREAM` angegeben.
+
+```bash
+python3 -I tests/reference/compare.py verify
+python3 -I tests/reference/compare.py run     fixtures/x-people.json -o expected/x-rows.json
+python3 -I tests/reference/compare.py compare fixtures/x-people.json build/x-rows.php.json
+python3 -I tests/reference/compare.py diff    expected/x-rows.json build/x-rows.php.json
+python3 -I -m unittest discover -s tests/reference     # Selbsttests
+```
+
+| Exit-Code | Bedeutung |
+|---|---|
+| 0 | gleich / ok |
+| 1 | Abweichungen (Liste mit JSON-Pfad, erwartet, tatsächlich) |
+| 2 | Bedienfehler, ungültige Eingabe oder Upstream nicht gepinnt |
+
+## Eingabe: `cft-people-map/1`
+
+Die Eingabe bildet 1:1 die Struktur ab, die `cft_gramps_adapter.py` an `compute()` übergibt. Ab CFT-07 exportiert der PHP-TreeReader dasselbe Format.
+
+```json
+{
+  "schema": "cft-people-map/1",
+  "root": {"h": "I1", "m": "I2"},
+  "generations": 4,
+  "reference_year": 2026,
+  "params": {"max_age": 95},
+  "people": {
+    "I1": {
+      "id": "I1", "name": "Hans Schmidt", "name_parts": ["Hans", "Schmidt", [["", "Schmidt", ""]]],
+      "sex": "M", "alive": "N",
+      "birth": {"year": 1900, "month": 2, "day": 14, "end_year": null, "qualifier": "exact", "sort_value": 19000214},
+      "death": {"year": 1970, "qualifier": "exact"},
+      "life_events": [],
+      "father": "I3", "mother": "I4",
+      "biological_parent_pairs": [["I3", "I4"]],
+      "has_biological_descendants": true,
+      "marriages": [{"spouse": "I2", "status": "M", "date": {"year": 1928, "month": 6}, "split": null}]
+    }
+  }
+}
+```
+
+- **`generations`** ist die *interne* Generationenzahl von `compute()`: Wurzel = 1, dazu eine Hilfsgeneration. Für g sichtbare Ahnengenerationen wird `g + 2` übergeben.
+- **`reference_year`** ist Pflicht, damit die Ergebnisse reproduzierbar bleiben.
+- **`params`** ist optional und kann `max_age`, `avg_age`, `wed_age`, `minor_age` und `infant_age` enthalten.
+- **Datumsobjekte** haben die Felder `year` (Pflicht), `month`, `day`, `end_year`, `qualifier` (`exact`, `before`, `after`, `range`, `estimated`) und `sort_value`. `sort_value` ordnet nur die Ehen. Ab CFT-05 entspricht der Wert dem Julianischen Tag.
+- **Ehestatus:** `M`, `D`, `A` oder `O`. Nach Entscheidung E-1 setzt der TreeReader `M` nur bei einem `MARR`-Ereignis.
+- **Fehlende Eltern** werden als `""` angegeben.
+
+## Ausgabe: `cft-rows/1`
+
+```json
+{"schema": "cft-rows/1", "upstream_commit": "c311701…", "rows": [ … ], "others": [ … ]}
+```
+
+- **`rows`** enthält die Slot-Zeilen von `compute()` mit den **Originalfeldnamen**, z. B. `id`, `ger`, `cas`, `cas_c`, `nasc_h`, `last_m`, `status`, `child_ids`, `cas2d_h`.
+- **`others`** enthält die weiteren Ehen. Datumsobjekte erscheinen wie in der Eingabe.
+
+**Vertrag für CFT-09:** Der PHP-`Preprocessor` stellt eine Ausgabe in genau diesem Format bereit, z. B. über ein CLI-Skript `tests/reference/run-php.php <people.json>`. Erst danach bildet `Scene` die Daten auf die englischen Feldnamen des Scene-JSON ab.
+
+**Vergleichsregeln:**
+
+- Ganzzahl und Gleitkommazahl gelten als gleich, wenn sie bis auf 1e-9 übereinstimmen. Das Original mittelt Schätzwerte zu `float`.
+- Fehlende und zusätzliche Schlüssel sind Abweichungen.
+- `null` ist nicht gleich `0`.
+- Bool ist nicht gleich Zahl.
+
+## Fixtures
+
+| Datei | Inhalt |
+|---|---|
+| `fixtures/sample-people.json` | synthetische Familie über 4 interne Generationen: Ahnenschwund (Paar I14/I15 in zwei Slots), Scheidung, Wiederheirat, Halbgeschwister, nur ein bekannter Elternteil, Kindercodes `a g c s m i n`, Datumsangaben geschätzt, `BEF`, Bereich und fehlend |
+| `expected/sample-rows.json` | Ausgabe des gepinnten Originals für diese Fixture |
+
+Weitere Fixtures entstehen aus `cft-test.ged` (CFT-03), sobald der TreeReader die PeopleMap exportieren kann.
