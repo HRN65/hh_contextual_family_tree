@@ -4,6 +4,6 @@ parameters:
         - src
         - module.php
         - autoload.php
-    scanFiles:
-        - tests/stubs/webtrees.stub
+    bootstrapFiles:
+        - tests/phpstan-bootstrap.php
     tmpDir: build/phpstan

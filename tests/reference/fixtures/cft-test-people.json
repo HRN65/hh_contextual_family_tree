@@ -1,0 +1,584 @@
+{
+  "schema": "cft-people-map/1",
+  "root": {
+    "h": "I_FATHER",
+    "m": "I_MOTHER"
+  },
+  "generations": 4,
+  "reference_year": 2026,
+  "people": {
+    "I_AUNT": {
+      "id": "I_AUNT",
+      "name": "Berta Shared",
+      "name_parts": [
+        "Berta",
+        "Shared",
+        [
+          [
+            "",
+            "Shared",
+            ""
+          ]
+        ]
+      ],
+      "sex": "F",
+      "birth": {
+        "year": 1922,
+        "month": 0,
+        "day": 0,
+        "end_year": null,
+        "qualifier": "exact",
+        "sort_value": 2423056
+      },
+      "death": null,
+      "life_events": [
+        {
+          "year": 1946,
+          "month": 0,
+          "day": 0,
+          "end_year": null,
+          "qualifier": "exact",
+          "sort_value": 2431822
+        }
+      ],
+      "alive": "Y",
+      "father": "I_SHARED_M",
+      "mother": "I_SHARED_F",
+      "biological_parent_pairs": [
+        [
+          "I_SHARED_M",
+          "I_SHARED_F"
+        ]
+      ],
+      "has_biological_descendants": true,
+      "marriages": [
+        {
+          "spouse": "I_GRANDPA",
+          "status": "M",
+          "date": {
+            "year": 1946,
+            "month": 0,
+            "day": 0,
+            "end_year": null,
+            "qualifier": "exact",
+            "sort_value": 2431822
+          },
+          "split": null
+        },
+        {
+          "spouse": "I_UNCLE",
+          "status": "O",
+          "date": null,
+          "split": null
+        }
+      ],
+      "birth_fallback": null,
+      "death_fallback": null,
+      "recorded_birth": "1922",
+      "recorded_death": null
+    },
+    "I_FATHER": {
+      "id": "I_FATHER",
+      "name": "Felix Cousin",
+      "name_parts": [
+        "Felix",
+        "Cousin",
+        [
+          [
+            "",
+            "Cousin",
+            ""
+          ]
+        ]
+      ],
+      "sex": "M",
+      "birth": {
+        "year": 1950,
+        "month": 0,
+        "day": 0,
+        "end_year": null,
+        "qualifier": "exact",
+        "sort_value": 2433283
+      },
+      "death": null,
+      "life_events": [
+        {
+          "year": 1975,
+          "month": 0,
+          "day": 0,
+          "end_year": null,
+          "qualifier": "exact",
+          "sort_value": 2442414
+        }
+      ],
+      "alive": "Y",
+      "father": "I_UNCLE",
+      "mother": "I_GRANDMA",
+      "biological_parent_pairs": [
+        [
+          "I_UNCLE",
+          "I_GRANDMA"
+        ]
+      ],
+      "has_biological_descendants": true,
+      "marriages": [
+        {
+          "spouse": "I_MOTHER",
+          "status": "M",
+          "date": {
+            "year": 1975,
+            "month": 0,
+            "day": 0,
+            "end_year": null,
+            "qualifier": "exact",
+            "sort_value": 2442414
+          },
+          "split": null
+        }
+      ],
+      "birth_fallback": null,
+      "death_fallback": null,
+      "recorded_birth": "1950",
+      "recorded_death": null
+    },
+    "I_GRANDMA": {
+      "id": "I_GRANDMA",
+      "name": "Clara Other",
+      "name_parts": [
+        "Clara",
+        "Other",
+        [
+          [
+            "",
+            "Other",
+            ""
+          ]
+        ]
+      ],
+      "sex": "F",
+      "birth": {
+        "year": 1921,
+        "month": 0,
+        "day": 0,
+        "end_year": null,
+        "qualifier": "exact",
+        "sort_value": 2422691
+      },
+      "death": null,
+      "life_events": [
+        {
+          "year": 1945,
+          "month": 0,
+          "day": 0,
+          "end_year": null,
+          "qualifier": "exact",
+          "sort_value": 2431457
+        }
+      ],
+      "alive": "Y",
+      "father": "",
+      "mother": "",
+      "biological_parent_pairs": [],
+      "has_biological_descendants": true,
+      "marriages": [
+        {
+          "spouse": "I_UNCLE",
+          "status": "M",
+          "date": {
+            "year": 1945,
+            "month": 0,
+            "day": 0,
+            "end_year": null,
+            "qualifier": "exact",
+            "sort_value": 2431457
+          },
+          "split": null
+        },
+        {
+          "spouse": "I_GRANDPA",
+          "status": "O",
+          "date": null,
+          "split": null
+        }
+      ],
+      "birth_fallback": null,
+      "death_fallback": null,
+      "recorded_birth": "1921",
+      "recorded_death": null
+    },
+    "I_GRANDPA": {
+      "id": "I_GRANDPA",
+      "name": "David Other",
+      "name_parts": [
+        "David",
+        "Other",
+        [
+          [
+            "",
+            "Other",
+            ""
+          ]
+        ]
+      ],
+      "sex": "M",
+      "birth": {
+        "year": 1918,
+        "month": 0,
+        "day": 0,
+        "end_year": null,
+        "qualifier": "exact",
+        "sort_value": 2421595
+      },
+      "death": null,
+      "life_events": [
+        {
+          "year": 1946,
+          "month": 0,
+          "day": 0,
+          "end_year": null,
+          "qualifier": "exact",
+          "sort_value": 2431822
+        }
+      ],
+      "alive": "Y",
+      "father": "",
+      "mother": "",
+      "biological_parent_pairs": [],
+      "has_biological_descendants": true,
+      "marriages": [
+        {
+          "spouse": "I_AUNT",
+          "status": "M",
+          "date": {
+            "year": 1946,
+            "month": 0,
+            "day": 0,
+            "end_year": null,
+            "qualifier": "exact",
+            "sort_value": 2431822
+          },
+          "split": null
+        },
+        {
+          "spouse": "I_GRANDMA",
+          "status": "O",
+          "date": null,
+          "split": null
+        }
+      ],
+      "birth_fallback": null,
+      "death_fallback": null,
+      "recorded_birth": "1918",
+      "recorded_death": null
+    },
+    "I_MOTHER": {
+      "id": "I_MOTHER",
+      "name": "Mira Cousin",
+      "name_parts": [
+        "Mira",
+        "Cousin",
+        [
+          [
+            "",
+            "Cousin",
+            ""
+          ]
+        ]
+      ],
+      "sex": "F",
+      "birth": {
+        "year": 1952,
+        "month": 0,
+        "day": 0,
+        "end_year": null,
+        "qualifier": "exact",
+        "sort_value": 2434013
+      },
+      "death": null,
+      "life_events": [
+        {
+          "year": 1975,
+          "month": 0,
+          "day": 0,
+          "end_year": null,
+          "qualifier": "exact",
+          "sort_value": 2442414
+        }
+      ],
+      "alive": "Y",
+      "father": "I_GRANDPA",
+      "mother": "I_AUNT",
+      "biological_parent_pairs": [
+        [
+          "I_GRANDPA",
+          "I_AUNT"
+        ]
+      ],
+      "has_biological_descendants": true,
+      "marriages": [
+        {
+          "spouse": "I_FATHER",
+          "status": "M",
+          "date": {
+            "year": 1975,
+            "month": 0,
+            "day": 0,
+            "end_year": null,
+            "qualifier": "exact",
+            "sort_value": 2442414
+          },
+          "split": null
+        }
+      ],
+      "birth_fallback": null,
+      "death_fallback": null,
+      "recorded_birth": "1952",
+      "recorded_death": null
+    },
+    "I_ROOT": {
+      "id": "I_ROOT",
+      "name": "Rosa Focus",
+      "name_parts": [
+        "Rosa",
+        "Focus",
+        [
+          [
+            "",
+            "Focus",
+            ""
+          ]
+        ]
+      ],
+      "sex": "F",
+      "birth": {
+        "year": 1980,
+        "month": 0,
+        "day": 0,
+        "end_year": null,
+        "qualifier": "exact",
+        "sort_value": 2444240
+      },
+      "death": null,
+      "life_events": [],
+      "alive": "Y",
+      "father": "I_FATHER",
+      "mother": "I_MOTHER",
+      "biological_parent_pairs": [
+        [
+          "I_FATHER",
+          "I_MOTHER"
+        ]
+      ],
+      "has_biological_descendants": false,
+      "marriages": [],
+      "birth_fallback": null,
+      "death_fallback": null,
+      "recorded_birth": "1980",
+      "recorded_death": null
+    },
+    "I_SHARED_F": {
+      "id": "I_SHARED_F",
+      "name": "Frieda Ancestor",
+      "name_parts": [
+        "Frieda",
+        "Ancestor",
+        [
+          [
+            "",
+            "Ancestor",
+            ""
+          ]
+        ]
+      ],
+      "sex": "F",
+      "birth": {
+        "year": 1892,
+        "month": 0,
+        "day": 0,
+        "end_year": null,
+        "qualifier": "exact",
+        "sort_value": 2412099
+      },
+      "death": null,
+      "life_events": [
+        {
+          "year": 1915,
+          "month": 0,
+          "day": 0,
+          "end_year": null,
+          "qualifier": "exact",
+          "sort_value": 2420499
+        }
+      ],
+      "alive": "Y",
+      "father": "",
+      "mother": "",
+      "biological_parent_pairs": [],
+      "has_biological_descendants": true,
+      "marriages": [
+        {
+          "spouse": "I_SHARED_M",
+          "status": "M",
+          "date": {
+            "year": 1915,
+            "month": 0,
+            "day": 0,
+            "end_year": null,
+            "qualifier": "exact",
+            "sort_value": 2420499
+          },
+          "split": null
+        }
+      ],
+      "birth_fallback": null,
+      "death_fallback": null,
+      "recorded_birth": "1892",
+      "recorded_death": null
+    },
+    "I_SHARED_M": {
+      "id": "I_SHARED_M",
+      "name": "Emil Ancestor",
+      "name_parts": [
+        "Emil",
+        "Ancestor",
+        [
+          [
+            "",
+            "Ancestor",
+            ""
+          ]
+        ]
+      ],
+      "sex": "M",
+      "birth": {
+        "year": 1890,
+        "month": 0,
+        "day": 0,
+        "end_year": null,
+        "qualifier": "exact",
+        "sort_value": 2411369
+      },
+      "death": null,
+      "life_events": [
+        {
+          "year": 1915,
+          "month": 0,
+          "day": 0,
+          "end_year": null,
+          "qualifier": "exact",
+          "sort_value": 2420499
+        }
+      ],
+      "alive": "Y",
+      "father": "",
+      "mother": "",
+      "biological_parent_pairs": [],
+      "has_biological_descendants": true,
+      "marriages": [
+        {
+          "spouse": "I_SHARED_F",
+          "status": "M",
+          "date": {
+            "year": 1915,
+            "month": 0,
+            "day": 0,
+            "end_year": null,
+            "qualifier": "exact",
+            "sort_value": 2420499
+          },
+          "split": null
+        }
+      ],
+      "birth_fallback": null,
+      "death_fallback": null,
+      "recorded_birth": "1890",
+      "recorded_death": null
+    },
+    "I_UNCLE": {
+      "id": "I_UNCLE",
+      "name": "Anton Shared",
+      "name_parts": [
+        "Anton",
+        "Shared",
+        [
+          [
+            "",
+            "Shared",
+            ""
+          ]
+        ]
+      ],
+      "sex": "M",
+      "birth": {
+        "year": 1920,
+        "month": 0,
+        "day": 0,
+        "end_year": null,
+        "qualifier": "exact",
+        "sort_value": 2422325
+      },
+      "death": null,
+      "life_events": [
+        {
+          "year": 1945,
+          "month": 0,
+          "day": 0,
+          "end_year": null,
+          "qualifier": "exact",
+          "sort_value": 2431457
+        }
+      ],
+      "alive": "Y",
+      "father": "I_SHARED_M",
+      "mother": "I_SHARED_F",
+      "biological_parent_pairs": [
+        [
+          "I_SHARED_M",
+          "I_SHARED_F"
+        ]
+      ],
+      "has_biological_descendants": true,
+      "marriages": [
+        {
+          "spouse": "I_GRANDMA",
+          "status": "M",
+          "date": {
+            "year": 1945,
+            "month": 0,
+            "day": 0,
+            "end_year": null,
+            "qualifier": "exact",
+            "sort_value": 2431457
+          },
+          "split": null
+        },
+        {
+          "spouse": "I_AUNT",
+          "status": "O",
+          "date": null,
+          "split": null
+        }
+      ],
+      "birth_fallback": null,
+      "death_fallback": null,
+      "recorded_birth": "1920",
+      "recorded_death": null
+    }
+  },
+  "selection": {
+    "choices": [
+      {
+        "xref": "F_ROOT",
+        "h": "I_FATHER",
+        "m": "I_MOTHER",
+        "label": "Felix Cousin + Mira Cousin"
+      }
+    ],
+    "selected": "F_ROOT",
+    "focus": "I_ROOT",
+    "message": null
+  },
+  "warnings": [
+    "Repeated visible unions of the same couple have been combined."
+  ]
+}

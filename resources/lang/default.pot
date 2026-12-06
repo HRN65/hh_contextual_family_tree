@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Contextual Family Tree\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 01:59+0100\n"
+"POT-Creation-Date: 2026-12-06 18:28+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -23,4 +23,32 @@ msgstr ""
 
 #: src/ContextualFamilyTreeModule.php:27
 msgid "Contextual Family Tree for webtrees, based on the design by José Luís Borges. In development."
+msgstr ""
+
+#: src/Data/FamilyReader.php:107
+msgid "More than one visible biological parent couple is recorded; the first is used."
+msgstr ""
+
+#: src/Data/FamilyReader.php:163
+msgid "Repeated visible unions of the same couple have been combined."
+msgstr ""
+
+#: src/Data/TreeReader.php:85
+msgid "No accessible couple is available for this contextual family tree."
+msgstr ""
+
+#: src/Data/TreeReader.php:143
+msgid "This family tree contains too many records for one request."
+msgstr ""
+
+#: src/Http/PeopleMapRequest.php:37
+msgid "Invalid contextual family tree parameters."
+msgstr ""
+
+#: src/Http/PeopleMapRequest.php:42 src/Privacy/VisibilityPolicy.php:49
+msgid "The requested family tree data is not available."
+msgstr ""
+
+#: src/Privacy/VisibilityPolicy.php:92
+msgid "Private"
 msgstr ""

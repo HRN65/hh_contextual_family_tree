@@ -72,6 +72,12 @@ class UpstreamTest(unittest.TestCase):
         golden = json.loads(GOLDEN.read_text(encoding='utf-8'))
         self.assertEqual(compare.compare_documents(golden, compare.compute_rows(cft, document)), [])
 
+    def test_gedcom_reader_fixture_reproduces_golden(self):
+        cft = compare.load_upstream(UPSTREAM)
+        document = json.loads((HERE / 'fixtures' / 'cft-test-people.json').read_text(encoding='utf-8'))
+        golden = json.loads((HERE / 'expected' / 'cft-test-rows.json').read_text(encoding='utf-8'))
+        self.assertEqual(compare.compare_documents(golden, compare.compute_rows(cft, document)), [])
+
     def test_compare_command_detects_difference(self):
         golden = json.loads(GOLDEN.read_text(encoding='utf-8'))
         golden['rows'][0]['cas'] = 1929

@@ -53,6 +53,7 @@ gramps -q -C "CFT synthetic test" -i build/cft-test-gramps.ged -e build/gramps-r
 ```
 
 Import und Strukturprüfungen sind Phase 0. Die daraus erzeugte PeopleMap,
-Datumsnormalisierung, Kindercodes und Datenschutzrollen werden erst mit
-CFT-05/CFT-07/CFT-08 gegen die hier dokumentierten Fälle geprüft. Ein visueller
+Datumsnormalisierung und Datenschutzrollen werden inzwischen durch die
+Core-Suite für CFT-05/CFT-07/CFT-08 geprüft. Kindercodes und die eigentliche
+PHP-Aufbereitung folgen mit CFT-09. Ein visueller
 Gramps-CFT-PDF-Export ist optional und noch nicht erzeugt.

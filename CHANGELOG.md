@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Add calendar-normalized dates, accessible root-family selection and a bounded
+  biological-family reader producing the CFT PeopleMap reference format.
+- Respect webtrees tree, component, record, name, fact and relationship privacy
+  before exporting data; add guest/member/administrator and direct JSON-request tests.
+- Extend the real-core CI matrix with reader/date/privacy tests and static analysis;
+  add a GEDCOM-derived Python reference fixture and German reader messages.
 - Complete the Phase 0 foundation: verify module management in running webtrees
   2.2.6 and 2.3 development installations.
 - Add CI for both cores, PHPStan level 8, PHPUnit and real GEDCOM import/module

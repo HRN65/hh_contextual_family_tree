@@ -14,9 +14,17 @@ $run = static function (array $command): void {
     }
 };
 $pot = $root . '/resources/lang/default.pot';
+$sources = [];
+$iterator = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($root . '/src'));
+foreach ($iterator as $file) {
+    if ($file->isFile() && $file->getExtension() === 'php') {
+        $sources[] = str_replace('\\', '/', substr($file->getPathname(), strlen($root) + 1));
+    }
+}
+sort($sources);
 $run([$tool('xgettext'), '--language=PHP', '--from-code=UTF-8', '--keyword=', '--keyword=translate:1',
     '--keyword=translateContext:1c,2', '--keyword=plural:1,2', '--no-wrap', '--sort-by-file',
-    '--package-name=Contextual Family Tree', '--output=' . $pot, 'src/ContextualFamilyTreeModule.php']);
+    '--package-name=Contextual Family Tree', '--output=' . $pot, ...$sources]);
 foreach (glob($root . '/resources/lang/*.po') as $po) {
     $run([$tool('msgmerge'), '--update', '--backup=none', '--no-fuzzy-matching', '--no-wrap', $po, $pot]);
     $run([$tool('msgfmt'), '--check', '--check-format', '-o', substr($po, 0, -3) . '.mo', $po]);

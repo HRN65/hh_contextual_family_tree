@@ -1,15 +1,15 @@
 # Testkonzept
 
-## Phase 0: automatisierte Grundlagen
+## Automatisierte Grundlagen und TreeReader
 
 | Prüfung | Umfang |
 |---|---|
 | PHP-Syntax | PHP 8.2, 8.3 und 8.4; Modul, Skripte und Tests |
 | gettext | Deutscher Katalog: `msgfmt --check --check-format` |
-| PHPStan | Level 8, keine Baseline; Produktcode und Einstiegspunkte, Analyse-Stubs für die gemeinsam verwendete webtrees-Oberfläche |
+| PHPStan | Level 8, keine Baseline; Produktcode und Einstiegspunkte gegen die echten Klassen beider Cores |
 | PHPUnit | Fixture-Struktur, eindeutige XREFs, reziproke Familienverknüpfungen, Pflichtfälle und eng begrenzte Gramps-Konvertierung |
-| Core-Matrix | webtrees 2.2.6 und 2.3.0-dev jeweils mit PHP 8.3 / 8.4, echte Composer-Abhängigkeiten, Loader und Import/Modul-Discovery |
-| Referenz-Harness | Gepinntes Python-Original, SHA-256, Golden-Output, zwölf Selbsttests |
+| Core-Matrix | webtrees 2.2.6 und 2.3.0-dev jeweils mit PHP 8.3 / 8.4: Loader, Import/Discovery, Datum, Reader und Datenschutz; 30 Core-Tests / 193 Assertions |
+| Referenz-Harness | Gepinntes Python-Original, SHA-256, zwei Golden-Outputs einschließlich GEDCOM-Reader-Fixture, 13 Selbsttests |
 | Frontend | ESLint und esbuild vorbereitet; CI aktiviert beide automatisch, sobald `resources/js/cft.js` existiert (CFT-12 / Entscheidung E-7) |
 
 Die Core-Matrix nutzt unveränderliche Referenzen:
@@ -18,16 +18,20 @@ Die Core-Matrix nutzt unveränderliche Referenzen:
 
 Die aktuelle 2.2.6- und 2.3-Core-Syntax benötigt PHP 8.3. Deshalb läuft die
 Core-Matrix ab 8.3; die separate Syntaxprüfung des Moduls schließt 8.2 ein.
-Die kleine webtrees-Stubdatei wird ausschließlich von PHPStan gelesen.
-Die Integrationsprüfung verwendet stets den echten Core, niemals diese Stubs.
+Seit CFT-05 bis CFT-08 verwendet auch PHPStan den tatsächlichen Core über
+`CFT_CORE`; die kleinen Phase-0-Stubs wurden entfernt. Die ausführbare
+Integration verwendet ebenfalls den echten Core. Getrennte CI-Jobs verhindern
+das Vermischen der beiden Core-Versionen im Analyse-Cache.
 Entwicklungswerkzeuge liegen isoliert unter `tests/tools`; sie werden nicht für
 den Betrieb installiert. Composer- und npm-Lockdateien fixieren die Werkzeuge.
 
 ```sh
 composer install --working-dir=tests/tools
-php tests/tools/vendor/bin/phpstan analyse --no-progress
 php tests/tools/vendor/bin/phpunit
 php tests/module.php /path/to/webtrees-with-vendor
+# CFT_CORE auf den frischen Test-Core setzen (PowerShell: $env:CFT_CORE='...').
+CFT_CORE=/path/to/webtrees php tests/tools/vendor/bin/phpstan analyse --no-progress
+CFT_CORE=/path/to/webtrees php tests/tools/vendor/bin/phpunit -c phpunit-core.xml
 ```
 
 Für die Imports einen **frischen, wegwerfbaren Core-Checkout** mit dessen
@@ -85,10 +89,15 @@ die ausdrücklich begrenzte Gramps-Anpassung für Ereignis-RESN sind im
 Der Referenz-Harness (CFT-04, `tests/reference/`) lädt `compute()` aus dem
 gepinnten Upstream-Stand (Prüfsumme), rechnet die synthetische PeopleMap
 `fixtures/sample-people.json` und vergleicht feldweise mit `expected/sample-rows.json`.
-Zwölf Selbsttests decken Vergleichsregeln, Pin-Prüfung und Fehlercodes ab.
+13 Selbsttests decken Vergleichsregeln, Pin-Prüfung, Fehlercodes und beide Fixtures ab.
 Der PHP-Vergleich wird mit CFT-09 aktiv; das Ein- und Ausgabeformat ist in
-`tests/reference/README.md` festgelegt. Die GEDCOM-Fixture wird erst mit dem
-TreeReader in eine zusätzliche Referenz-PeopleMap überführt.
+`tests/reference/README.md` festgelegt. Die GEDCOM-Fixture wird in beiden
+Core-Suiten als Administrator in eine Referenz-PeopleMap überführt und gegen
+`tests/reference/fixtures/cft-test-people.json` geprüft. Der Python-Harness
+verifiziert deren Golden-Output. Das ist noch kein PHP-Preprocessor-Vergleich.
+
+Die [Reader- und Datenschutzregeln](tree-reader.md) nennen geprüfte Rollen,
+Sichtbarkeit von Fakten/Links und die Grenzen der PSR-Anfragetests.
 
 ## Geplante Ebenen
 

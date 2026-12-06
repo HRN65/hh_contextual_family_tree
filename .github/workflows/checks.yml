@@ -29,7 +29,6 @@ jobs:
           coverage: none
           tools: composer:v2
       - run: composer install --working-dir=tests/tools --no-interaction --prefer-dist
-      - run: php tests/tools/vendor/bin/phpstan analyse --no-progress
       - run: php tests/tools/vendor/bin/phpunit
   webtrees-integration:
     runs-on: ubuntu-latest
@@ -60,6 +59,13 @@ jobs:
       - run: python3 tests/install-module.py build/webtrees
       - run: php tests/module.php build/webtrees
       - run: php tests/integration.php build/webtrees
+      - run: composer install --working-dir=tests/tools --no-interaction --prefer-dist
+      - name: Real-core dates, roots, reader and privacy matrix
+        env:
+          CFT_CORE: ${{ github.workspace }}/build/webtrees
+        run: |
+          php tests/tools/vendor/bin/phpstan analyse --no-progress
+          php tests/tools/vendor/bin/phpunit -c phpunit-core.xml
   reference-harness:
     runs-on: ubuntu-latest
     steps:

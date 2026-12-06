@@ -20,6 +20,9 @@ ist im [Fixture-Handbuch](../tests/fixtures/README.md) dokumentiert.
 
 ## Phase 1
 
+Die Daten-Grundlage CFT-05 bis CFT-08 ist umgesetzt; siehe
+[Reader-Vertrag](tree-reader.md) und [Core-Tests](testing.md).
+
 | Plan-ID | Issue | Arbeitspaket |
 |---|---|---|
 | CFT-05 | [#5](https://github.com/hartenthaler/hh_contextual_family_tree/issues/5) | CftDate und Datumsnormalisierung |

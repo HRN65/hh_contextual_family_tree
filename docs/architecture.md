@@ -3,7 +3,9 @@
 Stand: 0.3, 6. Dezember 2026. Redaktionell übertragen aus Claudes Konzept v0.1
 vom 5. Dezember 2026. Aktualisiert um die Eigenständigkeit des Moduls, den
 angelegten Fork und die [Analyse bestehender Diagramm-Module](reference-modules.md).
-Dieses Dokument beschreibt die geplante Architektur; derzeit existiert nur das Modulgerüst.
+Dieses Dokument beschreibt die Architektur. Modulgerüst, Datumsnormalisierung,
+Wurzelauswahl und zugriffsgeprüfter TreeReader sind umgesetzt;
+Aufbereitung, öffentliche Routen und Darstellung folgen in späteren Paketen.
 0.3: Generationen-Offsets geklärt, Renderer-Alternative P aus der
 [Gramps-Connect-Analyse](gramps-connect-analysis.md) aufgenommen (Entscheidung E-7 offen).
 
@@ -38,6 +40,8 @@ Keine Pflichtabhängigkeit von Sammelbehälter, anderen Modulen, Graphviz oder e
 `CftDate` bewahrt `exact`, `before`, `after`, `range` und `estimated` sowie die
 Originalangabe. Kalender werden über die Datumsdienste von webtrees normalisiert.
 Aufbereitete Schätzjahre dienen nur der Geometrie, nie der Anzeige als Erfassung.
+Der implementierte [Reader-Vertrag](tree-reader.md) beschreibt Kalender,
+Ersatzdaten, Wurzelauswahl und die konservative Filterung geschützter Familien.
 
 `Preprocessor` behält nachvollziehbare Gegenstücke zu `person_fields`,
 `child_status`, `child_life_age`, `adjust_spouses`, `other_marriages` und

@@ -36,7 +36,7 @@ python3 -I -m unittest discover -s tests/reference     # Selbsttests
 
 ## Eingabe: `cft-people-map/1`
 
-Die Eingabe bildet 1:1 die Struktur ab, die `cft_gramps_adapter.py` an `compute()` übergibt. Ab CFT-07 exportiert der PHP-TreeReader dasselbe Format.
+Die Eingabe bildet die Struktur ab, die `cft_gramps_adapter.py` an `compute()` übergibt. Der PHP-TreeReader exportiert dasselbe Format, ergänzt um zugriffsgeprüfte Wurzelauswahl, Warnungen und Herkunft der Ersatzdaten.
 
 ```json
 {
@@ -92,5 +92,10 @@ Die Eingabe bildet 1:1 die Struktur ab, die `cft_gramps_adapter.py` an `compute(
 |---|---|
 | `fixtures/sample-people.json` | synthetische Familie über 4 interne Generationen: Ahnenschwund (Paar I14/I15 in zwei Slots), Scheidung, Wiederheirat, Halbgeschwister, nur ein bekannter Elternteil, Kindercodes `a g c s m i n`, Datumsangaben geschätzt, `BEF`, Bereich und fehlend |
 | `expected/sample-rows.json` | Ausgabe des gepinnten Originals für diese Fixture |
+| `fixtures/cft-test-people.json` | Von beiden echten webtrees-Cores geprüfter Reader-Export der GEDCOM-Fixture, Fokus I_ROOT, G=2, Referenzjahr 2026 |
+| `expected/cft-test-rows.json` | Ausgabe des gepinnten Originals für den GEDCOM-Reader-Export |
 
-Weitere Fixtures entstehen aus `cft-test.ged` (CFT-03), sobald der TreeReader die PeopleMap exportieren kann.
+Die Core-PHPUnit-Suite erzeugt den Reader-Export erneut und vergleicht ihn mit
+der eingecheckten Fixture. Für eine bewusste Neubewertung wird der Export aus
+`build/cft-test-people.json` übernommen und dessen Golden-Output mit `compare.py run`
+neu erzeugt. CFT-09 ergänzt den Vergleich mit dem PHP-Preprocessor.

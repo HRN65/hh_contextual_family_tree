@@ -5,7 +5,8 @@ by **José Luís Cabral de Moura Borges**, author of the Gramps CFT gramplet.
 
 **Status: project foundation, version 0.1.0 (unreleased).** The module currently registers
 in the webtrees module system and supplies metadata and German/English texts.
-The chart, routes, data reader and exports are planned, not implemented yet.
+The server-side date and family reader now supplies a privacy-checked PeopleMap.
+The chart, public routes, rendering and exports are planned, not implemented yet.
 
 ## Purpose
 
@@ -22,6 +23,7 @@ points are the Charts menu, family pages and later an individual-page tab.
 - [Gramps Connect and the open Pyodide alternative](docs/gramps-connect-analysis.md)
 - [Porting notes and Python/PHP differences](docs/porting-notes.md)
 - [Testing strategy](docs/testing.md)
+- [Date, tree-reader and privacy contract](docs/tree-reader.md)
 - [Upstream coordination](docs/coordination.md)
 - [Original source and pinned reference](docs/upstream.md)
 

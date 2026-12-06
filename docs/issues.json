@@ -65,7 +65,8 @@
       "test"
     ],
     "issueNumber": 5,
-    "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/5"
+    "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/5",
+    "status": "Umgesetzt: CftDate, Core-Kalendernormalisierung und Tests für Modifikatoren, Teil-/Ersatzdaten und Julianisch."
   },
   {
     "planId": "CFT-06",
@@ -77,7 +78,8 @@
       "backend"
     ],
     "issueNumber": 6,
-    "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/6"
+    "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/6",
+    "status": "Umgesetzt: zugriffsgeprüfte explizite/eigene/Eltern-Wurzeln, Auswahldaten, Fokuskind und Hinweis ohne zulässiges Paar."
   },
   {
     "planId": "CFT-07",
@@ -89,7 +91,8 @@
       "backend"
     ],
     "issueNumber": 7,
-    "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/7"
+    "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/7",
+    "status": "Umgesetzt: begrenzter biologischer Reader, sichtbare Ehen/Lebenszeichen, stabile PeopleMap und GEDCOM/Python-Referenzfall."
   },
   {
     "planId": "CFT-08",
@@ -103,7 +106,8 @@
       "test"
     ],
     "issueNumber": 8,
-    "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/8"
+    "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/8",
+    "status": "Umgesetzt: VisibilityPolicy und PSR-JSON-Anfragegrenze; Rollen-, Baum-/Modul-, Namens-, Fakten- und Beziehungstests auf beiden Cores. Öffentliche HTTP-Routen folgen mit CFT-10/11."
   },
   {
     "planId": "CFT-09",
