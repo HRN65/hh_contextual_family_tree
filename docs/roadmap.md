@@ -33,7 +33,7 @@ Die Daten-Grundlage CFT-05 bis CFT-08 ist umgesetzt; siehe
 | CFT-07 | [#7](https://github.com/hartenthaler/hh_contextual_family_tree/issues/7) | TreeReader: Vorfahren, Kinder und Ehen |
 | CFT-08 | [#8](https://github.com/hartenthaler/hh_contextual_family_tree/issues/8) | VisibilityPolicy und Datenschutz im Reader |
 | CFT-09 | [#9](https://github.com/hartenthaler/hh_contextual_family_tree/issues/9) | Entfallen nach E-7; geschlossen, kein PHP-Preprocessor |
-| CFT-10 | [#10](https://github.com/hartenthaler/hh_contextual_family_tree/issues/10) | ChartData: PeopleMap plus Popover-/Ortsdaten |
+| CFT-10 | [#10](https://github.com/hartenthaler/hh_contextual_family_tree/issues/10) | ChartData: PeopleMap plus Popover-/Ortsdaten (umgesetzt) |
 | CFT-11 | [#11](https://github.com/hartenthaler/hh_contextual_family_tree/issues/11) | ChartPage und Diagramm-Menü (umgesetzt) |
 | CFT-12 | [#12](https://github.com/hartenthaler/hh_contextual_family_tree/issues/12) | Durch #37/#38 ersetzt; geschlossen |
 | CFT-13 | [#13](https://github.com/hartenthaler/hh_contextual_family_tree/issues/13) | Durch #37/#38 ersetzt; geschlossen |
@@ -46,10 +46,13 @@ Die Daten-Grundlage CFT-05 bis CFT-08 ist umgesetzt; siehe
 | CFT-38 | [#37](https://github.com/hartenthaler/hh_contextual_family_tree/issues/37) | Pyodide und unveränderter Original-Renderer |
 | CFT-39 | [#38](https://github.com/hartenthaler/hh_contextual_family_tree/issues/38) | Interaktionsschicht über Original-Hit-Regionen |
 
-Nächste Umsetzung: #10 definiert die geprüfte Antwort, #37 integriert den Worker,
-#38 verbindet Hit-Regionen und Details. #15–#17 bleiben für Viewport, Legende
-und Export auf dem Original-SVG bestehen. Lizenz-/Sicherheitsprüfung aus #36
-bleibt Voraussetzung für die produktive Ersatzmodul-Übernahme.
+#10 ist umgesetzt. Reihenfolge nach der neuen Übergabe: #37 (Asset-Route,
+Kompression, Paketierung, Worker-Adapter und Anbindung, ohne ungeprüfte
+Gramps-Connect-Ersatzmodule im Produkt) → #18 → #38/#15 → #16/#17.
+E-8 akzeptiert die gebündelte Pyodide-Laufzeit und das größere Paket.
+Lizenz-/Sicherheitsprüfung aus #36 bleibt Voraussetzung für die produktive
+Ersatzmodul-Übernahme. #22 ergänzt nur Hinweis/Popover-Aktion; Farben in
+#24/#28 bleiben ein Vorschlag. PDF beginnt mit Browser-Druck (#25).
 
 ## Phase 2
 

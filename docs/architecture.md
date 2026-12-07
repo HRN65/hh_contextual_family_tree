@@ -5,7 +5,7 @@ vom 5. Dezember 2026. Aktualisiert um die Eigenständigkeit des Moduls, den
 angelegten Fork und die [Analyse bestehender Diagramm-Module](reference-modules.md).
 Dieses Dokument beschreibt die Architektur. Modulgerüst, Datumsnormalisierung,
 Wurzelauswahl und zugriffsgeprüfter TreeReader sind umgesetzt;
-ChartPage und Diagramm-Menü sind ebenfalls umgesetzt. Datenendpunkt und produktive Darstellung folgen.
+ChartPage und Diagramm-Menü sind ebenfalls umgesetzt. Der Datenendpunkt ist mit #10 umgesetzt; produktive Darstellung folgt.
 0.3: Generationen-Offsets geklärt, Renderer-Alternative P aus der
 [Gramps-Connect-Analyse](gramps-connect-analysis.md) aufgenommen.
 0.4: E-7 verbindlich für ausschließlich Variante P entschieden.
@@ -13,7 +13,7 @@ ChartPage und Diagramm-Menü sind ebenfalls umgesetzt. Datenendpunkt und produkt
 ## Aufbau und Datenfluss: Variante P
 
 `ChartPage` (#11) liefert die HTML-Seite mit Auswahlformular und Werkzeugleiste.
-Der getrennte `ChartData`-Endpunkt (#10) liefert eine versionierte Antwort mit
+Der getrennte `ChartData`-Endpunkt (#10) liefert `cft-chart-data/1` mit
 `cft-people-map/1` plus Popover- und Ortsdaten, keine berechnete Scene:
 
 1. Baum, Modul, Person, optionale Familie und Generationen validieren.
@@ -25,7 +25,7 @@ Der getrennte `ChartData`-Endpunkt (#10) liefert eine versionierte Antwort mit
 6. Original-SVG und Hit-Regionen gehen an den Browser. JavaScript ergänzt
    Interaktion (#38), Viewport (#15), Legende (#16) und Export (#17).
 
-Routen: `/tree/{tree}/cft/{xref}` und geplant `/tree/{tree}/cft-data/{xref}`,
+Routen: `/tree/{tree}/cft/{xref}` und `/tree/{tree}/cft-data/{xref}`,
 mit `family` und `generations`. Beide prüfen Zugriff unabhängig; die JSON-Antwort
 erhält eine private Cache-Policy. Alle Daten werden **vor** dem Worker geprüft.
 Kein eigener PHP-Preprocessor und kein JavaScript-Port von Layout, SVG oder Routing.
@@ -35,7 +35,7 @@ Kein eigener PHP-Preprocessor und kein JavaScript-Port von Layout, SVG oder Rout
 | Bereich | Aufgabe |
 |---|---|
 | Modul | Custom-/Chart-Interfaces, später Config-, Global- und Tab-Integration |
-| HTTP | `Http/ChartPage`, geplant `Http/ChartData`: Eingaben, Zugriff, Fehler, HTML/JSON |
+| HTTP | `Http/ChartPage`, `Http/ChartData`: Eingaben, Zugriff, Fehler, HTML/JSON |
 | Daten | `TreeReader`, `PeopleMap`, `CftDate`: begrenztes Lesen und Datumsnormalisierung |
 | Details | Erlaubte Popover-/Ortsdaten über stabile Kennungen mit der PeopleMap verbinden |
 | Datenschutz | `VisibilityPolicy`: Core-Prüfpfade einschließlich Namen, Fakten und Beziehungen |
@@ -43,7 +43,7 @@ Kein eigener PHP-Preprocessor und kein JavaScript-Port von Layout, SVG oder Rout
 
 `CftDate` bewahrt Modifikatoren und Originalangaben; Kalender werden über webtrees
 normalisiert. Der [Reader-Vertrag](tree-reader.md) bleibt bestehen. Schema,
-Antwortversion, Details, Warnungen und konkrete Beispiele werden mit #10 festgelegt.
+Antwortversion, Details, Warnungen, Grenzen und Beispiele sind im [Endpunktvertrag](chart-data.md) festgelegt.
 Die PeopleMap ist die Referenzeingabe, nicht die berechnete Geometrie. Popover-
 und Ortsdaten sind Zusatzdaten für die UI und müssen nicht in `compute()` eingehen.
 
@@ -64,6 +64,11 @@ Die Wurzel ist intern Generation 1. Für G sichtbare Ahnengenerationen erhalten
 Reader und `compute()` G+2; die Original-Scene verwendet G+1 sichtbare Ebenen.
 Die `2^(G+2)−1` internen Slots entstehen im Original, nicht im Server-Endpunkt.
 Siehe [Generationenzählung](porting-notes.md#3-generationenzählung).
+
+E-8: Das Paket enthält die Pyodide-Laufzeit einschließlich vorkomprimierter
+`.br`-/`.gz`-Varianten großer Assets. Die Route verhandelt `Accept-Encoding`,
+setzt `Content-Encoding`, `Vary` und Cache-Header und bietet unkomprimierten
+Rückfall. Paketgröße und gemessene kalte Transfergröße folgen mit #37 im README.
 
 Fortschritt, Abbruch, Wiederholung und verständliche CSP-/Wasm-/Timeout-Fehler
 sind Teil der Einbindung. Veraltete Worker-Ergebnisse dürfen bei Wurzelwechsel
@@ -86,7 +91,7 @@ Zusatzfreigabe und Sicherheitsprüfung in das Produkt übernehmen.
 | #16 | Legende mit den Glyphen und Konventionen des Originals |
 | #17 | Vollständiges Original-SVG unabhängig vom Viewport exportieren, optionale Legende |
 | #21 | Orts-Icon und vollständiges Orts-Popup auf Basis erlaubter Ortsdaten |
-| #25 | PNG aus SVG/Canvas, geeigneten Vektor-PDF-Weg prüfen und implementieren |
+| #25 | PNG aus SVG/Canvas; PDF zunächst über Browser-Druck prüfen, eigener PDF-Export nur bei Bedarf |
 
 Klick/Enter öffnet das Popover; Doppelklick, Shift+Enter und „Als Wurzel“ nutzen
 die sichere Wurzelauswahl und Navigation aus #15. Bei mehreren Partnern bleibt

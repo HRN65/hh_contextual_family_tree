@@ -8,7 +8,7 @@
 | gettext | Deutscher Katalog: `msgfmt --check --check-format` |
 | PHPStan | Level 8, keine Baseline; Produktcode und Einstiegspunkte gegen die echten Klassen beider Cores |
 | PHPUnit | Fixture-Struktur, eindeutige XREFs, reziproke Familienverknüpfungen, Pflichtfälle und eng begrenzte Gramps-Konvertierung |
-| Core-Matrix | webtrees 2.2.6 und 2.3.0-dev jeweils mit PHP 8.3 / 8.4: Loader, Import/Discovery, Datum, Reader und Datenschutz; 37 Core-Tests / 225 Assertions |
+| Core-Matrix | webtrees 2.2.6 und 2.3.0-dev jeweils mit PHP 8.3 / 8.4: Loader, Import/Discovery, Datum, Reader und Datenschutz; 45 Core-Tests / 354 Assertions |
 | Referenz-Harness | Gepinntes Python-Original, SHA-256, zwei Golden-Outputs einschließlich GEDCOM-Reader-Fixture, 13 Selbsttests |
 | Frontend | ESLint prüft vorhandenes Navigations-JavaScript; der esbuild-Renderer-Build bleibt bis `resources/js/cft.js` deaktiviert (CFT-12 / Entscheidung E-7) |
 
@@ -98,6 +98,17 @@ Der getrennte [Pyodide-Machbarkeitstest](spike-pyodide.md) enthält Messwerte,
 nativen Referenzvergleich und Grenzen der Befunde. Er ist kein produktiver
 Renderer und kein Bestandteil der CI-Frontend-Builds. Lizenzveröffentlichung,
 Upstream-Sicherheitsnachprüfung und ein echtes schwaches Gerät stehen noch aus.
+
+## Öffentlicher Datenendpunkt (#10)
+
+Der [Endpunktvertrag](chart-data.md) beschreibt cft-chart-data/1, Zugriff,
+Antwortgrenzen und synthetische Beispiele. Acht weitere Core-Tests decken den
+Endpunkt und die Details ab. `tests/browser/chart-data.cjs` prüft die echte Route
+als Gast/Administrator in beiden laufenden Installationen; Mitgliedszugriff wird
+in der Core-Suite geprüft. Eine wiederholbare dichte Messung mit 510 Personen
+steht unter `tests/benchmark/chart-data.php`; [Messwerte](../tests/reports/chart-data-2026-12-07.json)
+nennen Abfragen, Laufzeit, Antwortgröße und Grenzen. Shared Hosting ist damit
+nicht abgenommen; weitere Leistungstests bleiben #33.
 
 ## Referenzvergleich
 

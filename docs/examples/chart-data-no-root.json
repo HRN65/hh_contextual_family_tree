@@ -1,0 +1,30 @@
+{
+  "schema": "cft-chart-data/1",
+  "request": {
+    "xref": "I_ABT",
+    "family": null,
+    "generations": 2
+  },
+  "renderer": {
+    "visible_generations": 3
+  },
+  "people_map": {
+    "schema": "cft-people-map/1",
+    "root": {
+      "h": "",
+      "m": ""
+    },
+    "generations": 4,
+    "reference_year": 2026,
+    "people": {},
+    "selection": {
+      "choices": [],
+      "selected": null,
+      "focus": null,
+      "message": "No accessible couple is available for this contextual family tree."
+    },
+    "warnings": []
+  },
+  "persons": {},
+  "families": {}
+}

@@ -1,0 +1,416 @@
+{
+  "schema": "cft-chart-data/1",
+  "request": {
+    "xref": "I_MULTI",
+    "family": "F_MULTI1",
+    "generations": 2
+  },
+  "renderer": {
+    "visible_generations": 3
+  },
+  "people_map": {
+    "schema": "cft-people-map/1",
+    "root": {
+      "h": "I_MULTI",
+      "m": "I_SPOUSE1"
+    },
+    "generations": 4,
+    "reference_year": 2026,
+    "people": {
+      "I_MULTI": {
+        "id": "I_MULTI",
+        "name": "Max ThreeMarriages",
+        "name_parts": [
+          "Max",
+          "ThreeMarriages",
+          [
+            [
+              "",
+              "ThreeMarriages",
+              ""
+            ]
+          ]
+        ],
+        "sex": "M",
+        "birth": {
+          "year": 1900,
+          "month": 0,
+          "day": 0,
+          "end_year": null,
+          "qualifier": "exact",
+          "sort_value": 2415021
+        },
+        "death": null,
+        "life_events": [
+          {
+            "year": 1920,
+            "month": 0,
+            "day": 0,
+            "end_year": null,
+            "qualifier": "exact",
+            "sort_value": 2422325
+          },
+          {
+            "year": 1926,
+            "month": 0,
+            "day": 0,
+            "end_year": null,
+            "qualifier": "exact",
+            "sort_value": 2424517
+          },
+          {
+            "year": 1930,
+            "month": 0,
+            "day": 0,
+            "end_year": null,
+            "qualifier": "exact",
+            "sort_value": 2425978
+          }
+        ],
+        "alive": "Y",
+        "father": "",
+        "mother": "",
+        "biological_parent_pairs": [],
+        "has_biological_descendants": false,
+        "marriages": [
+          {
+            "spouse": "I_SPOUSE1",
+            "status": "D",
+            "date": {
+              "year": 1920,
+              "month": 0,
+              "day": 0,
+              "end_year": null,
+              "qualifier": "exact",
+              "sort_value": 2422325
+            },
+            "split": {
+              "year": 1925,
+              "month": 0,
+              "day": 0,
+              "end_year": null,
+              "qualifier": "exact",
+              "sort_value": 2424152
+            }
+          },
+          {
+            "spouse": "I_SPOUSE2",
+            "status": "A",
+            "date": {
+              "year": 1926,
+              "month": 0,
+              "day": 0,
+              "end_year": null,
+              "qualifier": "exact",
+              "sort_value": 2424517
+            },
+            "split": null
+          },
+          {
+            "spouse": "I_SPOUSE3",
+            "status": "M",
+            "date": {
+              "year": 1930,
+              "month": 0,
+              "day": 0,
+              "end_year": null,
+              "qualifier": "exact",
+              "sort_value": 2425978
+            },
+            "split": null
+          }
+        ],
+        "birth_fallback": null,
+        "death_fallback": null,
+        "recorded_birth": "1900",
+        "recorded_death": null
+      },
+      "I_SPOUSE1": {
+        "id": "I_SPOUSE1",
+        "name": "Anna First",
+        "name_parts": [
+          "Anna",
+          "First",
+          [
+            [
+              "",
+              "First",
+              ""
+            ]
+          ]
+        ],
+        "sex": "F",
+        "birth": {
+          "year": 1900,
+          "month": 0,
+          "day": 0,
+          "end_year": null,
+          "qualifier": "exact",
+          "sort_value": 2415021
+        },
+        "death": null,
+        "life_events": [
+          {
+            "year": 1920,
+            "month": 0,
+            "day": 0,
+            "end_year": null,
+            "qualifier": "exact",
+            "sort_value": 2422325
+          },
+          {
+            "year": 1927,
+            "month": 0,
+            "day": 0,
+            "end_year": null,
+            "qualifier": "exact",
+            "sort_value": 2424882
+          }
+        ],
+        "alive": "Y",
+        "father": "",
+        "mother": "",
+        "biological_parent_pairs": [],
+        "has_biological_descendants": false,
+        "marriages": [
+          {
+            "spouse": "I_MULTI",
+            "status": "D",
+            "date": {
+              "year": 1920,
+              "month": 0,
+              "day": 0,
+              "end_year": null,
+              "qualifier": "exact",
+              "sort_value": 2422325
+            },
+            "split": {
+              "year": 1925,
+              "month": 0,
+              "day": 0,
+              "end_year": null,
+              "qualifier": "exact",
+              "sort_value": 2424152
+            }
+          },
+          {
+            "spouse": "I_ANUL",
+            "status": "A",
+            "date": {
+              "year": 1927,
+              "month": 0,
+              "day": 0,
+              "end_year": null,
+              "qualifier": "exact",
+              "sort_value": 2424882
+            },
+            "split": {
+              "year": 1928,
+              "month": 0,
+              "day": 0,
+              "end_year": null,
+              "qualifier": "exact",
+              "sort_value": 2425247
+            }
+          }
+        ],
+        "birth_fallback": null,
+        "death_fallback": null,
+        "recorded_birth": "1900",
+        "recorded_death": null
+      }
+    },
+    "selection": {
+      "choices": [
+        {
+          "xref": "F_MULTI1",
+          "h": "I_MULTI",
+          "m": "I_SPOUSE1",
+          "label": "Max ThreeMarriages + Anna First"
+        },
+        {
+          "xref": "F_MULTI2",
+          "h": "I_MULTI",
+          "m": "I_SPOUSE2",
+          "label": "Max ThreeMarriages + Bea Second"
+        },
+        {
+          "xref": "F_MULTI3",
+          "h": "I_MULTI",
+          "m": "I_SPOUSE3",
+          "label": "Max ThreeMarriages + Carla Third"
+        }
+      ],
+      "selected": "F_MULTI1",
+      "focus": null,
+      "message": null
+    },
+    "warnings": []
+  },
+  "persons": {
+    "I_MULTI": {
+      "xref": "I_MULTI",
+      "name": "Max ThreeMarriages",
+      "url": "http://127.0.0.1:18832/index.php?route=%2Ftree%2Fcft-test%2Findividual%2FI_MULTI",
+      "edit_url": null,
+      "root_url": "http://127.0.0.1:18832/index.php?route=%2Ftree%2Fcft-test%2Fcft%2FI_MULTI&generations=2",
+      "events": [
+        {
+          "tag": "INDI:BIRT",
+          "label": "Birth",
+          "date": "1900",
+          "date_original": "1900",
+          "place": null
+        }
+      ],
+      "families": [
+        "F_MULTI1",
+        "F_MULTI2",
+        "F_MULTI3"
+      ]
+    },
+    "I_SPOUSE1": {
+      "xref": "I_SPOUSE1",
+      "name": "Anna First",
+      "url": "http://127.0.0.1:18832/index.php?route=%2Ftree%2Fcft-test%2Findividual%2FI_SPOUSE1",
+      "edit_url": null,
+      "root_url": "http://127.0.0.1:18832/index.php?route=%2Ftree%2Fcft-test%2Fcft%2FI_SPOUSE1&generations=2",
+      "events": [
+        {
+          "tag": "INDI:BIRT",
+          "label": "Birth",
+          "date": "1900",
+          "date_original": "1900",
+          "place": null
+        }
+      ],
+      "families": [
+        "F_MULTI1",
+        "F_ANUL_DATED"
+      ]
+    }
+  },
+  "families": {
+    "F_MULTI1": {
+      "xref": "F_MULTI1",
+      "url": "http://127.0.0.1:18832/index.php?route=%2Ftree%2Fcft-test%2Ffamily%2FF_MULTI1",
+      "partners": [
+        {
+          "xref": "I_MULTI",
+          "name": "Max ThreeMarriages",
+          "url": "http://127.0.0.1:18832/index.php?route=%2Ftree%2Fcft-test%2Findividual%2FI_MULTI"
+        },
+        {
+          "xref": "I_SPOUSE1",
+          "name": "Anna First",
+          "url": "http://127.0.0.1:18832/index.php?route=%2Ftree%2Fcft-test%2Findividual%2FI_SPOUSE1"
+        }
+      ],
+      "events": [
+        {
+          "tag": "FAM:MARR",
+          "label": "Marriage",
+          "date": "1920",
+          "date_original": "1920",
+          "place": null
+        },
+        {
+          "tag": "FAM:DIV",
+          "label": "Divorce",
+          "date": "1925",
+          "date_original": "1925",
+          "place": null
+        }
+      ]
+    },
+    "F_MULTI2": {
+      "xref": "F_MULTI2",
+      "url": "http://127.0.0.1:18832/index.php?route=%2Ftree%2Fcft-test%2Ffamily%2FF_MULTI2",
+      "partners": [
+        {
+          "xref": "I_MULTI",
+          "name": "Max ThreeMarriages",
+          "url": "http://127.0.0.1:18832/index.php?route=%2Ftree%2Fcft-test%2Findividual%2FI_MULTI"
+        },
+        {
+          "xref": "I_SPOUSE2",
+          "name": "Bea Second",
+          "url": "http://127.0.0.1:18832/index.php?route=%2Ftree%2Fcft-test%2Findividual%2FI_SPOUSE2"
+        }
+      ],
+      "events": [
+        {
+          "tag": "FAM:MARR",
+          "label": "Marriage",
+          "date": "1926",
+          "date_original": "1926",
+          "place": null
+        },
+        {
+          "tag": "FAM:ANUL",
+          "label": "Annulment",
+          "date": "",
+          "date_original": "",
+          "place": null
+        }
+      ]
+    },
+    "F_MULTI3": {
+      "xref": "F_MULTI3",
+      "url": "http://127.0.0.1:18832/index.php?route=%2Ftree%2Fcft-test%2Ffamily%2FF_MULTI3",
+      "partners": [
+        {
+          "xref": "I_MULTI",
+          "name": "Max ThreeMarriages",
+          "url": "http://127.0.0.1:18832/index.php?route=%2Ftree%2Fcft-test%2Findividual%2FI_MULTI"
+        },
+        {
+          "xref": "I_SPOUSE3",
+          "name": "Carla Third",
+          "url": "http://127.0.0.1:18832/index.php?route=%2Ftree%2Fcft-test%2Findividual%2FI_SPOUSE3"
+        }
+      ],
+      "events": [
+        {
+          "tag": "FAM:MARR",
+          "label": "Marriage",
+          "date": "1930",
+          "date_original": "1930",
+          "place": null
+        }
+      ]
+    },
+    "F_ANUL_DATED": {
+      "xref": "F_ANUL_DATED",
+      "url": "http://127.0.0.1:18832/index.php?route=%2Ftree%2Fcft-test%2Ffamily%2FF_ANUL_DATED",
+      "partners": [
+        {
+          "xref": "I_ANUL",
+          "name": "Erik DatedAnnulment",
+          "url": "http://127.0.0.1:18832/index.php?route=%2Ftree%2Fcft-test%2Findividual%2FI_ANUL"
+        },
+        {
+          "xref": "I_SPOUSE1",
+          "name": "Anna First",
+          "url": "http://127.0.0.1:18832/index.php?route=%2Ftree%2Fcft-test%2Findividual%2FI_SPOUSE1"
+        }
+      ],
+      "events": [
+        {
+          "tag": "FAM:MARR",
+          "label": "Marriage",
+          "date": "1927",
+          "date_original": "1927",
+          "place": null
+        },
+        {
+          "tag": "FAM:ANUL",
+          "label": "Annulment",
+          "date": "1928",
+          "date_original": "1928",
+          "place": null
+        }
+      ]
+    }
+  }
+}

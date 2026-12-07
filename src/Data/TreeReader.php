@@ -10,7 +10,7 @@ use Fisharebest\Webtrees\Individual;
 use Fisharebest\Webtrees\Registry;
 use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Privacy\VisibilityPolicy;
 use InvalidArgumentException;
-use RuntimeException;
+use LengthException;
 
 // Adapter semantics derived from cft_gramps_adapter.py at c31170180e39a8dad9c0ac0f92847e2b61d234c5.
 // Copyright (C) 2019-2026 José Luís Cabral de Moura Borges (original, GPL-2.0-or-later)
@@ -140,7 +140,7 @@ final readonly class TreeReader
                 }
             }
             if (count($required) > self::MAX_PEOPLE) {
-                throw new RuntimeException(I18N::translate('This family tree contains too many records for one request.'));
+                throw new LengthException(I18N::translate('This family tree contains too many records for one request.'));
             }
         }
         return $required;

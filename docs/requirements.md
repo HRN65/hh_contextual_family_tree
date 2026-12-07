@@ -1,6 +1,6 @@
 # Lastenheft: Contextual Family Tree für webtrees
 
-Stand: 0.5, 7. Dezember 2026. Übertragen aus dem mit Claude erarbeiteten
+Stand: 0.6, 7. Dezember 2026. Übertragen aus dem mit Claude erarbeiteten
 Lastenheft v0.2 vom 5. Dezember 2026 und an die aktuellen Entscheidungen angepasst.
 0.4: Folgerungen aus der [Gramps-Connect-Analyse](gramps-connect-analysis.md)
 (N-08, offene Punkte O-5 bis O-7). 0.5: E-7 für ausschließlich Variante P entschieden.
@@ -112,6 +112,7 @@ Ein generelles `canShow()` allein ersetzt diese Prüfung nicht.
 | E-5 | Ortsangaben über Icon und Popup, nicht nur Tooltip |
 | E-6 | Eigenständiges Modul ohne Großfamilien-Verlinkung (6. Dezember 2026); ursprüngliches Arbeitspaket 27 entfällt |
 | E-7 | **Entschieden am 7. Dezember 2026 durch den Maintainer: ausschließlich Variante P.** Gepinnter Original-Code (`compute()`/`paint()`) läuft per lokalem Pyodide im Browser-Worker; kein PHP-/JavaScript-Port von Aufbereitung, Geometrie oder Routing. #9 entfällt; #12–#14/#23 werden durch #37/#38 ersetzt; #10 liefert PeopleMap plus Popover-/Ortsdaten; #15–#17 setzen auf dem Original-SVG auf |
+| E-8 | **Entschieden am 7. Dezember 2026:** Die Pyodide-Laufzeit gehört zum Modulpaket; ein deutlich größeres ZIP ist akzeptiert. Große Assets zusätzlich als `.br`/`.gz` mitliefern; Auswahl nach `Accept-Encoding`, korrekte `Content-Encoding`-/`Vary`-/Cache-Header und unkomprimierter Rückfall. Kalten Transfer neu messen und Paket-/Transfergröße im README nennen (#37) |
 
 Die Architekturentscheidung ist verbindlich. Veröffentlichung der zugesagten
 GPL-Zusatzfreigabe, Nachprüfung von Dougs Browser-Sicherheitsänderungen und der
@@ -140,3 +141,9 @@ Die genaue Position des Familienseiten-Buttons und sein Hook müssen getestet we
 
 Die vollständigen [Arbeitspakete](roadmap.md) enthalten die ursprünglichen Plan-IDs,
 damit F-07 und CFT-27 nicht durch eine Neunummerierung versehentlich wieder auftauchen.
+
+Die Farbstrategie für #24/#28 ist noch nicht entschieden. Vorschlag: Theme-/
+Dunkelmodus-Farben über Renderer-Optionen übergeben, damit Export und Bildschirm
+übereinstimmen. PDF zunächst über Browser-Druck prüfen (#25); eigener PDF-Export
+nur bei konkretem Bedarf. Umsetzungsreihenfolge: #10 → #37 (ohne ungeprüfte
+Ersatzmodule im Produkt) → #18 → #38/#15 → #16/#17.

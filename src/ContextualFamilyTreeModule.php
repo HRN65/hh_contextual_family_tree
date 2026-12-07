@@ -15,6 +15,7 @@ use Fisharebest\Webtrees\Module\ModuleCustomTrait;
 use Fisharebest\Webtrees\Registry;
 use Fisharebest\Webtrees\View;
 use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Http\ChartPage;
+use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Http\ChartData;
 use ReflectionObject;
 
 // Copyright (C) 2026 Hermann Hartenthaler
@@ -30,13 +31,17 @@ final class ContextualFamilyTreeModule extends AbstractModule implements ModuleC
     {
         View::registerNamespace($this->name(), $this->resourcesFolder() . 'views/');
         Registry::container()->set(ChartPage::class, new ChartPage($this));
+        Registry::container()->set(ChartData::class, new ChartData($this));
         $routes = Registry::routeFactory()->routeMap();
         // Aura's __call() makes is_callable unsuitable; require an actual method.
         $methods = new ReflectionObject($routes);
-        if ($methods->hasMethod('add')) {
-            $methods->getMethod('add')->invoke($routes, '/tree/{tree}/cft/{xref}', ChartPage::class);
-        } else {
-            $methods->getMethod('route')->invoke($routes, ChartPage::class, '/tree/{tree}/cft/{xref}', ChartPage::class);
+        foreach ([ChartPage::class => '/tree/{tree}/cft/{xref}',
+            ChartData::class => '/tree/{tree}/cft-data/{xref}'] as $handler => $path) {
+            if ($methods->hasMethod('add')) {
+                $methods->getMethod('add')->invoke($routes, $path, $handler);
+            } else {
+                $methods->getMethod('route')->invoke($routes, $handler, $path, $handler);
+            }
         }
     }
 

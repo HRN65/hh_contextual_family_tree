@@ -1,0 +1,190 @@
+{
+  "date": "2026-12-07",
+  "hardware": {
+    "cpu": "Intel Core Ultra 7 155H",
+    "cores": 16,
+    "logical_processors": 22,
+    "ram_gib": 15.4
+  },
+  "platform": "Windows, local PHP 8.4.21 / SQLite",
+  "handler_samples": [
+    {
+      "core": "2.2.6",
+      "php": "8.4.21",
+      "role": "administrator",
+      "database": "SQLite in memory",
+      "generations": 6,
+      "samples": [
+        {
+          "sample": 0,
+          "elapsed_ms": 1261.7207,
+          "bytes": 799368,
+          "people": 510,
+          "families": 255,
+          "queries": 4095,
+          "php_peak_bytes": 35651584
+        },
+        {
+          "sample": 1,
+          "elapsed_ms": 1325.9246,
+          "bytes": 799368,
+          "people": 510,
+          "families": 255,
+          "queries": 4094,
+          "php_peak_bytes": 44040192
+        },
+        {
+          "sample": 2,
+          "elapsed_ms": 1408.5147,
+          "bytes": 799368,
+          "people": 510,
+          "families": 255,
+          "queries": 4094,
+          "php_peak_bytes": 44040192
+        }
+      ],
+      "scope": "handler only; core bootstrap and synthetic fixture import excluded; cleared record cache per sample"
+    },
+    {
+      "core": "2.3.0-dev",
+      "php": "8.4.21",
+      "role": "administrator",
+      "database": "SQLite in memory",
+      "generations": 6,
+      "samples": [
+        {
+          "sample": 0,
+          "elapsed_ms": 1033.2819,
+          "bytes": 799368,
+          "people": 510,
+          "families": 255,
+          "queries": 4095,
+          "php_peak_bytes": 33554432
+        },
+        {
+          "sample": 1,
+          "elapsed_ms": 1156.3947,
+          "bytes": 799368,
+          "people": 510,
+          "families": 255,
+          "queries": 4094,
+          "php_peak_bytes": 41943040
+        },
+        {
+          "sample": 2,
+          "elapsed_ms": 1171.2762,
+          "bytes": 799368,
+          "people": 510,
+          "families": 255,
+          "queries": 4094,
+          "php_peak_bytes": 44040192
+        }
+      ],
+      "scope": "handler only; core bootstrap and synthetic fixture import excluded; cleared record cache per sample"
+    }
+  ],
+  "http_samples": [
+    {
+      "port": 18832,
+      "g": 2,
+      "sample": 0,
+      "elapsed_ms": 182.14949999999953,
+      "bytes": 5805,
+      "people": 2
+    },
+    {
+      "port": 18832,
+      "g": 2,
+      "sample": 1,
+      "elapsed_ms": 178.60620000000017,
+      "bytes": 5805,
+      "people": 2
+    },
+    {
+      "port": 18832,
+      "g": 2,
+      "sample": 2,
+      "elapsed_ms": 182.7442000000001,
+      "bytes": 5805,
+      "people": 2
+    },
+    {
+      "port": 18832,
+      "g": 6,
+      "sample": 0,
+      "elapsed_ms": 183.15329999999994,
+      "bytes": 5805,
+      "people": 2
+    },
+    {
+      "port": 18832,
+      "g": 6,
+      "sample": 1,
+      "elapsed_ms": 180.77380000000085,
+      "bytes": 5805,
+      "people": 2
+    },
+    {
+      "port": 18832,
+      "g": 6,
+      "sample": 2,
+      "elapsed_ms": 185.4437999999991,
+      "bytes": 5805,
+      "people": 2
+    },
+    {
+      "port": 18833,
+      "g": 2,
+      "sample": 0,
+      "elapsed_ms": 207.1247000000003,
+      "bytes": 5805,
+      "people": 2
+    },
+    {
+      "port": 18833,
+      "g": 2,
+      "sample": 1,
+      "elapsed_ms": 210.6314000000002,
+      "bytes": 5805,
+      "people": 2
+    },
+    {
+      "port": 18833,
+      "g": 2,
+      "sample": 2,
+      "elapsed_ms": 231.3104999999996,
+      "bytes": 5805,
+      "people": 2
+    },
+    {
+      "port": 18833,
+      "g": 6,
+      "sample": 0,
+      "elapsed_ms": 229.4964,
+      "bytes": 5805,
+      "people": 2
+    },
+    {
+      "port": 18833,
+      "g": 6,
+      "sample": 1,
+      "elapsed_ms": 226.39249999999993,
+      "bytes": 5805,
+      "people": 2
+    },
+    {
+      "port": 18833,
+      "g": 6,
+      "sample": 2,
+      "elapsed_ms": 212.8666000000012,
+      "bytes": 5805,
+      "people": 2
+    }
+  ],
+  "limitations": [
+    "Three local samples per configuration; not a shared-hosting SLA.",
+    "Handler excludes bootstrap and fixture import; HTTP measurements include the local request.",
+    "PHP peak includes fixture import and prior samples.",
+    "N-02 under one second is a target; dense local measurements can exceed it. Further performance work remains in issue #33."
+  ]
+}

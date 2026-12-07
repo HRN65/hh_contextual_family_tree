@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- Add a privacy-checked chart-data endpoint with the original PeopleMap format,
+  visible person/family events, permitted actions and places using webtrees display preferences.
+- Bound chart-data responses and add direct HTTP/privacy tests for both supported cores,
+  with reproducible endpoint timing and query measurements.
+- Record E-8: plan bundled Pyodide with precompressed assets; refine follow-up tasks
+  for focus-child actions, settings, annotations and browser-based PDF printing.
+
 - Choose the original CFT renderer via local Pyodide as the sole architecture (E-7);
   replace port tasks with runtime and hit-region integration, retaining SVG-based tools.
 

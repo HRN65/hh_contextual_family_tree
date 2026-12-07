@@ -6,7 +6,9 @@ by **José Luís Cabral de Moura Borges**, author of the Gramps CFT gramplet.
 **Status: project foundation, version 0.1.0 (unreleased).** The module currently registers
 in the webtrees module system and supplies metadata and German/English texts.
 The server-side date and family reader now supplies a privacy-checked PeopleMap.
-The chart, public routes, rendering and exports are planned, not implemented yet.
+The chart menu and options page are available. A separate data endpoint supplies
+privacy-checked PeopleMap, person/family details and places. Rendering and exports
+are still planned.
 
 ## Purpose
 
@@ -24,12 +26,13 @@ points are the Charts menu, family pages and later an individual-page tab.
 - [Porting notes and Python/PHP differences](docs/porting-notes.md)
 - [Testing strategy](docs/testing.md)
 - [Date, tree-reader and privacy contract](docs/tree-reader.md)
+- [Chart-data endpoint and response contract](docs/chart-data.md)
 - [Upstream coordination](docs/coordination.md)
 - [Original source and pinned reference](docs/upstream.md)
 
 For development, copy this directory to `webtrees/modules_v4/hh_contextual_family_tree`.
 The foundation supports webtrees 2.2 and 2.3 and PHP 8.2 or later, subject to the
-requirements of the installed webtrees version. There is no chart to open yet.
+requirements of the installed webtrees version. The options page is available; the diagram renderer is not integrated yet.
 No additional Composer installation is needed inside the module.
 
 Phase 0 supplies the [synthetic test tree](tests/fixtures/README.md), real-core
@@ -40,6 +43,13 @@ and the Gramps import compatibility note. The renderer is a later phase.
 Run `php tests/module.php /path/to/webtrees-with-vendor` against each supported
 webtrees version. Regenerate translations with
 `php scripts/update-translations.php /path/to/gettext/bin`.
+
+## Planned runtime packaging
+
+Decision E-8 accepts bundling Pyodide in the module ZIP. Large assets will include
+Brotli/gzip variants with an uncompressed fallback. Package size and compressed
+cold-transfer measurements will be published here when #37 packages the runtime;
+the current product contains no Pyodide or Gramps-Connect replacement modules.
 
 ## Credits and license
 

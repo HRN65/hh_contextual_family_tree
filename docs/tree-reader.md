@@ -32,7 +32,7 @@ tatsächlichen Ereignistyp, `recorded_birth`/`recorded_death` dessen unveränder
 Datumsangabe. Das ist keine neue Behauptung über das wirkliche Geburts-/Sterbedatum.
 Auch ein sichtbares undatiertes Todes-/Bestattungsereignis setzt `alive` auf N.
 Y bedeutet hier ausschließlich „kein sichtbarer Todesbeleg“; Altersheuristiken
-und geometrische Schätzungen folgen in CFT-09.
+und geometrische Schätzungen bleiben beim Original im Pyodide-Worker (#37).
 
 Lebenszeichen stammen aus einer begrenzten Liste persönlicher Ereignisse und
 sichtbaren MARR/ENGA der eigenen Familien. Postume Ereignistypen (z. B. BURI,
@@ -121,3 +121,7 @@ deaktivierte Module sowie beide Einstellungen privater Beziehungen und getrennte
 Namensfreigabe. PHPStan Level 8 verwendet jetzt die tatsächlichen Klassen beider
 Core-Versionen. Die aus GEDCOM erzeugte Referenz-PeopleMap wird auf beiden Cores
 verglichen und mit dem unveränderten Python-Original verarbeitet.
+
+Der öffentliche Endpunkt aus #10 ergänzt die PeopleMap um separat geprüfte
+Detail-/Ortsdaten. Antwortversion, HTTP-Fehler, Grenzen und Beispiele stehen im
+[ChartData-Vertrag](chart-data.md). Er führt keine geometrische Aufbereitung aus.
