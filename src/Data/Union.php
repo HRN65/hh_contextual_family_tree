@@ -8,7 +8,7 @@ namespace Hartenthaler\Webtrees\Module\ContextualFamilyTree\Data;
 // Copyright (C) 2019-2026 José Luís Cabral de Moura Borges (original, GPL-2.0-or-later)
 // Copyright (C) 2026 Hermann Hartenthaler (webtrees adapter)
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Merge semantics adapted from cft_gramps_adapter.py, JosÃ© LuÃ­s Borges,
+// Merge semantics adapted from cft_gramps_adapter.py, José Luís Borges,
 // GPL-2.0-or-later, upstream c31170180e39a8dad9c0ac0f92847e2b61d234c5.
 
 final readonly class Union

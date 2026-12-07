@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Add the contextual-family-tree entry in the charts and person-box menus,
+  with individual search, generation and partner selection, and bookmarkable URLs.
+- Prepare chart controls while showing an explicit notice until a renderer is available.
+- Document the isolated Pyodide feasibility measurements and the pending upstream
+  licensing/security review; no Python runtime is included in the module.
 - Add calendar-normalized dates, accessible root-family selection and a bounded
   biological-family reader producing the CFT PeopleMap reference format.
 - Respect webtrees tree, component, record, name, fact and relationship privacy

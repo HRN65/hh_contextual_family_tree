@@ -8,9 +8,9 @@
 | gettext | Deutscher Katalog: `msgfmt --check --check-format` |
 | PHPStan | Level 8, keine Baseline; Produktcode und Einstiegspunkte gegen die echten Klassen beider Cores |
 | PHPUnit | Fixture-Struktur, eindeutige XREFs, reziproke Familienverknüpfungen, Pflichtfälle und eng begrenzte Gramps-Konvertierung |
-| Core-Matrix | webtrees 2.2.6 und 2.3.0-dev jeweils mit PHP 8.3 / 8.4: Loader, Import/Discovery, Datum, Reader und Datenschutz; 30 Core-Tests / 193 Assertions |
+| Core-Matrix | webtrees 2.2.6 und 2.3.0-dev jeweils mit PHP 8.3 / 8.4: Loader, Import/Discovery, Datum, Reader und Datenschutz; 37 Core-Tests / 225 Assertions |
 | Referenz-Harness | Gepinntes Python-Original, SHA-256, zwei Golden-Outputs einschließlich GEDCOM-Reader-Fixture, 13 Selbsttests |
-| Frontend | ESLint und esbuild vorbereitet; CI aktiviert beide automatisch, sobald `resources/js/cft.js` existiert (CFT-12 / Entscheidung E-7) |
+| Frontend | ESLint prüft vorhandenes Navigations-JavaScript; der esbuild-Renderer-Build bleibt bis `resources/js/cft.js` deaktiviert (CFT-12 / Entscheidung E-7) |
 
 Die Core-Matrix nutzt unveränderliche Referenzen:
 - webtrees 2.2.6: `a24c8bf3f9ccdeae4d0504135a71fee949cb76c0` (Release-Tag).
@@ -84,6 +84,21 @@ Die Importergebnisse für **Gramps AIO64 6.0.6** und beide webtrees-Versionen so
 die ausdrücklich begrenzte Gramps-Anpassung für Ereignis-RESN sind im
 [Fixture-Handbuch](../tests/fixtures/README.md) dokumentiert.
 
+## Diagrammseite und Pyodide-Spike
+
+Am **7. Dezember 2026** wurde die [Diagrammseite](chart-page.md) zusätzlich
+in laufenden, isolierten 2.2.6- und 2.3-Installationen mit Edge geprüft.
+`tests/browser/chart-page.cjs` testet die Core-Autovervollständigung,
+Personen-/Partnerwechsel, Generationenauswahl, kanonische URLs und Hinweise.
+Die sieben neuen Core-Tests prüfen außerdem Maskierung, ungültige Parameter,
+fremde Familien und die Trennung von HTML-Seite und künftigem JSON-Endpunkt.
+Die Werkzeugleiste ist bis zur Renderer-Umsetzung ausdrücklich deaktiviert.
+
+Der getrennte [Pyodide-Machbarkeitstest](spike-pyodide.md) enthält Messwerte,
+nativen Referenzvergleich und Grenzen der Befunde. Er ist kein produktiver
+Renderer und kein Bestandteil der CI-Frontend-Builds. Lizenzveröffentlichung,
+Upstream-Sicherheitsnachprüfung und ein echtes schwaches Gerät stehen noch aus.
+
 ## Referenzvergleich
 
 Der Referenz-Harness (CFT-04, `tests/reference/`) lädt `compute()` aus dem
@@ -101,16 +116,16 @@ Sichtbarkeit von Fakten/Links und die Grenzen der PSR-Anfragetests.
 
 ## Geplante Ebenen
 
-| Ebene | PrÃ¼fung |
+| Ebene | Prüfung |
 |---|---|
 | Datumsnormalisierung | Modifikatoren, fehlende Tages-/Monatsangaben, Kalender und Ersatzereignisse |
 | TreeReader | Gemeinsame GEDCOM-Fixture mit erwarteten PeopleMaps, Wurzelfamilien und Fokuskind |
-| Datenschutz | Gast, Mitglied, Administrator; Namen, Ereignisse und private VerknÃ¼pfungen; direkte HTML-/JSON-Anfragen |
-| Preprocessor | Python `compute()` und PHP auf derselben PeopleMap; Differenzen feldweise erklÃ¤ren |
+| Datenschutz | Gast, Mitglied, Administrator; Namen, Ereignisse und private Verknüpfungen; direkte HTML-/JSON-Anfragen |
+| Preprocessor | Python `compute()` und PHP auf derselben PeopleMap; Differenzen feldweise erklären |
 | Geometrie | Normierte Koordinaten gegen Python, Toleranz 1e-6; Ahnenschwund und mehrdeutige Kanten |
 | Darstellung | SVG-Struktur, Screenshots mit Referenz-Gramps-Export, Themes, Tastatur, Touch und kleine Bildschirme |
-| Export | SVG/PNG/PDF mit denselben erlaubten Daten, ohne UI-Bedienelemente und ohne AbhÃ¤ngigkeit vom Zoom |
-| Leistung | Serverlaufzeit, DB-Abfragen, JSON-GrÃ¶ÃŸe, Layout, Textmessung und Renderzeit bei sechs Generationen |
+| Export | SVG/PNG/PDF mit denselben erlaubten Daten, ohne UI-Bedienelemente und ohne Abhängigkeit vom Zoom |
+| Leistung | Serverlaufzeit, DB-Abfragen, JSON-Größe, Layout, Textmessung und Renderzeit bei sechs Generationen |
 
 Der [synthetische GEDCOM-Testdatensatz](../tests/fixtures/README.md) liegt vor.
 Leistung wird schon für das erste lauffähige Diagramm gemessen, nicht erst am Ende.

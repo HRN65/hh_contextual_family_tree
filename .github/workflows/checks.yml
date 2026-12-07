@@ -15,7 +15,7 @@ jobs:
           php-version: ${{ matrix.php }}
           coverage: none
       - run: sudo apt-get update && sudo apt-get install -y gettext
-      - run: find src scripts tests -name '*.php' -not -path 'tests/tools/vendor/*' -print0 | xargs -0 -n1 php -l
+      - run: find src scripts tests resources/views \( -name '*.php' -o -name '*.phtml' \) -not -path 'tests/tools/vendor/*' -print0 | xargs -0 -n1 php -l
       - run: php -l module.php && php -l autoload.php
       - run: msgfmt --check --check-format -o /tmp/de.mo resources/lang/de.po
       - run: git diff --check
@@ -90,21 +90,26 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
-      - name: Detect renderer sources (CFT-12)
+      - name: Detect options scripts and renderer entry
         id: renderer
         shell: bash
         run: |
+          if [ -d resources/js ] && find resources/js -name '*.js' | grep -q .; then
+            echo "scripts=true" >> "$GITHUB_OUTPUT"
+          fi
           if [ -f resources/js/cft.js ]; then
             echo "present=true" >> "$GITHUB_OUTPUT"
           else
-            echo "ESLint and cft.min.js build prepared; awaiting CFT-12 / renderer decision E-7."
+            echo "Renderer build awaits CFT-12 / renderer decision E-7."
           fi
       - uses: actions/setup-node@v6
-        if: steps.renderer.outputs.present == 'true'
+        if: steps.renderer.outputs.scripts == 'true'
         with:
           node-version: '24'
           cache: npm
       - run: npm ci
-        if: steps.renderer.outputs.present == 'true'
-      - run: npm run lint && npm run build
+        if: steps.renderer.outputs.scripts == 'true'
+      - run: npm run lint
+        if: steps.renderer.outputs.scripts == 'true'
+      - run: npm run build
         if: steps.renderer.outputs.present == 'true'

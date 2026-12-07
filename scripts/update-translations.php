@@ -15,10 +15,12 @@ $run = static function (array $command): void {
 };
 $pot = $root . '/resources/lang/default.pot';
 $sources = [];
-$iterator = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($root . '/src'));
-foreach ($iterator as $file) {
-    if ($file->isFile() && $file->getExtension() === 'php') {
-        $sources[] = str_replace('\\', '/', substr($file->getPathname(), strlen($root) + 1));
+foreach (['src' => 'php', 'resources/views' => 'phtml'] as $directory => $extension) {
+    $iterator = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($root . '/' . $directory));
+    foreach ($iterator as $file) {
+        if ($file->isFile() && $file->getExtension() === $extension) {
+            $sources[] = str_replace('\\', '/', substr($file->getPathname(), strlen($root) + 1));
+        }
     }
 }
 sort($sources);

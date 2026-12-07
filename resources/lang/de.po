@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Contextual Family Tree\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 18:28+0100\n"
+"POT-Creation-Date: 2026-12-07 00:36+0100\n"
 "PO-Revision-Date: 2026-12-06 00:00+0100\n"
 "Last-Translator: Hermann Hartenthaler\n"
 "Language-Team: German\n"
@@ -12,13 +12,82 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: src/ContextualFamilyTreeModule.php:22
+#: resources/views/chart-page.phtml:28
+msgid "Individual"
+msgstr "Person"
+
+#: resources/views/chart-page.phtml:40
+msgid "Generations"
+msgstr "Generationen"
+
+#: resources/views/chart-page.phtml:52 resources/views/chart-page.phtml:78
+msgid "Show"
+msgstr "Anzeigen"
+
+#: resources/views/chart-page.phtml:60
+msgid "Loading…"
+msgstr "Wird geladen…"
+
+#: resources/views/chart-page.phtml:64
+#, php-format
+msgid "Root: family of origin of %s"
+msgstr "Wurzel: Herkunftsfamilie von %s"
+
+#: resources/views/chart-page.phtml:69
+msgid "Partner"
+msgstr "Partner"
+
+#: resources/views/chart-page.phtml:88
+msgid "View individual"
+msgstr "Person ansehen"
+
+#: resources/views/chart-page.phtml:90
+msgid "Chart controls"
+msgstr "Diagrammsteuerung"
+
+#: resources/views/chart-page.phtml:91
+msgid "Zoom"
+msgstr "Zoom"
+
+#: resources/views/chart-page.phtml:92
+msgid "Zoom out"
+msgstr "Verkleinern"
+
+#: resources/views/chart-page.phtml:93
+msgid "Zoom in"
+msgstr "Vergrößern"
+
+#: resources/views/chart-page.phtml:94
+msgid "Fit to window"
+msgstr "Einpassen"
+
+#: resources/views/chart-page.phtml:96
+msgid "Full screen"
+msgstr "Vollbild"
+
+#: resources/views/chart-page.phtml:97
+msgid "Legend"
+msgstr "Legende"
+
+#: resources/views/chart-page.phtml:98
+msgid "Export"
+msgstr "Exportieren"
+
+#: resources/views/chart-page.phtml:99
+msgid "Settings"
+msgstr "Einstellungen"
+
+#: resources/views/chart-page.phtml:102
+msgid "The contextual family tree diagram is not available yet."
+msgstr "Das Kontext-Stammbaumdiagramm ist noch nicht verfügbar."
+
+#: src/ContextualFamilyTreeModule.php:62
 msgid "Contextual family tree"
 msgstr "Kontext-Stammbaum"
 
-#: src/ContextualFamilyTreeModule.php:27
+#: src/ContextualFamilyTreeModule.php:67
 msgid "Contextual Family Tree for webtrees, based on the design by José Luís Borges. In development."
-msgstr ""
+msgstr "Kontext-Stammbaum für webtrees nach dem Entwurf von José Luís Borges. In Entwicklung."
 
 #: src/Data/FamilyReader.php:107
 msgid "More than one visible biological parent couple is recorded; the first is used."
@@ -36,7 +105,7 @@ msgstr "Für diesen Kontext-Stammbaum steht kein zugängliches Paar zur Verfügu
 msgid "This family tree contains too many records for one request."
 msgstr "Dieser Stammbaum enthält zu viele Datensätze für eine einzelne Anfrage."
 
-#: src/Http/PeopleMapRequest.php:37
+#: src/Http/ChartPage.php:52 src/Http/PeopleMapRequest.php:37
 msgid "Invalid contextual family tree parameters."
 msgstr "Ungültige Parameter für den Kontext-Stammbaum."
 
@@ -47,6 +116,3 @@ msgstr "Die angeforderten Stammbaumdaten sind nicht verfügbar."
 #: src/Privacy/VisibilityPolicy.php:92
 msgid "Private"
 msgstr "Vertraulich"
-
-#~ msgid "Contextual Family Tree for webtrees, based on the design by JosÃ© LuÃ­s Borges. In development."
-#~ msgstr "Kontext-Stammbaum fÃ¼r webtrees nach dem Entwurf von JosÃ© LuÃ­s Borges. In Entwicklung."

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Contextual Family Tree\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 18:28+0100\n"
+"POT-Creation-Date: 2026-12-07 09:51+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,11 +17,80 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: src/ContextualFamilyTreeModule.php:22
+#: resources/views/chart-page.phtml:28
+msgid "Individual"
+msgstr ""
+
+#: resources/views/chart-page.phtml:40
+msgid "Generations"
+msgstr ""
+
+#: resources/views/chart-page.phtml:52 resources/views/chart-page.phtml:78
+msgid "Show"
+msgstr ""
+
+#: resources/views/chart-page.phtml:60
+msgid "Loading…"
+msgstr ""
+
+#: resources/views/chart-page.phtml:64
+#, php-format
+msgid "Root: family of origin of %s"
+msgstr ""
+
+#: resources/views/chart-page.phtml:69
+msgid "Partner"
+msgstr ""
+
+#: resources/views/chart-page.phtml:88
+msgid "View individual"
+msgstr ""
+
+#: resources/views/chart-page.phtml:90
+msgid "Chart controls"
+msgstr ""
+
+#: resources/views/chart-page.phtml:91
+msgid "Zoom"
+msgstr ""
+
+#: resources/views/chart-page.phtml:92
+msgid "Zoom out"
+msgstr ""
+
+#: resources/views/chart-page.phtml:93
+msgid "Zoom in"
+msgstr ""
+
+#: resources/views/chart-page.phtml:94
+msgid "Fit to window"
+msgstr ""
+
+#: resources/views/chart-page.phtml:96
+msgid "Full screen"
+msgstr ""
+
+#: resources/views/chart-page.phtml:97
+msgid "Legend"
+msgstr ""
+
+#: resources/views/chart-page.phtml:98
+msgid "Export"
+msgstr ""
+
+#: resources/views/chart-page.phtml:99
+msgid "Settings"
+msgstr ""
+
+#: resources/views/chart-page.phtml:102
+msgid "The contextual family tree diagram is not available yet."
+msgstr ""
+
+#: src/ContextualFamilyTreeModule.php:62
 msgid "Contextual family tree"
 msgstr ""
 
-#: src/ContextualFamilyTreeModule.php:27
+#: src/ContextualFamilyTreeModule.php:67
 msgid "Contextual Family Tree for webtrees, based on the design by José Luís Borges. In development."
 msgstr ""
 
@@ -41,7 +110,7 @@ msgstr ""
 msgid "This family tree contains too many records for one request."
 msgstr ""
 
-#: src/Http/PeopleMapRequest.php:37
+#: src/Http/ChartPage.php:52 src/Http/PeopleMapRequest.php:37
 msgid "Invalid contextual family tree parameters."
 msgstr ""
 

@@ -1,0 +1,243 @@
+{
+  "date": "2026-12-07",
+  "hardware": {
+    "cpu": "Intel Core Ultra 7 155H",
+    "cores": 16,
+    "logical_processors": 22,
+    "ram_gib": 15.4
+  },
+  "browser": "158.0.4370.45",
+  "pyodide": "314.0.8",
+  "cft_commit": "c31170180e39a8dad9c0ac0f92847e2b61d234c5",
+  "gramps_connect_commit": "d78435630b0d255d2c4e299cfd26dbd2a900b479",
+  "samples_per_configuration": 1,
+  "measurements": [
+    {
+      "input": "sample-people.json",
+      "g": 2,
+      "cache": "cold",
+      "nav_to_svg_ms": 1697.9000000953674,
+      "init_ms": 1573,
+      "render_ms": 35.90000000000004,
+      "wasm_heap": 31457280,
+      "svg_bytes": 41784,
+      "max_gap_ms": 54.39999997615814,
+      "worker_transfer_bytes": 13687619,
+      "external_network_requests": []
+    },
+    {
+      "input": "sample-people.json",
+      "g": 2,
+      "cache": "warm",
+      "nav_to_svg_ms": 1325.7999999523163,
+      "init_ms": 1251.6000000238419,
+      "render_ms": 30.200000000000003,
+      "wasm_heap": 31457280,
+      "svg_bytes": 41784,
+      "max_gap_ms": 56,
+      "worker_transfer_bytes": 0,
+      "external_network_requests": []
+    },
+    {
+      "input": "sample-people.json",
+      "g": 2,
+      "kind": "root_change",
+      "redraw_ms": 21.800000071525574
+    },
+    {
+      "input": "sample-people.json",
+      "g": 6,
+      "cache": "cold",
+      "nav_to_svg_ms": 1823.3999999761581,
+      "init_ms": 1681.1000000238419,
+      "render_ms": 57.70000000000009,
+      "wasm_heap": 31457280,
+      "svg_bytes": 47240,
+      "max_gap_ms": 52.200000047683716,
+      "worker_transfer_bytes": 13687619,
+      "external_network_requests": []
+    },
+    {
+      "input": "sample-people.json",
+      "g": 6,
+      "cache": "warm",
+      "nav_to_svg_ms": 1488.9000000953674,
+      "init_ms": 1395.0999999046326,
+      "render_ms": 47.20000000000013,
+      "wasm_heap": 31457280,
+      "svg_bytes": 47240,
+      "max_gap_ms": 51,
+      "worker_transfer_bytes": 0,
+      "external_network_requests": []
+    },
+    {
+      "input": "sample-people.json",
+      "g": 6,
+      "kind": "root_change",
+      "redraw_ms": 25
+    },
+    {
+      "input": "cft-test-people.json",
+      "g": 2,
+      "cache": "cold",
+      "nav_to_svg_ms": 1684.8000000715256,
+      "init_ms": 1573.9000000953674,
+      "render_ms": 31.90000000000004,
+      "wasm_heap": 31457280,
+      "svg_bytes": 35938,
+      "max_gap_ms": 54.59999990463257,
+      "worker_transfer_bytes": 13687619,
+      "external_network_requests": []
+    },
+    {
+      "input": "cft-test-people.json",
+      "g": 2,
+      "cache": "warm",
+      "nav_to_svg_ms": 1407,
+      "init_ms": 1344.6000000238419,
+      "render_ms": 23.800000000000043,
+      "wasm_heap": 31457280,
+      "svg_bytes": 35938,
+      "max_gap_ms": 53,
+      "worker_transfer_bytes": 0,
+      "external_network_requests": []
+    },
+    {
+      "input": "cft-test-people.json",
+      "g": 2,
+      "kind": "root_change",
+      "redraw_ms": 13
+    },
+    {
+      "input": "cft-test-people.json",
+      "g": 6,
+      "cache": "cold",
+      "nav_to_svg_ms": 2101.7000000476837,
+      "init_ms": 1985.6999999284744,
+      "render_ms": 45.20000000000013,
+      "wasm_heap": 31457280,
+      "svg_bytes": 31414,
+      "max_gap_ms": 54.700000047683716,
+      "worker_transfer_bytes": 13687619,
+      "external_network_requests": []
+    },
+    {
+      "input": "cft-test-people.json",
+      "g": 6,
+      "cache": "warm",
+      "nav_to_svg_ms": 1683.8000000715256,
+      "init_ms": 1601.9000000953674,
+      "render_ms": 33.20000000000012,
+      "wasm_heap": 31457280,
+      "svg_bytes": 31414,
+      "max_gap_ms": 57.699999928474426,
+      "worker_transfer_bytes": 0,
+      "external_network_requests": []
+    },
+    {
+      "input": "cft-test-people.json",
+      "g": 6,
+      "kind": "root_change",
+      "redraw_ms": 31.100000023841858
+    }
+  ],
+  "integration": [
+    {
+      "port": 18842,
+      "mode": "asset",
+      "error": "TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:18842/index.php?route=%2Fmodule%2F_spike_assets_%2FAsset&asset=vendor/pyodide/package/pyodide.asm.mjs",
+      "translated": null,
+      "nav_to_svg_ms": null,
+      "render_ms": null,
+      "wasm_heap": null,
+      "max_gap_ms": 52.700000047683716
+    },
+    {
+      "port": 18842,
+      "mode": "stream",
+      "error": null,
+      "translated": true,
+      "nav_to_svg_ms": 1917.1000000238419,
+      "render_ms": 30.399999999999984,
+      "wasm_heap": 31457280,
+      "max_gap_ms": 56.89999997615814
+    },
+    {
+      "port": 18842,
+      "mode": "strict",
+      "error": "WebAssembly konnte nicht gestartet werden (CSP/MIME/Timeout).",
+      "translated": null,
+      "nav_to_svg_ms": null,
+      "render_ms": null,
+      "wasm_heap": null,
+      "max_gap_ms": 53.89999997615814
+    },
+    {
+      "port": 18843,
+      "mode": "asset",
+      "error": "TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:18843/index.php?route=%2Fmodule%2F_spike_assets_%2FAsset&asset=vendor/pyodide/package/pyodide.asm.mjs",
+      "translated": null,
+      "nav_to_svg_ms": null,
+      "render_ms": null,
+      "wasm_heap": null,
+      "max_gap_ms": 56.89999997615814
+    },
+    {
+      "port": 18843,
+      "mode": "stream",
+      "error": null,
+      "translated": true,
+      "nav_to_svg_ms": 2241.399999976158,
+      "render_ms": 33.500000000000085,
+      "wasm_heap": 31457280,
+      "max_gap_ms": 55.10000002384186
+    },
+    {
+      "port": 18843,
+      "mode": "strict",
+      "error": "WebAssembly konnte nicht gestartet werden (CSP/MIME/Timeout).",
+      "translated": null,
+      "nav_to_svg_ms": null,
+      "render_ms": null,
+      "wasm_heap": null,
+      "max_gap_ms": 56.10000002384186
+    },
+    {
+      "port": 18843,
+      "mode": "cpu6x",
+      "error": null,
+      "translated": null,
+      "nav_to_svg_ms": 4766.600000023842,
+      "render_ms": 91.09999999999997,
+      "wasm_heap": 31457280,
+      "max_gap_ms": 259.7000000476837
+    }
+  ],
+  "dense": {
+    "people_count": 510,
+    "row_count": 255,
+    "nav_to_svg_ms": 2373.600000023842,
+    "render_ms": 423.70000000000016,
+    "wasm_heap": 37748736,
+    "max_gap_ms": 90.20000004768372
+  },
+  "mime": {
+    "mime": "application/octet-stream",
+    "streaming": false,
+    "error": "TypeError: Failed to execute 'compile' on 'WebAssembly': Incorrect response MIME type. Expected 'application/wasm'.",
+    "buffer_compile_ms": 325.89999997615814
+  },
+  "interaction_validation": {
+    "date": "2026-12-07",
+    "fixture": "cft-test-people.json",
+    "browser": "Edge 158.0.4370.45",
+    "core": "2.3.0-dev",
+    "checks": [
+      "UTF-8 German renderer labels",
+      "Keyboard Enter opens place-overlay placeholder without fabricated place data",
+      "Double-click on person hit region changes root without leaving previous popup open"
+    ],
+    "result": "passed",
+    "scope": "Throwaway feasibility prototype only; not product interaction implementation"
+  }
+}

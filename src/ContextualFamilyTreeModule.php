@@ -5,17 +5,57 @@ declare(strict_types=1);
 namespace Hartenthaler\Webtrees\Module\ContextualFamilyTree;
 
 use Fisharebest\Webtrees\I18N;
+use Fisharebest\Webtrees\Individual;
+use Fisharebest\Webtrees\Menu;
 use Fisharebest\Webtrees\Module\AbstractModule;
+use Fisharebest\Webtrees\Module\ModuleChartInterface;
+use Fisharebest\Webtrees\Module\ModuleChartTrait;
 use Fisharebest\Webtrees\Module\ModuleCustomInterface;
 use Fisharebest\Webtrees\Module\ModuleCustomTrait;
+use Fisharebest\Webtrees\Registry;
+use Fisharebest\Webtrees\View;
+use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Http\ChartPage;
+use ReflectionObject;
 
 // Copyright (C) 2026 Hermann Hartenthaler
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-/** Module registration; the planned chart is not implemented yet. */
-final class ContextualFamilyTreeModule extends AbstractModule implements ModuleCustomInterface
+/** Chart entry and options page; rendering is a separate work package. */
+final class ContextualFamilyTreeModule extends AbstractModule implements ModuleCustomInterface, ModuleChartInterface
 {
     use ModuleCustomTrait;
+    use ModuleChartTrait;
+
+    public function boot(): void
+    {
+        View::registerNamespace($this->name(), $this->resourcesFolder() . 'views/');
+        Registry::container()->set(ChartPage::class, new ChartPage($this));
+        $routes = Registry::routeFactory()->routeMap();
+        // Aura's __call() makes is_callable unsuitable; require an actual method.
+        $methods = new ReflectionObject($routes);
+        if ($methods->hasMethod('add')) {
+            $methods->getMethod('add')->invoke($routes, '/tree/{tree}/cft/{xref}', ChartPage::class);
+        } else {
+            $methods->getMethod('route')->invoke($routes, ChartPage::class, '/tree/{tree}/cft/{xref}', ChartPage::class);
+        }
+    }
+
+    public function chartMenuClass(): string
+    {
+        return 'menu-chart-contextual-family-tree';
+    }
+
+    public function chartBoxMenu(Individual $individual): Menu|null
+    {
+        return $this->isEnabled() && $individual->canShow() ? $this->chartMenu($individual) : null;
+    }
+
+    /** @param array<bool|int|string|array<string>|null> $parameters */
+    public function chartUrl(Individual $individual, array $parameters = []): string
+    {
+        return route(ChartPage::class, ['tree' => $individual->tree()->name(), 'xref' => $individual->xref()]
+            + $parameters + ['generations' => 2]);
+    }
 
     public function title(): string
     {
