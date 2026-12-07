@@ -4,9 +4,11 @@ Stand: **7. Dezember 2026**. Technischer Prototyp unter
 `build/spike-pyodide/`; weder Laufzeit noch Ersatzmodule gehören zum Modulpaket.
 Die Messergebnisse sind unter
 [`tests/reports/pyodide-spike-2026-12-07.json`](../tests/reports/pyodide-spike-2026-12-07.json)
-festgehalten. #9, #10 und #12–#14 wurden nicht begonnen.
+festgehalten. Während des Tests wurden #9, #10 und #12–#14 nicht begonnen.
+Planungsstand nach dem Test: E-7 ist für P entschieden; #9 entfällt und
+#12–#14/#23 sind durch #37/#38 ersetzt.
 
-## Empfehlung und noch offene Entscheidung
+## Empfehlung und Entscheidung E-7
 
 **Technische Empfehlung: Variante P weiterverfolgen.** Der unveränderte
 Original-Renderer funktioniert im Worker mit beiden Referenzeingaben. Sein
@@ -15,11 +17,12 @@ Ein eigener, speicherbegrenzter Assetpfad mit passenden MIME-Typen ist nötig.
 Der zusätzliche Erststart und etwa 13,7 MB unkomprimierte Worker-Transfers
 müssen als Produktentscheidung akzeptiert und auf schwacher Hardware geprüft werden.
 
-**E-7 bleibt offen.** Nach der Abstimmung mit Doug vom 7. Dezember wird erst
-entschieden, wenn seine Browser-Sicherheitsänderungen veröffentlicht und mit dem
-Prototyp nachgeprüft sind. Die zusätzliche GPL-Lizenz ist zugesagt, ihre
-Veröffentlichung steht noch aus. Es werden daher keine Ersatzmodule in das
-Produkt übernommen und keine nachgelagerten Issues auf Variante P umgeschrieben.
+**E-7 ist am 7. Dezember 2026 vom Maintainer entschieden: ausschließlich
+Variante P.** Die Empfehlung ist damit verbindliche Architekturgrundlage.
+Veröffentlichung der zusätzlichen GPL-Lizenz, Nachprüfung von Dougs Browser-
+Sicherheitsänderungen und ein echtes schwaches Gerät bleiben offene Abnahmepunkte.
+Bis Lizenz und Sicherheit geprüft sind, werden keine Ersatzmodule in das Produkt
+übernommen. Die Planung ist in #10, #37 und #38 auf Variante P umgestellt.
 
 ## Quellen und unveränderte Dateien
 
@@ -190,5 +193,6 @@ Die zugesagte Zusatzfreigabe macht einen eigenen Nachbau derzeit nicht sinnvoll.
 
 Nächste Schritte: Veröffentlichung und Abschlussmeldung von Doug prüfen,
 relevante Änderungen diffen und Prototyp nachtesten, schwaches Gerät ergänzen,
-dann E-7 durch den Maintainer festhalten. Erst danach die abhängigen Issues
-gegebenenfalls neu zuschneiden. #36 bleibt bis dahin offen.
+dann die verbleibende technische Abnahme in #36 abschließen. E-7 ist bereits
+entschieden und die abhängigen Issues sind angepasst; #36 bleibt für die genannten
+Nachprüfungen offen.

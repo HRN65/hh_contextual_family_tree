@@ -1,7 +1,10 @@
-# Portierungshinweise: `compute()` → PHP `Preprocessor`
+# Historische Portanalyse und weiterhin gültiger PeopleMap-Vertrag
 
 Stand: 6. Dezember 2026 · Upstream `c31170180e39a8dad9c0ac0f92847e2b61d234c5`
-Gilt für CFT-07 (TreeReader), CFT-09 (Preprocessor) und den Referenz-Harness (CFT-04).
+Seit E-7 vom 7. Dezember 2026 wird kein PHP-Preprocessor umgesetzt (#9 entfällt).
+Abschnitt 1 bleibt historische Analyse der verworfenen Variante J. PeopleMap-
+Reihenfolge, Generationenzählung und Original-Schnittstellen bleiben für Reader,
+Referenz-Harness und Pyodide-Einbindung (#37) relevant.
 
 Alle Punkte sind am gepinnten Python-Code bzw. an webtrees `main` (2.3.0-dev, `c0db2df`) geprüft, nicht aus der Doku übernommen.
 

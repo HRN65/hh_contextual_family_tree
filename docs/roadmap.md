@@ -1,9 +1,12 @@
 # Projektplan und GitHub-Issues
 
-Stand: 6. Dezember 2026. CFT-37 ergänzt nach der [Gramps-Connect-Analyse](gramps-connect-analysis.md). Die ursprünglichen 35 Arbeitspakete stammen aus Claudes Entwurfskonzept v0.1.
+Stand: 7. Dezember 2026. E-7 ist für ausschließlich Variante P entschieden.
+Die ursprünglichen Arbeitspakete stammen aus Claudes Entwurfskonzept v0.1;
+CFT-38 und CFT-39 ersetzen die überholten Port-Pakete.
 Das ursprüngliche Paket CFT-27 zur Großfamilien-Verlinkung entfällt auf Wunsch des Maintainers.
 Die Plan-IDs bleiben stabil; GitHub-Nummern ab CFT-28 sind deshalb um eins kleiner.
 Alle Issues haben Phasen-Meilensteine, Themenlabels und Abnahmekriterien.
+Neue Plan-IDs werden fortlaufend vergeben; maßgeblich sind die expliziten Issue-Links.
 
 ## Phase 0
 
@@ -29,17 +32,24 @@ Die Daten-Grundlage CFT-05 bis CFT-08 ist umgesetzt; siehe
 | CFT-06 | [#6](https://github.com/hartenthaler/hh_contextual_family_tree/issues/6) | TreeReader: Wurzelauswahl |
 | CFT-07 | [#7](https://github.com/hartenthaler/hh_contextual_family_tree/issues/7) | TreeReader: Vorfahren, Kinder und Ehen |
 | CFT-08 | [#8](https://github.com/hartenthaler/hh_contextual_family_tree/issues/8) | VisibilityPolicy und Datenschutz im Reader |
-| CFT-09 | [#9](https://github.com/hartenthaler/hh_contextual_family_tree/issues/9) | Preprocessor-Port |
-| CFT-10 | [#10](https://github.com/hartenthaler/hh_contextual_family_tree/issues/10) | ChartData-Endpunkt und Scene-JSON |
-| CFT-11 | [#11](https://github.com/hartenthaler/hh_contextual_family_tree/issues/11) | ChartPage und Diagramm-Menü |
-| CFT-12 | [#12](https://github.com/hartenthaler/hh_contextual_family_tree/issues/12) | Layout-Port |
-| CFT-13 | [#13](https://github.com/hartenthaler/hh_contextual_family_tree/issues/13) | SVG-Renderer |
-| CFT-14 | [#14](https://github.com/hartenthaler/hh_contextual_family_tree/issues/14) | Kanten und Grundrouting |
+| CFT-09 | [#9](https://github.com/hartenthaler/hh_contextual_family_tree/issues/9) | Entfallen nach E-7; geschlossen, kein PHP-Preprocessor |
+| CFT-10 | [#10](https://github.com/hartenthaler/hh_contextual_family_tree/issues/10) | ChartData: PeopleMap plus Popover-/Ortsdaten |
+| CFT-11 | [#11](https://github.com/hartenthaler/hh_contextual_family_tree/issues/11) | ChartPage und Diagramm-Menü (umgesetzt) |
+| CFT-12 | [#12](https://github.com/hartenthaler/hh_contextual_family_tree/issues/12) | Durch #37/#38 ersetzt; geschlossen |
+| CFT-13 | [#13](https://github.com/hartenthaler/hh_contextual_family_tree/issues/13) | Durch #37/#38 ersetzt; geschlossen |
+| CFT-14 | [#14](https://github.com/hartenthaler/hh_contextual_family_tree/issues/14) | Durch #37/#38 ersetzt; geschlossen |
 | CFT-15 | [#15](https://github.com/hartenthaler/hh_contextual_family_tree/issues/15) | Viewport und Interaktion |
 | CFT-16 | [#16](https://github.com/hartenthaler/hh_contextual_family_tree/issues/16) | Legende |
 | CFT-17 | [#17](https://github.com/hartenthaler/hh_contextual_family_tree/issues/17) | SVG-Export |
 | CFT-18 | [#18](https://github.com/hartenthaler/hh_contextual_family_tree/issues/18) | Übersetzungen Deutsch und Englisch |
-| CFT-37 | [#36](https://github.com/hartenthaler/hh_contextual_family_tree/issues/36) | Machbarkeitstest: Original-Renderer per Pyodide (E-7), vor CFT-12 |
+| CFT-37 | [#36](https://github.com/hartenthaler/hh_contextual_family_tree/issues/36) | Machbarkeit geprüft; E-7 entschieden: P; Lizenz/Sicherheit/schwaches Gerät noch offen |
+| CFT-38 | [#37](https://github.com/hartenthaler/hh_contextual_family_tree/issues/37) | Pyodide und unveränderter Original-Renderer |
+| CFT-39 | [#38](https://github.com/hartenthaler/hh_contextual_family_tree/issues/38) | Interaktionsschicht über Original-Hit-Regionen |
+
+Nächste Umsetzung: #10 definiert die geprüfte Antwort, #37 integriert den Worker,
+#38 verbindet Hit-Regionen und Details. #15–#17 bleiben für Viewport, Legende
+und Export auf dem Original-SVG bestehen. Lizenz-/Sicherheitsprüfung aus #36
+bleibt Voraussetzung für die produktive Ersatzmodul-Übernahme.
 
 ## Phase 2
 
@@ -49,7 +59,7 @@ Die Daten-Grundlage CFT-05 bis CFT-08 ist umgesetzt; siehe
 | CFT-20 | [#20](https://github.com/hartenthaler/hh_contextual_family_tree/issues/20) | Upstream-Vorschlag für einen Familienseiten-Hook |
 | CFT-21 | [#21](https://github.com/hartenthaler/hh_contextual_family_tree/issues/21) | Orts-Icon und Orts-Popup |
 | CFT-22 | [#22](https://github.com/hartenthaler/hh_contextual_family_tree/issues/22) | Fokuskind |
-| CFT-23 | [#23](https://github.com/hartenthaler/hh_contextual_family_tree/issues/23) | Kurvenrouting-Feinschliff |
+| CFT-23 | [#23](https://github.com/hartenthaler/hh_contextual_family_tree/issues/23) | Durch #37/#38 ersetzt; Original-Routing bleibt erhalten |
 | CFT-24 | [#24](https://github.com/hartenthaler/hh_contextual_family_tree/issues/24) | Administrator- und Nutzereinstellungen |
 | CFT-25 | [#25](https://github.com/hartenthaler/hh_contextual_family_tree/issues/25) | PNG- und PDF-Export |
 | CFT-26 | [#26](https://github.com/hartenthaler/hh_contextual_family_tree/issues/26) | Tab auf der Personenseite |
@@ -73,6 +83,6 @@ Die Daten-Grundlage CFT-05 bis CFT-08 ist umgesetzt; siehe
 | CFT-35 | [#34](https://github.com/hartenthaler/hh_contextual_family_tree/issues/34) | Koordination mit dem Autor |
 | CFT-36 | [#35](https://github.com/hartenthaler/hh_contextual_family_tree/issues/35) | Nutzer- und Entwicklerdokumentation |
 
-Die Modulbasis und einfachen Prüfungen sind angelegt; das Diagramm selbst ist noch nicht implementiert.
-Vollständige CI, Testdaten, Referenztests und die weiteren Phasen bleiben nachvollziehbar in den Issues offen.
+Modulbasis, Reader, Datenschutz, ChartPage, CI und Referenztests sind umgesetzt.
+Der Renderer ist nur als isolierter Machbarkeitstest vorhanden; produktive Einbindung folgt mit #37.
 Die maschinenlesbare Übernahme mit Kriterien steht in [issues.json](issues.json).

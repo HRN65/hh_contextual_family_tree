@@ -17,14 +17,14 @@
     "planId": "CFT-02",
     "phase": 0,
     "title": "CI einrichten",
-    "acceptance": "GitHub Actions: PHP-Syntax 8.2–8.4, gettext, Loader-Test gegen webtrees 2.2 und 2.3, PHPStan Level 8, PHPUnit, ESLint und Build von cft.min.js (ab CFT-12) sowie der Referenz-Harness.",
+    "acceptance": "GitHub Actions: PHP-Syntax 8.2–8.4, gettext, Loader-Test gegen webtrees 2.2 und 2.3, PHPStan Level 8, PHPUnit, ESLint und Build von cft.min.js (bei produktiver Pyodide-Einbindung CFT-38) sowie der Referenz-Harness.",
     "requirements": "N-01, N-03",
     "labels": [
       "test"
     ],
     "issueNumber": 2,
     "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/2",
-    "status": "Umgesetzt: PHP-Syntax/gettext, Core-Matrix, Level-8-PHPStan, PHPUnit, Referenz-Harness; ESLint/Build vorbereitet und bis CFT-12 bedingt deaktiviert."
+    "status": "Umgesetzt: PHP-Syntax/gettext, Core-Matrix, Level-8-PHPStan, PHPUnit, Referenz-Harness und ESLint für Navigations-JavaScript; Renderer-Build folgt mit CFT-38."
   },
   {
     "planId": "CFT-03",
@@ -44,7 +44,7 @@
     "planId": "CFT-04",
     "phase": 0,
     "title": "Referenz-Harness",
-    "acceptance": "compare.py bindet cft_preprocessing.py am gepinnten Upstream-Commit ein (SHA-256-Prüfung), legt die Formate cft-people-map/1 und cft-rows/1 fest und vergleicht feldweise. Synthetische Fixture mit Golden-Output, Selbsttests und CI-Job. Der PHP-Vergleich ist Abnahmekriterium von CFT-09.",
+    "acceptance": "compare.py bindet cft_preprocessing.py am gepinnten Upstream-Commit ein (SHA-256-Prüfung), legt die Formate cft-people-map/1 und cft-rows/1 fest und vergleicht feldweise. Synthetische Fixture mit Golden-Output, Selbsttests und CI-Job. Nach E-7 entfällt der PHP-Port-Vergleich; Fixtures/Golden-Outputs sichern Original-Ausführung und Upstream-Wechsel in CFT-38 ab.",
     "requirements": "N-06",
     "labels": [
       "test",
@@ -119,13 +119,17 @@
       "backend"
     ],
     "issueNumber": 9,
-    "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/9"
+    "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/9",
+    "status": "Entfallen nach E-7 (7. Dezember 2026), geschlossen als nicht geplant; ersetzt durch #37/#38.",
+    "supersededBy": [
+      37
+    ]
   },
   {
     "planId": "CFT-10",
     "phase": 1,
-    "title": "ChartData-Endpunkt und Scene-JSON",
-    "acceptance": "Versioniertes Scene-Schema implementieren, Eingaben validieren und verständliche Fehlertexte liefern. Zugriff auf Baum, Modul, Wurzelfamilie und Daten in jedem Request prüfen. Ziel: unter 1 s für sechs Generationen auf dokumentierter Referenzumgebung.",
+    "title": "ChartData-Endpunkt: PeopleMap, Popover- und Ortsdaten",
+    "acceptance": "Versionierte zugriffsgeprüfte PeopleMap plus Popover-/Ortsdaten liefern, nicht berechnete Scene-Geometrie. Direkte HTTP-/Datenschutztests in beiden Cores; Eingaben, Umfang, Fehler und private Cache-Policy prüfen. compute()/paint() laufen im Browser-Worker (#37).",
     "requirements": "N-02, D-01",
     "labels": [
       "backend",
@@ -145,7 +149,8 @@
       "frontend"
     ],
     "issueNumber": 11,
-    "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/11"
+    "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/11",
+    "status": "Umgesetzt und geschlossen; ChartPage, Navigation, Übersetzungen sowie Core-/Browsertests auf beiden Versionen."
   },
   {
     "planId": "CFT-12",
@@ -158,7 +163,12 @@
       "test"
     ],
     "issueNumber": 12,
-    "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/12"
+    "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/12",
+    "status": "Entfallen nach E-7 (7. Dezember 2026), geschlossen als nicht geplant; ersetzt durch #37/#38.",
+    "supersededBy": [
+      37,
+      38
+    ]
   },
   {
     "planId": "CFT-13",
@@ -170,7 +180,12 @@
       "frontend"
     ],
     "issueNumber": 13,
-    "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/13"
+    "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/13",
+    "status": "Entfallen nach E-7 (7. Dezember 2026), geschlossen als nicht geplant; ersetzt durch #37/#38.",
+    "supersededBy": [
+      37,
+      38
+    ]
   },
   {
     "planId": "CFT-14",
@@ -182,7 +197,12 @@
       "frontend"
     ],
     "issueNumber": 14,
-    "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/14"
+    "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/14",
+    "status": "Entfallen nach E-7 (7. Dezember 2026), geschlossen als nicht geplant; ersetzt durch #37/#38.",
+    "supersededBy": [
+      37,
+      38
+    ]
   },
   {
     "planId": "CFT-15",
@@ -194,7 +214,8 @@
       "frontend"
     ],
     "issueNumber": 15,
-    "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/15"
+    "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/15",
+    "renderer": "Original-SVG aus #37 (E-7: P); Hit-Regionen-Interaktion in #38, keine doppelte Implementierung."
   },
   {
     "planId": "CFT-16",
@@ -207,7 +228,8 @@
       "docs"
     ],
     "issueNumber": 16,
-    "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/16"
+    "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/16",
+    "renderer": "Original-SVG aus #37 (E-7: P); Hit-Regionen-Interaktion in #38, keine doppelte Implementierung."
   },
   {
     "planId": "CFT-17",
@@ -219,7 +241,8 @@
       "frontend"
     ],
     "issueNumber": 17,
-    "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/17"
+    "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/17",
+    "renderer": "Original-SVG aus #37 (E-7: P); Hit-Regionen-Interaktion in #38, keine doppelte Implementierung."
   },
   {
     "planId": "CFT-18",
@@ -238,7 +261,7 @@
     "planId": "CFT-37",
     "phase": 1,
     "title": "Machbarkeitstest: Original-Renderer per Pyodide (E-7)",
-    "acceptance": "Wegwerf-Prototyp: gepinnter CFT-Code (compute, paint) per lokal ausgeliefertem Pyodide mit cairo/Pango-Stand-ins auf sample-people.json. Einbindung in webtrees 2.2/2.3 (wasm-MIME, assetUrl, CSP), Messwerte (Größe, Start, Neuzeichnen, Speicher, 2/6 Generationen, ältere Hardware), Übersetzung, Interaktionsschicht, Export, Lizenzoptionen für AGPL-Stand-ins. Ergebnis in docs/spike-pyodide.md, Entscheidung E-7 vor CFT-12.",
+    "acceptance": "Wegwerf-Prototyp: gepinnter CFT-Code (compute, paint) per lokal ausgeliefertem Pyodide mit cairo/Pango-Stand-ins auf sample-people.json. Einbindung in webtrees 2.2/2.3 (wasm-MIME, assetUrl, CSP), Messwerte (Größe, Start, Neuzeichnen, Speicher, 2/6 Generationen, ältere Hardware), Übersetzung, Interaktionsschicht, Export, Lizenzoptionen für AGPL-Stand-ins. Ergebnis in docs/spike-pyodide.md, E-7 ist für P entschieden; offene Nachprüfungen bleiben Abnahmekriterien für die produktive Einbindung in #37.",
     "requirements": "N-02, N-03, N-06, N-08, F-20, F-26",
     "labels": [
       "frontend",
@@ -247,7 +270,7 @@
     ],
     "issueNumber": 36,
     "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/36",
-    "status": "Geplant; Prototyp noch nicht begonnen."
+    "status": "Machbarkeit dokumentiert; E-7 am 7. Dezember 2026 für P entschieden. Lizenzveröffentlichung, Sicherheitsnachprüfung und echtes schwaches Gerät noch offen."
   },
   {
     "planId": "CFT-19",
@@ -311,7 +334,12 @@
       "test"
     ],
     "issueNumber": 23,
-    "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/23"
+    "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/23",
+    "status": "Entfallen nach E-7 (7. Dezember 2026), geschlossen als nicht geplant; ersetzt durch #37/#38.",
+    "supersededBy": [
+      37,
+      38
+    ]
   },
   {
     "planId": "CFT-24",
@@ -336,7 +364,8 @@
       "frontend"
     ],
     "issueNumber": 25,
-    "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/25"
+    "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/25",
+    "renderer": "Original-SVG aus #37/#17 als Exportgrundlage. Der getestete Cairo/Pango-Ersatz liefert kein Vektor-PDF; geeigneten SVG-zu-Vektor-PDF-Weg separat prüfen."
   },
   {
     "planId": "CFT-26",
@@ -466,5 +495,36 @@
     ],
     "issueNumber": 35,
     "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/35"
+  },
+  {
+    "planId": "CFT-38",
+    "phase": 1,
+    "title": "[Phase 1] Pyodide und unveränderten CFT-Renderer einbinden",
+    "labels": [
+      "phase-1",
+      "frontend",
+      "backend",
+      "test",
+      "upstream"
+    ],
+    "issueNumber": 37,
+    "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/37",
+    "acceptance": "Plan-ID: CFT-38\n\n## Entscheidung und Ablösung\n\nE-7, Maintainer-Entscheidung vom 7. Dezember 2026: ausschließlich Variante P (Pyodide). Ersetzt die Port-Arbeitspakete #12, #13, #14 und #23 gemeinsam mit dem neuen Hit-Regionen-Issue. #9 entfällt; kein PHP-Preprocessor und kein JavaScript-Nachbau von Geometrie oder Routing.\n\n## Ziel und Abnahmekriterien\n\n- [ ] Pyodide, gepinnte unveränderte CFT-Quellen und die benötigten Cairo/Pango-Ersatzmodule lokal paketieren; Versionen, Prüfsummen, Lizenzen und Quellenhinweise dokumentieren. Keine CDN-Pflicht.\n- [ ] Vor Übernahme der Ersatzmodule Dougs veröffentlichte zusätzliche GPL-Freigabe prüfen und seine Browser-Sicherheitsänderungen diffen/nachtesten. Die bisherige Zusage ist keine veröffentlichte Freigabe.\n- [ ] Feste erlaubte Assetpfade mit korrekten MIME-Typen für `.wasm`/`.mjs`, begrenztem Streaming und Cache-Headern implementieren. Pfadmanipulation ausschließen; Core-Versionen 2.2 und 2.3 prüfen.\n- [ ] Versionierte, zugriffsgeprüfte PeopleMap aus #10 im Web Worker adaptieren; unverändertes `compute()` und `paint()` ausführen. G+2 interne Generationen und G+1 sichtbare Ebenen nach dokumentiertem Vertrag verwenden.\n- [ ] Original-SVG plus Hit-Regionen mit stabilen erlaubten Kennungen und Koordinaten zurückgeben; Ausgabe und Kennungen vor DOM-Übernahme validieren. JavaScript zeichnet keine eigene CFT-Geometrie.\n- [ ] Übersetzungen über den bestehenden `_`-Hook, Renderer-Optionen und Referenzjahr kontrolliert übergeben. Erfasste Daten und Layoutschätzungen getrennt halten.\n- [ ] Diagrammseite #11 anbinden: Fortschritt, verständliche CSP-/Wasm-/Netzwerk-/Timeout-Fehler, Abbruch und Wiederholung; veraltete Worker-Ergebnisse bei Wurzelwechsel verwerfen. Oberfläche bleibt bedienbar.\n- [ ] Zwei Referenzeingaben `sample-people.json` und `cft-test-people.json`, dichten Sechs-Generationen-Fall, SVG/Hit-Regionen, Ahnenschwund und bekannte Routingfälle gegen das gepinnte Original prüfen. Originalbefunde wie Bertas Rückwärtsschleife dokumentieren und gegebenenfalls upstream klären, nicht durch einen lokalen Routing-Port ersetzen.\n- [ ] Kalte/warme Ladezeit, Transfers, Neuzeichnen und Speicher auf dokumentierter Hardware einschließlich eines echten älteren/schwachen Geräts messen. CPU-Drosselung ist nur ergänzend.\n- [ ] Genealogie nicht dauerhaft im Browser speichern; nur freigegebene Daten in den Worker geben. Laufzeit-, Asset- und Renderingtests in die CI-/Browserprüfungen aufnehmen.\n\n## Schnittstellen und Abgrenzung\n\n#10 liefert PeopleMap plus Popover-/Ortsdaten, keine berechnete Scene. Dieses Paket liefert Original-SVG und Hit-Regionen an die Interaktionsschicht. #15 übernimmt Viewport/Navigation, #16 die Legende und #17 den Export auf diesem SVG. Ortsinhalte und Orts-Popup bleiben #21; PNG/Vektor-PDF bleiben #25.\n\nReferenz: [E-7](https://github.com/hartenthaler/hh_contextual_family_tree/blob/main/docs/requirements.md#entscheidungen), [Machbarkeitstest #36](https://github.com/hartenthaler/hh_contextual_family_tree/issues/36), [Befunde und Messwerte](https://github.com/hartenthaler/hh_contextual_family_tree/blob/main/docs/spike-pyodide.md).\n\nBezug: N-02, N-03, N-06, N-08, F-20, F-26, D-01 bis D-05. Abhängigkeit: #10; produktive Übernahme erst nach Lizenz-/Sicherheitsprüfung.\n",
+    "status": "Geplant nach E-7: ausschließlich Variante P."
+  },
+  {
+    "planId": "CFT-39",
+    "phase": 1,
+    "title": "[Phase 1] Interaktionsschicht über den Original-Hit-Regionen",
+    "labels": [
+      "phase-1",
+      "frontend",
+      "privacy",
+      "test"
+    ],
+    "issueNumber": 38,
+    "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/38",
+    "acceptance": "Plan-ID: CFT-39\n\n## Entscheidung und Ablösung\n\nE-7, Maintainer-Entscheidung vom 7. Dezember 2026: ausschließlich Variante P. Zusammen mit CFT-38 ersetzt dieses Paket #12–#14 und #23. Das Original erzeugt das SVG und die Klickbereiche; kein eigener Layout- oder Routing-Port.\n\n## Ziel und Abnahmekriterien\n\n- [ ] Personen- und Kind-Hit-Regionen des Originals mit den freigegebenen Popover-/Ortsdaten aus #10 über stabile Kennungen verbinden. Nicht vorhandene/geschützte Kennungen und ungültige Koordinaten sicher verwerfen.\n- [ ] Klick/Tippen auf sichtbare Person oder Kind sowie Enter öffnen das webtrees-Popover mit ausschließlich erlaubtem Namen, Geburt/Taufe, Heiraten und Tod/Bestattung; Links und Bearbeitung nur bei passenden Rechten. Private Platzhalter sind nicht interaktiv.\n- [ ] Doppelklick, Shift+Enter und „Als Wurzel“ lösen die vorhandene sichere Wurzelauswahl aus; bei mehreren Partnern Auswahl ermöglichen. Navigation, URL, History und Einpassen aus #15 wiederverwenden. Der erste Klick eines Doppelklicks darf kein altes Popover zurücklassen.\n- [ ] Tastaturfokus, ARIA, Escape, Klick daneben und Touch prüfen; kleine Kinderglyphen zugänglich machen. Hit-Regionen bleiben bei Zoom/Pan und Größenänderungen deckungsgleich mit dem Original-SVG.\n- [ ] Anknüpfung für die erlaubten Ortsdaten und das Orts-Icon aus #21 vorsehen. Keine Orte erfinden oder ohne Serverprüfung nachladen; das vollständige Orts-Popup bleibt in #21.\n- [ ] Reine UI-Overlays vom exportierbaren Original-SVG trennen, damit #17 weder Fokusrahmen noch Klickflächen exportiert. Bei Neuzeichnen alte Listener, Overlays und Popover entfernen.\n- [ ] Browser-Tests für beide Referenzeingaben, Maus/Tastatur/Touch, Wurzel-/Partnerwechsel, geschützte und fehlende Datensätze sowie Zoom-Koordinaten ergänzen. Keine Änderung der gepinnten CFT-Quelldateien erforderlich.\n\n## Aufteilung mit bestehenden Issues\n\n#15 bleibt für Zoom, Pan, Einpassen, Vollbild und URL/History zuständig. Die dort beschriebenen Popover- und Wurzelaktionen werden in diesem Paket über Hit-Regionen angeschlossen; keine doppelte Implementierung. #16 und #17 setzen ebenfalls auf dem Original-SVG auf. #21 liefert die eigentliche Ortsanzeige.\n\nReferenz: [E-7](https://github.com/hartenthaler/hh_contextual_family_tree/blob/main/docs/requirements.md#entscheidungen), [#36](https://github.com/hartenthaler/hh_contextual_family_tree/issues/36), [Bedienkonzept](https://github.com/hartenthaler/hh_contextual_family_tree/issues/15).\n\nBezug: F-04, F-21, F-22, F-25, N-07, D-01 bis D-05. Abhängigkeiten: #10 und CFT-38; koordinieren mit #15 und #21.\n",
+    "status": "Geplant nach E-7: ausschließlich Variante P."
   }
 ]

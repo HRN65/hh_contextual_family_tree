@@ -94,3 +94,14 @@ Entscheidung über den Machbarkeitstest **CFT-37** (siehe `build/issue-updates/3
 | Beschriftung bei kleinen Boxen | Testfall mit 6 Generationen und langen Namen in #3 bzw. #13 |
 | Person ohne Partner als Wurzel | mit dem Fokuskind (F-03, Fall 3, F-24) abstimmen (#34) |
 | Gemeinsames Paketformat mit GC | Langfristig könnten Autor, GC und wir dieselben gepinnten Quelldateien verwenden. Bei Variante P wäre unser Modul ein dritter Verwender desselben Codes |
+
+## 6. Entscheidung E-7 (7. Dezember 2026)
+
+Der Maintainer hat **ausschließlich Variante P** gewählt. Die Gegenüberstellung
+oben bleibt als Entscheidungsgrundlage erhalten; Variante J wird nicht umgesetzt.
+Der [Machbarkeitstest](spike-pyodide.md) enthält Messwerte und Vergleichsbilder.
+#9 entfällt; #10 liefert PeopleMap plus Popover-/Ortsdaten. #12–#14 und #23
+werden durch #37 (Pyodide/Original-Renderer) und #38 (Hit-Regionen) ersetzt.
+#15–#17 bleiben und setzen auf dem Original-SVG auf. Lizenzveröffentlichung,
+Sicherheitsnachprüfung und ein echtes schwaches Gerät bleiben Abnahmepunkte
+von #36 und der produktiven Einbindung, keine offene Architekturentscheidung.

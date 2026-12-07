@@ -1,9 +1,9 @@
 # Lastenheft: Contextual Family Tree für webtrees
 
-Stand: 0.4, 6. Dezember 2026. Übertragen aus dem mit Claude erarbeiteten
+Stand: 0.5, 7. Dezember 2026. Übertragen aus dem mit Claude erarbeiteten
 Lastenheft v0.2 vom 5. Dezember 2026 und an die aktuellen Entscheidungen angepasst.
 0.4: Folgerungen aus der [Gramps-Connect-Analyse](gramps-connect-analysis.md)
-(N-08, offene Entscheidung E-7, offene Punkte O-5 bis O-7).
+(N-08, offene Punkte O-5 bis O-7). 0.5: E-7 für ausschließlich Variante P entschieden.
 Die folgenden Anforderungen sind Planung, keine Liste bereits fertiger Funktionen.
 
 ## Ziel und Abgrenzung
@@ -97,7 +97,7 @@ Ein generelles `canShow()` allein ersetzt diese Prüfung nicht.
 | N-03 | JavaScript und andere Ressourcen lokal ausliefern, keine CDN-Pflicht |
 | N-04 | Standard-Themes, helle/dunkle Ansicht und Touch unterstützen |
 | N-05 | Englisch und Deutsch; vorhandene Gramps-Übersetzungen prüfen und wiederverwenden, wo die Bedeutung gleich ist |
-| N-06 | PHP-Aufbereitung gegen die gleiche PeopleMap im gepinnten Python-Original testen |
+| N-06 | PeopleMap und Original-Ausführung im Pyodide-Worker mit gepinnten Quellen, Golden-Outputs und Referenz-SVG/Hit-Regionen absichern; kein PHP-Preprocessor-Port |
 | N-07 | Tastatur, sichtbarer Fokus, ARIA und ausreichende Kontraste |
 | N-08 | Browser-Laufzeit (Laden, erstes Diagramm, Neuzeichnen, Speicher) ab Phase 1 messen, auch auf älterer Hardware; kein Einfrieren der Seite, lange Arbeit außerhalb des UI-Threads |
 
@@ -111,7 +111,13 @@ Ein generelles `canShow()` allein ersetzt diese Prüfung nicht.
 | E-4 | Zeitachse mit dem Autor abstimmen |
 | E-5 | Ortsangaben über Icon und Popup, nicht nur Tooltip |
 | E-6 | Eigenständiges Modul ohne Großfamilien-Verlinkung (6. Dezember 2026); ursprüngliches Arbeitspaket 27 entfällt |
-| E-7 | **Offen:** Renderer-Strategie – JavaScript-Port (J) oder Original-Code per Pyodide im Browser (P). Entscheidung nach Machbarkeitstest CFT-37, vor CFT-12 |
+| E-7 | **Entschieden am 7. Dezember 2026 durch den Maintainer: ausschließlich Variante P.** Gepinnter Original-Code (`compute()`/`paint()`) läuft per lokalem Pyodide im Browser-Worker; kein PHP-/JavaScript-Port von Aufbereitung, Geometrie oder Routing. #9 entfällt; #12–#14/#23 werden durch #37/#38 ersetzt; #10 liefert PeopleMap plus Popover-/Ortsdaten; #15–#17 setzen auf dem Original-SVG auf |
+
+Die Architekturentscheidung ist verbindlich. Veröffentlichung der zugesagten
+GPL-Zusatzfreigabe, Nachprüfung von Dougs Browser-Sicherheitsänderungen und der
+Test auf einem echten schwachen Gerät bleiben offene Abnahmepunkte aus #36.
+Sie setzen E-7 nicht erneut auf offen. Ersatzmodule erst nach Lizenz- und
+Sicherheitsprüfung produktiv übernehmen; siehe [Machbarkeitstest](spike-pyodide.md).
 
 ## Offene Punkte und Phasen
 
@@ -124,11 +130,11 @@ Die genaue Position des Familienseiten-Buttons und sein Hook müssen getestet we
 | ID | Offener Punkt | Weg |
 |---|---|---|
 | O-5 | Weitere Ehen sind als Randstriche schwer erkennbar (Discourse #46: nummerierter Kreis vorgeschlagen) | mit dem Autor abstimmen (CFT-35), Legende |
-| O-6 | Beschriftung läuft bei kleinen Boxen über (Discourse #42/#45) | Testfall sechs Generationen mit langen Namen (CFT-03, CFT-13) |
+| O-6 | Beschriftung läuft bei kleinen Boxen über (Discourse #42/#45) | Testfall sechs Generationen mit langen Namen (CFT-03, CFT-38) |
 | O-7 | Unverheiratete Person als Wurzel erwägt der Autor für eine spätere Version (Discourse #44) | Fokuskind-Lösung (F-03 Fall 3, F-24) mit dem Autor abgleichen (CFT-35) |
 
 0. Grundlagen: Modul, CI, Testdaten, Referenz-Harness.
-1. Lauffähiges Diagramm: Reader, Datenschutz, Aufbereitung, SVG und SVG-Export.
+1. Lauffähiges Diagramm: Reader, Datenschutz, PeopleMap-Endpunkt, Pyodide/Original-SVG, Hit-Regionen und SVG-Export.
 2. Integration: Familienseite, Personentab, Orte, Einstellungen und weitere Exporte.
 3. Erweiterungen: Adoption/Pflege, Zeitachse und Annotationen in Abstimmung mit dem Autor.
 

@@ -1,118 +1,108 @@
 # Entwurfskonzept: hh_contextual_family_tree
 
-Stand: 0.3, 6. Dezember 2026. Redaktionell übertragen aus Claudes Konzept v0.1
+Stand: 0.4, 7. Dezember 2026. Redaktionell übertragen aus Claudes Konzept v0.1
 vom 5. Dezember 2026. Aktualisiert um die Eigenständigkeit des Moduls, den
 angelegten Fork und die [Analyse bestehender Diagramm-Module](reference-modules.md).
 Dieses Dokument beschreibt die Architektur. Modulgerüst, Datumsnormalisierung,
 Wurzelauswahl und zugriffsgeprüfter TreeReader sind umgesetzt;
-Aufbereitung, öffentliche Routen und Darstellung folgen in späteren Paketen.
+ChartPage und Diagramm-Menü sind ebenfalls umgesetzt. Datenendpunkt und produktive Darstellung folgen.
 0.3: Generationen-Offsets geklärt, Renderer-Alternative P aus der
-[Gramps-Connect-Analyse](gramps-connect-analysis.md) aufgenommen (Entscheidung E-7 offen).
+[Gramps-Connect-Analyse](gramps-connect-analysis.md) aufgenommen.
+0.4: E-7 verbindlich für ausschließlich Variante P entschieden.
 
-## Aufbau und Datenfluss
+## Aufbau und Datenfluss: Variante P
 
-`ChartPage` liefert die HTML-Seite mit Formular und SVG-Fläche. Ein getrenntes
-`ChartData` liefert eine versionierte, zugriffsgeprüfte Scene als JSON:
+`ChartPage` (#11) liefert die HTML-Seite mit Auswahlformular und Werkzeugleiste.
+Der getrennte `ChartData`-Endpunkt (#10) liefert eine versionierte Antwort mit
+`cft-people-map/1` plus Popover- und Ortsdaten, keine berechnete Scene:
 
 1. Baum, Modul, Person, optionale Familie und Generationen validieren.
-2. `TreeReader::rootFamilies()` ermittelt Wurzel, Auswahlliste und gegebenenfalls Fokuskind.
-3. `TreeReader` liest nur benötigte, zulässige Personen, Familien, Links und Fakten.
-4. `Preprocessor` überträgt `compute()` und erzeugt Paar-Slots und Aufbereitungswerte.
-5. `Scene` serialisiert ausschließlich erlaubte Anzeige- und Popup-Daten.
-6. Der Browser berechnet CFT-Geometrie und zeichnet SVG; Zoom und Pan benötigen keinen neuen Datenrequest.
+2. `TreeReader::rootFamilies()` ermittelt zulässige Wurzel, Auswahl und Fokuskind.
+3. Der Reader liest ausschließlich benötigte, zulässige Personen, Familien, Links und Fakten.
+4. `ChartData` ergänzt ausschließlich erlaubte Detail-/Ortsdaten, Referenzjahr und Warnungen.
+5. Ein Web Worker adaptiert die PeopleMap und führt das gepinnte unveränderte
+   Python-Original `compute()` und `paint()` mit lokalem Pyodide aus (#37).
+6. Original-SVG und Hit-Regionen gehen an den Browser. JavaScript ergänzt
+   Interaktion (#38), Viewport (#15), Legende (#16) und Export (#17).
 
-Die vorgesehenen Routen sind `/tree/{tree}/cft/{xref}` und
-`/tree/{tree}/cft-data/{xref}`, jeweils mit `family` und `generations` als Parametern.
-Beide Endpunkte prüfen Zugriff unabhängig; JSON erhält eine private Cache-Policy.
-Keine Pflichtabhängigkeit von Sammelbehälter, anderen Modulen, Graphviz oder einem CDN.
+Routen: `/tree/{tree}/cft/{xref}` und geplant `/tree/{tree}/cft-data/{xref}`,
+mit `family` und `generations`. Beide prüfen Zugriff unabhängig; die JSON-Antwort
+erhält eine private Cache-Policy. Alle Daten werden **vor** dem Worker geprüft.
+Kein eigener PHP-Preprocessor und kein JavaScript-Port von Layout, SVG oder Routing.
 
-## Serverklassen
+## Serverklassen und Antwortvertrag
 
-| Bereich | Geplante Klassen und Aufgabe |
+| Bereich | Aufgabe |
 |---|---|
-| Modul | `ContextualFamilyTreeModule`: Custom-, Chart-, später Config-, Global- und Tab-Interfaces |
-| HTTP | `Http/ChartPage`, `Http/ChartData`: Eingaben, Zugriff, Fehler, HTML/JSON |
-| Daten | `Data/TreeReader`, `PeopleMap`, `CftDate`: begrenztes Lesen und Datumsnormalisierung |
-| Aufbereitung | `Data/Preprocessor`, `Scene`, unveränderliche Parameter |
-| Datenschutz | `Privacy/VisibilityPolicy`: Core-Prüfpfade einschließlich Namen und Beziehungen bündeln |
-| Integration | `Integration/FamilyPageButton`: defensiver Familienseiten-Einstieg |
+| Modul | Custom-/Chart-Interfaces, später Config-, Global- und Tab-Integration |
+| HTTP | `Http/ChartPage`, geplant `Http/ChartData`: Eingaben, Zugriff, Fehler, HTML/JSON |
+| Daten | `TreeReader`, `PeopleMap`, `CftDate`: begrenztes Lesen und Datumsnormalisierung |
+| Details | Erlaubte Popover-/Ortsdaten über stabile Kennungen mit der PeopleMap verbinden |
+| Datenschutz | `VisibilityPolicy`: Core-Prüfpfade einschließlich Namen, Fakten und Beziehungen |
+| Assets | Feste erlaubte lokale Dateien, passende `.wasm`-/`.mjs`-MIME-Typen und Chunk-Streaming |
 
-`CftDate` bewahrt `exact`, `before`, `after`, `range` und `estimated` sowie die
-Originalangabe. Kalender werden über die Datumsdienste von webtrees normalisiert.
-Aufbereitete Schätzjahre dienen nur der Geometrie, nie der Anzeige als Erfassung.
-Der implementierte [Reader-Vertrag](tree-reader.md) beschreibt Kalender,
-Ersatzdaten, Wurzelauswahl und die konservative Filterung geschützter Familien.
+`CftDate` bewahrt Modifikatoren und Originalangaben; Kalender werden über webtrees
+normalisiert. Der [Reader-Vertrag](tree-reader.md) bleibt bestehen. Schema,
+Antwortversion, Details, Warnungen und konkrete Beispiele werden mit #10 festgelegt.
+Die PeopleMap ist die Referenzeingabe, nicht die berechnete Geometrie. Popover-
+und Ortsdaten sind Zusatzdaten für die UI und müssen nicht in `compute()` eingehen.
 
-`Preprocessor` behält nachvollziehbare Gegenstücke zu `person_fields`,
-`child_status`, `child_life_age`, `adjust_spouses`, `other_marriages` und
-`couple_marriage`. Python- und PHP-Ausgabe werden auf derselben PeopleMap verglichen.
-Bei mehrdeutiger Kinderzuordnung entfällt die betroffene Kante mit einer zulässigen
-Warnung, statt das gesamte Diagramm abzubrechen.
+Verborgene Ereignisse, Kennungen, Kinderzahlen und Familienstrukturen gelangen
+auch nicht „nur für das Layout“ zum Browser. Private Platzhalter sind nur zulässig,
+wenn webtrees die betreffende Existenz bzw. Beziehung sichtbar machen darf.
+Angezeigte aufgezeichnete Daten bleiben von geometrischen Schätzungen getrennt.
 
-Die Wurzel ist intern Generation 1; sichtbare Ahnen und zusätzliche Ankerdaten
-werden getrennt gezählt. Geklärt am Original und an Gramps Connect: Reader und
-`compute()` erhalten `G+2`, die Scene `visible_generations = G+1`, es entstehen
-`2^(G+2)−1` Slots ([Portierungshinweise](porting-notes.md) §3).
+## Original-Renderer im Worker (#37 / CFT-38)
 
-## Scene und Zuordnung zum Original
+Pyodide, CFT und Cairo/Pango-Ersatz werden lokal ausgeliefert, versioniert und
+mit Prüfsummen, Lizenzen und Quellenhinweisen gepinnt. Keine CDN-Pflicht.
+Der Worker erhält die geprüfte Eingabe und kontrollierte Optionen/Übersetzungen.
+Er liefert SVG plus stabile Personen-/Kind-Hit-Regionen; Rückgaben werden vor
+DOM-Übernahme validiert. Übersetzung erfolgt über den vorhandenen `_`-Hook.
 
-Die Scene enthält `version`, `tree`, `reference_year`, `visible_generations`,
-`root` (Familie/Fokuskind), `couples`, `persons` (Popover/Orte) und `warnings`.
-Jedes Paar hat Slot, Generation, Heirats-/Trennungsdaten, Partner und Kinder.
-Aufbereitungssicherheit, aufgezeichnete Daten und geschätzte Geometrie bleiben getrennt.
+Die Wurzel ist intern Generation 1. Für G sichtbare Ahnengenerationen erhalten
+Reader und `compute()` G+2; die Original-Scene verwendet G+1 sichtbare Ebenen.
+Die `2^(G+2)−1` internen Slots entstehen im Original, nicht im Server-Endpunkt.
+Siehe [Generationenzählung](porting-notes.md#3-generationenzählung).
 
-| Original | Scene |
+Fortschritt, Abbruch, Wiederholung und verständliche CSP-/Wasm-/Timeout-Fehler
+sind Teil der Einbindung. Veraltete Worker-Ergebnisse dürfen bei Wurzelwechsel
+keine neue Ansicht überschreiben. Ein Worker hält die UI bedienbar, ersetzt aber
+keine Prüfung von Loader, CSP, Dateien und übergebenen Daten.
+
+Der [Machbarkeitstest](spike-pyodide.md) belegt Original-SVG, Hit-Regionen,
+Übersetzung und lokale Auslieferung in beiden Cores. Seine Lizenz-/Sicherheits-
+nachprüfung und der Test auf einem echten schwachen Gerät bleiben offen (#36).
+E-7 ist trotzdem entschieden. Ersatzmodule erst nach veröffentlichter GPL-
+Zusatzfreigabe und Sicherheitsprüfung in das Produkt übernehmen.
+
+## Client und Arbeitsteilung
+
+| Paket | Aufgabe |
 |---|---|
-| `id`, `ger` | `slot`, `generation` |
-| `cas`, `cas_c`, `cas_status`, `cas_split` | `marriage.year`, `.certainty`, `.status`, `.split_year` |
-| `nome_*`, `nasc_*`, `last_*` | `partners.*.name`, `.birth`, `.last` |
-| `vivo_h`, `viva_m` | `partners.*.alive` |
-| `pai_*`, `mae_*` | zulässige Vater-/Mutterverknüpfung |
-| `cas_order_*`, `cas_total_*`, `cas_before_*` | Reihenfolge, Gesamtzahl und frühere Ehen |
-| `filhos`, `genero`, `status`, `child_ids` | `children.length`, `.sex`, `.status`, `.xref` |
+| #37 / CFT-38 | Lokale Laufzeit, Assetpfad, Worker, Original-SVG/Hit-Regionen, Fehler und Referenztests |
+| #38 / CFT-39 | Hit-Regionen zu erlaubten Details zuordnen; Popover, Tastatur-/Touch-Aktionen und Orts-Anknüpfung |
+| #15 | Zoom, Pan, Einpassen, Vollbild sowie URL/History und Navigation auf dem Original-SVG |
+| #16 | Legende mit den Glyphen und Konventionen des Originals |
+| #17 | Vollständiges Original-SVG unabhängig vom Viewport exportieren, optionale Legende |
+| #21 | Orts-Icon und vollständiges Orts-Popup auf Basis erlaubter Ortsdaten |
+| #25 | PNG aus SVG/Canvas, geeigneten Vektor-PDF-Weg prüfen und implementieren |
 
-Verborgene Ereignisse, XREFs und Familienstrukturen gelangen nicht als „nur für
-das Layout“ in JSON. Private Platzhalter sind nur zulässig, wenn webtrees die
-betreffende Existenz bzw. Beziehung sichtbar machen darf. Ein Schema und
-konkrete Beispiele werden mit CFT-10 implementiert.
+Klick/Enter öffnet das Popover; Doppelklick, Shift+Enter und „Als Wurzel“ nutzen
+die sichere Wurzelauswahl und Navigation aus #15. Bei mehreren Partnern bleibt
+eine Auswahl möglich. Kind-Hit-Regionen sind nur bei zulässiger Sichtbarkeit aktiv.
+Orts-Icons müssen mit Tastatur und Touch erreichbar sein, nicht nur bei Hover.
+UI-Overlays und Fokusrahmen bleiben vom exportierbaren Original-SVG getrennt.
 
-## Client
+## Folgen von E-7
 
-| Datei | Aufgabe und Referenz |
-|---|---|
-| `layout.js` | Slots, normierte Anordnung und Kompaktierung; `layout_for` |
-| `couple.js` | Lebensspanne, Heiratsniveau, Kinderanker und Beschriftung |
-| `edges.js` | Kanonische Slots, `route`, `arrival_controls` und Ahnenschwund |
-| `render.js` | SVG-Gruppen für Paare, Kinder, Kanten und Beschriftungen |
-| `viewport.js` | Zoom, Pan, Fit und Touch, unabhängig von der Geometrie |
-| `popover.js`, `places.js` | Personeninformationen und Orts-Icon/Popup |
-| `legend.js` | dieselben Glyphen und Legende wie im Diagramm |
-| `export.js` | SVG, danach PNG/Canvas und geprüftes Vektor-PDF |
-
-Die normierte Rechnung des Originals mit y nach oben bleibt erhalten; Spiegelung
-erfolgt erst im SVG. Textbreiten werden über ein Mess-SVG ermittelt und pro Text,
-Schrift und Größe wiederverwendet. Renderer und Viewport bleiben getrennt, damit
-ein Export unabhängig vom Zoom auf der vollständigen Scene aufbauen kann.
-
-Klick öffnet das Personen-Popover, Doppelklick wechselt die Wurzel mit neuer URL.
-Enter öffnet das Popover, Shift+Enter wechselt die Wurzel. Orts-Icons müssen auch
-per Tastatur und Touch erreichbar sein, nicht nur bei Hover. Detail- und Export-
-Ansichten verwenden denselben erlaubten Datenbestand.
-
-## Renderer-Alternative P (Entscheidung E-7 offen)
-
-Gramps Connect führt den unveränderten CFT-Code per Pyodide im Browser aus und
-ersetzt `cairo`/`Pango` durch SVG-aufzeichnende Stand-ins. Für dieses Modul hieße das:
-der PHP-`TreeReader` liefert `cft-people-map/1` (Datenschutz bleibt serverseitig),
-im Web Worker laufen `compute()` und `paint()` des gepinnten Originals, JavaScript
-ergänzt Viewport, Popover, Orts-Icon, Tastatur und Export über die Hit-Regionen.
-Dann entfallen weitgehend `Preprocessor` (PHP) sowie `layout.js`, `couple.js`,
-`edges.js` und `render.js`; `Scene` reduziert sich auf PeopleMap plus Popup-/Ortsdaten.
-
-Prüfpunkte im Machbarkeitstest CFT-37: Größe und Startzeit, `.wasm` über
-`assetUrl()` (fehlender MIME-Typ, `file_get_contents`), CSP, Übersetzung des
-Renderer-`_`, Interaktionsschicht, PDF-Export und die AGPL-Lizenz der Stand-ins.
-Bis zur Entscheidung gilt Variante J (JavaScript-Port) als Planungsgrundlage.
+#9 entfällt. #12–#14 und #23 werden als überholte Port-Pakete geschlossen und
+durch #37/#38 ersetzt. #10 liefert PeopleMap plus Details; #15–#17 bleiben.
+Der Python-Referenz-Harness und beide Fixtures bleiben als Regressionstests
+für Eingabe, Original-Ausführung und Upstream-Wechsel erhalten; der Vergleich
+mit einem PHP-Preprocessor entfällt. Routingfehler des Originals werden mit
+Referenzfällen abgesichert und mit dem Autor geklärt, nicht durch einen zweiten
+lokalen Algorithmus ersetzt.
 
 ## Einstellungen und Einbindung
 
@@ -140,6 +130,6 @@ Stand geprüft. Textmessung, dichte Kanten und Familienseiten-Integration werden
 eigens getestet. Daten-Caches müssten nach Nutzer, Baum, Rechten und Datenstand
 getrennt werden; eine solche Zwischenspeicherung ist noch nicht implementiert.
 
-Die [36 Issues](roadmap.md) übernehmen die Phasen 0–3 und zwei Querschnittspakete
-aus dem ursprünglichen Konzept sowie CFT-37 zur offenen Renderer-Entscheidung.
+Die [Roadmap](roadmap.md) hält Phasen, ersetzte Port-Pakete und die neuen
+Pyodide-/Interaktionspakete nach der Entscheidung E-7 fest.
 CFT-27/F-07 ist bewusst entfallen.

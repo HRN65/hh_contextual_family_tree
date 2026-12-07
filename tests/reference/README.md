@@ -1,8 +1,8 @@
 # Referenz-Harness (CFT-04, Issue #4)
 
-Prüft den PHP-Port der CFT-Aufbereitung (`Preprocessor`, CFT-09) gegen die Originalfunktion `compute()` aus `jlmborges/ContextualFamilyTrees`.
+Sichert `compute()` aus dem gepinnten Original `jlmborges/ContextualFamilyTrees` mit Golden-Outputs ab. Nach E-7 (7. Dezember 2026) entfällt CFT-09: kein PHP-Port; der Harness bleibt für Original-Ausführung im Worker (#37) und Upstream-Wechsel erhalten.
 
-Beide Implementierungen verarbeiten **dieselbe PeopleMap**. Ihre Ausgaben werden feldweise verglichen. Damit ist der TreeReader (webtrees → PeopleMap) bewusst vom Test ausgenommen. Er wird über die GEDCOM-Fixture (CFT-03) getestet.
+Referenz und Browser-Worker verarbeiten **dieselbe PeopleMap**. Der geplante Worker-Vergleich in CFT-38 prüft die Ausgaben feldweise. Damit ist der TreeReader (webtrees → PeopleMap) bewusst vom Test ausgenommen. Er wird über die GEDCOM-Fixture (CFT-03) getestet.
 
 ## Gepinnter Stand
 
@@ -14,7 +14,7 @@ Beide Implementierungen verarbeiten **dieselbe PeopleMap**. Ihre Ausgaben werden
 
 `compare.py` lädt die Datei direkt aus einer Upstream-Checkout. Weicht die Prüfsumme ab, bricht das Skript ab (Exit-Code 2). Einen neueren Stand bewertet man bewusst mit `--allow-unpinned`. Wird er übernommen, werden die Konstanten in `compare.py` und der Eintrag in `docs/upstream.md` aktualisiert und die Änderung im Changelog vermerkt.
 
-Benötigt wird nur Python ≥ 3.10 ohne Zusatzpakete. Das Original hängt in dieser Datei nicht von Gramps ab. Der Python-Code wird **nicht** in das Modulpaket kopiert.
+Benötigt wird nur Python ≥ 3.10 ohne Zusatzpakete. Das Original hängt in dieser Datei nicht von Gramps ab. Der Harness selbst braucht kein Pyodide. Produktive gepinnte Python-Quellen werden erst mit CFT-38 nach Lizenz-/Sicherheitsprüfung paketiert.
 
 ## Aufruf
 
@@ -98,4 +98,4 @@ Die Eingabe bildet die Struktur ab, die `cft_gramps_adapter.py` an `compute()` �
 Die Core-PHPUnit-Suite erzeugt den Reader-Export erneut und vergleicht ihn mit
 der eingecheckten Fixture. Für eine bewusste Neubewertung wird der Export aus
 `build/cft-test-people.json` übernommen und dessen Golden-Output mit `compare.py run`
-neu erzeugt. CFT-09 ergänzt den Vergleich mit dem PHP-Preprocessor.
+neu erzeugt. CFT-38 ergänzt den Vergleich mit der Original-Ausführung im Pyodide-Worker.

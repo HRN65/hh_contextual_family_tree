@@ -105,11 +105,11 @@ Der Referenz-Harness (CFT-04, `tests/reference/`) lädt `compute()` aus dem
 gepinnten Upstream-Stand (Prüfsumme), rechnet die synthetische PeopleMap
 `fixtures/sample-people.json` und vergleicht feldweise mit `expected/sample-rows.json`.
 13 Selbsttests decken Vergleichsregeln, Pin-Prüfung, Fehlercodes und beide Fixtures ab.
-Der PHP-Vergleich wird mit CFT-09 aktiv; das Ein- und Ausgabeformat ist in
+Der PHP-Port-Vergleich entfällt nach E-7; das Ein- und Ausgabeformat ist in
 `tests/reference/README.md` festgelegt. Die GEDCOM-Fixture wird in beiden
 Core-Suiten als Administrator in eine Referenz-PeopleMap überführt und gegen
 `tests/reference/fixtures/cft-test-people.json` geprüft. Der Python-Harness
-verifiziert deren Golden-Output. Das ist noch kein PHP-Preprocessor-Vergleich.
+verifiziert deren Golden-Output. Dies bleibt die serverseitige Eingabeabsicherung für die Original-Ausführung im Worker (#37).
 
 Die [Reader- und Datenschutzregeln](tree-reader.md) nennen geprüfte Rollen,
 Sichtbarkeit von Fakten/Links und die Grenzen der PSR-Anfragetests.
@@ -121,8 +121,8 @@ Sichtbarkeit von Fakten/Links und die Grenzen der PSR-Anfragetests.
 | Datumsnormalisierung | Modifikatoren, fehlende Tages-/Monatsangaben, Kalender und Ersatzereignisse |
 | TreeReader | Gemeinsame GEDCOM-Fixture mit erwarteten PeopleMaps, Wurzelfamilien und Fokuskind |
 | Datenschutz | Gast, Mitglied, Administrator; Namen, Ereignisse und private Verknüpfungen; direkte HTML-/JSON-Anfragen |
-| Preprocessor | Python `compute()` und PHP auf derselben PeopleMap; Differenzen feldweise erklären |
-| Geometrie | Normierte Koordinaten gegen Python, Toleranz 1e-6; Ahnenschwund und mehrdeutige Kanten |
+| Original-Ausführung | Gepinntes Python im Worker auf beiden PeopleMaps gegen Golden-Outputs prüfen; kein PHP-Port |
+| Original-SVG/Hit-Regionen | Native Referenz und Worker vergleichen; Ahnenschwund, Routingfälle und Upstream-Wechsel absichern |
 | Darstellung | SVG-Struktur, Screenshots mit Referenz-Gramps-Export, Themes, Tastatur, Touch und kleine Bildschirme |
 | Export | SVG/PNG/PDF mit denselben erlaubten Daten, ohne UI-Bedienelemente und ohne Abhängigkeit vom Zoom |
 | Leistung | Serverlaufzeit, DB-Abfragen, JSON-Größe, Layout, Textmessung und Renderzeit bei sechs Generationen |

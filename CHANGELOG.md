@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Choose the original CFT renderer via local Pyodide as the sole architecture (E-7);
+  replace port tasks with runtime and hit-region integration, retaining SVG-based tools.
+
 - Add the contextual-family-tree entry in the charts and person-box menus,
   with individual search, generation and partner selection, and bookmarkable URLs.
 - Prepare chart controls while showing an explicit notice until a renderer is available.

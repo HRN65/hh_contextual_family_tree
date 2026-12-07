@@ -20,7 +20,7 @@ points are the Charts menu, family pages and later an individual-page tab.
 - [Architecture and implementation plan](docs/architecture.md)
 - [Project issues and phase plan](docs/roadmap.md)
 - [Lessons from huhwt-wtlin and GVExport](docs/reference-modules.md)
-- [Gramps Connect and the open Pyodide alternative](docs/gramps-connect-analysis.md)
+- [Gramps Connect and the chosen Pyodide architecture](docs/gramps-connect-analysis.md)
 - [Porting notes and Python/PHP differences](docs/porting-notes.md)
 - [Testing strategy](docs/testing.md)
 - [Date, tree-reader and privacy contract](docs/tree-reader.md)
