@@ -8,13 +8,15 @@ die zugriffsgeprüfte Wurzelauswahl. Heiratsjahre sortieren die Partnerliste;
 undatierte Einträge folgen zuletzt.
 
 Person, gewählte Familie und Generationen stehen in der kanonischen URL.
-Formulare verwenden POST/Redirect/GET; ein Personenwechsel verwirft die zuvor
+Formulare verwenden POST/Redirect/GET; mit verfügbarem Renderer lädt die
+Navigation die kanonische Antwort innerhalb derselben Seite. Ein Personenwechsel verwirft die zuvor
 gewählte Familie. Herkunftsfamilie/Fokuskind und fehlende Wurzel erhalten eigene
 Hinweise. Bei fehlender Wurzel führt ein Link zur Personenseite.
 
 Die Werkzeugleiste folgt dem vereinbarten Bedienkonzept: Zoom −/+, Einpassen,
-Vollbild, Legende, Export und Einstellungen. Ihre Schaltflächen bleiben bis zur
-Umsetzung der jeweiligen Pakete deaktiviert. Die Seite erklärt ausdrücklich,
+Vollbild, Legende, Export und Einstellungen. Zoom, Einpassen und Vollbild
+werden nach erfolgreichem Rendering aktiviert; Legende, Export und Einstellungen
+bleiben bis zu ihren Arbeitspaketen deaktiviert. Die Seite erklärt ausdrücklich,
 dass das Diagramm noch nicht verfügbar ist; die neue Laufzeit-Anbindung enthält getrennte Lade-/Fehlerzustände.
 Die reguläre Auslieferung bleibt ohne Diagramm, solange die Ersatzmodule fehlen.
 Der vollständige lokale Test verwendet ausschließlich synthetische Daten und
@@ -32,9 +34,18 @@ geprüft. `tests/browser/chart-page.cjs` prüfte zusätzlich in laufenden isolie
 Installationen mit Edge: echte Namenssuche, Personen-/Partnerwechsel,
 Generationen, kanonische URLs, Hinweiszeilen und Werkzeugleiste.
 Screenshots liegen lokal unter `build/screenshots/chart-page-18832.png` und
-`chart-page-18833.png`. Der lokale Gesamtstand umfasst 37 Core-Tests mit
-225 Assertions je Core.
+`chart-page-18833.png`. Die ursprüngliche #11-Abnahme umfasste 37 Core-Tests mit
+225 Assertions je Core; der aktuelle Umfang steht im [Testkonzept](testing.md).
 
 Die Anwendungstexte werden aus Produktklassen **und** den PHTML-Views extrahiert.
-Die kleine JavaScript-Datei dient ausschließlich der Seitennavigation;
-ESLint prüft sie unabhängig vom weiterhin deaktivierten Renderer-Build.
+Das JavaScript-Bundle enthält die aktive Runtime-, Interaktions- und
+Navigationsanbindung; ESLint und esbuild werden in der CI geprüft.
+
+## Interaktion und Ansichtssteuerung
+
+#38 und anschließend #15 sind implementiert: zugriffsgeprüfte
+Personen-/Kind-Detailfenster, Partnerwahl und Wurzelwechsel, Zoom/Pan,
+Touch-Pinch, Einpassen, Vollbild und URL/History. Das Original-SVG bleibt
+unverändert; Bedienelemente liegen in einer separaten Ebene. Einzelheiten und
+Prüfumfang stehen in [Interaktion](interaction.md). Die reguläre
+Renderer-Freigabe bleibt von #36/#37 abhängig.

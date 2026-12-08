@@ -38,4 +38,19 @@ final class RendererMessages
             'invalid' => I18N::translate('The diagram could not be displayed. Please contact the site administrator.'),
         ];
     }
+
+    /** @return array<string,string> */
+    public static function interaction(): array
+    {
+        return [
+            'root' => I18N::translate('Make root'),
+            'person' => I18N::translate('View individual'),
+            'edit' => I18N::translate('Edit'),
+            'close' => I18N::translate('Close'),
+            'partner' => I18N::translate('Partner'),
+            'place' => I18N::translate('Place'),
+            'noRoot' => I18N::translate('No accessible couple is available for this contextual family tree.'),
+            'fullscreenError' => I18N::translate('Full screen is not available in this browser.'),
+        ];
+    }
 }

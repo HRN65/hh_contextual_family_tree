@@ -125,3 +125,11 @@ Die Browser-Skripte `runtime.cjs`, `runtime-fixtures.cjs` und `runtime-errors.cj
 unter `tests/browser/` reproduzieren diese Fälle. `tests/install-test-renderer.py`
 verweigert Installationen außerhalb markierter Unterverzeichnisse von `build/`;
 es ist ausdrücklich kein Produkt- oder Server-Installationsskript.
+
+## Interaktion nach #38/#15
+
+Die lokale Einbindung besitzt jetzt separate Klickflächen, Bootstrap-Details,
+Wurzel-/Partnerwechsel und Ansichtssteuerung auf dem Original-SVG; siehe
+[Interaktion und Browsernachweise](interaction.md). Diese Umsetzung hebt die
+oben beschriebene Freigabegrenze nicht auf. Das normale Modulpaket enthält
+weiterhin keine Gramps-Connect-Ersatzmodule und zeichnet noch nicht.

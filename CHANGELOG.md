@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Add accessible person/child details on the original diagram, with permitted
+  events, links and partner selection for root changes (#38).
+- Add pointer/keyboard zoom and pan, touch pinch, fit and full screen, plus
+  in-page navigation and browser history with renewed access checks (#15).
+  These features still require the pending renderer prerequisites in #37.
 - Explicitly allow chart GET requests with webtrees 2.2 router defaults left by
   other modules; use “Kontext-Familienbaum” consistently in German.
 - Package the pinned local Pyodide runtime and original CFT sources with gzip/Brotli

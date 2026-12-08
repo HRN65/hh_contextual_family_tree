@@ -26,6 +26,7 @@ use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Data\RootSelection;
 <h2 class="wt-page-title"><?= e($title) ?></h2>
 <link rel="stylesheet" href="<?= e($css_url) ?>">
 
+<div id="cft-options">
 <form method="post" action="<?= e($form_action) ?>" class="wt-page-options d-print-none" data-cft-options>
     <div class="row mb-3">
         <label class="col-sm-3 col-form-label" for="cft-xref"><?= I18N::translate('Individual') ?></label>
@@ -90,14 +91,16 @@ use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Data\RootSelection;
 <?php if ($selection->message !== null) : ?>
     <p class="alert alert-info" role="status"><?= e($selection->message) ?></p>
     <p><a href="<?= e($person_url) ?>"><?= I18N::translate('View individual') ?></a></p>
-<?php else : ?>
+<?php endif ?>
+</div>
+<section id="cft-viewer" <?= $selection->message !== null ? 'hidden' : '' ?>>
     <div class="btn-toolbar gap-2 mb-3 d-print-none" role="toolbar" aria-label="<?= I18N::translate('Chart controls') ?>">
         <div class="btn-group" role="group" aria-label="<?= I18N::translate('Zoom') ?>">
-            <button type="button" class="btn btn-outline-secondary" disabled title="<?= I18N::translate('Zoom out') ?>" aria-label="<?= I18N::translate('Zoom out') ?>">−</button>
-            <button type="button" class="btn btn-outline-secondary" disabled title="<?= I18N::translate('Zoom in') ?>" aria-label="<?= I18N::translate('Zoom in') ?>">+</button>
-            <button type="button" class="btn btn-outline-secondary" disabled><?= I18N::translate('Fit to window') ?></button>
+            <button type="button" class="btn btn-outline-secondary" disabled data-cft-view="out" title="<?= I18N::translate('Zoom out') ?>" aria-label="<?= I18N::translate('Zoom out') ?>">−</button>
+            <button type="button" class="btn btn-outline-secondary" disabled data-cft-view="in" title="<?= I18N::translate('Zoom in') ?>" aria-label="<?= I18N::translate('Zoom in') ?>">+</button>
+            <button type="button" class="btn btn-outline-secondary" disabled data-cft-view="fit"><?= I18N::translate('Fit to window') ?></button>
         </div>
-        <button type="button" class="btn btn-outline-secondary" disabled><?= I18N::translate('Full screen') ?></button>
+        <button type="button" class="btn btn-outline-secondary" disabled data-cft-view="fullscreen"><?= I18N::translate('Full screen') ?></button>
         <button type="button" class="btn btn-outline-secondary" disabled><?= I18N::translate('Legend') ?></button>
         <button type="button" class="btn btn-outline-secondary dropdown-toggle" disabled><?= I18N::translate('Export') ?></button>
         <button type="button" class="btn btn-outline-secondary" disabled title="<?= I18N::translate('Settings') ?>" aria-label="<?= I18N::translate('Settings') ?>">⚙</button>
@@ -108,10 +111,11 @@ use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Data\RootSelection;
             <button type="button" class="btn btn-outline-secondary" id="cft-cancel"><?= I18N::translate('Cancel') ?></button>
             <button type="button" class="btn btn-outline-primary" id="cft-retry" hidden><?= I18N::translate('Try again') ?></button>
         </div>
-        <div id="cft-chart" aria-label="<?= e(I18N::translate('Contextual family tree')) ?>"></div>
+        <p class="small d-print-none" id="cft-instructions"><?= I18N::translate('Click a person for details; double-click to change the root. Use +/− to zoom, arrow keys to move, 0 to fit, and F for full screen.') ?></p>
+        <div id="cft-chart" tabindex="0" role="group" aria-describedby="cft-instructions" aria-label="<?= e(I18N::translate('Contextual family tree')) ?>"></div>
         <noscript><p><?= I18N::translate('JavaScript is required to display the diagram.') ?></p></noscript>
     </div>
-    <script type="application/json" id="cft-config"><?= json_encode($runtime_config,
+</section>
+<script type="application/json" id="cft-config"><?= json_encode($runtime_config,
         JSON_THROW_ON_ERROR | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?></script>
-<?php endif ?>
 <script src="<?= e($script_url) ?>" defer></script>

@@ -1,0 +1,115 @@
+// Server-provided details stay outside the Worker and are inserted as text, never HTML.
+export function localUrl(value) {
+  if (typeof value !== 'string' || value === '') return null;
+  try {
+    const url = new URL(value, location.href);
+    return url.origin === location.origin && ['http:', 'https:'].includes(url.protocol) ? url.href : null;
+  } catch { return null; }
+}
+
+const node = (tag, text, className = '') => {
+  const element = document.createElement(tag);
+  element.textContent = text;
+  element.className = className;
+  return element;
+};
+
+function link(text, value) {
+  const href = localUrl(value);
+  const element = node(href ? 'a' : 'span', text);
+  if (href) element.href = href;
+  return element;
+}
+
+function events(container, facts, labels) {
+  for (const fact of facts || []) {
+    const row = node('p', '', 'mb-1');
+    row.append(node('strong', fact.label + ': '), document.createTextNode(fact.date || ''));
+    if (fact.place) {
+      row.append(document.createTextNode(' — '));
+      const place = link(fact.place.label, fact.place.url);
+      place.dataset.cftPlace = '';
+      place.title = fact.place.full_name || labels.place;
+      row.append(place);
+    }
+    container.append(row);
+  }
+}
+
+export function personContent(person, payload, labels, navigate) {
+  const content = node('div', '', 'cft-person-details');
+  events(content, person.events, labels);
+  const families = (person.families || []).map(id => payload.families?.[id]).filter(Boolean);
+  for (const family of families) {
+    const names = family.partners.filter(partner => partner.xref !== person.xref).map(partner => partner.name);
+    content.append(link(names.join(' + '), family.url));
+    events(content, family.events, labels);
+  }
+  const actions = node('div', '', 'd-flex flex-wrap gap-2 mt-2');
+  let choice;
+  const rootUrl = localUrl(person.root_url);
+  if (rootUrl && families.length > 1) {
+    const label = node('label', labels.partner, 'd-block mt-2');
+    choice = document.createElement('select');
+    choice.className = 'form-select form-select-sm';
+    choice.dataset.cftRootFamily = '';
+    for (const family of families) {
+      const names = family.partners.filter(partner => partner.xref !== person.xref).map(partner => partner.name);
+      choice.add(new Option(names.join(' + '), family.xref));
+    }
+    if (families.some(family => family.xref === payload.request.family)) choice.value = payload.request.family;
+    label.append(choice);
+    content.append(label);
+  }
+  if (rootUrl) {
+    const button = node('button', labels.root, 'btn btn-sm btn-primary');
+    button.type = 'button';
+    button.dataset.cftMakeRoot = '';
+    button.addEventListener('click', () => {
+      const url = new URL(rootUrl);
+      if (choice) url.searchParams.set('family', choice.value);
+      navigate(url.href);
+    });
+    actions.append(button);
+  }
+  for (const [label, url] of [[labels.person, person.url], [labels.edit, person.edit_url]]) {
+    if (localUrl(url)) {
+      const action = link(label, url);
+      action.className = 'btn btn-sm btn-outline-secondary';
+      actions.append(action);
+    }
+  }
+  content.append(actions);
+  return content;
+}
+
+export function showPerson(anchor, person, payload, labels, navigate) {
+  const content = personContent(person, payload, labels, navigate);
+  const title = document.createElement('span');
+  title.append(link(person.name, person.url));
+  const close = node('button', labels.close, 'btn btn-sm btn-outline-secondary mt-2');
+  close.type = 'button';
+  close.dataset.cftClose = '';
+  const popover = new window.bootstrap.Popover(anchor, {
+    html: true, trigger: 'manual', placement: 'auto', container: document.getElementById('cft-viewer'),
+    customClass: 'cft-popover', title, content, animation: false,
+  });
+  let disposed = false;
+  const dispose = () => {
+    if (disposed) return;
+    disposed = true;
+    popover.dispose();
+    anchor.removeAttribute('aria-expanded');
+  };
+  close.addEventListener('click', () => { dispose(); anchor.focus(); });
+  content.append(close);
+  popover.show();
+  anchor.setAttribute('aria-expanded', 'true');
+  const popup = document.getElementById(anchor.getAttribute('aria-describedby'));
+  if (popup) {
+    popup.setAttribute('role', 'dialog');
+    popup.setAttribute('aria-label', person.name);
+    popup.querySelector('a,button')?.focus();
+  }
+  return {dispose, popup};
+}

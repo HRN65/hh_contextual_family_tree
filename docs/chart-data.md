@@ -24,10 +24,13 @@ Erfolgreiche Antworten tragen die Version `cft-chart-data/1`:
 | `families` | Objekt nach Familien-XREF für deren zulässige eigene Familien |
 
 Die PeopleMap ist im [Referenzvertrag](../tests/reference/README.md) beschrieben.
-Ein Personen-Detail enthält `xref`, Klartext-`name`, `url`, `edit_url`, `root_url`,
+Ein Personen-Detail enthält `xref`, Klartext-`name`, `interactive`, `url`, `edit_url`, `root_url`,
 `events` und die Liste `families`. Bearbeitungslinks gibt es nur mit Core-Recht;
-`root_url` nur bei einem zugänglichen vollständigen eigenen Paar. Sonst stehen
+`root_url` bei einem zugänglichen vollständigen eigenen Paar oder als Rückfall
+bei einer vollständigen biologischen Herkunftsfamilie. Sonst stehen
 diese Aktionen auf `null`. Die erneute Navigation prüft den Zugriff selbständig.
+`interactive` ist nur bei freigegebenem Namen und sichtbarem NAME-Fakt wahr;
+fehlende oder maskierte Detaildatensätze erhalten keine Klickflächen.
 Familiendetails enthalten `xref`, `url`, zwei erlaubte `partners` mit
 `xref`/`name`/`url` sowie `events`. Weitere Partner können außerhalb der PeopleMap
 liegen: Sie werden nur als sichtbarer Kontext dieser zulässigen Familie geliefert,

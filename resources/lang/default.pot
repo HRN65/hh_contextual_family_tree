@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Contextual Family Tree\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 15:17+0100\n"
+"POT-Creation-Date: 2026-12-08 15:57+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,92 +17,96 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: resources/views/chart-page.phtml:31
+#: resources/views/chart-page.phtml:32
 msgid "Individual"
 msgstr ""
 
-#: resources/views/chart-page.phtml:43
+#: resources/views/chart-page.phtml:44
 msgid "Ancestor generations above the root family"
 msgstr ""
 
-#: resources/views/chart-page.phtml:50
+#: resources/views/chart-page.phtml:51
 msgid "The root family is shown in addition."
 msgstr ""
 
-#: resources/views/chart-page.phtml:56 resources/views/chart-page.phtml:82
+#: resources/views/chart-page.phtml:57 resources/views/chart-page.phtml:83
 msgid "Show"
 msgstr ""
 
-#: resources/views/chart-page.phtml:64
+#: resources/views/chart-page.phtml:65
 msgid "Loading…"
 msgstr ""
 
-#: resources/views/chart-page.phtml:68
+#: resources/views/chart-page.phtml:69
 #, php-format
 msgid "Root: family of origin of %s"
 msgstr ""
 
-#: resources/views/chart-page.phtml:73
+#: resources/views/chart-page.phtml:74 src/Presentation/RendererMessages.php:50
 msgid "Partner"
 msgstr ""
 
-#: resources/views/chart-page.phtml:92
+#: resources/views/chart-page.phtml:93 src/Presentation/RendererMessages.php:47
 msgid "View individual"
 msgstr ""
 
-#: resources/views/chart-page.phtml:94
+#: resources/views/chart-page.phtml:97
 msgid "Chart controls"
 msgstr ""
 
-#: resources/views/chart-page.phtml:95
+#: resources/views/chart-page.phtml:98
 msgid "Zoom"
 msgstr ""
 
-#: resources/views/chart-page.phtml:96
+#: resources/views/chart-page.phtml:99
 msgid "Zoom out"
 msgstr ""
 
-#: resources/views/chart-page.phtml:97
+#: resources/views/chart-page.phtml:100
 msgid "Zoom in"
 msgstr ""
 
-#: resources/views/chart-page.phtml:98
+#: resources/views/chart-page.phtml:101
 msgid "Fit to window"
 msgstr ""
 
-#: resources/views/chart-page.phtml:100
+#: resources/views/chart-page.phtml:103
 msgid "Full screen"
 msgstr ""
 
-#: resources/views/chart-page.phtml:101
+#: resources/views/chart-page.phtml:104
 msgid "Legend"
 msgstr ""
 
-#: resources/views/chart-page.phtml:102
+#: resources/views/chart-page.phtml:105
 msgid "Export"
 msgstr ""
 
-#: resources/views/chart-page.phtml:103
+#: resources/views/chart-page.phtml:106
 msgid "Settings"
 msgstr ""
 
-#: resources/views/chart-page.phtml:108
+#: resources/views/chart-page.phtml:111
 msgid "Cancel"
 msgstr ""
 
-#: resources/views/chart-page.phtml:109
+#: resources/views/chart-page.phtml:112
 msgid "Try again"
 msgstr ""
 
-#: resources/views/chart-page.phtml:111 src/ContextualFamilyTreeModule.php:73
+#: resources/views/chart-page.phtml:114
+msgid "Click a person for details; double-click to change the root. Use +/− to zoom, arrow keys to move, 0 to fit, and F for full screen."
+msgstr ""
+
+#: resources/views/chart-page.phtml:115 src/ContextualFamilyTreeModule.php:75
 msgid "Contextual family tree"
 msgstr ""
 
-#: resources/views/chart-page.phtml:112
+#: resources/views/chart-page.phtml:116
 msgid "JavaScript is required to display the diagram."
 msgstr ""
 
-#: src/ContextualFamilyTreeModule.php:78
+#: src/ContextualFamilyTreeModule.php:80
 msgid "Contextual Family Tree for webtrees, based on the design by José Luís Borges. In development."
 msgstr ""
 
@@ -114,7 +118,7 @@ msgstr ""
 msgid "Repeated visible unions of the same couple have been combined."
 msgstr ""
 
-#: src/Data/TreeReader.php:85
+#: src/Data/TreeReader.php:85 src/Presentation/RendererMessages.php:52
 msgid "No accessible couple is available for this contextual family tree."
 msgstr ""
 
@@ -203,6 +207,26 @@ msgstr ""
 
 #: src/Presentation/RendererMessages.php:38
 msgid "The diagram could not be displayed. Please contact the site administrator."
+msgstr ""
+
+#: src/Presentation/RendererMessages.php:46
+msgid "Make root"
+msgstr ""
+
+#: src/Presentation/RendererMessages.php:48
+msgid "Edit"
+msgstr ""
+
+#: src/Presentation/RendererMessages.php:49
+msgid "Close"
+msgstr ""
+
+#: src/Presentation/RendererMessages.php:51
+msgid "Place"
+msgstr ""
+
+#: src/Presentation/RendererMessages.php:53
+msgid "Full screen is not available in this browser."
 msgstr ""
 
 #: src/Privacy/VisibilityPolicy.php:92

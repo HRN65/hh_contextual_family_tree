@@ -16,7 +16,8 @@ The server-side date and family reader now supplies a privacy-checked PeopleMap.
 The chart menu and options page are available. A separate data endpoint supplies
 privacy-checked PeopleMap, person/family details and places. The local Pyodide/worker integration is prepared, but the distributable module
 still cannot draw the diagram: approved renderer bindings remain pending upstream.
-Exports and interaction follow in later work packages.
+Person details and view controls are implemented against the original SVG;
+exports follow in later work packages.
 
 ## Purpose
 
@@ -35,6 +36,7 @@ points are the Charts menu, family pages and later an individual-page tab.
 - [Testing strategy](docs/testing.md)
 - [Runtime integration, installation and current limits](docs/runtime-integration.md)
 - [English/German translation workflow](docs/translations.md)
+- [Person details, navigation and view controls](docs/interaction.md)
 - [Date, tree-reader and privacy contract](docs/tree-reader.md)
 - [Chart-data endpoint and response contract](docs/chart-data.md)
 - [Upstream coordination](docs/coordination.md)
@@ -48,7 +50,8 @@ No additional Composer installation is needed inside the module.
 Phase 0 supplies the [synthetic test tree](tests/fixtures/README.md), real-core
 integration checks, PHPStan level 8, PHPUnit and the pinned Python reference
 harness. See the [testing guide](docs/testing.md) for commands, verified versions
-and the Gramps import compatibility note. The renderer is a later phase.
+and the Gramps import compatibility note. Regular rendering still awaits the
+upstream binding prerequisites.
 
 Run `php tests/module.php /path/to/webtrees-with-vendor` against each supported
 webtrees version. Regenerate translations with

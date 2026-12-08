@@ -1,9 +1,9 @@
-// Options-page navigation only. Rendering and viewport controls are separate work packages.
-for (const form of document.querySelectorAll('[data-cft-options]')) {
-  form.addEventListener('submit', () => {
+// Delegation also covers server-rendered forms replaced after an in-page root change.
+document.addEventListener('submit', event => {
+  if (event.target.matches('[data-cft-options]')) {
     document.getElementById('cft-loading')?.classList.remove('d-none');
-  });
-}
-document.querySelector('[data-cft-partner]')?.addEventListener('change', event => {
-  event.currentTarget.form.requestSubmit();
+  }
+});
+document.addEventListener('change', event => {
+  if (event.target.matches('[data-cft-partner]')) event.target.form.requestSubmit();
 });

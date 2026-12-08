@@ -84,6 +84,7 @@ final class ChartDataTest extends TestCase
         self::assertArrayNotHasKey('couples', $data);
         self::assertSame('1920', $data['families']['F_MULTI1']['events'][0]['date_original']);
         self::assertNotNull($data['persons']['I_MULTI']['edit_url']);
+        self::assertTrue($data['persons']['I_MULTI']['interactive']);
     }
 
     public function testMalformedAndSpoofedParametersAndUnsupportedMethodsAreRejected(): void
@@ -98,6 +99,14 @@ final class ChartDataTest extends TestCase
         $response = $this->request('I_MULTI', [], 'DELETE');
         self::assertSame(405, $response->getStatusCode());
         self::assertSame('GET', $response->getHeaderLine('Allow'));
+    }
+
+    public function testChildCanUseItsAccessibleFamilyOfOriginAsRoot(): void
+    {
+        $data = $this->data($this->request('I_ROOT'));
+        self::assertNotNull($data['persons']['I_ROOT']['root_url']);
+        self::assertStringContainsString('I_ROOT', $data['persons']['I_ROOT']['root_url']);
+        self::assertTrue($data['persons']['I_ROOT']['interactive']);
     }
 
     public function testPrivateAndUnrelatedRequestsHaveTheSameGenericError(): void
@@ -159,6 +168,7 @@ final class ChartDataTest extends TestCase
         $response = $this->request('I_NAME', ['family' => 'F_LINK']);
         $data = $this->data($response);
         self::assertSame('Private', $data['persons']['I_NAME']['name']);
+        self::assertFalse($data['persons']['I_NAME']['interactive']);
         self::assertNull($data['persons']['I_NAME']['edit_url']);
         self::assertStringNotContainsString('Hidden', (string) $response->getBody());
         self::assertStringNotContainsString('I_LINK', (string) $response->getBody());

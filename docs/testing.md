@@ -8,7 +8,7 @@
 | gettext | Deutscher Katalog: `msgfmt --check --check-format` |
 | PHPStan | Level 8, keine Baseline; Produktcode und Einstiegspunkte gegen die echten Klassen beider Cores |
 | PHPUnit | Fixture-Struktur, eindeutige XREFs, reziproke Familienverknüpfungen, Pflichtfälle und eng begrenzte Gramps-Konvertierung |
-| Core-Matrix | webtrees 2.2.6 und 2.3.0-dev jeweils mit PHP 8.3 / 8.4: Loader, Import/Discovery, Datum, Reader und Datenschutz; 50 Core-Tests: 558 Assertions (2.2), 554 Assertions und ein Aura-spezifischer Skip (2.3) |
+| Core-Matrix | webtrees 2.2.6 und 2.3.0-dev jeweils mit PHP 8.3 / 8.4: Loader, Import/Discovery, Datum, Reader und Datenschutz; 51 Core-Tests: 603 Assertions (2.2), 599 Assertions und ein Aura-spezifischer Skip (2.3) |
 | Referenz-Harness | Gepinntes Python-Original, SHA-256, zwei Golden-Outputs einschließlich GEDCOM-Reader-Fixture, 13 Selbsttests |
 | Frontend | ESLint und esbuild für cft.js aktiv; CI prüft das erzeugte Bundle und Runtime-Prüfsummen/Kompression sowie beide Adapter-Golden-Outputs |
 
@@ -152,3 +152,24 @@ gzip/Brotli-Dateien und beide Adapter-Referenzen. Die drei Browser-Skripte
 Geometrie, 2/6 Generationen, einen dichten Baum, HTTP-Caching sowie Abbruch,
 Wiederholung, reale Worker-CSP und Deadline. Die schwache physische Hardware
 und die Upstream-Lizenz-/Sicherheitsnachprüfung bleiben offen.
+
+## Personeninteraktion und Viewport (#38/#15)
+
+[Bedienung, Architektur und Grenzen](interaction.md) beschreiben die separate
+Interaktionsebene und Navigation. Die drei lokalen Browser-Suiten prüfen beide
+Core-Versionen und beide Referenzeingaben:
+
+```sh
+node tests/browser/interactions.cjs
+node tests/browser/interaction-fixtures.cjs
+node tests/browser/navigation-errors.cjs
+```
+
+Sie setzen die markierten lokalen Testinstallationen mit separaten
+Test-Ersatzmodulen voraus. Das reguläre Produkt bleibt unverändert ohne diese
+Module. Maus, Tastatur, emulierter Touch/Pinch, Vollbild, Resize, History,
+Wurzel-/Partnerwechsel, Maskierung, fehlende Details, Text-/URL-Sicherheit sowie
+Abbruch/Fehler/Wiederholung werden geprüft. Die Wiederkehr aus dem Seitencache
+wird zusätzlich über ein synthetisches `pageshow(persisted)` geprüft; dies ist
+kein Nachweis für das Cache-Verhalten jedes Browsers. Die CI führt weiterhin
+keine vollständigen Browser-Renderer-Tests mit diesen Test-Ersatzmodulen aus.

@@ -101,9 +101,11 @@ final class ChartPage implements RequestHandlerInterface
         $base = route(RuntimeAsset::class, ['v' => $runtime->version(), 'file' => 'CFT_FILENAME']);
         return ['runtimeBase' => str_replace('CFT_FILENAME', '/', $base),
             'rendererReady' => $runtime->rendererReady(), 'treeName' => $tree->title(),
+            'hasRoot' => $selection->selected !== null,
             'dataUrl' => route(ChartData::class, ['tree' => $tree->name(), 'xref' => $request->getAttribute('xref'),
                 'family' => $selection->selected, 'generations' => $generations]),
-            'labels' => RendererMessages::labels(), 'messages' => RendererMessages::interface()];
+            'labels' => RendererMessages::labels(), 'messages' => RendererMessages::interface(),
+            'interaction' => RendererMessages::interaction()];
     }
 
     /** @return list<array{xref:string,label:string,sort:array{bool,int}}> */

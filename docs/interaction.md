@@ -1,0 +1,80 @@
+# Interaktion und Ansichtssteuerung (#38, #15)
+
+Stand: 8. Dezember 2026. Die Implementierung setzt auf dem unveränderten
+Original-SVG und dessen validierten Hit-Regionen auf. Die Freigabe der
+Renderer-Ersatzmodule aus #36/#37 bleibt Voraussetzung für reguläres Zeichnen;
+die vollständigen Browserprüfungen verwenden ausschließlich die markierten
+lokalen Testinstallationen mit erfundenen Daten und separaten Test-Ersatzmodulen.
+
+## Bedienung
+
+| Aktion | Maus / Touch | Tastatur |
+|---|---|---|
+| Person oder Kind ansehen | Klicken / Tippen | Tab zur Person, Enter oder Leertaste |
+| Neue Wurzel | Doppelklick oder „Als Wurzel“ im Detailfenster | Shift+Enter |
+| Mehrere eigene Familien | Partner im Detailfenster auswählen, dann „Als Wurzel“ | Auswahl mit Standardtasten bedienen |
+| Detailfenster schließen | „Schließen“ oder außerhalb tippen | Escape, mit Fokus zurück zur Person |
+| Zoomen | Mausrad am Zeiger, −/+, Zwei-Finger-Pinch | +/− im Diagramm |
+| Verschieben | Hintergrund ziehen; ein Finger | Pfeiltasten im Diagramm |
+| Einpassen | „Einpassen“ | 0 im Diagramm |
+| Vollbild | „Vollbild“ | F im Diagramm |
+
+Ein Doppelklick auf eine Person mit mehreren eigenen Familien öffnet zuerst die
+Partnerauswahl. Er hinterlässt kein altes Detailfenster. Eine Person ohne eigene
+Familie kann ihre zugängliche vollständige biologische Herkunftsfamilie als
+Wurzel verwenden. Ohne zulässiges Paar erscheint der vorhandene Hinweis.
+
+## Datenschutz und sichere Darstellung
+
+`ChartDetails` liefert die zulässigen Personendaten getrennt von der PeopleMap.
+`interactive` ist nur bei freigegebenem Namen und mindestens einem sichtbaren
+NAME-Fakt wahr. Fehlende Details, geschützte Namen und Platzhalter erzeugen
+keine Klickflächen. Bearbeitungslinks kommen ausschließlich vom Server nach
+webtrees-Rechteprüfung. Benutzerdefinierte URLs werden nicht erfunden.
+
+Bootstrap-Popover aus webtrees zeigen Klartextknoten für Namen, Ereignisse und
+Orte; Daten werden niemals als HTML eingesetzt. Links müssen HTTP(S) und vom
+gleichen Ursprung sein. Ortslinks tragen `data-cft-place` als Anknüpfung für #21;
+ein eigenes Orts-Popup gehört weiterhin nicht zu diesen beiden Issues.
+
+Das Original-SVG erhält weder Listener noch Klickrechtecke. Ein separates
+Geschwister-SVG bildet die Interaktionsebene. Beide Ebenen liegen in derselben
+transformierten Szene, sodass Klickflächen bei Zoom, Pan und Größenänderungen
+deckungsgleich bleiben. Die Original-Geometrie wird nicht nachgebaut. Kleine
+Kinderglyphen haben vergrößerte Klickflächen; jede Person ist per Tab erreichbar.
+Popover und Overlays gehören nicht zum exportierbaren Original-SVG (#17).
+
+## Navigation und Lebensdauer
+
+Wurzel-, Partner- und Formularwechsel laden zunächst die kanonische HTML-Seite
+mit `no-store`. Damit bleiben Auswahl, Beschriftungen, TomSelect und die
+Zugriffsprüfung auf dem Server. Danach wird der getrennte Datenendpunkt erneut
+abgerufen. Der Browser speichert per `pushState` nur die URL, keine Genealogie.
+Zurück/Vorwärts lädt die entsprechende Seite und Daten erneut, ohne einen
+veralteten Datensnapshot wiederzuverwenden. Eine neue Wurzel wird eingepasst und
+fokussiert. Direkte Links und der normale Formular-POST funktionieren weiterhin.
+
+Vor jeder Navigation werden alte Popover, Overlays, Listener, Worker und
+ResizeObserver entfernt. Gleichzeitige Navigationen und verspätete Ergebnisse
+werden anhand einer laufenden Kennung verworfen; Laden ist abbrechbar und
+begrenzt. Nach Fehlern oder Abbruch liest „Erneut versuchen“ die aktuelle URL
+neu, damit Personenauswahl und Diagramm konsistent bleiben. Rückkehr aus dem
+Browser-Seitencache startet ebenfalls eine neue Auswertung. Genealogie wird
+nicht dauerhaft im Browser gespeichert.
+
+## Nachweise
+
+- `tests/core/ChartDataTest.php`: Namens-/Faktenrechte, explizite Interaktivität,
+  Bearbeitungsrechte und Herkunftsfamilie als Wurzel.
+- `tests/browser/interactions.cjs`: tatsächliches Rendering, Bootstrap-Popover,
+  Maus/Tastatur, Partnerwahl, Doppelklick, Verlauf ohne Dokumentwechsel,
+  Formular/TomSelect, Zoom/Pan, Vollbild, Größenänderung und emulierte Touch-Pinch.
+- `tests/browser/interaction-fixtures.cjs`: beide Original-Eingaben, fehlende und
+  maskierte Details, sichere Text-/URL-Ausgabe und unverändertes Export-SVG.
+- `tests/browser/navigation-errors.cjs`: kein Wurzelpaar, Zurück, abgewiesene
+  Navigation, Abbruch, verspätete Antwort und konsistente Wiederholung.
+
+Alle Browserprüfungen laufen lokal in Edge auf beiden gepinnten webtrees-Cores.
+Touch ist Browser-Emulation, kein Test auf einem physischen Mobilgerät. Die
+CI führt Core-/PHPStan-, Übersetzungs-, Bundle- und Runtime-Tests aus; sie führt
+diese Browserprüfungen mit den Test-Ersatzmodulen noch nicht automatisch aus.

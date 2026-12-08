@@ -59,9 +59,15 @@ final class ChartDetails
                         'events' => $this->facts($family, ['MARR', 'DIV', 'ANUL', 'ENGA'])];
                 }
             }
+            $canRoot = $own !== [];
+            if (!$canRoot) {
+                $parents = $reader->parents($person);
+                $canRoot = $parents['selected'][0] !== '' && $parents['selected'][1] !== '';
+            }
             $persons[$xref] = $this->identity($person) + [
+                'interactive' => $person->canShowName() && $this->visibility->facts($person, ['NAME']) !== [],
                 'edit_url' => $person->canEdit() ? $this->recordUrl($person, 'EditRawRecord') : null,
-                'root_url' => $own === [] ? null : route(ChartPage::class,
+                'root_url' => !$canRoot ? null : route(ChartPage::class,
                     ['tree' => $this->visibility->tree->name(), 'xref' => $person->xref(), 'generations' => $map->generations]),
                 'events' => $this->facts($person, ['BIRT', 'CHR', 'BAPM', 'DEAT', 'BURI', 'CREM']),
                 'families' => $own,

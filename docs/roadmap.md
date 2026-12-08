@@ -94,3 +94,10 @@ Stand #37/#18 vom 8. Dezember: Runtime, Kompression, Worker-Anbindung und
 geprüft. #18 ist fertig; #37 bleibt für GPL-Veröffentlichung, Sicherheitsnachprüfung
 und echte schwache Hardware offen. Noch kein reguläres Diagramm auf einem
 eigenen Server. [Details und Uploadumfang](runtime-integration.md).
+
+## Umsetzung #38 und #15 (8. Dezember 2026)
+
+Personen-/Kind-Interaktion und danach die Ansichtssteuerung sind
+implementiert; siehe [Bedienung und Nachweise](interaction.md). Beide bauen
+auf dem Original-SVG auf. Die Freigabe der Ersatzmodule aus #36/#37 ist
+weiterhin offen; das reguläre Paket zeichnet noch nicht.

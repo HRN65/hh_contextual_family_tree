@@ -1,9 +1,11 @@
 import './chart-page.js';
 import {validateSvg} from './svg-validation.js';
+import {mountViewer} from './viewer.js';
+import {attachNavigation} from './navigation.js';
 
 const element = document.getElementById('cft-config');
 if (element) {
-  const config = JSON.parse(element.textContent);
+  let config = JSON.parse(element.textContent);
   const status = document.getElementById('cft-status');
   const controls = document.getElementById('cft-load-controls');
   const cancel = document.getElementById('cft-cancel');
@@ -12,20 +14,36 @@ if (element) {
   let worker;
   let abort;
   let timer;
+  let viewer;
+  let focus = false;
   const stop = () => { worker?.terminate(); abort?.abort(); clearTimeout(timer); };
+  const clear = () => {
+    stop(); viewer?.dispose(); viewer = null;
+    document.getElementById('cft-chart').replaceChildren();
+    for (const button of document.querySelectorAll('[data-cft-view]')) button.disabled = true;
+  };
   const report = code => {
-    status.textContent = config.messages[code] || config.messages.runtimeError;
+    status.textContent = config.messages[code] || config.interaction?.[code] || config.messages.runtimeError;
     status.dataset.state = code;
     retry.hidden = !['cancelled', 'network', 'timeout', 'runtimeError', 'invalid'].includes(code);
-    cancel.hidden = ['ready', 'unavailable'].includes(code) || !retry.hidden;
+    cancel.hidden = ['ready', 'unavailable', 'noRoot'].includes(code) || !retry.hidden;
+    controls.hidden = cancel.hidden && retry.hidden;
+    if (!['data', 'runtime', 'drawing'].includes(code)) document.getElementById('cft-loading')?.classList.add('d-none');
   };
+  const navigation = attachNavigation(() => config,
+    () => { ++serial; clear(); controls.hidden = false; report('data'); },
+    next => { config = next; focus = true; start(); },
+    () => { document.getElementById('cft-loading')?.classList.add('d-none'); report('network'); });
   const start = async () => {
     const id = ++serial;
-    stop();
+    clear();
+    document.getElementById('cft-viewer').hidden = !config.hasRoot;
+    document.getElementById('cft-chart').hidden = !config.rendererReady;
+    document.getElementById('cft-instructions').hidden = !config.rendererReady;
+    if (!config.hasRoot) { report('noRoot'); return; }
     report(config.rendererReady ? 'data' : 'unavailable');
     if (!config.rendererReady) return;
     controls.hidden = false;
-    document.getElementById('cft-chart').replaceChildren();
     abort = new AbortController();
     timer = setTimeout(() => { if (serial === id) { ++serial; stop(); report('timeout'); } }, 30000);
     let failure = 'network';
@@ -50,8 +68,8 @@ if (element) {
         if (data.type !== 'result') return;
         try {
           const result = validateSvg(data, new Set(Object.keys(payload.people_map.people)));
-          document.getElementById('cft-chart').replaceChildren(result.svg);
-          // #38/#15 attach interaction/viewport behavior to this checked result.
+          viewer = mountViewer(result.svg, result.regions, payload, config.interaction, navigation.navigate, focus);
+          focus = false;
           document.getElementById('cft-chart').dispatchEvent(new CustomEvent('cft:rendered', {
             detail: {regions: result.regions, payload, elapsed: data.elapsed, metrics: data.metrics},
           }));
@@ -68,8 +86,14 @@ if (element) {
       if (id === serial) { stop(); report(error.message === 'invalid' ? 'invalid' : failure); }
     }
   };
-  cancel.addEventListener('click', () => { ++serial; stop(); report('cancelled'); });
-  retry.addEventListener('click', start);
-  addEventListener('pagehide', () => { ++serial; stop(); });
+  cancel.addEventListener('click', () => { ++serial; navigation.cancel(); clear(); report('cancelled'); });
+  retry.addEventListener('click', () => navigation.navigate(location.href, {push: false}));
+  addEventListener('pagehide', () => { ++serial; clear(); navigation.cancel(); });
+  addEventListener('pageshow', event => {
+    if (event.persisted) {
+      document.getElementById('cft-options').replaceChildren();
+      navigation.navigate(location.href, {push: false});
+    }
+  });
   start();
 }

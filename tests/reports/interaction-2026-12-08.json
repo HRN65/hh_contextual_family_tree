@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-08",
+  "issues": [
+    38,
+    15
+  ],
+  "cores": [
+    "webtrees 2.2.6",
+    "webtrees 2.3.0-dev"
+  ],
+  "core_tests": {
+    "2.2": {
+      "tests": 51,
+      "assertions": 603
+    },
+    "2.3": {
+      "tests": 51,
+      "assertions": 599,
+      "aura_only_skips": 1
+    }
+  },
+  "browser": {
+    "engine": "Edge headless",
+    "mode": "isolated local synthetic sites with pinned test-only replacements",
+    "interactions": "passed both cores",
+    "reference_fixtures": [
+      "sample-people",
+      "cft-test-people"
+    ],
+    "fixture_security": "passed both cores",
+    "navigation_errors": "passed both cores",
+    "touch": "browser emulation, no physical device",
+    "persisted_pageshow": "synthetic event, not universal BFCache certification"
+  },
+  "checks": [
+    "PHPStan level 8 both cores",
+    "gettext --check --check-format",
+    "65 literal translation calls",
+    "ESLint",
+    "runtime hashes/compression/golden outputs"
+  ],
+  "product_renderer_ready": false,
+  "upstream_bindings_in_product": false,
+  "publication": "Development implementation; see Git history. Renderer prerequisites remain open."
+}
