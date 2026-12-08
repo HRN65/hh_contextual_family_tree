@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Contextual Family Tree\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 17:25+0100\n"
+"POT-Creation-Date: 2026-12-08 17:58+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -106,7 +106,7 @@ msgstr ""
 msgid "Click a person for details; double-click to change the root. Use +/− to zoom, arrow keys to move, 0 to fit, and F for full screen."
 msgstr ""
 
-#: resources/views/chart-page.phtml:131 src/ContextualFamilyTreeModule.php:75
+#: resources/views/chart-page.phtml:131 src/ContextualFamilyTreeModule.php:85
 #: src/Presentation/RendererMessages.php:91
 msgid "Contextual family tree"
 msgstr ""
@@ -115,7 +115,11 @@ msgstr ""
 msgid "JavaScript is required to display the diagram."
 msgstr ""
 
-#: src/ContextualFamilyTreeModule.php:80
+#: resources/views/family-page-link.phtml:14
+msgid "Show this family in the contextual family tree"
+msgstr ""
+
+#: src/ContextualFamilyTreeModule.php:90
 msgid "Contextual Family Tree for webtrees, based on the design by José Luís Borges. In development."
 msgstr ""
 

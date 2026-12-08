@@ -1,0 +1,17 @@
+<?php
+
+declare(strict_types=1);
+
+use Fisharebest\Webtrees\I18N;
+
+/** @var string $url */
+/** @var string $title */
+/** @var string $script_url */
+?>
+<template id="cft-family-entry-template">
+    <div id="cft-family-entry" class="d-flex justify-content-end mb-3 d-print-none">
+        <a class="btn btn-outline-secondary btn-sm" href="<?= e($url) ?>" rel="nofollow" data-cft-family-link
+           title="<?= e(I18N::translate('Show this family in the contextual family tree')) ?>"><?= e($title) ?></a>
+    </div>
+</template>
+<script src="<?= e($script_url) ?>" defer></script>

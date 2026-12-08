@@ -12,22 +12,32 @@ use Fisharebest\Webtrees\Module\ModuleChartInterface;
 use Fisharebest\Webtrees\Module\ModuleChartTrait;
 use Fisharebest\Webtrees\Module\ModuleCustomInterface;
 use Fisharebest\Webtrees\Module\ModuleCustomTrait;
+use Fisharebest\Webtrees\Module\ModuleGlobalInterface;
+use Fisharebest\Webtrees\Module\ModuleGlobalTrait;
 use Fisharebest\Webtrees\Registry;
 use Fisharebest\Webtrees\View;
 use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Http\ChartPage;
 use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Http\ChartData;
 use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Http\RuntimeAsset;
 use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Runtime\RuntimeFiles;
+use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Presentation\FamilyPageLink;
 use ReflectionObject;
 
 // Copyright (C) 2026 Hermann Hartenthaler
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-/** Chart entry and options page; rendering is a separate work package. */
-final class ContextualFamilyTreeModule extends AbstractModule implements ModuleCustomInterface, ModuleChartInterface
+/** Chart registration, contextual family entry and optional browser runtime. */
+final class ContextualFamilyTreeModule extends AbstractModule implements
+    ModuleCustomInterface, ModuleChartInterface, ModuleGlobalInterface
 {
     use ModuleCustomTrait;
     use ModuleChartTrait;
+    use ModuleGlobalTrait;
+
+    public function bodyContent(): string
+    {
+        return (new FamilyPageLink($this))->render();
+    }
 
     public function boot(): void
     {

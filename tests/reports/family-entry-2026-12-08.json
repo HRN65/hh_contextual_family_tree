@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-08",
+  "issue": 19,
+  "scope": "Optional ModuleGlobal entry; no core-view override, no renderer bindings needed",
+  "core_tests": {
+    "2.2": {
+      "tests": 57,
+      "assertions": 797
+    },
+    "2.3": {
+      "tests": 57,
+      "assertions": 792,
+      "aura_only_skips": 1
+    }
+  },
+  "phpstan": "level 8, both cores passed",
+  "gettext": "99 literal calls, DE complete and checked",
+  "browser": [
+    {
+      "port": 18832,
+      "themes": [
+        "webtrees",
+        "clouds",
+        "colors",
+        "fab",
+        "minimal",
+        "xenea"
+      ],
+      "exactFamily": "F_MULTI2",
+      "chartPartner": "I_SPOUSE2",
+      "guestPrivacy": true,
+      "negativeRoutes": true,
+      "printHidden": true,
+      "errors": []
+    },
+    {
+      "port": 18833,
+      "themes": [
+        "webtrees",
+        "clouds",
+        "colors",
+        "fab",
+        "minimal",
+        "xenea"
+      ],
+      "exactFamily": "F_MULTI2",
+      "chartPartner": "I_SPOUSE2",
+      "guestPrivacy": true,
+      "negativeRoutes": true,
+      "printHidden": true,
+      "errors": []
+    }
+  ],
+  "dom": "placement, unchanged content, duplicates and unsupported/error layouts passed",
+  "publication": "Development implementation; see Git history. Renderer prerequisites remain open.",
+  "limitations": [
+    "Third-party views without unambiguous standard family structure are left unchanged.",
+    "Future Core-family-chart hook remains #20; the module must implement the actual interface before disabling fallback.",
+    "Regular diagram rendering prerequisites remain #36/#37."
+  ]
+}

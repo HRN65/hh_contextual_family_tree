@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Contextual Family Tree\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 17:25+0100\n"
+"POT-Creation-Date: 2026-12-08 17:58+0100\n"
 "PO-Revision-Date: 2026-12-08 00:00+0100\n"
 "Last-Translator: Hermann Hartenthaler\n"
 "Language-Team: German\n"
@@ -101,7 +101,7 @@ msgstr "Erneut versuchen"
 msgid "Click a person for details; double-click to change the root. Use +/− to zoom, arrow keys to move, 0 to fit, and F for full screen."
 msgstr "Klicken Sie auf eine Person für Details; ein Doppelklick wechselt die Wurzel. Mit +/− zoomen, mit Pfeiltasten verschieben, mit 0 einpassen und mit F das Vollbild öffnen."
 
-#: resources/views/chart-page.phtml:131 src/ContextualFamilyTreeModule.php:75
+#: resources/views/chart-page.phtml:131 src/ContextualFamilyTreeModule.php:85
 #: src/Presentation/RendererMessages.php:91
 msgid "Contextual family tree"
 msgstr "Kontext-Familienbaum"
@@ -110,7 +110,11 @@ msgstr "Kontext-Familienbaum"
 msgid "JavaScript is required to display the diagram."
 msgstr "Zur Anzeige des Diagramms wird JavaScript benötigt."
 
-#: src/ContextualFamilyTreeModule.php:80
+#: resources/views/family-page-link.phtml:14
+msgid "Show this family in the contextual family tree"
+msgstr "Diese Familie im Kontext-Familienbaum anzeigen"
+
+#: src/ContextualFamilyTreeModule.php:90
 msgid "Contextual Family Tree for webtrees, based on the design by José Luís Borges. In development."
 msgstr "Kontext-Familienbaum für webtrees nach dem Entwurf von José Luís Borges. In Entwicklung."
 

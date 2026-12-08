@@ -110,11 +110,12 @@ regulären Phase-1-Arbeitspakete; die Abnahme-/Lizenz-/Sicherheitsvoraussetzunge
 in #36/#37 bleiben offen. PNG und die grundlegende Druckansicht aus #25 sind
 vorgezogen; die weitergehende PDF-Prüfung bleibt Phase 2.
 
-## Nächster Schritt: webtrees 2.2
+## Familienseiten-Einstieg für webtrees 2.2
 
-#19 kann unabhängig von Gregs Antwort umgesetzt werden: Familienseiten-Button
-über ModuleGlobalInterface/JavaScript, ohne Core-Dateien zu verändern. Die
-Erkennung der Familienseite und die Zugriffsprüfung müssen auf echten
-Familienseiten sowie anderen Seiten, Themes und Fehlerseiten geprüft werden.
+#19 ist unabhängig von Gregs Antwort umgesetzt: Familienseiten-Button
+über ModuleGlobalInterface/JavaScript, ohne Core-Dateien zu verändern. Route,
+Zugriff und tatsächliche Familienzuordnung sind in beiden Cores sowie sechs
+Standard-Themes geprüft; andere Seiten und Fehlerseiten bleiben unverändert.
+Siehe [Familienseiten-Einstieg](family-page-entry.md).
 #20 bleibt für den möglichen Core-Hook in 2.3 offen. Danach bieten sich #21
 (Orts-Popup) und #22 (Fokuskind-Aktion) an.

@@ -22,8 +22,9 @@ implemented against the original SVG; regular rendering still awaits those bindi
 ## Purpose
 
 Show ancestor couples in their family context: lifespans, marriages, children,
-child mortality, pedigree collapse and missing information. The planned entry
-points are the Charts menu, family pages and later an individual-page tab.
+child mortality, pedigree collapse and missing information. Entry points are
+the Charts menu, individual-box menus and a family-page button that preserves
+the selected family. An individual-page tab is planned for a later phase.
 
 ## Development
 
@@ -38,6 +39,7 @@ points are the Charts menu, family pages and later an individual-page tab.
 - [English/German translation workflow](docs/translations.md)
 - [Person details, navigation and view controls](docs/interaction.md)
 - [Legend, SVG/PNG export and printing](docs/legend-export.md)
+- [Family-page entry and compatibility](docs/family-page-entry.md)
 - [Date, tree-reader and privacy contract](docs/tree-reader.md)
 - [Chart-data endpoint and response contract](docs/chart-data.md)
 - [Upstream coordination](docs/coordination.md)

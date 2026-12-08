@@ -8,7 +8,7 @@
 | gettext | Deutscher Katalog: `msgfmt --check --check-format` |
 | PHPStan | Level 8, keine Baseline; Produktcode und Einstiegspunkte gegen die echten Klassen beider Cores |
 | PHPUnit | Fixture-Struktur, eindeutige XREFs, reziproke Familienverknüpfungen, Pflichtfälle und eng begrenzte Gramps-Konvertierung |
-| Core-Matrix | webtrees 2.2.6 und 2.3.0-dev jeweils mit PHP 8.3 / 8.4: Loader, Import/Discovery, Datum, Reader und Datenschutz; 51 Core-Tests: 755 Assertions (2.2), 751 Assertions und ein Aura-spezifischer Skip (2.3) |
+| Core-Matrix | webtrees 2.2.6 und 2.3.0-dev jeweils mit PHP 8.3 / 8.4: Loader, Import/Discovery, Datum, Reader und Datenschutz; 57 Core-Tests: 797 Assertions (2.2), 792 Assertions und ein Aura-spezifischer Skip (2.3) |
 | Referenz-Harness | Gepinntes Python-Original, SHA-256, zwei Golden-Outputs einschließlich GEDCOM-Reader-Fixture, 13 Selbsttests |
 | Frontend | ESLint und esbuild für cft.js aktiv; CI prüft das erzeugte Bundle und Runtime-Prüfsummen/Kompression sowie beide Adapter-Golden-Outputs |
 
@@ -189,3 +189,16 @@ zusätzlich die Literalabdeckung der Original-Legendentexte.
 
 Der Druckdialog ist im Test abgefangen. Ein vollständiger PDF-/Vektor-/Schrift-
 Nachweis in weiteren Browsern bleibt #25; siehe [Details](legend-export.md).
+
+## Familienseiten-Button (#19)
+
+`tests/core/FamilyPageLinkTest.php` prüft den serverseitigen Einstieg auf beiden
+Cores einschließlich Baum-/Modul-/Datenschutz, konkreter Partnerfamilie,
+reziproken Links und Unterverzeichnis/URL-Rewriting.
+
+`node tests/browser/family-entry-dom.cjs` prüft defensive DOM-Einfügung und
+Duplikatschutz ohne laufenden Core. `node tests/browser/family-entry.cjs` nutzt
+die markierten synthetischen Installationen auf Port 18832/18833 und prüft
+alle sechs Standard-Themes, tatsächliche Klicknavigation, Gast-/Fehlerseiten,
+unvollständige Familien und Druck. Hierfür sind keine Test-Ersatzmodule nötig.
+[Umfang und Ergebnisse](family-page-entry.md).

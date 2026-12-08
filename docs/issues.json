@@ -289,7 +289,7 @@
     ],
     "issueNumber": 19,
     "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/19",
-    "status": "Nächster Schritt: Variante B für webtrees 2.2 unabhängig von Gregs Antwort vorbereiten. Der Core-Hook für 2.3 bleibt separat in #20; noch nicht implementiert."
+    "status": "Umgesetzt: defensiver ModuleGlobal-Familienbutton mit genauer Familienzuordnung und erneutem Datenschutz-/Linkcheck; beide Cores und alle sechs Standard-Themes geprüft. Kein Core-Hook vorausgesetzt; veröffentlicht."
   },
   {
     "planId": "CFT-20",
