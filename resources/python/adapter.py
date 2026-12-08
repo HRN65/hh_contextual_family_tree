@@ -46,4 +46,15 @@ def draw(payload, labels):
     regions = []
     renderer.paint(cairo.Context(surface), 1200, 742, scene, (Pango, PangoCairo),
                    renderer.visual_options({'font_family': 'sans-serif'}), hit_regions=regions)
-    return {'svg': surface.to_svg(), 'regions': [asdict(region) for region in regions]}
+    # Use the original legend painter and glyphs; adapt only its translatable labels.
+    legend = cairo.ImageSurface(cairo.FORMAT_ARGB32, 660, 760)
+    original_states = renderer.LEGEND_STATES
+    try:
+        renderer.LEGEND_STATES = tuple((code, color, f'{code}: {labels.get(label, label)}')
+                                      for code, color, label in original_states)
+        renderer.paint_legend(cairo.Context(legend), 660, 760, (Pango, PangoCairo),
+                              renderer.visual_options({'font_family': 'sans-serif'}))
+    finally:
+        renderer.LEGEND_STATES = original_states
+    return {'svg': surface.to_svg(), 'legend_svg': legend.to_svg(),
+            'regions': [asdict(region) for region in regions]}

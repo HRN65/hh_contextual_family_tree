@@ -53,4 +53,47 @@ final class RendererMessages
             'fullscreenError' => I18N::translate('Full screen is not available in this browser.'),
         ];
     }
+
+    /** @return array<string,string> */
+    public static function legend(): array
+    {
+        return [
+            'Contextual Family Trees — Legend' => I18N::translate('Contextual Family Trees — Legend'),
+            'Known biological parent(s)' => I18N::translate('Known biological parent(s)'),
+            'Husband' => I18N::translate('Husband'), 'Wife' => I18N::translate('Wife'),
+            'Marriage recorded' => I18N::translate('Marriage recorded'),
+            'Marriage date known' => I18N::translate('Marriage date known'),
+            'Divorce recorded' => I18N::translate('Divorce recorded'),
+            'Divorce date known' => I18N::translate('Divorce date known'),
+            'Missing dates' => I18N::translate('Missing dates'),
+            'Previous marriage' => I18N::translate('Previous marriage'),
+            'Subsequent marriage' => I18N::translate('Subsequent marriage'),
+            'Male' => I18N::translate('Male'), 'Female' => I18N::translate('Female'),
+            'Unknown sex' => I18N::translate('Unknown sex'), 'Children' => I18N::translate('Children'),
+            'Without further news' => I18N::translate('Without further news'),
+            'Died in infancy (under 5 years)' => I18N::translate('Died in infancy (under 5 years)'),
+            'Died as a minor (5–17 years)' => I18N::translate('Died as a minor (5–17 years)'),
+            'Alive or died with no recorded descendants' => I18N::translate('Alive or died with no recorded descendants'),
+            'With partner but no recorded descendants' => I18N::translate('With partner but no recorded descendants'),
+            'With recorded descendants' => I18N::translate('With recorded descendants'),
+            'Direct ancestor (connecting arrow)' => I18N::translate('Direct ancestor (connecting arrow)'),
+            'Date prefixes: ~ estimated, < before, > after, ? unknown.' =>
+                I18N::translate('Date prefixes: ~ estimated, < before, > after, ? unknown.'),
+            'Dashed empty box: insufficient dates; one edge tick per other marriage.' =>
+                I18N::translate('Dashed empty box: insufficient dates; one edge tick per other marriage.'),
+        ];
+    }
+
+    /** @return array<string,string> */
+    public static function tools(): array
+    {
+        return [
+            'title' => I18N::translate('Contextual family tree'),
+            'lifespan' => I18N::translate('Box height represents lifespan. Dotted edges mark missing dates; ~ marks an estimate.'),
+            'conventions' => I18N::translate('These are drawing conventions, not additional recorded facts. Crossed rings also represent annulment.'),
+            'printHint' => I18N::translate('Prints the whole diagram on one page. Choose landscape orientation; browser headers and footers can be disabled.'),
+            'exportError' => I18N::translate('The diagram could not be exported. Try a lower PNG resolution or use SVG.'),
+            'exporting' => I18N::translate('Preparing the export…'),
+        ];
+    }
 }

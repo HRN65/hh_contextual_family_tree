@@ -104,7 +104,8 @@ final class ChartPage implements RequestHandlerInterface
             'hasRoot' => $selection->selected !== null,
             'dataUrl' => route(ChartData::class, ['tree' => $tree->name(), 'xref' => $request->getAttribute('xref'),
                 'family' => $selection->selected, 'generations' => $generations]),
-            'labels' => RendererMessages::labels(), 'messages' => RendererMessages::interface(),
+            'labels' => RendererMessages::labels() + RendererMessages::legend(),
+            'messages' => RendererMessages::interface(), 'tools' => RendererMessages::tools(),
             'interaction' => RendererMessages::interaction()];
     }
 

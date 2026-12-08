@@ -101,8 +101,23 @@ use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Data\RootSelection;
             <button type="button" class="btn btn-outline-secondary" disabled data-cft-view="fit"><?= I18N::translate('Fit to window') ?></button>
         </div>
         <button type="button" class="btn btn-outline-secondary" disabled data-cft-view="fullscreen"><?= I18N::translate('Full screen') ?></button>
-        <button type="button" class="btn btn-outline-secondary" disabled><?= I18N::translate('Legend') ?></button>
-        <button type="button" class="btn btn-outline-secondary dropdown-toggle" disabled><?= I18N::translate('Export') ?></button>
+        <button type="button" class="btn btn-outline-secondary" id="cft-legend-toggle" disabled aria-expanded="false" aria-controls="cft-legend"><?= I18N::translate('Legend') ?></button>
+        <div class="dropdown">
+            <button type="button" class="btn btn-outline-secondary dropdown-toggle" id="cft-export-toggle" disabled
+                    data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false"><?= I18N::translate('Export') ?></button>
+            <div class="dropdown-menu p-3 cft-export-menu">
+                <label class="form-check mb-2">
+                    <input type="checkbox" class="form-check-input" id="cft-export-legend">
+                    <span class="form-check-label"><?= I18N::translate('Include legend') ?></span>
+                </label>
+                <button type="button" class="dropdown-item" data-cft-export="svg">SVG</button>
+                <?php foreach ([1, 2, 4] as $factor) : ?>
+                    <button type="button" class="dropdown-item" data-cft-export="png" data-scale="<?= $factor ?>">PNG <?= $factor ?>×</button>
+                <?php endforeach ?>
+                <button type="button" class="dropdown-item" data-cft-export="print"><?= I18N::translate('Print') ?></button>
+                <p class="small mt-2 mb-0"><?= e($runtime_config['tools']['printHint']) ?></p>
+            </div>
+        </div>
         <button type="button" class="btn btn-outline-secondary" disabled title="<?= I18N::translate('Settings') ?>" aria-label="<?= I18N::translate('Settings') ?>">⚙</button>
     </div>
     <div class="wt-page-content wt-chart wt-chart-contextual-family-tree">
@@ -112,7 +127,16 @@ use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Data\RootSelection;
             <button type="button" class="btn btn-outline-primary" id="cft-retry" hidden><?= I18N::translate('Try again') ?></button>
         </div>
         <p class="small d-print-none" id="cft-instructions"><?= I18N::translate('Click a person for details; double-click to change the root. Use +/− to zoom, arrow keys to move, 0 to fit, and F for full screen.') ?></p>
+        <div id="cft-stage">
         <div id="cft-chart" tabindex="0" role="group" aria-describedby="cft-instructions" aria-label="<?= e(I18N::translate('Contextual family tree')) ?>"></div>
+        <aside id="cft-legend" hidden aria-label="<?= e(I18N::translate('Legend')) ?>">
+            <div id="cft-legend-image"></div>
+            <p class="small"><?= e($runtime_config['tools']['lifespan']) ?></p>
+            <p class="small"><?= e($runtime_config['tools']['conventions']) ?></p>
+            <p class="small"><a href="https://doi.org/10.1177/1473871619845095">Borges, J. (2019), <cite>A contextual family tree visualization design</cite>.</a></p>
+        </aside>
+        </div>
+        <p id="cft-export-status" role="status" aria-live="polite"></p>
         <noscript><p><?= I18N::translate('JavaScript is required to display the diagram.') ?></p></noscript>
     </div>
 </section>

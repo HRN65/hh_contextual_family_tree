@@ -15,6 +15,10 @@ async function login(page, port) {
   await page.waitForLoadState('networkidle');
   await page.reload();
   await page.waitForLoadState('networkidle');
+  if (await page.locator('[name=username]').count() === 0) {
+    console.log('Login diagnostic', port, page.url(), await page.title(), (await page.locator('body').innerText()).slice(0, 400));
+    throw new Error('Expected local test login form');
+  }
   await page.locator('[name=username]').fill('cft-admin');
   await page.locator('[name=password]').fill('Cft-Phase0-Local-Only!');
   await page.locator('form').filter({has: page.locator('[name=password]')}).locator('button[type=submit]').click();

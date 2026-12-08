@@ -231,7 +231,8 @@
     ],
     "issueNumber": 16,
     "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/16",
-    "renderer": "Original-SVG aus #37 (E-7: P); Hit-Regionen-Interaktion in #38, keine doppelte Implementierung."
+    "renderer": "Original-SVG aus #37 (E-7: P); Hit-Regionen-Interaktion in #38, keine doppelte Implementierung.",
+    "status": "Umgesetzt: Original-paint_legend, DE/EN, Konventionen/Kindercodes/Zitation, separate responsive Leiste und ausschließlich gespeicherter UI-Öffnungszustand; Exportintegration und echte Browserprüfung beider Cores."
   },
   {
     "planId": "CFT-17",
@@ -244,7 +245,8 @@
     ],
     "issueNumber": 17,
     "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/17",
-    "renderer": "Original-SVG aus #37 (E-7: P); Hit-Regionen-Interaktion in #38, keine doppelte Implementierung."
+    "renderer": "Original-SVG aus #37 (E-7: P); Hit-Regionen-Interaktion in #38, keine doppelte Implementierung.",
+    "status": "Umgesetzt: vollständiges SVG unabhängig vom Zoom, optionale Original-Legende, Metadaten/Zitation, PNG 1x/2x/4x und isolierter Druck-DOM; PDF-/Schriftnachweis bleibt #25."
   },
   {
     "planId": "CFT-18",
@@ -286,7 +288,8 @@
       "frontend"
     ],
     "issueNumber": 19,
-    "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/19"
+    "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/19",
+    "status": "Nächster Schritt: Variante B für webtrees 2.2 unabhängig von Gregs Antwort vorbereiten. Der Core-Hook für 2.3 bleibt separat in #20; noch nicht implementiert."
   },
   {
     "planId": "CFT-20",

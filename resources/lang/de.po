@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Contextual Family Tree\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 15:57+0100\n"
+"POT-Creation-Date: 2026-12-08 17:25+0100\n"
 "PO-Revision-Date: 2026-12-08 00:00+0100\n"
 "Last-Translator: Hermann Hartenthaler\n"
 "Language-Team: German\n"
@@ -69,35 +69,44 @@ msgstr "Einpassen"
 msgid "Full screen"
 msgstr "Vollbild"
 
-#: resources/views/chart-page.phtml:104
+#: resources/views/chart-page.phtml:104 resources/views/chart-page.phtml:132
 msgid "Legend"
 msgstr "Legende"
 
-#: resources/views/chart-page.phtml:105
+#: resources/views/chart-page.phtml:107
 msgid "Export"
 msgstr "Exportieren"
 
-#: resources/views/chart-page.phtml:106
+#: resources/views/chart-page.phtml:111
+msgid "Include legend"
+msgstr "Legende einschließen"
+
+#: resources/views/chart-page.phtml:117
+msgid "Print"
+msgstr "Drucken"
+
+#: resources/views/chart-page.phtml:121
 msgid "Settings"
 msgstr "Einstellungen"
 
-#: resources/views/chart-page.phtml:111
+#: resources/views/chart-page.phtml:126
 msgid "Cancel"
 msgstr "Abbrechen"
 
-#: resources/views/chart-page.phtml:112
+#: resources/views/chart-page.phtml:127
 msgid "Try again"
 msgstr "Erneut versuchen"
 
-#: resources/views/chart-page.phtml:114
+#: resources/views/chart-page.phtml:129
 msgid "Click a person for details; double-click to change the root. Use +/− to zoom, arrow keys to move, 0 to fit, and F for full screen."
 msgstr "Klicken Sie auf eine Person für Details; ein Doppelklick wechselt die Wurzel. Mit +/− zoomen, mit Pfeiltasten verschieben, mit 0 einpassen und mit F das Vollbild öffnen."
 
-#: resources/views/chart-page.phtml:115 src/ContextualFamilyTreeModule.php:75
+#: resources/views/chart-page.phtml:131 src/ContextualFamilyTreeModule.php:75
+#: src/Presentation/RendererMessages.php:91
 msgid "Contextual family tree"
 msgstr "Kontext-Familienbaum"
 
-#: resources/views/chart-page.phtml:116
+#: resources/views/chart-page.phtml:140
 msgid "JavaScript is required to display the diagram."
 msgstr "Zur Anzeige des Diagramms wird JavaScript benötigt."
 
@@ -223,6 +232,122 @@ msgstr "Ort"
 #: src/Presentation/RendererMessages.php:53
 msgid "Full screen is not available in this browser."
 msgstr "Vollbild ist in diesem Browser nicht verfügbar."
+
+#: src/Presentation/RendererMessages.php:61
+msgid "Contextual Family Trees — Legend"
+msgstr "Kontext-Familienbaum — Legende"
+
+#: src/Presentation/RendererMessages.php:62
+msgid "Known biological parent(s)"
+msgstr "Bekannte biologische Eltern"
+
+#: src/Presentation/RendererMessages.php:63
+msgid "Husband"
+msgstr "Ehemann"
+
+#: src/Presentation/RendererMessages.php:63
+msgid "Wife"
+msgstr "Ehefrau"
+
+#: src/Presentation/RendererMessages.php:64
+msgid "Marriage recorded"
+msgstr "Heirat erfasst"
+
+#: src/Presentation/RendererMessages.php:65
+msgid "Marriage date known"
+msgstr "Heiratsdatum bekannt"
+
+#: src/Presentation/RendererMessages.php:66
+msgid "Divorce recorded"
+msgstr "Scheidung erfasst"
+
+#: src/Presentation/RendererMessages.php:67
+msgid "Divorce date known"
+msgstr "Scheidungsdatum bekannt"
+
+#: src/Presentation/RendererMessages.php:68
+msgid "Missing dates"
+msgstr "Fehlende Datumsangaben"
+
+#: src/Presentation/RendererMessages.php:69
+msgid "Previous marriage"
+msgstr "Vorherige Ehe"
+
+#: src/Presentation/RendererMessages.php:70
+msgid "Subsequent marriage"
+msgstr "Spätere Ehe"
+
+#: src/Presentation/RendererMessages.php:71
+msgid "Female"
+msgstr "Weiblich"
+
+#: src/Presentation/RendererMessages.php:71
+msgid "Male"
+msgstr "Männlich"
+
+#: src/Presentation/RendererMessages.php:72
+msgid "Children"
+msgstr "Kinder"
+
+#: src/Presentation/RendererMessages.php:72
+msgid "Unknown sex"
+msgstr "Unbekanntes Geschlecht"
+
+#: src/Presentation/RendererMessages.php:73
+msgid "Without further news"
+msgstr "Keine weiteren Angaben"
+
+#: src/Presentation/RendererMessages.php:74
+msgid "Died in infancy (under 5 years)"
+msgstr "Als Kleinkind gestorben (unter 5 Jahren)"
+
+#: src/Presentation/RendererMessages.php:75
+msgid "Died as a minor (5–17 years)"
+msgstr "Minderjährig gestorben (5–17 Jahre)"
+
+#: src/Presentation/RendererMessages.php:76
+msgid "Alive or died with no recorded descendants"
+msgstr "Lebend oder verstorben, ohne erfasste Nachkommen"
+
+#: src/Presentation/RendererMessages.php:77
+msgid "With partner but no recorded descendants"
+msgstr "Mit Partner, ohne erfasste Nachkommen"
+
+#: src/Presentation/RendererMessages.php:78
+msgid "With recorded descendants"
+msgstr "Mit erfassten Nachkommen"
+
+#: src/Presentation/RendererMessages.php:79
+msgid "Direct ancestor (connecting arrow)"
+msgstr "Direkter Vorfahr (Verbindungspfeil)"
+
+#: src/Presentation/RendererMessages.php:81
+msgid "Date prefixes: ~ estimated, < before, > after, ? unknown."
+msgstr "Datumspräfixe: ~ geschätzt, < vor, > nach, ? unbekannt."
+
+#: src/Presentation/RendererMessages.php:83
+msgid "Dashed empty box: insufficient dates; one edge tick per other marriage."
+msgstr "Leeres gestricheltes Feld: zu wenige Datumsangaben; je ein Randstrich pro weitere Ehe."
+
+#: src/Presentation/RendererMessages.php:92
+msgid "Box height represents lifespan. Dotted edges mark missing dates; ~ marks an estimate."
+msgstr "Die Höhe der Felder zeigt die Lebensspanne. Punktreihen kennzeichnen fehlende Datumsangaben; ~ steht für eine Schätzung."
+
+#: src/Presentation/RendererMessages.php:93
+msgid "These are drawing conventions, not additional recorded facts. Crossed rings also represent annulment."
+msgstr "Dies sind Darstellungskonventionen, keine zusätzlichen erfassten Fakten. Gekreuzte Ringe stehen auch für Annullierung."
+
+#: src/Presentation/RendererMessages.php:94
+msgid "Prints the whole diagram on one page. Choose landscape orientation; browser headers and footers can be disabled."
+msgstr "Druckt das gesamte Diagramm auf eine Seite. Wählen Sie Querformat; Kopf- und Fußzeilen des Browsers können ausgeschaltet werden."
+
+#: src/Presentation/RendererMessages.php:95
+msgid "The diagram could not be exported. Try a lower PNG resolution or use SVG."
+msgstr "Das Diagramm konnte nicht exportiert werden. Versuchen Sie eine niedrigere PNG-Auflösung oder verwenden Sie SVG."
+
+#: src/Presentation/RendererMessages.php:96
+msgid "Preparing the export…"
+msgstr "Der Export wird vorbereitet…"
 
 #: src/Privacy/VisibilityPolicy.php:92
 msgid "Private"

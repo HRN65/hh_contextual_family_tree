@@ -105,7 +105,7 @@ Ein generelles `canShow()` allein ersetzt diese Prüfung nicht.
 |---|---|
 | E-1 | M nur mit MARR in FAM; ohne MARR keine Ringe und keine Heiratslinie |
 | E-2 | Erstes vollständiges biologisches Elternpaar in FAMC-Reihenfolge, Warnung bei mehreren |
-| E-3 | Familienseiten-Button zunächst über ModuleGlobalInterface/JavaScript; Core-Hook parallel vorbereiten |
+| E-3 | Familienseiten-Button für webtrees 2.2 über ModuleGlobalInterface/JavaScript unabhängig von Gregs Antwort fortsetzen (8. Dezember 2026); Core-Hook für 2.3 separat in #20 abwarten. Spätere Umschaltung anhand des tatsächlich verfügbaren Interfaces, nicht allein anhand der Versionsnummer |
 | E-4 | Zeitachse mit dem Autor abstimmen |
 | E-5 | Ortsangaben über Icon und Popup, nicht nur Tooltip |
 | E-6 | Eigenständiges Modul ohne Großfamilien-Verlinkung (6. Dezember 2026); ursprüngliches Arbeitspaket 27 entfällt |

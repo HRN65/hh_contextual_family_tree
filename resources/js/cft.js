@@ -68,7 +68,8 @@ if (element) {
         if (data.type !== 'result') return;
         try {
           const result = validateSvg(data, new Set(Object.keys(payload.people_map.people)));
-          viewer = mountViewer(result.svg, result.regions, payload, config.interaction, navigation.navigate, focus);
+          const legend = validateSvg({svg: data.legend_svg, regions: []}, new Set());
+          viewer = mountViewer(result.svg, result.regions, payload, config, navigation.navigate, focus, legend.svg);
           focus = false;
           document.getElementById('cft-chart').dispatchEvent(new CustomEvent('cft:rendered', {
             detail: {regions: result.regions, payload, elapsed: data.elapsed, metrics: data.metrics},

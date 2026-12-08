@@ -1,8 +1,10 @@
 """python -I -m unittest discover -s tests/runtime -v"""
 import gzip
+import ast
 import hashlib
 import importlib
 import json
+import re
 from pathlib import Path
 import subprocess
 import sys
@@ -16,6 +18,21 @@ reference = importlib.import_module('compare')
 
 
 class RuntimeTest(unittest.TestCase):
+    def test_original_legend_labels_are_extractable(self):
+        tree = ast.parse((RUNTIME / 'cft_cairo_renderer.py').read_text(encoding='utf-8'))
+        required = set()
+        for node in tree.body:
+            if ((isinstance(node, ast.FunctionDef) and node.name == 'paint_legend')
+                    or (isinstance(node, ast.Assign) and any(
+                        isinstance(target, ast.Name) and target.id == 'LEGEND_STATES' for target in node.targets))):
+                required.update(call.args[0].value for call in ast.walk(node)
+                                if isinstance(call, ast.Call) and isinstance(call.func, ast.Name)
+                                and call.func.id == '_' and call.args and isinstance(call.args[0], ast.Constant))
+        source = (ROOT / 'src/Presentation/RendererMessages.php').read_text(encoding='utf-8')
+        literal = set(re.findall(r"I18N::translate\('([^']*)'\)", source))
+        self.assertTrue(required)
+        self.assertEqual(required - literal, set())
+
     def test_pins_and_every_representation(self):
         manifest = json.loads((RUNTIME / 'manifest.json').read_text(encoding='utf-8'))
         self.assertEqual(manifest['pyodide'], '314.0.8')

@@ -20,7 +20,8 @@ final class TranslationTest extends TestCase
         }
         self::assertSame('geb.', $german['b.']);
         self::assertSame('gest.', $german['d.']);
-        foreach (array_merge(RendererMessages::labels(), RendererMessages::interface(), RendererMessages::interaction()) as $source) {
+        foreach (array_merge(RendererMessages::labels(), RendererMessages::interface(), RendererMessages::interaction(),
+            RendererMessages::legend(), RendererMessages::tools()) as $source) {
             self::assertArrayHasKey($source, $german);
             self::assertNotSame('', $german[$source]);
             preg_match_all('/\{[a-z_]+\}/', $source, $expected);

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Contextual Family Tree\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 15:57+0100\n"
+"POT-Creation-Date: 2026-12-08 17:25+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -74,35 +74,44 @@ msgstr ""
 msgid "Full screen"
 msgstr ""
 
-#: resources/views/chart-page.phtml:104
+#: resources/views/chart-page.phtml:104 resources/views/chart-page.phtml:132
 msgid "Legend"
 msgstr ""
 
-#: resources/views/chart-page.phtml:105
+#: resources/views/chart-page.phtml:107
 msgid "Export"
 msgstr ""
 
-#: resources/views/chart-page.phtml:106
+#: resources/views/chart-page.phtml:111
+msgid "Include legend"
+msgstr ""
+
+#: resources/views/chart-page.phtml:117
+msgid "Print"
+msgstr ""
+
+#: resources/views/chart-page.phtml:121
 msgid "Settings"
 msgstr ""
 
-#: resources/views/chart-page.phtml:111
+#: resources/views/chart-page.phtml:126
 msgid "Cancel"
 msgstr ""
 
-#: resources/views/chart-page.phtml:112
+#: resources/views/chart-page.phtml:127
 msgid "Try again"
 msgstr ""
 
-#: resources/views/chart-page.phtml:114
+#: resources/views/chart-page.phtml:129
 msgid "Click a person for details; double-click to change the root. Use +/− to zoom, arrow keys to move, 0 to fit, and F for full screen."
 msgstr ""
 
-#: resources/views/chart-page.phtml:115 src/ContextualFamilyTreeModule.php:75
+#: resources/views/chart-page.phtml:131 src/ContextualFamilyTreeModule.php:75
+#: src/Presentation/RendererMessages.php:91
 msgid "Contextual family tree"
 msgstr ""
 
-#: resources/views/chart-page.phtml:116
+#: resources/views/chart-page.phtml:140
 msgid "JavaScript is required to display the diagram."
 msgstr ""
 
@@ -227,6 +236,122 @@ msgstr ""
 
 #: src/Presentation/RendererMessages.php:53
 msgid "Full screen is not available in this browser."
+msgstr ""
+
+#: src/Presentation/RendererMessages.php:61
+msgid "Contextual Family Trees — Legend"
+msgstr ""
+
+#: src/Presentation/RendererMessages.php:62
+msgid "Known biological parent(s)"
+msgstr ""
+
+#: src/Presentation/RendererMessages.php:63
+msgid "Husband"
+msgstr ""
+
+#: src/Presentation/RendererMessages.php:63
+msgid "Wife"
+msgstr ""
+
+#: src/Presentation/RendererMessages.php:64
+msgid "Marriage recorded"
+msgstr ""
+
+#: src/Presentation/RendererMessages.php:65
+msgid "Marriage date known"
+msgstr ""
+
+#: src/Presentation/RendererMessages.php:66
+msgid "Divorce recorded"
+msgstr ""
+
+#: src/Presentation/RendererMessages.php:67
+msgid "Divorce date known"
+msgstr ""
+
+#: src/Presentation/RendererMessages.php:68
+msgid "Missing dates"
+msgstr ""
+
+#: src/Presentation/RendererMessages.php:69
+msgid "Previous marriage"
+msgstr ""
+
+#: src/Presentation/RendererMessages.php:70
+msgid "Subsequent marriage"
+msgstr ""
+
+#: src/Presentation/RendererMessages.php:71
+msgid "Female"
+msgstr ""
+
+#: src/Presentation/RendererMessages.php:71
+msgid "Male"
+msgstr ""
+
+#: src/Presentation/RendererMessages.php:72
+msgid "Children"
+msgstr ""
+
+#: src/Presentation/RendererMessages.php:72
+msgid "Unknown sex"
+msgstr ""
+
+#: src/Presentation/RendererMessages.php:73
+msgid "Without further news"
+msgstr ""
+
+#: src/Presentation/RendererMessages.php:74
+msgid "Died in infancy (under 5 years)"
+msgstr ""
+
+#: src/Presentation/RendererMessages.php:75
+msgid "Died as a minor (5–17 years)"
+msgstr ""
+
+#: src/Presentation/RendererMessages.php:76
+msgid "Alive or died with no recorded descendants"
+msgstr ""
+
+#: src/Presentation/RendererMessages.php:77
+msgid "With partner but no recorded descendants"
+msgstr ""
+
+#: src/Presentation/RendererMessages.php:78
+msgid "With recorded descendants"
+msgstr ""
+
+#: src/Presentation/RendererMessages.php:79
+msgid "Direct ancestor (connecting arrow)"
+msgstr ""
+
+#: src/Presentation/RendererMessages.php:81
+msgid "Date prefixes: ~ estimated, < before, > after, ? unknown."
+msgstr ""
+
+#: src/Presentation/RendererMessages.php:83
+msgid "Dashed empty box: insufficient dates; one edge tick per other marriage."
+msgstr ""
+
+#: src/Presentation/RendererMessages.php:92
+msgid "Box height represents lifespan. Dotted edges mark missing dates; ~ marks an estimate."
+msgstr ""
+
+#: src/Presentation/RendererMessages.php:93
+msgid "These are drawing conventions, not additional recorded facts. Crossed rings also represent annulment."
+msgstr ""
+
+#: src/Presentation/RendererMessages.php:94
+msgid "Prints the whole diagram on one page. Choose landscape orientation; browser headers and footers can be disabled."
+msgstr ""
+
+#: src/Presentation/RendererMessages.php:95
+msgid "The diagram could not be exported. Try a lower PNG resolution or use SVG."
+msgstr ""
+
+#: src/Presentation/RendererMessages.php:96
+msgid "Preparing the export…"
 msgstr ""
 
 #: src/Privacy/VisibilityPolicy.php:92

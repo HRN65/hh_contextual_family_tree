@@ -16,8 +16,8 @@ The server-side date and family reader now supplies a privacy-checked PeopleMap.
 The chart menu and options page are available. A separate data endpoint supplies
 privacy-checked PeopleMap, person/family details and places. The local Pyodide/worker integration is prepared, but the distributable module
 still cannot draw the diagram: approved renderer bindings remain pending upstream.
-Person details and view controls are implemented against the original SVG;
-exports follow in later work packages.
+Person details, view controls, the original legend and SVG/PNG export are
+implemented against the original SVG; regular rendering still awaits those bindings.
 
 ## Purpose
 
@@ -37,6 +37,7 @@ points are the Charts menu, family pages and later an individual-page tab.
 - [Runtime integration, installation and current limits](docs/runtime-integration.md)
 - [English/German translation workflow](docs/translations.md)
 - [Person details, navigation and view controls](docs/interaction.md)
+- [Legend, SVG/PNG export and printing](docs/legend-export.md)
 - [Date, tree-reader and privacy contract](docs/tree-reader.md)
 - [Chart-data endpoint and response contract](docs/chart-data.md)
 - [Upstream coordination](docs/coordination.md)
@@ -61,7 +62,7 @@ webtrees version. Regenerate translations with
 
 The module bundles Pyodide 314.0.8 and the pinned original CFT sources, locally,
 with gzip/Brotli alternatives (E-8). The current development ZIP is about **18.3 MB**,
-or **25.7 MB** installed. Runtime representations total 13.64 MB uncompressed,
+or **25.8 MB** installed. Runtime representations total 13.64 MB uncompressed,
 6.36 MB gzip or 5.49 MB Brotli. A complete isolated render test transferred about
 5.54 MB cold (including test-only bindings), and 0 runtime bytes with a warm cache.
 See the [measurements and limitations](docs/runtime-integration.md).

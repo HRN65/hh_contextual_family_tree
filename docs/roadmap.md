@@ -86,7 +86,7 @@ Ersatzmodul-Übernahme. #22 ergänzt nur Hinweis/Popover-Aktion; Farben in
 | CFT-36 | [#35](https://github.com/hartenthaler/hh_contextual_family_tree/issues/35) | Nutzer- und Entwicklerdokumentation |
 
 Modulbasis, Reader, Datenschutz, ChartPage, CI und Referenztests sind umgesetzt.
-Der Renderer ist nur als isolierter Machbarkeitstest vorhanden; produktive Einbindung folgt mit #37.
+Die Runtime und Renderer-Anbindung sind vorbereitet; reguläres Zeichnen wartet auf die offenen Voraussetzungen aus #36/#37.
 Die maschinenlesbare Übernahme mit Kriterien steht in [issues.json](issues.json).
 
 Stand #37/#18 vom 8. Dezember: Runtime, Kompression, Worker-Anbindung und
@@ -101,3 +101,20 @@ Personen-/Kind-Interaktion und danach die Ansichtssteuerung sind
 implementiert; siehe [Bedienung und Nachweise](interaction.md). Beide bauen
 auf dem Original-SVG auf. Die Freigabe der Ersatzmodule aus #36/#37 ist
 weiterhin offen; das reguläre Paket zeichnet noch nicht.
+
+## Umsetzung #16 und #17 (8. Dezember 2026)
+
+Legende und vollständiger SVG-/PNG-Export mit optionaler Legende und Druckansicht
+sind umgesetzt. Nach Abschluss von #38/#15 sind dies die letzten beiden
+regulären Phase-1-Arbeitspakete; die Abnahme-/Lizenz-/Sicherheitsvoraussetzungen
+in #36/#37 bleiben offen. PNG und die grundlegende Druckansicht aus #25 sind
+vorgezogen; die weitergehende PDF-Prüfung bleibt Phase 2.
+
+## Nächster Schritt: webtrees 2.2
+
+#19 kann unabhängig von Gregs Antwort umgesetzt werden: Familienseiten-Button
+über ModuleGlobalInterface/JavaScript, ohne Core-Dateien zu verändern. Die
+Erkennung der Familienseite und die Zugriffsprüfung müssen auf echten
+Familienseiten sowie anderen Seiten, Themes und Fehlerseiten geprüft werden.
+#20 bleibt für den möglichen Core-Hook in 2.3 offen. Danach bieten sich #21
+(Orts-Popup) und #22 (Fokuskind-Aktion) an.

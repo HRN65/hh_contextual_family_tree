@@ -1,7 +1,9 @@
 import {attachInteraction} from './interaction.js';
 import {attachViewport} from './viewport.js';
+import {attachLegend} from './legend.js';
+import {attachExport} from './export.js';
 
-export function mountViewer(svg, regions, payload, labels, navigate, focus) {
+export function mountViewer(svg, regions, payload, config, navigate, focus, legendSvg) {
   const chart = document.getElementById('cft-chart');
   const scene = document.createElement('div');
   scene.className = 'cft-scene';
@@ -13,11 +15,15 @@ export function mountViewer(svg, regions, payload, labels, navigate, focus) {
   scene.style.height = `${height}px`;
   scene.append(svg);
   chart.replaceChildren(scene);
-  const interaction = attachInteraction(scene, svg, regions, payload, labels, navigate);
-  const viewport = attachViewport(chart, scene, width, height, labels);
+  const interaction = attachInteraction(scene, svg, regions, payload, config.interaction, navigate);
+  const viewport = attachViewport(chart, scene, width, height, config.interaction);
+  const legend = attachLegend(legendSvg);
+  const download = attachExport(svg, legendSvg, payload, config);
   if (focus) {
     const root = payload.request.xref || payload.people_map.root.h;
     [...interaction.overlay.querySelectorAll('[data-person]')].find(item => item.dataset.person === root)?.focus({preventScroll: true});
   }
-  return {svg, dispose: () => { interaction.dispose(); viewport.dispose(); scene.remove(); }};
+  return {svg, dispose: () => {
+    interaction.dispose(); viewport.dispose(); legend.dispose(); download.dispose(); scene.remove();
+  }};
 }

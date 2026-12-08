@@ -43,7 +43,7 @@ zur Auslieferung und werden von dieser Integration nicht geladen.
 | Auslieferbare gzip-Varianten | 6,36 MB |
 | Auslieferbare Brotli-Varianten | 5,49 MB |
 | Ganzes Entwicklungs-ZIP | 18,3 MB |
-| Entpacktes Modul mit allen Varianten | 25,7 MB |
+| Entpacktes Modul mit allen Varianten | 25,8 MB |
 
 Die ZIP-Größe ist größer als der Browser-Transfer, weil unkomprimierte Dateien
 und beide vorkomprimierten Varianten zusammen geliefert werden (E-8).

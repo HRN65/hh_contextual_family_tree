@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Add the original renderer's translated legend beside the chart, with child
+  codes, drawing conventions and the Borges citation; remember only its open state (#16).
+- Export the complete chart as SVG or PNG (1×/2×/4×), optionally including the
+  legend, with source/date/citation and a dedicated landscape print view (#17).
+  Zoom, interaction overlays and popovers are excluded. Renderer prerequisites remain open.
 - Add accessible person/child details on the original diagram, with permitted
   events, links and partner selection for root changes (#38).
 - Add pointer/keyboard zoom and pan, touch pinch, fit and full screen, plus

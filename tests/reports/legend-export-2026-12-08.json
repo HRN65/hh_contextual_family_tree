@@ -1,0 +1,114 @@
+{
+  "date": "2026-12-08",
+  "issues": [
+    16,
+    17
+  ],
+  "base_commit": "3fdf90cb845c27c2ae887c353c21b4c1696e5fa2",
+  "runtime_version": "04381757f8539a1a9e4f",
+  "checks": {
+    "core_2_2": {
+      "tests": 51,
+      "assertions": 755
+    },
+    "core_2_3": {
+      "tests": 51,
+      "assertions": 751,
+      "aura_skips": 1
+    },
+    "phpstan": "level 8, both cores passed",
+    "gettext": "checked DE, complete catalog",
+    "literal_calls": 98,
+    "runtime_tests": 4,
+    "eslint": "passed",
+    "browser": [
+      {
+        "port": 18832,
+        "legendPersistence": true,
+        "zoomIndependentSvg": true,
+        "safeSvg": true,
+        "printDocument": true,
+        "printDialog": "intercepted; no PDF certification",
+        "dimensions": {
+          "error": false,
+          "width": 1932,
+          "height": 1029.5,
+          "plot": 1,
+          "legend": 1,
+          "unsafe": 0
+        },
+        "pngs": [
+          {
+            "factor": 1,
+            "width": 1932,
+            "height": 1030,
+            "bytes": 182982
+          },
+          {
+            "factor": 2,
+            "width": 3864,
+            "height": 2059,
+            "bytes": 555087
+          },
+          {
+            "factor": 4,
+            "width": 7728,
+            "height": 4118,
+            "bytes": 1565548
+          }
+        ]
+      },
+      {
+        "port": 18833,
+        "legendPersistence": true,
+        "zoomIndependentSvg": true,
+        "safeSvg": true,
+        "printDocument": true,
+        "printDialog": "intercepted; no PDF certification",
+        "dimensions": {
+          "error": false,
+          "width": 1932,
+          "height": 1029.5,
+          "plot": 1,
+          "legend": 1,
+          "unsafe": 0
+        },
+        "pngs": [
+          {
+            "factor": 1,
+            "width": 1932,
+            "height": 1030,
+            "bytes": 182982
+          },
+          {
+            "factor": 2,
+            "width": 3864,
+            "height": 2059,
+            "bytes": 555087
+          },
+          {
+            "factor": 4,
+            "width": 7728,
+            "height": 4118,
+            "bytes": 1565548
+          }
+        ]
+      }
+    ],
+    "export_composition": "unique clip IDs, long Unicode, safe text, preserved source, filename passed",
+    "png_errors": "bitmap bounds, canvas failure, object URL cleanup passed",
+    "rendered_ui_languages": "EN/DE passed both cores",
+    "interaction_regression": "popover, root/partner/history, keyboard, viewport, fullscreen and emulated touch passed both cores"
+  },
+  "limitations": [
+    "Full rendering only in marked synthetic test sites with separate pinned test-only replacements.",
+    "Product renderer_ready remains false; no Gramps-Connect replacements in product.",
+    "Print dialog intercepted: print DOM/stylesheet checked, no comprehensive PDF/vector/font certification."
+  ],
+  "artifacts": [
+    "build/issue16-17/18832-legend.svg",
+    "build/issue16-17/18832-png-1.png",
+    "build/issue16-17/18833-legend.png"
+  ],
+  "publication": "Development implementation; see Git history. Renderer prerequisites remain open."
+}

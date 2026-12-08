@@ -8,7 +8,7 @@
 | gettext | Deutscher Katalog: `msgfmt --check --check-format` |
 | PHPStan | Level 8, keine Baseline; Produktcode und Einstiegspunkte gegen die echten Klassen beider Cores |
 | PHPUnit | Fixture-Struktur, eindeutige XREFs, reziproke Familienverknüpfungen, Pflichtfälle und eng begrenzte Gramps-Konvertierung |
-| Core-Matrix | webtrees 2.2.6 und 2.3.0-dev jeweils mit PHP 8.3 / 8.4: Loader, Import/Discovery, Datum, Reader und Datenschutz; 51 Core-Tests: 603 Assertions (2.2), 599 Assertions und ein Aura-spezifischer Skip (2.3) |
+| Core-Matrix | webtrees 2.2.6 und 2.3.0-dev jeweils mit PHP 8.3 / 8.4: Loader, Import/Discovery, Datum, Reader und Datenschutz; 51 Core-Tests: 755 Assertions (2.2), 751 Assertions und ein Aura-spezifischer Skip (2.3) |
 | Referenz-Harness | Gepinntes Python-Original, SHA-256, zwei Golden-Outputs einschließlich GEDCOM-Reader-Fixture, 13 Selbsttests |
 | Frontend | ESLint und esbuild für cft.js aktiv; CI prüft das erzeugte Bundle und Runtime-Prüfsummen/Kompression sowie beide Adapter-Golden-Outputs |
 
@@ -173,3 +173,19 @@ Abbruch/Fehler/Wiederholung werden geprüft. Die Wiederkehr aus dem Seitencache
 wird zusätzlich über ein synthetisches `pageshow(persisted)` geprüft; dies ist
 kein Nachweis für das Cache-Verhalten jedes Browsers. Die CI führt weiterhin
 keine vollständigen Browser-Renderer-Tests mit diesen Test-Ersatzmodulen aus.
+
+## Legende und Export (#16/#17)
+
+`tests/browser/legend-export.cjs` prüft auf beiden markierten lokalen
+Installationen die Original-Legende (Deutsch, gespeichert/geöffnet), SVG mit
+und ohne Legende, Zoom-/Pan-Unabhängigkeit, PNG 1×/2×/4× und das eigens erzeugte
+Druckdokument. Die PNG-Signatur und IHDR-Abmessungen werden an tatsächlich
+heruntergeladenen Dateien geprüft. SVG/PNG wurden auch visuell angesehen.
+
+`tests/browser/export-document.cjs` benötigt nur Edge/Playwright und esbuild,
+keine laufende webtrees-Installation: Clip-ID-Kollisionen, lange Unicode-Texte,
+Text-/Dateinamenssicherheit und unveränderte Quellgrafik. Der Runtime-Test prüft
+zusätzlich die Literalabdeckung der Original-Legendentexte.
+
+Der Druckdialog ist im Test abgefangen. Ein vollständiger PDF-/Vektor-/Schrift-
+Nachweis in weiteren Browsern bleibt #25; siehe [Details](legend-export.md).

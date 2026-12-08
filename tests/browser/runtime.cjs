@@ -72,6 +72,7 @@ const raw = (url, headers) => new Promise((resolve, reject) => {
         const began = performance.now();
         await page.goto(`http://127.0.0.1:${port}/index.php?route=/tree/cft-test/cft/I_ROOT&generations=2`);
         const config = await page.locator('#cft-config').textContent().then(JSON.parse);
+        assert.equal(config.hasRoot, true, `${port}/${lang}: accessible synthetic root required; sign-in may have failed`);
         assert.equal(config.rendererReady, mode === 'rendered');
         assert.equal(await page.locator('label[for=cft-generations]').textContent(), lang === 'de'
           ? 'Vorfahrengenerationen oberhalb der Wurzelfamilie' : 'Ancestor generations above the root family');
@@ -83,7 +84,7 @@ const raw = (url, headers) => new Promise((resolve, reject) => {
             ? 'Das Diagramm ist in dieser Modulversion noch nicht verfügbar.'
             : 'The diagram is not yet available in this module version.');
         } else {
-          await page.waitForFunction(() => ['ready', 'runtimeError', 'invalid', 'timeout'].includes(
+          await page.waitForFunction(() => ['ready', 'runtimeError', 'invalid', 'timeout', 'noRoot', 'network'].includes(
             document.querySelector('#cft-status').dataset.state), null, {timeout: 35000});
           assert.equal(await page.locator('#cft-status').getAttribute('data-state'), 'ready',
             `${port}/${lang}: ` + await page.locator('#cft-status').textContent());
