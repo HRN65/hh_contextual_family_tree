@@ -14,6 +14,8 @@ use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Data\RootSelection;
  * @var string $person_search_url
  * @var string $person_url
  * @var string $script_url
+ * @var string $css_url
+ * @var array<string,mixed> $runtime_config
  * @var int $generations
  * @var RootSelection $selection
  * @var list<array{xref:string,label:string,sort:array{bool,int}}> $partners
@@ -22,6 +24,7 @@ use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Data\RootSelection;
 ?>
 
 <h2 class="wt-page-title"><?= e($title) ?></h2>
+<link rel="stylesheet" href="<?= e($css_url) ?>">
 
 <form method="post" action="<?= e($form_action) ?>" class="wt-page-options d-print-none" data-cft-options>
     <div class="row mb-3">
@@ -37,13 +40,14 @@ use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Data\RootSelection;
         </div>
     </div>
     <div class="row mb-3">
-        <label class="col-sm-3 col-form-label" for="cft-generations"><?= I18N::translate('Generations') ?></label>
+        <label class="col-sm-3 col-form-label" for="cft-generations"><?= I18N::translate('Ancestor generations above the root family') ?></label>
         <div class="col-sm-9">
             <select id="cft-generations" name="generations" class="form-select">
                 <?php foreach (range(1, 6) as $number) : ?>
                     <option value="<?= $number ?>" <?= $number === $generations ? 'selected' : '' ?>><?= $number ?></option>
                 <?php endforeach ?>
             </select>
+            <div class="form-text"><?= I18N::translate('The root family is shown in addition.') ?></div>
         </div>
     </div>
     <div class="row mb-3">
@@ -99,7 +103,15 @@ use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Data\RootSelection;
         <button type="button" class="btn btn-outline-secondary" disabled title="<?= I18N::translate('Settings') ?>" aria-label="<?= I18N::translate('Settings') ?>">⚙</button>
     </div>
     <div class="wt-page-content wt-chart wt-chart-contextual-family-tree">
-        <p class="alert alert-info" role="status"><?= I18N::translate('The contextual family tree diagram is not available yet.') ?></p>
+        <p class="alert alert-info" role="status" id="cft-status" aria-live="polite"><?= e($runtime_config['messages']['unavailable']) ?></p>
+        <div class="mb-3 d-print-none" id="cft-load-controls" hidden>
+            <button type="button" class="btn btn-outline-secondary" id="cft-cancel"><?= I18N::translate('Cancel') ?></button>
+            <button type="button" class="btn btn-outline-primary" id="cft-retry" hidden><?= I18N::translate('Try again') ?></button>
+        </div>
+        <div id="cft-chart" aria-label="<?= e(I18N::translate('Contextual family tree')) ?>"></div>
+        <noscript><p><?= I18N::translate('JavaScript is required to display the diagram.') ?></p></noscript>
     </div>
+    <script type="application/json" id="cft-config"><?= json_encode($runtime_config,
+        JSON_THROW_ON_ERROR | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?></script>
 <?php endif ?>
 <script src="<?= e($script_url) ?>" defer></script>

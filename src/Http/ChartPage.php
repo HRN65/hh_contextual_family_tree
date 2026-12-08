@@ -15,6 +15,8 @@ use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Data\TreeReader;
 use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Data\FamilyReader;
 use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Data\RootSelection;
 use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Privacy\VisibilityPolicy;
+use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Runtime\RuntimeFiles;
+use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Presentation\RendererMessages;
 use Nyholm\Psr7\Response;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
@@ -23,7 +25,7 @@ use Psr\Http\Server\RequestHandlerInterface;
 // Copyright (C) 2026 Hermann Hartenthaler
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-/** HTML options only. Does not read/serialize PeopleMaps or register a JSON endpoint. */
+/** HTML options and runtime configuration; genealogy is fetched separately from ChartData. */
 final class ChartPage implements RequestHandlerInterface
 {
     use ViewResponseTrait;
@@ -83,8 +85,25 @@ final class ChartPage implements RequestHandlerInterface
             'person_search_url' => route($selector, ['tree' => $tree->name(), 'at' => '']),
             'person_url' => route($personPage, ['tree' => $tree->name(), 'xref' => $xref]),
             'partners' => $this->partners($selection, $xref, $visibility),
-            'script_url' => $this->module->assetUrl('js/chart-page.js'),
+            'script_url' => $this->module->assetUrl('js/cft.min.js'),
+            'css_url' => $this->module->assetUrl('css/chart.css'),
+            'runtime_config' => $this->runtimeConfig($request, $selection, (int) $generations),
         ])->withHeader('Cache-Control', 'private, no-store');
+    }
+
+    /** @return array<string,mixed> */
+    private function runtimeConfig(ServerRequestInterface $request, RootSelection $selection, int $generations): array
+    {
+        $tree = Validator::attributes($request)->tree();
+        $runtime = new RuntimeFiles($this->module->resourcesFolder() . 'runtime');
+        // The last query value deliberately ends with '/': Pyodide appends fixed filenames.
+        // This supports both rewritten URLs and index.php?route=... without changing Pyodide.
+        $base = route(RuntimeAsset::class, ['v' => $runtime->version(), 'file' => 'CFT_FILENAME']);
+        return ['runtimeBase' => str_replace('CFT_FILENAME', '/', $base),
+            'rendererReady' => $runtime->rendererReady(), 'treeName' => $tree->title(),
+            'dataUrl' => route(ChartData::class, ['tree' => $tree->name(), 'xref' => $request->getAttribute('xref'),
+                'family' => $selection->selected, 'generations' => $generations]),
+            'labels' => RendererMessages::labels(), 'messages' => RendererMessages::interface()];
     }
 
     /** @return list<array{xref:string,label:string,sort:array{bool,int}}> */

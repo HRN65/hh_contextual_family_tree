@@ -90,7 +90,7 @@ foreach (['I_ADOPTED' => '2 PEDI adopted', 'I_FOSTER' => '2 PEDI foster',
 $modules = Registry::container()->get(ModuleService::class)->findByInterface(ModuleCustomInterface::class);
 $module = $modules->first(static fn ($module): bool => $module->name() === '_hh_contextual_family_tree_');
 if ($module === null || $module->title() !== 'Contextual family tree'
-    || ($module->customTranslations('de')['Contextual family tree'] ?? '') !== 'Kontext-Stammbaum') {
+    || ($module->customTranslations('de')['Contextual family tree'] ?? '') !== 'Kontext-Familienbaum') {
     throw new RuntimeException('ModuleService did not discover the installed module.');
 }
 if ($install) {

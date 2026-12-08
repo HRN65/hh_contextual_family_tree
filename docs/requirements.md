@@ -1,6 +1,6 @@
 # Lastenheft: Contextual Family Tree für webtrees
 
-Stand: 0.6, 7. Dezember 2026. Übertragen aus dem mit Claude erarbeiteten
+Stand: 0.7, 8. Dezember 2026. Übertragen aus dem mit Claude erarbeiteten
 Lastenheft v0.2 vom 5. Dezember 2026 und an die aktuellen Entscheidungen angepasst.
 0.4: Folgerungen aus der [Gramps-Connect-Analyse](gramps-connect-analysis.md)
 (N-08, offene Punkte O-5 bis O-7). 0.5: E-7 für ausschließlich Variante P entschieden.
@@ -8,10 +8,9 @@ Die folgenden Anforderungen sind Planung, keine Liste bereits fertiger Funktione
 
 ## Ziel und Abgrenzung
 
-Das eigenständige Modul `hh_contextual_family_tree` überträgt den CFT-Entwurf
+Das Modul `hh_contextual_family_tree` überträgt den CFT-Entwurf
 von José Luís Borges nach webtrees. Vorfahrenpaare werden mit Lebensspannen,
 Ehen, Kindern, Kindersterblichkeit, Ahnenschwund und Datenlücken dargestellt.
-Die frühere Integration mit der Großfamilie ist gestrichen (Entscheidung E-6).
 
 ## Darstellungsregeln des Originals
 
@@ -51,7 +50,6 @@ Die frühere Integration mit der Großfamilie ist gestrichen (Entscheidung E-6).
 | F-04 | Neue Wurzel per Doppelklick; URL und Browser-Zurück funktionieren | 1 |
 | F-05 | Button auf der Familienseite für diese Wurzelfamilie | 2 |
 | F-06 | Kompakter Personentab mit Wurzel und zwei Ahnengenerationen | 2 |
-| F-07 | Entfallen: Verlinkung zur Großfamilie | — |
 | F-10 | Biologische Abstammung über sichtbare FAMC-Verknüpfungen mit PEDI birth oder ohne PEDI | 1 |
 | F-11 | Bei mehreren vollständigen biologischen Elternpaaren erstes in FAMC-Reihenfolge verwenden und warnen | 1 |
 | F-12 | CFT-Status M nur bei sichtbarem MARR; DIV/ANUL berücksichtigen; sonst O als Darstellungskonvention, keine historische Feststellung | 1 |
@@ -147,3 +145,9 @@ Dunkelmodus-Farben über Renderer-Optionen übergeben, damit Export und Bildschi
 übereinstimmen. PDF zunächst über Browser-Druck prüfen (#25); eigener PDF-Export
 nur bei konkretem Bedarf. Umsetzungsreihenfolge: #10 → #37 (ohne ungeprüfte
 Ersatzmodule im Produkt) → #18 → #38/#15 → #16/#17.
+
+Zur Zählung in der Oberfläche: G bezeichnet Vorfahrengenerationen oberhalb
+der Wurzelfamilie; diese wird zusätzlich angezeigt. Die Auswahl ist ausdrücklich
+so beschriftet. Der Datenvertrag G+2/G+1 bleibt erhalten. Der bereitgestellte
+Modulstand enthält Runtime und Originalquellen, aber noch keine ungeprüften
+Cairo/Pango-Ersatzmodule; siehe [aktuellen Umfang](runtime-integration.md).

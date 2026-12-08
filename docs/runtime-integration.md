@@ -1,0 +1,127 @@
+# Lokale Pyodide-Einbindung (#37) und Übersetzungen (#18)
+
+Stand: 8. Dezember 2026. **#37 ist vorbereitet, aber nicht vollständig abgenommen.**
+Die reguläre Auslieferung enthält Pyodide, die gepinnten Originalquellen,
+Worker-Adapter und Oberfläche. Sie enthält **keine** Cairo/Pango-Ersatzmodule
+aus Gramps Connect. Deshalb bleibt `renderer_ready` im Produkt `false`.
+
+## Was lässt sich auf einem eigenen Testserver prüfen?
+
+- Eintrag im Diagramm-Menü, Personen-/Partnerauswahl, Herkunftsfamilien-Hinweis
+  und Generationenauswahl; der Wert zählt Vorfahrengenerationen **oberhalb der
+  Wurzelfamilie**, die zusätzlich angezeigt wird.
+- Deutsche/englische Oberfläche und der getrennte zugriffsgeprüfte Datenendpunkt.
+- Lokale Runtime-Auslieferung mit gzip/Brotli, MIME-Typen und Cache-Headern.
+- Die verständliche Meldung, dass das Diagramm in dieser Modulversion noch nicht
+  verfügbar ist. In diesem Zustand werden keine Genealogiedaten in einen Worker
+  geladen und die Laufzeit wird nicht unnötig heruntergeladen.
+
+Ein Diagramm wird damit auf dem regulären Testserver **noch nicht** dargestellt.
+Die Vergleichsbilder stammen aus isolierten lokalen Installationen mit
+synthetischen Daten und separat hinzugefügten Test-Ersatzmodulen.
+
+Den **vollständigen Modulordner** nach `modules_v4/hh_contextual_family_tree/`
+übertragen: `src/`, `resources/` einschließlich `runtime/`, `module.php`,
+`autoload.php`, `latest-version.txt`, `LICENSE`, `composer.json` und `README.md`.
+Entwicklungsmaterial wie `build/`, `tests/`, `node_modules/` und `tests/tools/`
+gehört nicht auf den Server. `python scripts/package-module.py` erstellt ein
+vollständiges Entwicklungs-ZIP mit richtigem oberstem Verzeichnis.
+Dies ist kein veröffentlichtes Release.
+
+## Paket und Auslieferung
+
+`scripts/package-runtime.py` prüft die npm-SHA-512-Integrität von Pyodide 314.0.8
+und die SHA-256-Werte beider Originaldateien aus CFT `c311701…`.
+Die Originaldateien bleiben unverändert. Pyodide-MPL-, Python-3.14.2- und
+CFT-Lizenztexte sowie Paketmetadaten stehen in `resources/runtime/licenses/`.
+`NOTICE.md` nennt Quellen und Zuordnung. Optionale Pyodide-Wheels gehören nicht
+zur Auslieferung und werden von dieser Integration nicht geladen.
+
+| Umfang | Lokaler Stand, gerundet |
+|---|---:|
+| Runtime-Dateien unkomprimiert | 13,64 MB |
+| Auslieferbare gzip-Varianten | 6,36 MB |
+| Auslieferbare Brotli-Varianten | 5,49 MB |
+| Ganzes Entwicklungs-ZIP | 18,3 MB |
+| Entpacktes Modul mit allen Varianten | 25,7 MB |
+
+Die ZIP-Größe ist größer als der Browser-Transfer, weil unkomprimierte Dateien
+und beide vorkomprimierten Varianten zusammen geliefert werden (E-8).
+Die [Messdatei](../tests/reports/runtime-integration-2026-12-08.json) hält den
+gemessenen Stand und seine Grenzen fest.
+
+`RuntimeAsset` liefert ausschließlich feste Manifest-Dateinamen; keine beliebigen
+Dateipfade. `/cft-runtime` verwendet die Parameter `v` und `file`. Der letzte
+Query-Wert ist beim Basis-URL absichtlich `/`, damit das unveränderte Pyodide
+Dateinamen auch hinter `index.php?route=…` korrekt anhängen kann.
+
+Die Route unterstützt GET/HEAD, passende `.wasm`-/`.mjs`-MIME-Typen, gzip/Brotli-
+Qualitätswerte und Ausschlüsse, `Vary: Accept-Encoding`, repräsentationsabhängige
+ETags/304 und unveränderliche Versions-URLs. Seekbare Dateistreams werden vom
+Core in 64-KiB-Blöcken ausgegeben. Ein leerer Content-Encoding-Header bei Identity
+verhindert eine erneute Kompression durch die vorhandene Core-Middleware;
+auch `gzip;q=0` wurde über echtes HTTP geprüft.
+
+## Worker und SVG
+
+Die Seite lädt Daten getrennt über #10. Der Worker erhält nur PeopleMap,
+Rendererparameter, Baumtitel und die endliche Übersetzungstabelle — nicht die
+Popover-/Orts-Zusatzdaten. Es gibt keine Quelleingabe für beliebigen Python-Code
+und keine CDN-Pflicht. Daten und Arbeitsdateien verbleiben im Speicher.
+
+Die feste Adapterdatei ruft unverändertes `compute()` und `paint()` auf.
+G sichtbare Vorfahrengenerationen ergeben G+2 interne Ebenen und G+1 sichtbare
+Paarebenen einschließlich der Wurzelfamilie. SVG und Personen-/Kind-/Namens-
+Hit-Regionen werden vor DOM-Übernahme geprüft: begrenzte Größe und Knotenanzahl,
+zugelassene SVG-Elemente/Attribute, ausschließlich lokale Clip-Verweise,
+keine Scripts, Ereignisattribute oder fremden Ressourcen. Hit-Kennungen müssen
+in der freigegebenen PeopleMap vorkommen. #38 und #15 schließen später die
+Interaktion und Navigation an; die Werkzeugleiste bleibt vorerst deaktiviert.
+
+Ladephasen, Abbruch, erneutes Laden, 30-Sekunden-Timeout und blockierte Worker
+haben verständliche Meldungen. Veraltete Ergebnisse dürfen die neue Ansicht nicht
+überschreiben. Fehler geben weder Python-Traces noch Genealogiedaten an die Seite.
+Ein Worker ist trotzdem keine eigenständige Sicherheitsgarantie für beliebigen
+Python-Code; nur fest gepinnte Quellen werden geladen.
+
+## Lizenz- und Sicherheitsstand
+
+Am geprüften Gramps-Connect-HEAD
+`2c821af7fa7cf583373356d501c9921a0e392cad` war das Haupt-LICENSE weiter AGPL,
+ohne zusätzliche GPL-Freigabe in den drei benötigten Ersatzdateien oder einer
+gesonderten Lizenzdatei. Dougs Zusage bleibt daher „Veröffentlichung ausstehend“.
+Die Browser-Diffs gegenüber dem Spike-Pin betreffen unter anderem Worker,
+Gramplet-Ausgabe, Bootstrap und Dialoge; das bestätigt keinen Abschluss seiner
+angekündigten Sicherheitsrunde. Zusätzliche Freigabe und fertige Änderungen
+bleiben vor produktiver Übernahme zu prüfen.
+
+## Prüfungen und Messungen
+
+- Beide echten Cores: Runtime-Route, MIME, Stream, Kompressionsaushandlung,
+  Versions-/Pfadgrenzen, HEAD/304 und deutsche Übersetzung einschließlich
+  Platzhaltern und Locale-Aliassen in PHPUnit/PHPStan.
+- CI: Original-Pins, rohe/gzip/Brotli-Prüfsummen, beide Golden-Outputs des
+  Python-Adapters, ESLint und reproduzierbarer JavaScript-Build.
+- Laufender Edge: reguläre Meldung ohne Renderer und Deutsch/Englisch; anschließend
+  vollständiger Render-Test **nur** mit lokalen Test-Ersatzmodulen. Direkte
+  HTTP-Prüfungen der tatsächlichen komprimierten Bytes statt automatisch
+  dekomprimierter Testclient-Antworten.
+- Beide Referenzeingaben mit zwei/sechs Generationen sowie ein dichter Fall
+  mit 510 Personen; kalter/warm gefüllter HTTP-Cache mit jeweils neuem Worker.
+  Personen-/Kind-Hit-Geometrie der G=2-Stichproben stimmt mit der nativen
+  Referenz überein. Namensflächen können wegen Schriftmessung abweichen.
+- Reale Seiten-CSP mit `worker-src 'none'`, Netzwerkfehler/Wiederholung,
+  Abbruch und deterministisch vorgezogene Deadline wurden geprüft.
+
+Lokal betrug der kalte Transfer im vollständigen **Testaufbau** rund 5,54 MB
+(einschließlich der unkomprimierten Test-Ersatzdateien), warm 0 Transferbytes.
+Die Worker-Zeit lag für dünne Eingaben bei etwa 3,5–4,3 s kalt und 1,5–2,6 s warm;
+für 510 Personen bei 4,6–8,4 s kalt und 2,2–3,1 s warm. Wasm-Heap: 30 bzw. 36 MiB,
+nicht gesamter Browser-RAM. Je Konfiguration eine lokale Stichprobe; PHP-Routen,
+Kompression und Hostlast unterscheiden sich vom früheren minimalen Spike.
+**Ein echtes älteres/schwaches Gerät wurde weiterhin nicht getestet.**
+
+Die Browser-Skripte `runtime.cjs`, `runtime-fixtures.cjs` und `runtime-errors.cjs`
+unter `tests/browser/` reproduzieren diese Fälle. `tests/install-test-renderer.py`
+verweigert Installationen außerhalb markierter Unterverzeichnisse von `build/`;
+es ist ausdrücklich kein Produkt- oder Server-Installationsskript.

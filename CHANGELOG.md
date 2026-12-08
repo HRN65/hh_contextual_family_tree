@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+- Explicitly allow chart GET requests with webtrees 2.2 router defaults left by
+  other modules; use “Kontext-Familienbaum” consistently in German.
+- Package the pinned local Pyodide runtime and original CFT sources with gzip/Brotli
+  delivery, streamed assets and prepared worker integration; regular diagram output
+  remains unavailable pending the upstream renderer-binding prerequisites (#37).
+- Add translated loading, cancellation, retry and error states, validate SVG/hit
+  output, and clarify that ancestor generations are counted above the root family.
+- Complete German/English UI and renderer messages, preserve Python placeholders,
+  and test German locale aliases and ordinary Poedit extraction (#18).
+
 - Add a privacy-checked chart-data endpoint with the original PeopleMap format,
   visible person/family events, permitted actions and places using webtrees display preferences.
 - Bound chart-data responses and add direct HTTP/privacy tests for both supported cores,

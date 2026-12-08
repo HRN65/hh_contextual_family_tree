@@ -14,6 +14,7 @@ $run = static function (array $command): void {
     }
 };
 $pot = $root . '/resources/lang/default.pot';
+$run([PHP_BINARY, $root . '/tests/extractable-translations.php']);
 $sources = [];
 foreach (['src' => 'php', 'resources/views' => 'phtml'] as $directory => $extension) {
     $iterator = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($root . '/' . $directory));
@@ -26,8 +27,9 @@ foreach (['src' => 'php', 'resources/views' => 'phtml'] as $directory => $extens
 sort($sources);
 $run([$tool('xgettext'), '--language=PHP', '--from-code=UTF-8', '--keyword=', '--keyword=translate:1',
     '--keyword=translateContext:1c,2', '--keyword=plural:1,2', '--no-wrap', '--sort-by-file',
-    '--package-name=Contextual Family Tree', '--output=' . $pot, ...$sources]);
+    '--add-comments=TRANSLATORS:', '--package-name=Contextual Family Tree', '--output=' . $pot, ...$sources]);
 foreach (glob($root . '/resources/lang/*.po') as $po) {
     $run([$tool('msgmerge'), '--update', '--backup=none', '--no-fuzzy-matching', '--no-wrap', $po, $pot]);
+    $run([$tool('msgattrib'), '--no-obsolete', '--no-wrap', '--output-file=' . $po, $po]);
     $run([$tool('msgfmt'), '--check', '--check-format', '-o', substr($po, 0, -3) . '.mo', $po]);
 }

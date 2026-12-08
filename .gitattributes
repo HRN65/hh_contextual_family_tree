@@ -12,3 +12,7 @@
 *.neon text eol=lf
 *.mjs text eol=lf
 *.cjs text eol=lf
+*.js text eol=lf
+*.css text eol=lf
+# Pinned runtime bytes and their compressed representations must never be normalized.
+resources/runtime/** -text -whitespace

@@ -1,14 +1,22 @@
 # Contextual Family Tree for webtrees
 
-An independent webtrees module based on the Contextual Family Tree (CFT) design
+![Status](https://img.shields.io/badge/status-in%20development-orange)
+[![License: GPL v3](https://img.shields.io/badge/License-GPL%20v3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0.html)
+
+![webtrees major version](https://img.shields.io/badge/webtrees-v2.2.x-green)
+![webtrees major version](https://img.shields.io/badge/webtrees-v2.3.x-green)
+![PHP version](https://img.shields.io/badge/PHP-%E2%89%A58.2-blue)
+
+A webtrees module based on the Contextual Family Tree (CFT) design
 by **José Luís Cabral de Moura Borges**, author of the Gramps CFT gramplet.
 
 **Status: project foundation, version 0.1.0 (unreleased).** The module currently registers
 in the webtrees module system and supplies metadata and German/English texts.
 The server-side date and family reader now supplies a privacy-checked PeopleMap.
 The chart menu and options page are available. A separate data endpoint supplies
-privacy-checked PeopleMap, person/family details and places. Rendering and exports
-are still planned.
+privacy-checked PeopleMap, person/family details and places. The local Pyodide/worker integration is prepared, but the distributable module
+still cannot draw the diagram: approved renderer bindings remain pending upstream.
+Exports and interaction follow in later work packages.
 
 ## Purpose
 
@@ -25,6 +33,8 @@ points are the Charts menu, family pages and later an individual-page tab.
 - [Gramps Connect and the chosen Pyodide architecture](docs/gramps-connect-analysis.md)
 - [Porting notes and Python/PHP differences](docs/porting-notes.md)
 - [Testing strategy](docs/testing.md)
+- [Runtime integration, installation and current limits](docs/runtime-integration.md)
+- [English/German translation workflow](docs/translations.md)
 - [Date, tree-reader and privacy contract](docs/tree-reader.md)
 - [Chart-data endpoint and response contract](docs/chart-data.md)
 - [Upstream coordination](docs/coordination.md)
@@ -32,7 +42,7 @@ points are the Charts menu, family pages and later an individual-page tab.
 
 For development, copy this directory to `webtrees/modules_v4/hh_contextual_family_tree`.
 The foundation supports webtrees 2.2 and 2.3 and PHP 8.2 or later, subject to the
-requirements of the installed webtrees version. The options page is available; the diagram renderer is not integrated yet.
+requirements of the installed webtrees version. The options page is available; the diagram is not yet enabled in the regular package.
 No additional Composer installation is needed inside the module.
 
 Phase 0 supplies the [synthetic test tree](tests/fixtures/README.md), real-core
@@ -44,12 +54,27 @@ Run `php tests/module.php /path/to/webtrees-with-vendor` against each supported
 webtrees version. Regenerate translations with
 `php scripts/update-translations.php /path/to/gettext/bin`.
 
-## Planned runtime packaging
+## Runtime packaging and test installation
 
-Decision E-8 accepts bundling Pyodide in the module ZIP. Large assets will include
-Brotli/gzip variants with an uncompressed fallback. Package size and compressed
-cold-transfer measurements will be published here when #37 packages the runtime;
-the current product contains no Pyodide or Gramps-Connect replacement modules.
+The module bundles Pyodide 314.0.8 and the pinned original CFT sources, locally,
+with gzip/Brotli alternatives (E-8). The current development ZIP is about **18.3 MB**,
+or **25.7 MB** installed. Runtime representations total 13.64 MB uncompressed,
+6.36 MB gzip or 5.49 MB Brotli. A complete isolated render test transferred about
+5.54 MB cold (including test-only bindings), and 0 runtime bytes with a warm cache.
+See the [measurements and limitations](docs/runtime-integration.md).
+
+**The regular package does not display a diagram yet.** The Gramps-Connect
+Cairo/Pango replacements are excluded pending the published additional GPL
+license and security review. Full rendering has only been tested in isolated
+local installations with fictional data and separate test-only bindings.
+
+Upload the complete `hh_contextual_family_tree` folder to `modules_v4/`, including
+`src/`, `resources/` (with `runtime/`), `module.php`, `autoload.php`,
+`latest-version.txt`, `LICENSE`, `composer.json` and this README.
+Do not upload `build/`, `tests/`, `node_modules/` or development dependencies.
+`python scripts/package-module.py` builds a complete development ZIP; it is not
+a published release. Selecting two ancestor generations means two levels above
+the root family, which is shown in addition.
 
 ## Credits and license
 

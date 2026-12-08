@@ -1,0 +1,6 @@
+#cft-chart { max-width: 100%; overflow: hidden; }
+#cft-chart svg { display: block; width: 100%; height: auto; background: white; }
+#cft-status:empty { display: none; }
+@media print {
+    #cft-status, #cft-load-controls { display: none; }
+}

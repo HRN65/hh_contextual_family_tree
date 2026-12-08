@@ -256,7 +256,8 @@
       "test"
     ],
     "issueNumber": 18,
-    "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/18"
+    "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/18",
+    "status": "Umgesetzt: vollständiger DE/EN-Katalog, Literalprüfung, Locale-Aliasse, Python-Platzhalter und echte Browserprüfung in beiden Cores; Gramps-Texte bewusst geprüft."
   },
   {
     "planId": "CFT-37",
@@ -489,7 +490,7 @@
     "planId": "CFT-36",
     "phase": 4,
     "title": "Nutzer- und Entwicklerdokumentation",
-    "acceptance": "Nutzerhilfe Deutsch/Englisch mit Legende, Beispielen, Installation, Einstellungen und Export erstellen; Changelog pflegen. Die ursprüngliche Großfamilien-Verlinkung ist aus dem Projektumfang entfernt.",
+    "acceptance": "Nutzerhilfe Deutsch/Englisch mit Legende, Beispielen, Installation, Einstellungen und Export erstellen; Changelog pflegen.",
     "requirements": "Dokumentation",
     "labels": [
       "docs"
@@ -511,7 +512,7 @@
     "issueNumber": 37,
     "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/37",
     "acceptance": "Plan-ID: CFT-38\n\n## Entscheidung und Ablösung\n\nE-7, Maintainer-Entscheidung vom 7. Dezember 2026: ausschließlich Variante P (Pyodide). Ersetzt die Port-Arbeitspakete #12, #13, #14 und #23 gemeinsam mit dem neuen Hit-Regionen-Issue. #9 entfällt; kein PHP-Preprocessor und kein JavaScript-Nachbau von Geometrie oder Routing.\n\n## Ziel und Abnahmekriterien\n\n- [ ] Pyodide, gepinnte unveränderte CFT-Quellen und die benötigten Cairo/Pango-Ersatzmodule lokal paketieren; Versionen, Prüfsummen, Lizenzen und Quellenhinweise dokumentieren. Keine CDN-Pflicht.\n- [ ] Vor Übernahme der Ersatzmodule Dougs veröffentlichte zusätzliche GPL-Freigabe prüfen und seine Browser-Sicherheitsänderungen diffen/nachtesten. Die bisherige Zusage ist keine veröffentlichte Freigabe.\n- [ ] Feste erlaubte Assetpfade mit korrekten MIME-Typen für `.wasm`/`.mjs`, begrenztem Streaming und Cache-Headern implementieren. Pfadmanipulation ausschließen; Core-Versionen 2.2 und 2.3 prüfen.\n- [ ] **E-8 (Maintainer, 7. Dezember 2026): Die Pyodide-Laufzeit gehört zum Modulpaket; ein deutlich größeres Zip ist akzeptiert.** Große Assets zusätzlich vorkomprimiert (`.br`, `.gz`) mitliefern. Die Asset-Route wählt nach `Accept-Encoding` und setzt `Content-Encoding`, `Vary` und Cache-Header; unkomprimierte Dateien sind der Rückfall.\n- [ ] Kalten Transfer mit Kompression neu messen (bisher 13,7 MB unkomprimiert). Paketgröße und Transfergröße im README angeben.\n- [ ] Versionierte, zugriffsgeprüfte PeopleMap aus #10 im Web Worker adaptieren; unverändertes `compute()` und `paint()` ausführen. G+2 interne Generationen und G+1 sichtbare Ebenen nach dokumentiertem Vertrag verwenden.\n- [ ] Original-SVG plus Hit-Regionen mit stabilen erlaubten Kennungen und Koordinaten zurückgeben; Ausgabe und Kennungen vor DOM-Übernahme validieren. JavaScript zeichnet keine eigene CFT-Geometrie.\n- [ ] Übersetzungen über den bestehenden `_`-Hook, Renderer-Optionen und Referenzjahr kontrolliert übergeben. Erfasste Daten und Layoutschätzungen getrennt halten.\n- [ ] Diagrammseite #11 anbinden: Fortschritt, verständliche CSP-/Wasm-/Netzwerk-/Timeout-Fehler, Abbruch und Wiederholung; veraltete Worker-Ergebnisse bei Wurzelwechsel verwerfen. Oberfläche bleibt bedienbar.\n- [ ] Zwei Referenzeingaben `sample-people.json` und `cft-test-people.json`, dichten Sechs-Generationen-Fall, SVG/Hit-Regionen, Ahnenschwund und bekannte Routingfälle gegen das gepinnte Original prüfen. Originalbefunde wie Bertas Rückwärtsschleife dokumentieren und gegebenenfalls upstream klären, nicht durch einen lokalen Routing-Port ersetzen.\n- [ ] Kalte/warme Ladezeit, Transfers, Neuzeichnen und Speicher auf dokumentierter Hardware einschließlich eines echten älteren/schwachen Geräts messen. CPU-Drosselung ist nur ergänzend.\n- [ ] Genealogie nicht dauerhaft im Browser speichern; nur freigegebene Daten in den Worker geben. Laufzeit-, Asset- und Renderingtests in die CI-/Browserprüfungen aufnehmen.\n\n## Schnittstellen und Abgrenzung\n\n#10 liefert PeopleMap plus Popover-/Ortsdaten, keine berechnete Scene. Dieses Paket liefert Original-SVG und Hit-Regionen an die Interaktionsschicht. #15 übernimmt Viewport/Navigation, #16 die Legende und #17 den Export auf diesem SVG. Ortsinhalte und Orts-Popup bleiben #21; PNG/Vektor-PDF bleiben #25.\n\nReferenz: [E-7](https://github.com/hartenthaler/hh_contextual_family_tree/blob/main/docs/requirements.md#entscheidungen), [Machbarkeitstest #36](https://github.com/hartenthaler/hh_contextual_family_tree/issues/36), [Befunde und Messwerte](https://github.com/hartenthaler/hh_contextual_family_tree/blob/main/docs/spike-pyodide.md).\n\nBezug: N-02, N-03, N-06, N-08, F-20, F-26, D-01 bis D-05. Abhängigkeit: #10; produktive Übernahme erst nach Lizenz-/Sicherheitsprüfung.\n\nVerknüpfte Ersatzpakete: #37 (CFT-38, Pyodide/Original-SVG) und #38 (CFT-39, Hit-Regionen).\n\n",
-    "status": "Geplant nach E-7: ausschließlich Variante P."
+    "status": "Vorbereitet: Runtime/Originale paketiert, gzip/Brotli-Route, Worker/Seite, SVG-/Hit-Prüfung, Abbruch/Fehler, CI und lokale Tests. Produkt ohne Ersatzmodule/Diagramm. GPL-Veröffentlichung, Sicherheitsnachprüfung und echte schwache Hardware noch offen; docs/runtime-integration.md."
   },
   {
     "planId": "CFT-39",

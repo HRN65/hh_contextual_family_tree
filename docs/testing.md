@@ -8,9 +8,9 @@
 | gettext | Deutscher Katalog: `msgfmt --check --check-format` |
 | PHPStan | Level 8, keine Baseline; Produktcode und Einstiegspunkte gegen die echten Klassen beider Cores |
 | PHPUnit | Fixture-Struktur, eindeutige XREFs, reziproke Familienverknüpfungen, Pflichtfälle und eng begrenzte Gramps-Konvertierung |
-| Core-Matrix | webtrees 2.2.6 und 2.3.0-dev jeweils mit PHP 8.3 / 8.4: Loader, Import/Discovery, Datum, Reader und Datenschutz; 45 Core-Tests / 354 Assertions |
+| Core-Matrix | webtrees 2.2.6 und 2.3.0-dev jeweils mit PHP 8.3 / 8.4: Loader, Import/Discovery, Datum, Reader und Datenschutz; 50 Core-Tests: 558 Assertions (2.2), 554 Assertions und ein Aura-spezifischer Skip (2.3) |
 | Referenz-Harness | Gepinntes Python-Original, SHA-256, zwei Golden-Outputs einschließlich GEDCOM-Reader-Fixture, 13 Selbsttests |
-| Frontend | ESLint prüft vorhandenes Navigations-JavaScript; der esbuild-Renderer-Build bleibt bis `resources/js/cft.js` deaktiviert (CFT-12 / Entscheidung E-7) |
+| Frontend | ESLint und esbuild für cft.js aktiv; CI prüft das erzeugte Bundle und Runtime-Prüfsummen/Kompression sowie beide Adapter-Golden-Outputs |
 
 Die Core-Matrix nutzt unveränderliche Referenzen:
 - webtrees 2.2.6: `a24c8bf3f9ccdeae4d0504135a71fee949cb76c0` (Release-Tag).
@@ -141,3 +141,14 @@ Sichtbarkeit von Fakten/Links und die Grenzen der PSR-Anfragetests.
 Der [synthetische GEDCOM-Testdatensatz](../tests/fixtures/README.md) liegt vor.
 Leistung wird schon für das erste lauffähige Diagramm gemessen, nicht erst am Ende.
 Ladezeit-Ergebnisse nennen Hardware, Datenumfang, Rolle und warme/kalte Caches.
+
+## Runtime und Übersetzungen (#37/#18)
+
+[Einbindungsbericht](runtime-integration.md) und [Sprachworkflow](translations.md)
+beschreiben CI-, HTTP- und Browserabnahme sowie die Trennung von Produkt und
+lokalen Test-Ersatzmodulen. `tests/runtime/test_runtime.py` prüft Pins, rohe/
+gzip/Brotli-Dateien und beide Adapter-Referenzen. Die drei Browser-Skripte
+`runtime.cjs`, `runtime-fixtures.cjs`, `runtime-errors.cjs` prüfen DE/EN, native
+Geometrie, 2/6 Generationen, einen dichten Baum, HTTP-Caching sowie Abbruch,
+Wiederholung, reale Worker-CSP und Deadline. Die schwache physische Hardware
+und die Upstream-Lizenz-/Sicherheitsnachprüfung bleiben offen.

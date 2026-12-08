@@ -1,7 +1,9 @@
 # Pyodide-Machbarkeitstest (#36 / CFT-37)
 
 Stand: **7. Dezember 2026**. Technischer Prototyp unter
-`build/spike-pyodide/`; weder Laufzeit noch Ersatzmodule gehören zum Modulpaket.
+`build/spike-pyodide/`; im damaligen Stand gehörten weder Laufzeit noch
+Ersatzmodule zum Modulpaket. Die Einbindung vom 8. Dezember ist separat im
+[aktuellen Bericht](runtime-integration.md) beschrieben.
 Die Messergebnisse sind unter
 [`tests/reports/pyodide-spike-2026-12-07.json`](../tests/reports/pyodide-spike-2026-12-07.json)
 festgehalten. Während des Tests wurden #9, #10 und #12–#14 nicht begonnen.

@@ -16,6 +16,8 @@ use Fisharebest\Webtrees\Registry;
 use Fisharebest\Webtrees\View;
 use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Http\ChartPage;
 use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Http\ChartData;
+use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Http\RuntimeAsset;
+use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Runtime\RuntimeFiles;
 use ReflectionObject;
 
 // Copyright (C) 2026 Hermann Hartenthaler
@@ -32,15 +34,21 @@ final class ContextualFamilyTreeModule extends AbstractModule implements ModuleC
         View::registerNamespace($this->name(), $this->resourcesFolder() . 'views/');
         Registry::container()->set(ChartPage::class, new ChartPage($this));
         Registry::container()->set(ChartData::class, new ChartData($this));
+        $runtime = new RuntimeFiles($this->resourcesFolder() . 'runtime');
+        Registry::container()->set(RuntimeFiles::class, $runtime);
+        Registry::container()->set(RuntimeAsset::class, new RuntimeAsset($runtime));
         $routes = Registry::routeFactory()->routeMap();
         // Aura's __call() makes is_callable unsuitable; require an actual method.
         $methods = new ReflectionObject($routes);
         foreach ([ChartPage::class => '/tree/{tree}/cft/{xref}',
-            ChartData::class => '/tree/{tree}/cft-data/{xref}'] as $handler => $path) {
+            ChartData::class => '/tree/{tree}/cft-data/{xref}',
+            RuntimeAsset::class => '/cft-runtime'] as $handler => $path) {
             if ($methods->hasMethod('add')) {
                 $methods->getMethod('add')->invoke($routes, $path, $handler);
             } else {
-                $methods->getMethod('route')->invoke($routes, $handler, $path, $handler);
+                // Other modules can leave POST-only defaults on Aura's route prototype.
+                $route = $methods->getMethod('route')->invoke($routes, $handler, $path, $handler);
+                $route->allows($handler === ChartPage::class ? ['GET', 'POST'] : ['GET', 'HEAD']);
             }
         }
     }
@@ -100,6 +108,7 @@ final class ContextualFamilyTreeModule extends AbstractModule implements ModuleC
     /** @return array<string,string> */
     public function customTranslations(string $language): array
     {
+        $language = strtolower(explode('-', str_replace('_', '-', $language))[0]);
         if ($language !== 'de') {
             return [];
         }

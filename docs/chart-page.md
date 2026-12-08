@@ -1,8 +1,9 @@
 # Diagrammseite und Einstieg (#11)
 
-Stand: 7. Dezember 2026. Das Modul bietet jetzt Einträge im Diagramm-Menü und
+Stand: 8. Dezember 2026. Das Modul bietet jetzt Einträge im Diagramm-Menü und
 im Menü einer Personenbox sowie die HTML-Route `/tree/{tree}/cft/{xref}`.
-Core-Autovervollständigung, Generationen 1–6 und die Partnerauswahl verwenden
+Core-Autovervollständigung, Vorfahrengenerationen 1–6 oberhalb der zusätzlich
+gezeigten Wurzelfamilie und die Partnerauswahl verwenden
 die zugriffsgeprüfte Wurzelauswahl. Heiratsjahre sortieren die Partnerliste;
 undatierte Einträge folgen zuletzt.
 
@@ -14,11 +15,13 @@ Hinweise. Bei fehlender Wurzel führt ein Link zur Personenseite.
 Die Werkzeugleiste folgt dem vereinbarten Bedienkonzept: Zoom −/+, Einpassen,
 Vollbild, Legende, Export und Einstellungen. Ihre Schaltflächen bleiben bis zur
 Umsetzung der jeweiligen Pakete deaktiviert. Die Seite erklärt ausdrücklich,
-dass das Diagramm noch nicht verfügbar ist; der Navigationsindikator behauptet
-keinen bereits vorhandenen Datenabruf oder Renderer.
+dass das Diagramm noch nicht verfügbar ist; die neue Laufzeit-Anbindung enthält getrennte Lade-/Fehlerzustände.
+Die reguläre Auslieferung bleibt ohne Diagramm, solange die Ersatzmodule fehlen.
+Der vollständige lokale Test verwendet ausschließlich synthetische Daten und
+separat installierte Test-Ersatzmodule ([Details](runtime-integration.md)).
 
 Die Seite serialisiert keine PeopleMap und legt keinen JSON-Endpunkt an.
-#9, #10 und #12–#14 wurden dafür nicht begonnen. Authentifizierung,
+#10 liefert die Daten jetzt getrennt; #9 und #12–#14 sind nach E-7 entfallen. Authentifizierung,
 Baum-/Modulzugriff, sichtbare Wurzel, sichere Namensausgabe und Core-CSRF-Prüfung
 bleiben aktiv. Die Suchvorschläge kommen vom unveränderten Core-Endpunkt;
 ausgewählte Namen werden auf der Seite durch die eigene VisibilityPolicy geprüft.

@@ -1,7 +1,7 @@
 # Entwurfskonzept: hh_contextual_family_tree
 
-Stand: 0.4, 7. Dezember 2026. Redaktionell übertragen aus Claudes Konzept v0.1
-vom 5. Dezember 2026. Aktualisiert um die Eigenständigkeit des Moduls, den
+Stand: 0.5, 8. Dezember 2026. Redaktionell übertragen aus Claudes Konzept v0.1
+vom 5. Dezember 2026. Aktualisiert um den
 angelegten Fork und die [Analyse bestehender Diagramm-Module](reference-modules.md).
 Dieses Dokument beschreibt die Architektur. Modulgerüst, Datumsnormalisierung,
 Wurzelauswahl und zugriffsgeprüfter TreeReader sind umgesetzt;
@@ -9,6 +9,12 @@ ChartPage und Diagramm-Menü sind ebenfalls umgesetzt. Der Datenendpunkt ist mit
 0.3: Generationen-Offsets geklärt, Renderer-Alternative P aus der
 [Gramps-Connect-Analyse](gramps-connect-analysis.md) aufgenommen.
 0.4: E-7 verbindlich für ausschließlich Variante P entschieden.
+
+Die lokale Einbindung aus #37 ist vorbereitet: paketierte Runtime/Originale,
+verhandelte Kompression, Worker, SVG-Prüfung und übersetzte Lade-/Fehlerzustände.
+Die reguläre Renderer-Freigabe bleibt ausgeschaltet, bis Lizenz/Sicherheit der
+Ersatzmodule geprüft sind. Aktueller Umfang und Installation stehen unter
+[Runtime-Einbindung](runtime-integration.md); #18 ist umgesetzt.
 
 ## Aufbau und Datenfluss: Variante P
 

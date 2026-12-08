@@ -18,7 +18,7 @@ if ($module->customModuleVersion() !== trim(file_get_contents(dirname(__DIR__) .
     throw new RuntimeException('Inconsistent module metadata.');
 }
 $translations = $module->customTranslations('de');
-if (($translations['Contextual family tree'] ?? null) !== 'Kontext-Stammbaum'
+if (($translations['Contextual family tree'] ?? null) !== 'Kontext-Familienbaum'
     || $module->customTranslations('en') !== [] || $module->customTranslations('../../invalid') !== []) {
     throw new RuntimeException('Unexpected translation output.');
 }

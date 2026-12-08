@@ -76,9 +76,29 @@ final class ChartPageTest extends TestCase
         self::assertStringContainsString('F_MULTI1', $html);
         self::assertStringContainsString('F_MULTI2', $html);
         self::assertStringContainsString('F_MULTI3', $html);
-        self::assertStringContainsString('diagram is not available yet', $html);
+        self::assertStringContainsString('The diagram is not yet available in this module version.', $html);
         self::assertStringNotContainsString('cft-people-map', $html);
         self::assertStringNotContainsString('data-wt-ajax-url', $html);
+    }
+
+    public function testAuraRoutesAcceptGetWithInheritedPostOnlyDefaults(): void
+    {
+        $routes = Registry::routeFactory()->routeMap();
+        if (!method_exists($routes, 'route')) {
+            self::markTestSkipped('Aura-specific shared route defaults only exist in webtrees 2.2.');
+        }
+        $router = new Aura\Router\RouterContainer();
+        $routes = $router->getMap();
+        $routes->allows('POST');
+        Registry::container()->set(Aura\Router\RouterContainer::class, $router);
+        $GLOBALS['cft_module']->boot();
+
+        foreach (['/tree/cft-test/cft/I_MULTI', '/tree/cft-test/cft-data/I_MULTI', '/cft-runtime'] as $path) {
+            $matched = $router->getMatcher()->match(new ServerRequest('GET', 'http://localhost' . $path));
+            self::assertNotFalse($matched, $path . ' must accept GET despite inherited POST defaults.');
+        }
+        $matched = $router->getMatcher()->match(new ServerRequest('POST', 'http://localhost/tree/cft-test/cft/I_MULTI'));
+        self::assertNotFalse($matched);
     }
 
     public function testFormChangesPreserveSelectionInCanonicalUrl(): void

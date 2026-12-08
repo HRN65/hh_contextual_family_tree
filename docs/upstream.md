@@ -10,11 +10,13 @@
 Lokal liegt der Fork neben `webtrees-modules` im Verzeichnis `ContextualFamilyTrees`.
 `origin` verweist auf Hartenthalers Fork, `upstream` auf Borges' Repository.
 Für Beiträge zum Original dort einen eigenen Branch verwenden. Die PHP-/SVG-
-Portierung und ihre Issues gehören in das eigenständige webtrees-Repository.
+Portierung und ihre Issues gehören in das webtrees-Repository `hh_contextual_family_tree`.
 
 Die Referenztests binden den gepinnten Python-Stand ein. Spätere Änderungen am
 Original werden bewusst übernommen und im Changelog mit Commit dokumentiert.
-Bislang wurde kein Python-Code in das Laufzeitpaket des webtrees-Moduls kopiert.
+Die beiden gepinnten Originaldateien sind jetzt unverändert unter
+`resources/runtime/` paketiert; ihre Prüfsummen und Lizenzen werden geprüft.
+Die Gramps-Connect-Ersatzmodule gehören weiterhin nicht zum Produkt.
 
 Der Harness prüft die exakten Bytes der Python-Referenz. Unter Windows muss
 `cft_preprocessing.py` deshalb mit den LF-Zeilenenden des Git-Blobs vorliegen.
@@ -24,3 +26,10 @@ unveränderte gepinnte Git-Blob mit LF verwendet; der Python-Code blieb unverän
 
 Fachliche Referenz: Borges (2019), *A contextual family tree visualization design*,
 Information Visualization 18(4), 439–454, DOI 10.1177/1473871619845095.
+
+Pyodide 314.0.8 (MPL-2.0) und Python 3.14.2 sind mit Paketmetadaten und
+Lizenztexten unter `resources/runtime/licenses/` dokumentiert. Am geprüften
+Gramps-Connect-HEAD `2c821af7fa7cf583373356d501c9921a0e392cad` war die
+zusätzliche GPL-Freigabe noch nicht veröffentlicht. Der
+[Einbindungsbericht](runtime-integration.md) trennt Produkt und Test-Ersatzmodule
+und hält die offene Sicherheitsnachprüfung fest.

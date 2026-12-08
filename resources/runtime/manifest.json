@@ -1,0 +1,154 @@
+{
+  "schema": "cft-runtime/1",
+  "version": "f146d18ccb9fa749373d",
+  "pyodide": "314.0.8",
+  "npm_integrity": "sha512-74Wq1kXOC+CCEzAfxuRAO701nAcCMLjf8NrwvWpu8S41dVMXwXmLQ05dYB+F4e46AdnGo0oq7YHSVUpHsoarLQ==",
+  "cft_commit": "c31170180e39a8dad9c0ac0f92847e2b61d234c5",
+  "renderer_ready": false,
+  "files": {
+    "pyodide.js": {
+      "file": "pyodide.js",
+      "mime": "application/javascript",
+      "bytes": 18726,
+      "sha256": "d4e1e0f06c29162eadf0c3f323c746884242b257d1faa94760442a4ac929e9a1",
+      "gzip": {
+        "file": "pyodide.js.gz",
+        "bytes": 7383,
+        "sha256": "b1230524f4b736a9043c2e620cbab3b1a3ec4a2eecacad462500bd08f2302bf9"
+      },
+      "br": {
+        "file": "pyodide.js.br",
+        "bytes": 6691,
+        "sha256": "fe9fbe01c215b4fcd21b900c7483ff534fce306c4cb72a8e9793da04e06e4cad"
+      }
+    },
+    "pyodide.asm.mjs": {
+      "file": "pyodide.asm.mjs",
+      "mime": "application/javascript",
+      "bytes": 1250259,
+      "sha256": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972",
+      "gzip": {
+        "file": "pyodide.asm.mjs.gz",
+        "bytes": 259953,
+        "sha256": "40a8ab545fca3760fdf2c20fcf098531fb280e6c7f33fd1e72db107f87bb3d77"
+      },
+      "br": {
+        "file": "pyodide.asm.mjs.br",
+        "bytes": 207278,
+        "sha256": "5f0aaf0dce5a92077b816c62c160194c5e0c39c59cd7aaf809ac8b9237cc35e9"
+      }
+    },
+    "pyodide.asm.wasm": {
+      "file": "pyodide.asm.wasm",
+      "mime": "application/wasm",
+      "bytes": 9597892,
+      "sha256": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329",
+      "gzip": {
+        "file": "pyodide.asm.wasm.gz",
+        "bytes": 3528872,
+        "sha256": "19179fad192b5ffd8291ba440a5b3c08be16610ca3d2e87f62d78a9f757380af"
+      },
+      "br": {
+        "file": "pyodide.asm.wasm.br",
+        "bytes": 2739076,
+        "sha256": "faaa5ba4876f00dea4951b8f96efb2ab04403fb38a4fd32370110cf2cc62a45f"
+      }
+    },
+    "python_stdlib.zip": {
+      "file": "python_stdlib.zip",
+      "mime": "application/zip",
+      "bytes": 2545550,
+      "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28",
+      "gzip": {
+        "file": "python_stdlib.zip.gz",
+        "bytes": 2503087,
+        "sha256": "6c522d3aa98c1dca22405d85c18bc23771632aae838caaa53bc25ed19b5bd9d4"
+      },
+      "br": {
+        "file": "python_stdlib.zip.br",
+        "bytes": 2487047,
+        "sha256": "c53cd5eb082d975bb47876f63075528482c117dae41c0371bc90717365257fd9"
+      }
+    },
+    "pyodide-lock.json": {
+      "file": "pyodide-lock.json",
+      "mime": "application/json",
+      "bytes": 119077,
+      "sha256": "5dc2fc119108bc148c7457dc86e7675b5c87e1cafd420b9c34c1eaef7b36c010",
+      "gzip": {
+        "file": "pyodide-lock.json.gz",
+        "bytes": 26335,
+        "sha256": "a1ced54df36b5091cb624e81050609aa03f4509aea302f55995d73819e2aa94f"
+      },
+      "br": {
+        "file": "pyodide-lock.json.br",
+        "bytes": 21689,
+        "sha256": "a75239ffc5d20a73b0782c369c306f1e04fdacf77ab2984f930790309e46333d"
+      }
+    },
+    "cft_preprocessing.py": {
+      "file": "cft_preprocessing.py",
+      "mime": "text/plain; charset=utf-8",
+      "bytes": 13522,
+      "sha256": "2fdfe648357aff93192562fb6b348e3cc984f9424ba781a25d5cd547c32bf133",
+      "gzip": {
+        "file": "cft_preprocessing.py.gz",
+        "bytes": 4552,
+        "sha256": "d61de1e48dd98f3543aeb96ac0d6deb24b767c28fad99d865b4e9a4be15f9a03"
+      },
+      "br": {
+        "file": "cft_preprocessing.py.br",
+        "bytes": 3863,
+        "sha256": "74447ccef5f00f17330a0dd0d98ea398aab2b061285d3263987ea425cda29b89"
+      }
+    },
+    "cft_cairo_renderer.py": {
+      "file": "cft_cairo_renderer.py",
+      "mime": "text/plain; charset=utf-8",
+      "bytes": 93719,
+      "sha256": "5aa22ffd32b3735f5734fd047a03f69d3544b72e38e4fc0dd62f19a9ac0f3a20",
+      "gzip": {
+        "file": "cft_cairo_renderer.py.gz",
+        "bytes": 28363,
+        "sha256": "caa8be61d21f9bf775c7c6f23e9abac83b13d62b729f665800ade4aa62dc6377"
+      },
+      "br": {
+        "file": "cft_cairo_renderer.py.br",
+        "bytes": 24075,
+        "sha256": "5eb7690f48735e8ee023822f76072128e0e6ff728b43ef996161e564d706d98e"
+      }
+    },
+    "adapter.py": {
+      "file": "adapter.py",
+      "mime": "text/plain; charset=utf-8",
+      "bytes": 2464,
+      "sha256": "10754ba4b0e4bf6bb811b18bfe8d5810541e29fdc6ac0ae2eb81b61788efdb3b",
+      "gzip": {
+        "file": "adapter.py.gz",
+        "bytes": 1066,
+        "sha256": "2d4341edd3def86e5b57f4fcfb708bac68f8e0dfcc8acd456e22b18a86cace81"
+      },
+      "br": {
+        "file": "adapter.py.br",
+        "bytes": 886,
+        "sha256": "883e83b050a78ae88b2534621b86e55bed9afd005d946f5f4a8d7264946bd472"
+      }
+    },
+    "cft-worker.js": {
+      "file": "cft-worker.js",
+      "mime": "application/javascript",
+      "bytes": 2170,
+      "sha256": "4397b1c0e2af924fe8bdf3384c99fa0f6fe8cc143c08e1e9b46cd07a42928c77",
+      "gzip": {
+        "file": "cft-worker.js.gz",
+        "bytes": 999,
+        "sha256": "eebb6764aca92bbf1928e2c0733b619e7e955aa3dbee2804001570832a7d788f"
+      },
+      "br": {
+        "file": "cft-worker.js.br",
+        "bytes": 864,
+        "sha256": "61e5029dc4085de50017b505e77f6bab5f38cec3a33c8a720fc97860784aca53"
+      }
+    }
+  }
+}

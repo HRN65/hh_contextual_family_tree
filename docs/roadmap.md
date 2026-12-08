@@ -3,8 +3,7 @@
 Stand: 7. Dezember 2026. E-7 ist für ausschließlich Variante P entschieden.
 Die ursprünglichen Arbeitspakete stammen aus Claudes Entwurfskonzept v0.1;
 CFT-38 und CFT-39 ersetzen die überholten Port-Pakete.
-Das ursprüngliche Paket CFT-27 zur Großfamilien-Verlinkung entfällt auf Wunsch des Maintainers.
-Die Plan-IDs bleiben stabil; GitHub-Nummern ab CFT-28 sind deshalb um eins kleiner.
+Die Plan-IDs bleiben stabil; ab CFT-28 ist die GitHub-Nummer um eins kleiner als die Plan-ID.
 Alle Issues haben Phasen-Meilensteine, Themenlabels und Abnahmekriterien.
 Neue Plan-IDs werden fortlaufend vergeben; maßgeblich sind die expliziten Issue-Links.
 
@@ -41,9 +40,9 @@ Die Daten-Grundlage CFT-05 bis CFT-08 ist umgesetzt; siehe
 | CFT-15 | [#15](https://github.com/hartenthaler/hh_contextual_family_tree/issues/15) | Viewport und Interaktion |
 | CFT-16 | [#16](https://github.com/hartenthaler/hh_contextual_family_tree/issues/16) | Legende |
 | CFT-17 | [#17](https://github.com/hartenthaler/hh_contextual_family_tree/issues/17) | SVG-Export |
-| CFT-18 | [#18](https://github.com/hartenthaler/hh_contextual_family_tree/issues/18) | Übersetzungen Deutsch und Englisch |
+| CFT-18 | [#18](https://github.com/hartenthaler/hh_contextual_family_tree/issues/18) | Übersetzungen Deutsch und Englisch (umgesetzt) |
 | CFT-37 | [#36](https://github.com/hartenthaler/hh_contextual_family_tree/issues/36) | Machbarkeit geprüft; E-7 entschieden: P; Lizenz/Sicherheit/schwaches Gerät noch offen |
-| CFT-38 | [#37](https://github.com/hartenthaler/hh_contextual_family_tree/issues/37) | Pyodide und unveränderter Original-Renderer |
+| CFT-38 | [#37](https://github.com/hartenthaler/hh_contextual_family_tree/issues/37) | Runtime/Worker vorbereitet; Ersatzmodule und vollständige Abnahme noch offen |
 | CFT-39 | [#38](https://github.com/hartenthaler/hh_contextual_family_tree/issues/38) | Interaktionsschicht über Original-Hit-Regionen |
 
 #10 ist umgesetzt. Reihenfolge nach der neuen Übergabe: #37 (Asset-Route,
@@ -89,3 +88,9 @@ Ersatzmodul-Übernahme. #22 ergänzt nur Hinweis/Popover-Aktion; Farben in
 Modulbasis, Reader, Datenschutz, ChartPage, CI und Referenztests sind umgesetzt.
 Der Renderer ist nur als isolierter Machbarkeitstest vorhanden; produktive Einbindung folgt mit #37.
 Die maschinenlesbare Übernahme mit Kriterien steht in [issues.json](issues.json).
+
+Stand #37/#18 vom 8. Dezember: Runtime, Kompression, Worker-Anbindung und
+Übersetzungen sind implementiert und mit getrennten lokalen Test-Ersatzmodulen
+geprüft. #18 ist fertig; #37 bleibt für GPL-Veröffentlichung, Sicherheitsnachprüfung
+und echte schwache Hardware offen. Noch kein reguläres Diagramm auf einem
+eigenen Server. [Details und Uploadumfang](runtime-integration.md).

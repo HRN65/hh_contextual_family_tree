@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Contextual Family Tree\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 14:45+0100\n"
-"PO-Revision-Date: 2026-12-06 00:00+0100\n"
+"POT-Creation-Date: 2026-12-08 15:17+0100\n"
+"PO-Revision-Date: 2026-12-08 00:00+0100\n"
 "Last-Translator: Hermann Hartenthaler\n"
 "Language-Team: German\n"
 "Language: de\n"
@@ -12,82 +12,94 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: resources/views/chart-page.phtml:28
+#: resources/views/chart-page.phtml:31
 msgid "Individual"
 msgstr "Person"
 
-#: resources/views/chart-page.phtml:40
-msgid "Generations"
-msgstr "Generationen"
+#: resources/views/chart-page.phtml:43
+msgid "Ancestor generations above the root family"
+msgstr "Vorfahrengenerationen oberhalb der Wurzelfamilie"
 
-#: resources/views/chart-page.phtml:52 resources/views/chart-page.phtml:78
+#: resources/views/chart-page.phtml:50
+msgid "The root family is shown in addition."
+msgstr "Die Wurzelfamilie wird zusätzlich angezeigt."
+
+#: resources/views/chart-page.phtml:56 resources/views/chart-page.phtml:82
 msgid "Show"
 msgstr "Anzeigen"
 
-#: resources/views/chart-page.phtml:60
+#: resources/views/chart-page.phtml:64
 msgid "Loading…"
 msgstr "Wird geladen…"
 
-#: resources/views/chart-page.phtml:64
+#: resources/views/chart-page.phtml:68
 #, php-format
 msgid "Root: family of origin of %s"
 msgstr "Wurzel: Herkunftsfamilie von %s"
 
-#: resources/views/chart-page.phtml:69
+#: resources/views/chart-page.phtml:73
 msgid "Partner"
 msgstr "Partner"
 
-#: resources/views/chart-page.phtml:88
+#: resources/views/chart-page.phtml:92
 msgid "View individual"
 msgstr "Person ansehen"
 
-#: resources/views/chart-page.phtml:90
+#: resources/views/chart-page.phtml:94
 msgid "Chart controls"
 msgstr "Diagrammsteuerung"
 
-#: resources/views/chart-page.phtml:91
+#: resources/views/chart-page.phtml:95
 msgid "Zoom"
 msgstr "Zoom"
 
-#: resources/views/chart-page.phtml:92
+#: resources/views/chart-page.phtml:96
 msgid "Zoom out"
 msgstr "Verkleinern"
 
-#: resources/views/chart-page.phtml:93
+#: resources/views/chart-page.phtml:97
 msgid "Zoom in"
 msgstr "Vergrößern"
 
-#: resources/views/chart-page.phtml:94
+#: resources/views/chart-page.phtml:98
 msgid "Fit to window"
 msgstr "Einpassen"
 
-#: resources/views/chart-page.phtml:96
+#: resources/views/chart-page.phtml:100
 msgid "Full screen"
 msgstr "Vollbild"
 
-#: resources/views/chart-page.phtml:97
+#: resources/views/chart-page.phtml:101
 msgid "Legend"
 msgstr "Legende"
 
-#: resources/views/chart-page.phtml:98
+#: resources/views/chart-page.phtml:102
 msgid "Export"
 msgstr "Exportieren"
 
-#: resources/views/chart-page.phtml:99
+#: resources/views/chart-page.phtml:103
 msgid "Settings"
 msgstr "Einstellungen"
 
-#: resources/views/chart-page.phtml:102
-msgid "The contextual family tree diagram is not available yet."
-msgstr "Das Kontext-Stammbaumdiagramm ist noch nicht verfügbar."
+#: resources/views/chart-page.phtml:108
+msgid "Cancel"
+msgstr "Abbrechen"
 
-#: src/ContextualFamilyTreeModule.php:67
+#: resources/views/chart-page.phtml:109
+msgid "Try again"
+msgstr "Erneut versuchen"
+
+#: resources/views/chart-page.phtml:111 src/ContextualFamilyTreeModule.php:73
 msgid "Contextual family tree"
-msgstr "Kontext-Stammbaum"
+msgstr "Kontext-Familienbaum"
 
-#: src/ContextualFamilyTreeModule.php:72
+#: resources/views/chart-page.phtml:112
+msgid "JavaScript is required to display the diagram."
+msgstr "Zur Anzeige des Diagramms wird JavaScript benötigt."
+
+#: src/ContextualFamilyTreeModule.php:78
 msgid "Contextual Family Tree for webtrees, based on the design by José Luís Borges. In development."
-msgstr "Kontext-Stammbaum für webtrees nach dem Entwurf von José Luís Borges. In Entwicklung."
+msgstr "Kontext-Familienbaum für webtrees nach dem Entwurf von José Luís Borges. In Entwicklung."
 
 #: src/Data/FamilyReader.php:107
 msgid "More than one visible biological parent couple is recorded; the first is used."
@@ -99,7 +111,7 @@ msgstr "Mehrfach erfasste sichtbare Verbindungen desselben Paares wurden zusamme
 
 #: src/Data/TreeReader.php:85
 msgid "No accessible couple is available for this contextual family tree."
-msgstr "Für diesen Kontext-Stammbaum steht kein zugängliches Paar zur Verfügung."
+msgstr "Für diesen Kontext-Familienbaum steht kein zugängliches Paar zur Verfügung."
 
 #: src/Data/TreeReader.php:143
 msgid "This family tree contains too many records for one request."
@@ -109,10 +121,10 @@ msgstr "Dieser Stammbaum enthält zu viele Datensätze für eine einzelne Anfrag
 msgid "Method not allowed."
 msgstr "HTTP-Methode nicht erlaubt."
 
-#: src/Http/ChartData.php:47 src/Http/ChartPage.php:52
+#: src/Http/ChartData.php:47 src/Http/ChartPage.php:54
 #: src/Http/PeopleMapRequest.php:37
 msgid "Invalid contextual family tree parameters."
-msgstr "Ungültige Parameter für den Kontext-Stammbaum."
+msgstr "Ungültige Parameter für den Kontext-Familienbaum."
 
 #: src/Http/ChartData.php:66 src/Http/PeopleMapRequest.php:42
 #: src/Privacy/VisibilityPolicy.php:49
@@ -122,6 +134,71 @@ msgstr "Die angeforderten Stammbaumdaten sind nicht verfügbar."
 #: src/Http/ChartData.php:69
 msgid "The requested chart data exceeds the processing limit."
 msgstr "Die angeforderten Diagrammdaten überschreiten die Verarbeitungsgrenze."
+
+#: src/Presentation/RendererMessages.php:16
+msgid "b."
+msgstr "geb."
+
+#: src/Presentation/RendererMessages.php:16
+msgid "d."
+msgstr "gest."
+
+#. TRANSLATORS: Keep the Python placeholders {person}, {husband}, {wife} and {date} unchanged.
+#: src/Presentation/RendererMessages.php:18
+msgid "CFT for {person}"
+msgstr "Kontext-Familienbaum für {person}"
+
+#: src/Presentation/RendererMessages.php:19
+msgid "CFT for {husband} and {wife}"
+msgstr "Kontext-Familienbaum für {husband} und {wife}"
+
+#: src/Presentation/RendererMessages.php:20
+msgid "(root without partner)"
+msgstr "(Proband ohne Partner)"
+
+#: src/Presentation/RendererMessages.php:21
+msgid "Generated on {date}"
+msgstr "Erstellt am {date}"
+
+#: src/Presentation/RendererMessages.php:29
+msgid "The diagram is not yet available in this module version."
+msgstr "Das Diagramm ist in dieser Modulversion noch nicht verfügbar."
+
+#: src/Presentation/RendererMessages.php:30
+msgid "Loading family data…"
+msgstr "Familiendaten werden geladen…"
+
+#: src/Presentation/RendererMessages.php:31
+msgid "Starting the diagram…"
+msgstr "Das Diagramm wird gestartet…"
+
+#: src/Presentation/RendererMessages.php:32
+msgid "Drawing the contextual family tree…"
+msgstr "Der Kontext-Familienbaum wird gezeichnet…"
+
+#: src/Presentation/RendererMessages.php:33
+msgid "The diagram is ready."
+msgstr "Das Diagramm ist bereit."
+
+#: src/Presentation/RendererMessages.php:34
+msgid "Diagram loading was cancelled."
+msgstr "Das Laden des Diagramms wurde abgebrochen."
+
+#: src/Presentation/RendererMessages.php:35
+msgid "The family data could not be loaded. Please try again."
+msgstr "Die Familiendaten konnten nicht geladen werden. Bitte versuchen Sie es erneut."
+
+#: src/Presentation/RendererMessages.php:36
+msgid "The diagram took too long to start. Please try again."
+msgstr "Der Start des Diagramms hat zu lange gedauert. Bitte versuchen Sie es erneut."
+
+#: src/Presentation/RendererMessages.php:37
+msgid "Your browser could not start the diagram. Please try again or contact the site administrator."
+msgstr "Ihr Browser konnte das Diagramm nicht starten. Bitte versuchen Sie es erneut oder wenden Sie sich an die Administration."
+
+#: src/Presentation/RendererMessages.php:38
+msgid "The diagram could not be displayed. Please contact the site administrator."
+msgstr "Das Diagramm konnte nicht angezeigt werden. Bitte wenden Sie sich an die Administration."
 
 #: src/Privacy/VisibilityPolicy.php:92
 msgid "Private"

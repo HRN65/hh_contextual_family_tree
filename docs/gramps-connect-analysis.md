@@ -1,6 +1,6 @@
 # CFT in Gramps Connect: Analyse und Folgerungen
 
-Stand: 6. Dezember 2026 (Claude). Code-Review, keine Live-Prüfung.
+Stand: 6. Dezember 2026 (Claude). Code-Review, keine Live-Prüfung. §5 ergänzt um den Blogbeitrag vom 6. Dezember 2026.
 
 | Quelle | Stand |
 |---|---|
@@ -94,6 +94,44 @@ Entscheidung über den Machbarkeitstest **CFT-37** (siehe `build/issue-updates/3
 | Beschriftung bei kleinen Boxen | Testfall mit 6 Generationen und langen Namen in #3 bzw. #13 |
 | Person ohne Partner als Wurzel | mit dem Fokuskind (F-03, Fall 3, F-24) abstimmen (#34) |
 | Gemeinsames Paketformat mit GC | Langfristig könnten Autor, GC und wir dieselben gepinnten Quelldateien verwenden. Bei Variante P wäre unser Modul ein dritter Verwender desselben Codes |
+
+## 5. Blogbeitrag „Contextual Family Trees“ (6. Dezember 2026)
+
+Quelle: <https://dsblank.github.io/gramps-connect/blog/contextual-family-trees.html>. Die Arbeit begann in Gramps-Connect-Issue 118.
+
+**Bedienung, die bereits auf dem unveränderten Original läuft:**
+
+- Ein Klick auf eine Person öffnet Details zu Geburt, Heirat und Tod mit den Buttons „Bearbeiten“ und „make root“.
+- Ein Doppelklick macht die Person zur Wurzel.
+- Mausrad zoomt, Ziehen verschiebt. Buttons passen die Ansicht ein, exportieren als Bild und drucken.
+- Das Diagramm lässt sich als verschieb- und skalierbares Fenster vergrößern.
+- Einstellbar sind Generationenzahl und Höchstalter.
+- Bei mehreren Partnern erscheint eine Partnerauswahl.
+- Texte misst der Browser. Namen sind Links.
+
+**Auslieferung:**
+
+- Die Store-Version übernimmt die Dateien unverändert aus einer veröffentlichten Version von Borges und packt sie als Zip. Ein Versionswechsel ist ein bewusster Schritt.
+- Daten werden familienweise gebündelt vom Server geladen.
+
+**Fehlt in Gramps Connect (laut Beitrag):**
+
+- Einstellungen für Schrift, Farben und Layout
+- Legende
+- Annotationen
+- Ansicht unter Graphs
+- Export in den Gramps-Layouts
+
+**Nicht genannt:** Ladezeiten, Größen, Datenschutz und eine eigene Lizenz für den Gtk-, cairo- und Pango-Ersatz. Gramps Connect insgesamt steht unter AGPL-3.0-or-later.
+
+**Folgerungen:**
+
+| Folgerung | Wirkung |
+|---|---|
+| Die Interaktionsschicht über dem Original ist praktisch erprobt | stützt Variante P (E-7). #36 muss nur noch die webtrees-spezifischen Punkte und die Lizenz klären |
+| Die Bedienung von Gramps Connect dient als Referenz | Bedienkonzepte in #11, #15–#17, #21, #22, #24 und #26 hinterlegt (`build/issue-updates/ui/`) |
+| Legende und Einstellungen fehlen in Gramps Connect | unser Mehrwert: F-23, F-40/F-41. Bei Variante P bilden die Einstellungen die Optionen des Original-Renderers ab (`cft_preferences.py`) und keine eigene Geometrie |
+| Der Gtk-Ersatz wird zur gemeinsamen Grundlage für Gramplets im Browser | Anfrage an Doug Blank (dsblank): eigenständiges Paket bzw. Lizenz zusätzlich unter GPL-3.0, gegenseitige Übernahme von Verbesserungen |
 
 ## 6. Entscheidung E-7 (7. Dezember 2026)
 

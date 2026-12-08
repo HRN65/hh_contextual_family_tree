@@ -18,7 +18,7 @@ const fs = require('node:fs');
       await page.goto(`http://127.0.0.1:${port}/index.php?route=/admin/modules`);
       await page.waitForLoadState('networkidle');
       console.log('Module page', port, page.url());
-      const row = page.locator('tr').filter({hasText: /Contextual family tree|Kontext-Stammbaum/});
+      const row = page.locator('tr').filter({hasText: /Contextual family tree|Kontext-Familienbaum/});
       await row.waitFor({state: 'visible'});
       const text = await row.innerText();
       if (!text.includes('0.1.0') || !text.includes('Hermann Hartenthaler')) {
