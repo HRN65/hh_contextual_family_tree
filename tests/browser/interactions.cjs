@@ -25,8 +25,16 @@ async function login(page, port) {
   await page.waitForLoadState('networkidle');
 }
 async function chart(page, port, xref = 'I_MULTI', family = 'F_MULTI1') {
+  page.on('response', response => {
+    if (response.status() >= 400 && response.url().includes('cft-runtime')) {
+      console.log('Interaction runtime HTTP diagnostic', port, response.status(), response.url());
+    }
+  });
   await page.goto(`http://127.0.0.1:${port}/index.php?route=/tree/cft-test/cft/${xref}&generations=2&family=${family}`);
-  await ready(page);
+  try { await ready(page); } catch (error) {
+    console.log('Interaction chart diagnostic', port, page.url(), await page.locator('#cft-status').textContent());
+    throw error;
+  }
 }
 
 (async () => {

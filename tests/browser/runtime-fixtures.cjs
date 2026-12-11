@@ -6,6 +6,7 @@ const assert = require('node:assert/strict');
 (async () => {
   const browser = await chromium.launch({channel: 'msedge', headless: true});
   const results = [];
+  const pin = JSON.parse(fs.readFileSync('resources/runtime/manifest.json')).cft_commit;
   try {
     for (const port of [18832, 18833]) {
       const context = await browser.newContext();
@@ -48,7 +49,7 @@ const assert = require('node:assert/strict');
             assert.ok(result.regions.length > 0);
             let maximum = null;
             if (g === 2 && fixture !== 'dense-six') {
-              const native = JSON.parse(fs.readFileSync(`build/spike-pyodide/${fixture}.json.native-regions.json`, 'utf8'))
+              const native = JSON.parse(fs.readFileSync(`build/native-renderer/${pin}/${fixture}-${g}.json`, 'utf8')).regions
                 .filter(region => region.kind !== 'label');
               const actual = result.regions.filter(region => region.kind !== 'label');
               assert.equal(actual.length, native.length);

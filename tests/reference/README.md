@@ -8,7 +8,7 @@ Referenz und Browser-Worker verarbeiten **dieselbe PeopleMap**. Der geplante Wor
 
 | | |
 |---|---|
-| Upstream-Commit | `c31170180e39a8dad9c0ac0f92847e2b61d234c5` (Gramplet beta 0.9.1) |
+| Upstream-Commit | `c1772e83b9c87a153642bf16578404f9af9fcf07` (Gramplet beta 0.9.3) |
 | Datei | `source/CFTGramplet/cft_preprocessing.py` |
 | SHA-256 | `2fdfe648357aff93192562fb6b348e3cc984f9424ba781a25d5cd547c32bf133` |
 
@@ -71,7 +71,7 @@ Die Eingabe bildet die Struktur ab, die `cft_gramps_adapter.py` an `compute()` �
 ## Ausgabe: `cft-rows/1`
 
 ```json
-{"schema": "cft-rows/1", "upstream_commit": "c311701…", "rows": [ … ], "others": [ … ]}
+{"schema": "cft-rows/1", "upstream_commit": "c1772e8…", "rows": [ … ], "others": [ … ]}
 ```
 
 - **`rows`** enthält die Slot-Zeilen von `compute()` mit den **Originalfeldnamen**, z. B. `id`, `ger`, `cas`, `cas_c`, `nasc_h`, `last_m`, `status`, `child_ids`, `cas2d_h`.

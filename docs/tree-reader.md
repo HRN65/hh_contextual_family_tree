@@ -2,7 +2,7 @@
 
 Stand: 6. Dezember 2026. Implementierung gegen webtrees 2.2.6 und den gepinnten
 2.3.0-dev-Core; Adapterregeln nach `cft_gramps_adapter.py` am Upstream-Commit
-`c31170180e39a8dad9c0ac0f92847e2b61d234c5`.
+`c1772e83b9c87a153642bf16578404f9af9fcf07`.
 
 ## Aufgezeichnete Daten und Kalender
 
@@ -125,3 +125,7 @@ verglichen und mit dem unveränderten Python-Original verarbeitet.
 Der öffentliche Endpunkt aus #10 ergänzt die PeopleMap um separat geprüfte
 Detail-/Ortsdaten. Antwortversion, HTTP-Fehler, Grenzen und Beispiele stehen im
 [ChartData-Vertrag](chart-data.md). Er führt keine geometrische Aufbereitung aus.
+
+Die Compute-Referenz wurde mit #45 auf 0.9.3 aktualisiert; der Preprocessor blieb
+bytegleich. Die neuen Gramps-Reader-Funktionen für X, Rufname und Wurzelauswahl
+sind getrennte Aufgaben #44/#46/#47 und noch nicht als umgesetzt zu verstehen.

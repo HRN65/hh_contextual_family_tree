@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Update the unchanged original CFT sources to 0.9.3 beta (`c1772e8`), with improved
+  connecting-arrow curves and text placement, plus distinct Other/Unknown legend entries (#45).
+
 - Open the ordinary person page for editing, where webtrees applies the user's
   permissions; remove the duplicate raw-GEDCOM-editor action from person popovers (#41).
 

@@ -64,8 +64,8 @@ webtrees version. Regenerate translations with
 
 The module bundles Pyodide 314.0.8 and the pinned original CFT sources, locally,
 with gzip/Brotli alternatives (E-8). The current development ZIP is about **18.3 MB**,
-or **25.8 MB** installed. Runtime representations total 13.64 MB uncompressed,
-6.36 MB gzip or 5.49 MB Brotli. A complete isolated render test transferred about
+or **25.8 MB** installed. Runtime representations total 13.67 MB uncompressed,
+6.37 MB gzip or 5.50 MB Brotli. A complete isolated render test transferred about
 5.54 MB cold (including test-only bindings), and 0 runtime bytes with a warm cache.
 See the [measurements and limitations](docs/runtime-integration.md).
 

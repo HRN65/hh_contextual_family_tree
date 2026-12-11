@@ -222,3 +222,24 @@ Initialisierung. Die Rohmessungen liegen unter `build/issue40/`.
 abgewiesene Navigation, Abbruch, Wiederholung, CSP und Timeout auf beiden Cores.
 Die Zahlen beschreiben Wasm-Heap und Worker-Zeit, keine Gesamt-RAM-Belegung und
 keine vollständige Seitenladezeit. Schwache Hardware bleibt Abnahmepunkt von #36.
+
+## Upstream-Update 0.9.3 (#45)
+
+`tests/native-renderer.py` wird optional mit einer nativen Python-/Cairo-/Pango-
+Umgebung gestartet. `CFT_NATIVE_BINDINGS` erlaubt die isolierten Bindings des
+Gramps-Testhosts; `GRAMPS_ROOT` nennt unter Windows dessen DLL-Verzeichnisse.
+Die Ausgaben liegen unter `build/native-renderer/<voller-upstream-commit>/`.
+Für den dichten Fall wird die bestehende synthetische `dense-six.json` verwendet.
+
+`node tests/browser/upstream-renderer.cjs` benötigt beide markierten lokalen
+Installationen mit den getrennten Test-Ersatzmodulen und die nativen Ausgaben.
+Es prüft beide Referenzeingaben mit zwei/sechs Generationen und den dichten Fall,
+SVG-/Legendenvalidierung, native Personen-/Kind-Geometrie, Textmessung und je drei
+warme Worker-Durchläufe. `tests/runtime/measure_text.py` instrumentiert dafür
+nur die Testläufe; es gehört nicht zum Produkt oder zum Worker-Protokoll.
+
+`runtime-fixtures.cjs` verwendet nun ebenfalls die nativen Dateien des aktuellen
+Pins statt der alten 0.9.1-Ausgabe. Die Pixelgrenze für Personen-/Kind-Geometrie
+bleibt unverändert. Unterschiede der Schrift-Tintenbereiche werden separat
+berichtet. Legende, SVG/PNG-Export und Druckansicht prüft `legend-export.cjs`;
+Personen-/Kind-Klickflächen und Navigation prüft `interactions.cjs`.

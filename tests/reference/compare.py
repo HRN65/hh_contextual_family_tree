@@ -29,7 +29,7 @@ import sys
 from dataclasses import asdict, is_dataclass
 from pathlib import Path
 
-PINNED_COMMIT = 'c31170180e39a8dad9c0ac0f92847e2b61d234c5'
+PINNED_COMMIT = 'c1772e83b9c87a153642bf16578404f9af9fcf07'
 PINNED_FILE = 'source/CFTGramplet/cft_preprocessing.py'
 PINNED_SHA256 = '2fdfe648357aff93192562fb6b348e3cc984f9424ba781a25d5cd547c32bf133'
 

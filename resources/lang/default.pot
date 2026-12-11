@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Contextual Family Tree\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 17:58+0100\n"
+"POT-Creation-Date: 2026-12-11 23:28+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -107,7 +107,7 @@ msgid "Click a person for details; double-click to change the root. Use +/− to
 msgstr ""
 
 #: resources/views/chart-page.phtml:131 src/ContextualFamilyTreeModule.php:85
-#: src/Presentation/RendererMessages.php:91
+#: src/Presentation/RendererMessages.php:92
 msgid "Contextual family tree"
 msgstr ""
 
@@ -123,19 +123,19 @@ msgstr ""
 msgid "Contextual Family Tree for webtrees, based on the design by José Luís Borges. In development."
 msgstr ""
 
-#: src/Data/FamilyReader.php:107
+#: src/Data/FamilyReader.php:108
 msgid "More than one visible biological parent couple is recorded; the first is used."
 msgstr ""
 
-#: src/Data/FamilyReader.php:163
+#: src/Data/FamilyReader.php:164
 msgid "Repeated visible unions of the same couple have been combined."
 msgstr ""
 
-#: src/Data/TreeReader.php:85 src/Presentation/RendererMessages.php:52
+#: src/Data/TreeReader.php:86 src/Presentation/RendererMessages.php:52
 msgid "No accessible couple is available for this contextual family tree."
 msgstr ""
 
-#: src/Data/TreeReader.php:143
+#: src/Data/TreeReader.php:144
 msgid "This family tree contains too many records for one request."
 msgstr ""
 
@@ -295,66 +295,70 @@ msgid "Male"
 msgstr ""
 
 #: src/Presentation/RendererMessages.php:72
-msgid "Children"
+msgid "Other"
 msgstr ""
 
 #: src/Presentation/RendererMessages.php:72
-msgid "Unknown sex"
+msgid "Unknown"
 msgstr ""
 
 #: src/Presentation/RendererMessages.php:73
-msgid "Without further news"
+msgid "Children"
 msgstr ""
 
 #: src/Presentation/RendererMessages.php:74
-msgid "Died in infancy (under 5 years)"
+msgid "Without further news"
 msgstr ""
 
 #: src/Presentation/RendererMessages.php:75
-msgid "Died as a minor (5–17 years)"
+msgid "Died in infancy (under 5 years)"
 msgstr ""
 
 #: src/Presentation/RendererMessages.php:76
-msgid "Alive or died with no recorded descendants"
+msgid "Died as a minor (5–17 years)"
 msgstr ""
 
 #: src/Presentation/RendererMessages.php:77
-msgid "With partner but no recorded descendants"
+msgid "Alive or died with no recorded descendants"
 msgstr ""
 
 #: src/Presentation/RendererMessages.php:78
-msgid "With recorded descendants"
+msgid "With partner but no recorded descendants"
 msgstr ""
 
 #: src/Presentation/RendererMessages.php:79
+msgid "With recorded descendants"
+msgstr ""
+
+#: src/Presentation/RendererMessages.php:80
 msgid "Direct ancestor (connecting arrow)"
 msgstr ""
 
-#: src/Presentation/RendererMessages.php:81
+#: src/Presentation/RendererMessages.php:82
 msgid "Date prefixes: ~ estimated, < before, > after, ? unknown."
 msgstr ""
 
-#: src/Presentation/RendererMessages.php:83
+#: src/Presentation/RendererMessages.php:84
 msgid "Dashed empty box: insufficient dates; one edge tick per other marriage."
 msgstr ""
 
-#: src/Presentation/RendererMessages.php:92
+#: src/Presentation/RendererMessages.php:93
 msgid "Box height represents lifespan. Dotted edges mark missing dates; ~ marks an estimate."
 msgstr ""
 
-#: src/Presentation/RendererMessages.php:93
+#: src/Presentation/RendererMessages.php:94
 msgid "These are drawing conventions, not additional recorded facts. Crossed rings also represent annulment."
 msgstr ""
 
-#: src/Presentation/RendererMessages.php:94
+#: src/Presentation/RendererMessages.php:95
 msgid "Prints the whole diagram on one page. Choose landscape orientation; browser headers and footers can be disabled."
 msgstr ""
 
-#: src/Presentation/RendererMessages.php:95
+#: src/Presentation/RendererMessages.php:96
 msgid "The diagram could not be exported. Try a lower PNG resolution or use SVG."
 msgstr ""
 
-#: src/Presentation/RendererMessages.php:96
+#: src/Presentation/RendererMessages.php:97
 msgid "Preparing the export…"
 msgstr ""
 

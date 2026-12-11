@@ -31,7 +31,7 @@ Dies ist kein veröffentlichtes Release.
 ## Paket und Auslieferung
 
 `scripts/package-runtime.py` prüft die npm-SHA-512-Integrität von Pyodide 314.0.8
-und die SHA-256-Werte beider Originaldateien aus CFT `c311701…`.
+und die SHA-256-Werte beider Originaldateien aus CFT 0.9.3 `c1772e8…`.
 Die Originaldateien bleiben unverändert. Pyodide-MPL-, Python-3.14.2- und
 CFT-Lizenztexte sowie Paketmetadaten stehen in `resources/runtime/licenses/`.
 `NOTICE.md` nennt Quellen und Zuordnung. Optionale Pyodide-Wheels gehören nicht
@@ -39,9 +39,9 @@ zur Auslieferung und werden von dieser Integration nicht geladen.
 
 | Umfang | Lokaler Stand, gerundet |
 |---|---:|
-| Runtime-Dateien unkomprimiert | 13,64 MB |
-| Auslieferbare gzip-Varianten | 6,36 MB |
-| Auslieferbare Brotli-Varianten | 5,49 MB |
+| Runtime-Dateien unkomprimiert | 13,67 MB |
+| Auslieferbare gzip-Varianten | 6,37 MB |
+| Auslieferbare Brotli-Varianten | 5,50 MB |
 | Ganzes Entwicklungs-ZIP | 18,3 MB |
 | Entpacktes Modul mit allen Varianten | 25,8 MB |
 
@@ -165,3 +165,31 @@ Je Core zehn Wechsel mit zwei Vorfahrengenerationen auf Intel(R) Core(TM) Ultra 
 Die Zeiten betreffen den Worker, nicht Serverabruf oder DOM-Aufbau. Die erste
 Initialisierung ist weiterhin erforderlich; diese Änderung beschleunigt das
 Neuzeichnen. [Messwerte und Grenzen](reports/worker-reuse-2026-12-11.json).
+
+## Renderer-Update auf CFT 0.9.3 (#45)
+
+Beide Originaldateien sind auf `c1772e8` festgelegt. Mit getrennten lokalen
+Test-Ersatzmodulen wurden beide Referenzeingaben mit zwei/sechs Generationen
+und der dichte Sechs-Generationen-Baum auf webtrees 2.2.6 und 2.3.0-dev geprüft.
+Die vorhandene strenge SVG-Prüfliste akzeptiert Diagramm und Legende dieser
+Standardkonfigurationen unverändert. #42 prüft anschließend den gesamten
+Ersatzmodul-Stand, weitere Optionen und mögliche ID-Kollisionen.
+
+Für alle geprüften Personen-/Kind-Klickbereiche beträgt die maximale Abweichung
+zur nativen Cairo/Pango-Ausgabe 0 Pixel. Die neue `get_pixel_extents()`-Messung
+wurde an übereinstimmenden Text-/Schriftgrößen-Stichproben verglichen:
+maximal 4 Pixel Breiten- und 2 Pixel Höhenabweichung beim gemessenen Tintenbereich.
+Das ist kein Nachweis pixelgleicher Schriften oder aller Schriftsysteme.
+Die Berta-Verbindung verläuft wie im nativen 0.9.3-Renderer mit einer Rückkehr
+oberhalb der Heiratslinie; die alte Rückkehr auf Höhe der Linie ist ersetzt.
+Die Kurve wird ausschließlich vom Original gezeichnet.
+
+Warmes Zeichnen im erhaltenen Worker (je Fall drei Stichproben auf Core Ultra 7,
+Edge 158): etwa 15–35 ms für die kleinen Referenzeingaben, 217–280 ms für
+510 Personen/sechs Generationen. Der Wasm-Heap liegt bei 30 bzw. 36 MiB.
+Die Testinstrumentierung zur Textmessung ist eingeschlossen; Serverabruf,
+DOM-Aufbau und Gesamt-RAM sind nicht enthalten. Schwache Hardware bleibt #36.
+
+[Messwerte](reports/upstream-093-2026-12-11.json) und [Vergleichsbilder](upstream.md).
+Die Voraussetzung für reguläres Zeichnen in #37 bleibt bestehen; das Produkt
+enthält weiterhin keine Gramps-Connect-Ersatzmodule.

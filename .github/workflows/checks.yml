@@ -74,7 +74,7 @@ jobs:
       - uses: actions/checkout@v6
         with:
           repository: jlmborges/ContextualFamilyTrees
-          ref: c31170180e39a8dad9c0ac0f92847e2b61d234c5
+          ref: c1772e83b9c87a153642bf16578404f9af9fcf07
           path: upstream
           sparse-checkout: source/CFTGramplet/cft_preprocessing.py
           sparse-checkout-cone-mode: false

@@ -1,9 +1,9 @@
 {
   "schema": "cft-runtime/1",
-  "version": "770dbce922638d1b28ae",
+  "version": "8225f66f9b9160d8e4c5",
   "pyodide": "314.0.8",
   "npm_integrity": "sha512-74Wq1kXOC+CCEzAfxuRAO701nAcCMLjf8NrwvWpu8S41dVMXwXmLQ05dYB+F4e46AdnGo0oq7YHSVUpHsoarLQ==",
-  "cft_commit": "c31170180e39a8dad9c0ac0f92847e2b61d234c5",
+  "cft_commit": "c1772e83b9c87a153642bf16578404f9af9fcf07",
   "renderer_ready": false,
   "files": {
     "pyodide.js": {
@@ -105,17 +105,17 @@
     "cft_cairo_renderer.py": {
       "file": "cft_cairo_renderer.py",
       "mime": "text/plain; charset=utf-8",
-      "bytes": 93719,
-      "sha256": "5aa22ffd32b3735f5734fd047a03f69d3544b72e38e4fc0dd62f19a9ac0f3a20",
+      "bytes": 119592,
+      "sha256": "7781ce70e6dd3400a8b72c16da3a22d7229d69b4f3d71e130334691b8efe93a6",
       "gzip": {
         "file": "cft_cairo_renderer.py.gz",
-        "bytes": 28363,
-        "sha256": "caa8be61d21f9bf775c7c6f23e9abac83b13d62b729f665800ade4aa62dc6377"
+        "bytes": 35702,
+        "sha256": "d8902c9b35f755cffa538e2f7957bf2cde3f07d7daac106ab5903ca93dc2c81b"
       },
       "br": {
         "file": "cft_cairo_renderer.py.br",
-        "bytes": 24075,
-        "sha256": "5eb7690f48735e8ee023822f76072128e0e6ff728b43ef996161e564d706d98e"
+        "bytes": 30450,
+        "sha256": "e784780dbe5d6844ecd950bfe56ff0b5f2d160c83c478aa013048c8b5b93054b"
       }
     },
     "adapter.py": {

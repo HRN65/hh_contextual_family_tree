@@ -2,7 +2,7 @@
 
 - Original: <https://github.com/jlmborges/ContextualFamilyTrees>
 - Fork: <https://github.com/hartenthaler/ContextualFamilyTrees>
-- Gepinnter Ausgangsstand: `c31170180e39a8dad9c0ac0f92847e2b61d234c5` (Gramplet beta 0.9.1).
+- Gepinnter Ausgangsstand: `c1772e83b9c87a153642bf16578404f9af9fcf07` (Gramplet beta 0.9.3).
 - Quellcode: `source/CFTGramplet/`; insbesondere `cft_preprocessing.py`,
   `cft_gramps_adapter.py`, `cft_cairo_renderer.py`, `cft_viewport.py` und `cft_person_details.py`.
 - Lizenz des Originals: GPL-2.0-or-later, © José Luís Cabral de Moura Borges.
@@ -33,3 +33,28 @@ Gramps-Connect-HEAD `2c821af7fa7cf583373356d501c9921a0e392cad` war die
 zusätzliche GPL-Freigabe noch nicht veröffentlicht. Der
 [Einbindungsbericht](runtime-integration.md) trennt Produkt und Test-Ersatzmodule
 und hält die offene Sicherheitsnachprüfung fest.
+
+## Übernahme von CFT 0.9.3 (#45)
+
+Festlegung auf `c1772e83b9c87a153642bf16578404f9af9fcf07` (11. Dezember 2026).
+`cft_preprocessing.py` ist bytegleich mit 0.9.1: SHA-256
+`2fdfe648357aff93192562fb6b348e3cc984f9424ba781a25d5cd547c32bf133`.
+Renderer-SHA-256:
+`7781ce70e6dd3400a8b72c16da3a22d7229d69b4f3d71e130334691b8efe93a6`.
+Die neu erzeugten Referenzdateien unterscheiden sich nur in `upstream_commit`.
+
+Die Originaldateien bleiben unverändert. Neue Pfeilkurven, Textmessung und
+Vier-Kategorien-Legende stammen aus dem Original. Die deutschen Einträge
+„Other“ → „Divers“ und „Unknown“ → „Unbekannt“ entsprechen dessen `de-local.po`.
+Neue Reader-Funktionen des Gramps-Adapters werden getrennt übernommen:
+Geschlecht X (#44), Rufname (#46), Wurzelauswahl beider Partner (#47).
+Die Herkunftskommentare der PHP-Reader nennen daher weiterhin den Stand ihrer
+ursprünglichen Ableitung und ergänzen den aktuellen Compute-/Render-Pin.
+
+Der Download-Cache der Originaldateien enthält nun den Commit im Dateinamen,
+damit ein Versionswechsel keine alte Datei unter einem neuen Pin wiederverwendet.
+Die unveränderte Prüfsummenkontrolle bleibt verpflichtend.
+
+[Render-/Messnachweis](reports/upstream-093-2026-12-11.json) ·
+[Native Referenz](images/cft-093-native.png) ·
+[Pyodide-Ausgabe](images/cft-093-pyodide.png).

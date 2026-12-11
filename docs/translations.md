@@ -35,3 +35,11 @@ Deutsch und Englisch wurden über die echte Core-Sprachauswahl auf beiden
 laufenden Testinstallationen geprüft. Die vollständigen Renderertexte wurden
 mit den getrennten synthetischen Test-Ersatzmodulen geprüft; das reguläre
 Modulpaket wartet weiterhin auf die Voraussetzungen aus #37.
+
+## Original 0.9.3
+
+Mit #45 ergänzt die Legende „Other“ → „Divers“ und ersetzt „Unknown sex“ durch
+„Unknown“ → „Unbekannt“, entsprechend `po/de-local.po` am neuen Pin `c1772e8`.
+Beide Texte stehen als normale literale PHP-Übersetzungsaufrufe in
+`RendererMessages`. Die POT-/PO-/MO-Dateien sind aktualisiert; der Runtime-Test
+prüft die Abdeckung aller aktuellen Original-Legendentexte.

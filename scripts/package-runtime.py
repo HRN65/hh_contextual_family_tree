@@ -16,7 +16,7 @@ import tarfile
 import urllib.request
 
 ROOT = Path(__file__).resolve().parent.parent
-PIN = 'c31170180e39a8dad9c0ac0f92847e2b61d234c5'
+PIN = 'c1772e83b9c87a153642bf16578404f9af9fcf07'
 VERSION = '314.0.8'
 INTEGRITY = '74Wq1kXOC+CCEzAfxuRAO701nAcCMLjf8NrwvWpu8S41dVMXwXmLQ05dYB+F4e46AdnGo0oq7YHSVUpHsoarLQ=='
 FILES = {
@@ -77,9 +77,9 @@ for name, mime in FILES.items():
     asset(name, tar.extractfile('package/' + name).read(), mime)
 for name, expected in {
     'cft_preprocessing.py': '2fdfe648357aff93192562fb6b348e3cc984f9424ba781a25d5cd547c32bf133',
-    'cft_cairo_renderer.py': '5aa22ffd32b3735f5734fd047a03f69d3544b72e38e4fc0dd62f19a9ac0f3a20',
+    'cft_cairo_renderer.py': '7781ce70e6dd3400a8b72c16da3a22d7229d69b4f3d71e130334691b8efe93a6',
 }.items():
-    raw = download(name, f'https://raw.githubusercontent.com/jlmborges/ContextualFamilyTrees/{PIN}/source/CFTGramplet/{name}')
+    raw = download(f'{PIN}-{name}', f'https://raw.githubusercontent.com/jlmborges/ContextualFamilyTrees/{PIN}/source/CFTGramplet/{name}')
     assert hashlib.sha256(raw).hexdigest() == expected, 'Original CFT checksum mismatch'
     asset(name, raw, 'text/plain; charset=utf-8')
 asset('adapter.py', (ROOT / 'resources/python/adapter.py').read_text(encoding='utf-8').encode(), 'text/plain; charset=utf-8')

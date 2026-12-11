@@ -1,0 +1,189 @@
+{
+  "pin": "c1772e83b9c87a153642bf16578404f9af9fcf07",
+  "browser": "158.0.4370.61",
+  "cpu": "Intel(R) Core(TM) Ultra 7 155H",
+  "results": [
+    {
+      "port": 18832,
+      "fixture": "sample-people",
+      "generations": 2,
+      "warm_worker_ms": [
+        31.7,
+        17.9,
+        17.8
+      ],
+      "regions": 34,
+      "maximum_glyph_difference_px": 0,
+      "matched_text_measurements": 24,
+      "maximum_ink_width_difference_px": 4,
+      "maximum_ink_height_difference_px": 2.0,
+      "wasm_heap_bytes": 31457280
+    },
+    {
+      "port": 18832,
+      "fixture": "sample-people",
+      "generations": 6,
+      "warm_worker_ms": [
+        30.8,
+        27.1,
+        26.2
+      ],
+      "regions": 39,
+      "maximum_glyph_difference_px": 0,
+      "matched_text_measurements": 29,
+      "maximum_ink_width_difference_px": 3,
+      "maximum_ink_height_difference_px": 2.0,
+      "wasm_heap_bytes": 31457280
+    },
+    {
+      "port": 18832,
+      "fixture": "cft-test-people",
+      "generations": 2,
+      "warm_worker_ms": [
+        18,
+        17.3,
+        16.2
+      ],
+      "regions": 23,
+      "maximum_glyph_difference_px": 0,
+      "matched_text_measurements": 19,
+      "maximum_ink_width_difference_px": 3.0,
+      "maximum_ink_height_difference_px": 2.0,
+      "wasm_heap_bytes": 31457280
+    },
+    {
+      "port": 18832,
+      "fixture": "cft-test-people",
+      "generations": 6,
+      "warm_worker_ms": [
+        22.3,
+        24.1,
+        22.1
+      ],
+      "regions": 23,
+      "maximum_glyph_difference_px": 0,
+      "matched_text_measurements": 19,
+      "maximum_ink_width_difference_px": 2.0,
+      "maximum_ink_height_difference_px": 2.0,
+      "wasm_heap_bytes": 31457280
+    },
+    {
+      "port": 18832,
+      "fixture": "dense-six",
+      "generations": 6,
+      "warm_worker_ms": [
+        236.9,
+        234.4,
+        279.9
+      ],
+      "regions": 634,
+      "maximum_glyph_difference_px": 0,
+      "matched_text_measurements": 762,
+      "maximum_ink_width_difference_px": 3,
+      "maximum_ink_height_difference_px": 2,
+      "wasm_heap_bytes": 37748736
+    },
+    {
+      "port": 18833,
+      "fixture": "sample-people",
+      "generations": 2,
+      "warm_worker_ms": [
+        34.5,
+        32.3,
+        29
+      ],
+      "regions": 34,
+      "maximum_glyph_difference_px": 0,
+      "matched_text_measurements": 24,
+      "maximum_ink_width_difference_px": 4,
+      "maximum_ink_height_difference_px": 2.0,
+      "wasm_heap_bytes": 31457280
+    },
+    {
+      "port": 18833,
+      "fixture": "sample-people",
+      "generations": 6,
+      "warm_worker_ms": [
+        32.7,
+        30,
+        31.3
+      ],
+      "regions": 39,
+      "maximum_glyph_difference_px": 0,
+      "matched_text_measurements": 29,
+      "maximum_ink_width_difference_px": 3,
+      "maximum_ink_height_difference_px": 2.0,
+      "wasm_heap_bytes": 31457280
+    },
+    {
+      "port": 18833,
+      "fixture": "cft-test-people",
+      "generations": 2,
+      "warm_worker_ms": [
+        19.3,
+        15.2,
+        17.3
+      ],
+      "regions": 23,
+      "maximum_glyph_difference_px": 0,
+      "matched_text_measurements": 19,
+      "maximum_ink_width_difference_px": 3.0,
+      "maximum_ink_height_difference_px": 2.0,
+      "wasm_heap_bytes": 31457280
+    },
+    {
+      "port": 18833,
+      "fixture": "cft-test-people",
+      "generations": 6,
+      "warm_worker_ms": [
+        28.8,
+        26.8,
+        22.4
+      ],
+      "regions": 23,
+      "maximum_glyph_difference_px": 0,
+      "matched_text_measurements": 19,
+      "maximum_ink_width_difference_px": 2.0,
+      "maximum_ink_height_difference_px": 2.0,
+      "wasm_heap_bytes": 31457280
+    },
+    {
+      "port": 18833,
+      "fixture": "dense-six",
+      "generations": 6,
+      "warm_worker_ms": [
+        261.7,
+        222,
+        217.4
+      ],
+      "regions": 634,
+      "maximum_glyph_difference_px": 0,
+      "matched_text_measurements": 762,
+      "maximum_ink_width_difference_px": 3,
+      "maximum_ink_height_difference_px": 2,
+      "wasm_heap_bytes": 37748736
+    }
+  ],
+  "date": "2026-12-11",
+  "reference_comparison": "Preprocessing SHA-256 unchanged; both regenerated golden files differ only in upstream_commit",
+  "native_runtime": "Gramps AIO64 6.0.6 Python 3.12.12 with native Cairo/Pango, sans-serif",
+  "test_bindings": "dsblank/gramps-connect d78435630b0d255d2c4e299cfd26dbd2a900b479, isolated marked test sites only",
+  "scope": "Default visual options; comprehensive binding/option whitelist analysis remains #42",
+  "limitations": [
+    "Warm Worker timing includes test-only ink-bound instrumentation; excludes data fetch, DOM and browser export",
+    "Ink-bound comparison covers matching text/size samples, not all scripts/fonts or visual equivalence",
+    "No weak hardware test; license/security prerequisites from #36/#37 unchanged"
+  ],
+  "checks": {
+    "reference_tests": 13,
+    "runtime_tests": 4,
+    "worker_contract_tests": 3,
+    "core_suites": {
+      "2.2.6": "58 tests, 852 assertions",
+      "2.3.0-dev": "58 tests, 847 assertions, one Aura-only skip"
+    },
+    "static_analysis": "PHPStan level 8 on both cores, ESLint, extraction and gettext",
+    "browser": "Native/Pyodide references, strict SVG validation, DE legend, SVG/PNG 1x/2x/4x, print document, interactions/history/keyboard/fullscreen/touch on both cores",
+    "interaction_retest": "First run failed at initial runtime start in the touch context; isolated full rerun passed unchanged product code. HTTP diagnostics added; cause not established."
+  }
+}

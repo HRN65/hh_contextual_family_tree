@@ -163,3 +163,13 @@ webtrees-Bearbeitungsrechte. Kein Rohdaten-Editor oder doppelter Aktionsbutton.
 Rollenmatrix auf beiden Cores und Browser-Duplikatschutz sind geprüft;
 [Bedienkonzept](interaction.md).
 Als Nächstes #45, danach #42 und #37.
+
+## Umsetzung #45
+
+Original-Renderer 0.9.3 (`c1772e8`), Referenz-Pin und Legendentexte sind
+aktualisiert. Preprocessing und Golden-Daten bleiben bis auf Commit-Metadaten
+unverändert. [Nachweise](reports/upstream-093-2026-12-11.json).
+Nächster Schritt #42, danach #37 bei
+veröffentlichter Lizenz und abgeschlossener Sicherheitsprüfung. Im nächsten Block folgt die Reader-Kette
+#44 → #46 → #47 vor #43/#27; sie kann während
+weiterer Wartezeit auf Doug mit lokalen Test-Ersatzmodulen bearbeitet werden.
