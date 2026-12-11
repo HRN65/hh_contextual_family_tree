@@ -2,7 +2,9 @@
 
 declare(strict_types=1);
 
+use Fisharebest\Localization\Translation;
 use Fisharebest\Webtrees\I18N;
+use Fisharebest\Webtrees\Webtrees;
 use Fisharebest\Webtrees\Elements\SexXValue;
 use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Presentation\CoreSexLabels;
 use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Presentation\RendererMessages;
@@ -48,6 +50,15 @@ final class TranslationTest extends TestCase
 
     public function testSexLegendUsesTheCoreVocabularyInEachLanguage(): void
     {
+        // Core 2.2 source checkouts have PO files only. Its fallback relies on the
+        // HTTP error handler throwing for the missing compiled file; PHPUnit does
+        // not install that handler. Build the disposable checkout's German cache.
+        $directory = Webtrees::ROOT_DIR . 'resources/lang/de/';
+        if (!enum_exists('Fisharebest\\Webtrees\\Enums\\Sex') && !is_file($directory . 'messages.php')) {
+            self::assertFileExists($directory . 'messages.po');
+            $translations = (new Translation($directory . 'messages.po'))->asArray();
+            file_put_contents($directory . 'messages.php', '<?php return ' . var_export($translations, true) . ';');
+        }
         try {
             foreach (['en-US', 'de'] as $language) {
                 I18N::init($language);
