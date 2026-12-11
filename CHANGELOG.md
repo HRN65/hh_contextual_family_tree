@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Distinguish GEDCOM SEX X (Other) from Unknown in partner and child glyphs,
+  preserving recorded family roles and using each webtrees version's own sex
+  labels in the legend (#44).
+
 - Keep SVG clipping independent across graphics and add pinned renderer-contract
   checks for options, safe text output and compatibility (#42).
 

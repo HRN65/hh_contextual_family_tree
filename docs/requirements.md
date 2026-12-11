@@ -131,7 +131,7 @@ Die genaue Position des Familienseiten-Buttons und sein Hook müssen getestet we
 |---|---|---|
 | O-5 | Weitere Ehen sind als Randstriche schwer erkennbar (Discourse #46: nummerierter Kreis vorgeschlagen) | mit dem Autor abstimmen (CFT-35), Legende |
 | O-6 | Beschriftung läuft bei kleinen Boxen über (Discourse #42/#45) | Testfall sechs Generationen mit langen Namen (CFT-03, CFT-38) |
-| O-8 | Durch José in CFT 0.9.3 geklärt: other mit eigener Farbe und Legende | Modul übernimmt `SEX X` als `O` in #44 nach Upstream-Update #45; vierte Modulfarbe in #24 |
+| O-8 | Durch José in CFT 0.9.3 geklärt: other mit eigener Farbe und Legende | Reader-Zuordnung `SEX X` → `O` mit #44 umgesetzt; Legendenbegriffe vom jeweiligen Core (2.3 Enum, 2.2 SexXValue). Vierte Modulfarbe in #24 |
 | O-7 | Unverheiratete Person als Wurzel erwägt der Autor für eine spätere Version (Discourse #44) | Fokuskind-Lösung (F-03 Fall 3, F-24) mit dem Autor abgleichen (CFT-35) |
 
 0. Grundlagen: Modul, CI, Testdaten, Referenz-Harness.

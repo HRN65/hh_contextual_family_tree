@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Contextual Family Tree\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 23:28+0100\n"
+"POT-Creation-Date: 2026-12-12 00:20+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -107,7 +107,7 @@ msgid "Click a person for details; double-click to change the root. Use +/− to
 msgstr ""
 
 #: resources/views/chart-page.phtml:131 src/ContextualFamilyTreeModule.php:85
-#: src/Presentation/RendererMessages.php:92
+#: src/Presentation/RendererMessages.php:90
 msgid "Contextual family tree"
 msgstr ""
 
@@ -287,78 +287,62 @@ msgid "Subsequent marriage"
 msgstr ""
 
 #: src/Presentation/RendererMessages.php:71
-msgid "Female"
-msgstr ""
-
-#: src/Presentation/RendererMessages.php:71
-msgid "Male"
-msgstr ""
-
-#: src/Presentation/RendererMessages.php:72
-msgid "Other"
-msgstr ""
-
-#: src/Presentation/RendererMessages.php:72
-msgid "Unknown"
-msgstr ""
-
-#: src/Presentation/RendererMessages.php:73
 msgid "Children"
 msgstr ""
 
-#: src/Presentation/RendererMessages.php:74
+#: src/Presentation/RendererMessages.php:72
 msgid "Without further news"
 msgstr ""
 
-#: src/Presentation/RendererMessages.php:75
+#: src/Presentation/RendererMessages.php:73
 msgid "Died in infancy (under 5 years)"
 msgstr ""
 
-#: src/Presentation/RendererMessages.php:76
+#: src/Presentation/RendererMessages.php:74
 msgid "Died as a minor (5–17 years)"
 msgstr ""
 
-#: src/Presentation/RendererMessages.php:77
+#: src/Presentation/RendererMessages.php:75
 msgid "Alive or died with no recorded descendants"
 msgstr ""
 
-#: src/Presentation/RendererMessages.php:78
+#: src/Presentation/RendererMessages.php:76
 msgid "With partner but no recorded descendants"
 msgstr ""
 
-#: src/Presentation/RendererMessages.php:79
+#: src/Presentation/RendererMessages.php:77
 msgid "With recorded descendants"
 msgstr ""
 
-#: src/Presentation/RendererMessages.php:80
+#: src/Presentation/RendererMessages.php:78
 msgid "Direct ancestor (connecting arrow)"
 msgstr ""
 
-#: src/Presentation/RendererMessages.php:82
+#: src/Presentation/RendererMessages.php:80
 msgid "Date prefixes: ~ estimated, < before, > after, ? unknown."
 msgstr ""
 
-#: src/Presentation/RendererMessages.php:84
+#: src/Presentation/RendererMessages.php:82
 msgid "Dashed empty box: insufficient dates; one edge tick per other marriage."
 msgstr ""
 
-#: src/Presentation/RendererMessages.php:93
+#: src/Presentation/RendererMessages.php:91
 msgid "Box height represents lifespan. Dotted edges mark missing dates; ~ marks an estimate."
 msgstr ""
 
-#: src/Presentation/RendererMessages.php:94
+#: src/Presentation/RendererMessages.php:92
 msgid "These are drawing conventions, not additional recorded facts. Crossed rings also represent annulment."
 msgstr ""
 
-#: src/Presentation/RendererMessages.php:95
+#: src/Presentation/RendererMessages.php:93
 msgid "Prints the whole diagram on one page. Choose landscape orientation; browser headers and footers can be disabled."
 msgstr ""
 
-#: src/Presentation/RendererMessages.php:96
+#: src/Presentation/RendererMessages.php:94
 msgid "The diagram could not be exported. Try a lower PNG resolution or use SVG."
 msgstr ""
 
-#: src/Presentation/RendererMessages.php:97
+#: src/Presentation/RendererMessages.php:95
 msgid "Preparing the export…"
 msgstr ""
 

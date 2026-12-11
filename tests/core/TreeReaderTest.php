@@ -110,6 +110,57 @@ final class TreeReaderTest extends TestCase
         file_put_contents($directory . '/cft-test-people.json', json_encode($result, JSON_PRETTY_PRINT | JSON_THROW_ON_ERROR));
     }
 
+    public function testSexCodesUseOnlyVisibleFactsAndKeepUnknownSeparateFromOther(): void
+    {
+        $records = ['M' => 'M', 'F' => 'F', 'X' => 'O', 'U' => 'U', 'Z' => 'U', '' => 'U'];
+        foreach ($records as $sex => $expected) {
+            $xref = 'I_SEX_' . ($sex === '' ? 'ABSENT' : $sex);
+            $GLOBALS['cft_importer']->importRecord('0 @' . $xref . "@ INDI\n1 NAME Visible /Sex/\n1 BIRT\n2 DATE 1800"
+                . ($sex === '' ? '' : "\n1 SEX " . $sex), $GLOBALS['cft_tree'], false);
+            foreach (['guest', 'member', 'editor', 'manager', 'admin'] as $role) {
+                $visibility = $this->role($role);
+                $person = Registry::individualFactory()->make($xref, $visibility->tree);
+                self::assertNotNull($person);
+                $reader = new PersonReader($visibility, new FamilyReader($visibility));
+                self::assertSame($expected, $reader->read($person)['sex'], $role . '/' . $sex);
+            }
+        }
+        $GLOBALS['cft_importer']->importRecord("0 @I_SEX_PRIVATE@ INDI\n1 NAME Visible /SexFact/\n1 BIRT\n2 DATE 1800"
+            . "\n1 SEX X\n2 RESN confidential", $GLOBALS['cft_tree'], false);
+        foreach (['guest', 'member', 'editor', 'manager', 'admin'] as $role) {
+            $visibility = $this->role($role);
+            $person = Registry::individualFactory()->make('I_SEX_PRIVATE', $visibility->tree);
+            self::assertNotNull($person);
+            $data = (new PersonReader($visibility, new FamilyReader($visibility)))->read($person);
+            self::assertSame(in_array($role, ['manager', 'admin'], true) ? 'O' : 'U', $data['sex'], $role);
+        }
+    }
+
+    public function testFamilyRolesDoNotDependOnSex(): void
+    {
+        foreach ([['X', 'F'], ['M', 'X'], ['X', 'X'], ['F', 'M']] as $index => [$hSex, $wSex]) {
+            $h = 'I_ROLE_H' . $index;
+            $w = 'I_ROLE_W' . $index;
+            $child = 'I_ROLE_CHILD' . $index;
+            $family = 'F_ROLE' . $index;
+            foreach (["0 @$h@ INDI\n1 NAME Left /Partner/\n1 SEX $hSex\n1 BIRT\n2 DATE 1800\n1 FAMS @$family@",
+                "0 @$w@ INDI\n1 NAME Right /Partner/\n1 SEX $wSex\n1 BIRT\n2 DATE 1800\n1 FAMS @$family@",
+                "0 @$child@ INDI\n1 NAME Child /Other/\n1 SEX X\n1 BIRT\n2 DATE 1830\n1 FAMC @$family@",
+                "0 @$family@ FAM\n1 HUSB @$h@\n1 WIFE @$w@\n1 CHIL @$child@\n1 MARR\n2 DATE 1825"] as $record) {
+                $GLOBALS['cft_importer']->importRecord($record, $GLOBALS['cft_tree'], false);
+            }
+            foreach (['guest', 'member', 'admin'] as $role) {
+                $data = (new TreeReader($this->role($role)))->read($h, $family, 1, 2026);
+                self::assertSame($h, $data->husband);
+                self::assertSame($w, $data->wife);
+                self::assertSame($hSex === 'X' ? 'O' : $hSex, $data->people[$h]['sex']);
+                self::assertSame($wSex === 'X' ? 'O' : $wSex, $data->people[$w]['sex']);
+                self::assertSame('O', $data->people[$child]['sex']);
+                self::assertSame([$h, $w], [$data->people[$child]['father'], $data->people[$child]['mother']]);
+            }
+        }
+    }
+
     public function testVitalFallbackAndUndatedVisibleDeath(): void
     {
         $visibility = $this->role('admin');

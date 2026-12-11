@@ -30,8 +30,10 @@ class RuntimeTest(unittest.TestCase):
                                 and call.func.id == '_' and call.args and isinstance(call.args[0], ast.Constant))
         source = (ROOT / 'src/Presentation/RendererMessages.php').read_text(encoding='utf-8')
         literal = set(re.findall(r"I18N::translate\('([^']*)'\)", source))
+        literal.update(re.findall(r"I18N::translateContext\('[^']*',\s*'([^']*)'\)", source))
         self.assertTrue(required)
-        self.assertEqual(required - literal, set())
+        # These four labels deliberately come from the version-specific core API, not the POT.
+        self.assertEqual(required - literal, {'Male', 'Female', 'Other', 'Unknown'})
 
     def test_pins_and_every_representation(self):
         manifest = json.loads((RUNTIME / 'manifest.json').read_text(encoding='utf-8'))

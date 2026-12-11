@@ -1,6 +1,6 @@
 # Datums- und TreeReader-Vertrag (CFT-05 bis CFT-08)
 
-Stand: 6. Dezember 2026. Implementierung gegen webtrees 2.2.6 und den gepinnten
+Stand: 12. Dezember 2026. Implementierung gegen webtrees 2.2.6 und den gepinnten
 2.3.0-dev-Core; Adapterregeln nach `cft_gramps_adapter.py` am Upstream-Commit
 `c1772e83b9c87a153642bf16578404f9af9fcf07`.
 
@@ -127,5 +127,29 @@ Detail-/Ortsdaten. Antwortversion, HTTP-Fehler, Grenzen und Beispiele stehen im
 [ChartData-Vertrag](chart-data.md). Er führt keine geometrische Aufbereitung aus.
 
 Die Compute-Referenz wurde mit #45 auf 0.9.3 aktualisiert; der Preprocessor blieb
-bytegleich. Die neuen Gramps-Reader-Funktionen für X, Rufname und Wurzelauswahl
-sind getrennte Aufgaben #44/#46/#47 und noch nicht als umgesetzt zu verstehen.
+bytegleich. Die Reader-Zuordnung für X ist mit #44 ergänzt; Rufname und erweiterte
+Wurzelauswahl bleiben getrennte Aufgaben #46/#47.
+
+## Geschlechtswerte (#44)
+
+Der Reader liest nur sichtbare SEX-Fakten. `M` und `F` bleiben unverändert,
+GEDCOM `X` wird zum CFT-Code `O` (other). Fehlende, geschützte und nicht unterstützte
+Werte werden `U` (unbekannt); geschützte Daten werden nicht über eine alternative
+Core-Abfrage erschlossen. Ein X-Fakt ist kein Anlass, Beziehungen umzudeuten.
+
+Die Rollen eines Paares stammen ausschließlich aus den erlaubten HUSB-/WIFE-
+Verknüpfungen. X-Personen können beide Positionen einnehmen; auch ein Paar mit
+zwei X-Personen wird in der aufgezeichneten Rollenfolge dargestellt. Die Codes
+gelten für Partner und Kinderglyphen gleichermaßen. Die Legendenbegriffe werden
+unverändert vom Core übernommen: In 2.3 liefert `Enums\Sex::from(...)->label()`
+die Bezeichnungen; in 2.2 liefert `SexXValue::values()` die passende Core-Wortwahl
+und deren Kontexte. Deutsch: X heißt in 2.3 „Divers“, in 2.2 „Andere“; U heißt
+„Unbekannt“ bzw. „unbekannt“. Die `_`-Hook-Schlüssel bleiben die festen CFT-Wörter
+`Male`, `Female`, `Other`, `Unknown`. Keine dieser vier Bezeichnungen gehört zum
+eigenen Modulkatalog. Der Core entscheidet über die bestätigte Übersetzung.
+
+Die Papierpalette des Originals verwendet `#fcf3d6` für O und Weiß für U.
+Der vorhandene Gramps-Farbmodus des Renderers kennt `colors.other-alive`; im
+kontrollierten Vertragstest wird diese vierte Farbe ebenfalls geprüft. Die
+Admin-/Nutzeroberfläche für Modulfarben bleibt #24 (Vorgabe: vier statt drei
+Farben); #44 zieht die übrigen noch nicht vorhandenen Einstellungen nicht vor.

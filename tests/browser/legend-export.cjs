@@ -10,10 +10,20 @@ fs.mkdirSync(folder, {recursive: true});
   const browser = await chromium.launch({channel: 'msedge', headless: true});
   const results = [];
   try {
-    for (const port of [18832, 18833]) {
+    const ports = process.env.CFT_TEST_PORTS ? process.env.CFT_TEST_PORTS.split(',').map(Number) : [18832, 18833];
+    for (const port of ports) {
       const context = await browser.newContext({viewport: {width: 1440, height: 1100}, acceptDownloads: true});
       const page = await context.newPage();
       const errors = [];
+      const runtimeDiagnostics = [];
+      page.on('console', message => { if (message.type() === 'error') runtimeDiagnostics.push(message.text()); });
+      page.on('response', response => {
+        if (response.url().includes('cft-runtime') && response.status() >= 400) {
+          runtimeDiagnostics.push(response.status() + ' ' + response.url());
+          if (response.status() >= 500) response.body().then(body =>
+            fs.writeFileSync(path.join(folder, `runtime-error-${port}.html`), body)).catch(() => {});
+        }
+      });
       page.on('pageerror', error => errors.push(error.message));
       // Capture the child document's actual print() call without opening a native print dialog.
       await page.addInitScript(() => document.addEventListener('load', event => {
@@ -36,15 +46,21 @@ fs.mkdirSync(folder, {recursive: true});
       const ready = async () => {
         await page.waitForFunction(() => ['ready', 'runtimeError', 'invalid'].includes(
           document.getElementById('cft-status')?.dataset.state), null, {timeout: 35000});
-        assert.equal(await page.locator('#cft-status').getAttribute('data-state'), 'ready');
+        assert.equal(await page.locator('#cft-status').getAttribute('data-state'), 'ready', JSON.stringify(runtimeDiagnostics));
       };
       await ready();
       assert.equal(await page.locator('#cft-legend').isHidden(), true);
       await page.locator('#cft-legend-toggle').click();
       assert.equal(await page.locator('#cft-legend').isVisible(), true);
       const legend = await page.locator('#cft-legend-image').textContent();
-      for (const text of ['Kontext-Familienbaum', 'i: Als Kleinkind', 'a: Direkter Vorfahr', 'n: Keine weiteren Angaben']) {
+      for (const text of ['Kontext-Familienbaum', 'i: Als Kleinkind', 'a: Direkter Vorfahr', 'n: Keine weiteren Angaben',
+        port === 18832 ? 'Andere' : 'Divers', port === 18832 ? 'unbekannt' : 'Unbekannt']) {
         assert.ok(legend.includes(text), text);
+      }
+      if (process.env.CFT_TEST_LEGEND_ONLY === '1') {
+        console.log(port, 'Core-owned German sex labels in the original SVG legend passed');
+        await context.close();
+        continue;
       }
       const chartBox = await page.locator('#cft-chart').boundingBox();
       const legendBox = await page.locator('#cft-legend').boundingBox();

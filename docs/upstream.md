@@ -45,9 +45,12 @@ Die neu erzeugten Referenzdateien unterscheiden sich nur in `upstream_commit`.
 
 Die Originaldateien bleiben unverändert. Neue Pfeilkurven, Textmessung und
 Vier-Kategorien-Legende stammen aus dem Original. Die deutschen Einträge
-„Other“ → „Divers“ und „Unknown“ → „Unbekannt“ entsprechen dessen `de-local.po`.
+„Other“ → „Divers“ und „Unknown“ → „Unbekannt“ wurden zunächst entsprechend dessen
+`de-local.po` übernommen. Mit #44 übernimmt das Modul diese Bezeichnungen direkt
+vom jeweiligen Core und entfernt die eigenen vier Geschlechtsübersetzungen.
 Neue Reader-Funktionen des Gramps-Adapters werden getrennt übernommen:
-Geschlecht X (#44), Rufname (#46), Wurzelauswahl beider Partner (#47).
+Geschlecht X (#44, inzwischen umgesetzt), Rufname (#46), Wurzelauswahl
+beider Partner (#47).
 Die Herkunftskommentare der PHP-Reader nennen daher weiterhin den Stand ihrer
 ursprünglichen Ableitung und ergänzen den aktuellen Compute-/Render-Pin.
 

@@ -65,6 +65,10 @@ Die Eingabe bildet die Struktur ab, die `cft_gramps_adapter.py` an `compute()` �
 - **`reference_year`** ist Pflicht, damit die Ergebnisse reproduzierbar bleiben.
 - **`params`** ist optional und kann `max_age`, `avg_age`, `wed_age`, `minor_age` und `infant_age` enthalten.
 - **Datumsobjekte** haben die Felder `year` (Pflicht), `month`, `day`, `end_year`, `qualifier` (`exact`, `before`, `after`, `range`, `estimated`) und `sort_value`. `sort_value` ordnet nur die Ehen. Ab CFT-05 entspricht der Wert dem Julianischen Tag.
+- **`sex`:** `M` (männlich), `F` (weiblich), `O` (other), `U` (unbekannt).
+  Der webtrees-Reader bildet ausschließlich sichtbares GEDCOM `SEX X` auf `O` ab;
+  fehlende, geschützte oder andere Werte werden `U`. HUSB/WIFE legen die Rollen
+  im Paar fest, unabhängig von `sex`.
 - **Ehestatus:** `M`, `D`, `A` oder `O`. Nach Entscheidung E-1 setzt der TreeReader `M` nur bei einem `MARR`-Ereignis.
 - **Fehlende Eltern** werden als `""` angegeben.
 

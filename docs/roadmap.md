@@ -190,3 +190,13 @@ umgesetzt; Claudes Escaping-/Optionsfälle sind enthalten. Die CI führt den
 Vertragstest aus. [Prüfergebnis](reports/svg-contract-2026-12-12.json).
 Runtime-/Lizenz-/CSP-Abnahme bleibt separat #37;
 danach bzw. während der Wartezeit folgt #44 → #46 → #47 vor #43/#27.
+
+## Umsetzung #44
+
+Der Reader liefert für sichtbares `SEX X` den CFT-Wert `O`, für unbekannte oder
+nicht sichtbare Werte `U`. Partnerrollen bleiben HUSB/WIFE. X als Partner und
+Kind ist in der Fixture und in den neu erzeugten Referenzdaten enthalten.
+Die vier Legendenbegriffe kommen direkt aus dem Core (2.3 Enum, 2.2 SexXValue),
+ohne eigene Geschlechtsübersetzungen. Tests auf beiden Cores und im
+Original-Pyodide-Renderer sind ergänzt.
+Die vierte Admin-Farbe bleibt Teil von #24. Als Nächstes #46, danach #47.

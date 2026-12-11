@@ -202,6 +202,25 @@ async function securityAndIds(page) {
       assert.ok(found.text.includes('<b>') && found.text.includes('&') && found.text.includes('*'));
       rendered++;
     }
+    const familyRoles=[];
+    for (const [hSex,mSex] of [['O','F'],['M','O'],['O','O'],['F','M']]) {
+      activeCase=`family-roles/${hSex}/${mSex}`;
+      const document=JSON.parse(read('tests/reference/fixtures/sample-people.json'));
+      document.people[document.root.h].sex=hSex;
+      document.people[document.root.m].sex=mSex;
+      const child=Object.values(document.people).find(p=>p.father===document.root.h && p.mother===document.root.m);
+      assert.ok(child);child.sex='O';
+      const result=await request({payload:payload(document,2),options:{}});
+      await inventory(result,Object.keys(document.people));
+      const left=result.regions.find(r=>r.person_id===document.root.h && r.kind==='person');
+      const right=result.regions.find(r=>r.person_id===document.root.m && r.kind==='person');
+      assert.ok(left && right && left.x+left.width/2 < right.x+right.width/2,
+        'Family HUSB/WIFE roles determine positions, not sex');
+      assert.ok(result.regions.some(r=>r.person_id===child.id && r.kind==='child'));
+      assert.ok(result.svg.includes('rgb(252,243,214)'));
+      familyRoles.push({hSex,mSex,childSex:'O',left:left.person_id,right:right.person_id});
+      rendered++;
+    }
     // New source vocabulary requires review even if the generic guard could accept it.
     assert.deepEqual([...tagSet].sort(),contract.rendered_tags);
     assert.deepEqual([...attributeSet].sort(),contract.rendered_attributes);
@@ -222,7 +241,7 @@ async function securityAndIds(page) {
     await page.evaluate(()=>window.worker.terminate());
     assert.deepEqual(external,[]);assert.deepEqual(unexpected,[]);assert.deepEqual(errors,[]);
     const report={schema:contract.schema,cft_commit:contract.cft_commit,binding_commit:contract.binding_commit,
-      browser:browser.version(),rendered_pairs:rendered,option_profiles:profiles.length,direct_probes:direct,
+      browser:browser.version(),rendered_pairs:rendered,option_profiles:profiles.length,family_roles:familyRoles,direct_probes:direct,
       guards:guard,rendered_tags:contract.rendered_tags,rendered_attributes:contract.rendered_attributes,
       external_requests:external,unexpected_requests:unexpected};
     fs.writeFileSync(path.join(output,'result.json'),JSON.stringify(report,null,2));

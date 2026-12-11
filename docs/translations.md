@@ -40,6 +40,31 @@ Modulpaket wartet weiterhin auf die Voraussetzungen aus #37.
 
 Mit #45 ergänzt die Legende „Other“ → „Divers“ und ersetzt „Unknown sex“ durch
 „Unknown“ → „Unbekannt“, entsprechend `po/de-local.po` am neuen Pin `c1772e8`.
-Beide Texte stehen als normale literale PHP-Übersetzungsaufrufe in
-`RendererMessages`. Die POT-/PO-/MO-Dateien sind aktualisiert; der Runtime-Test
-prüft die Abdeckung aller aktuellen Original-Legendentexte.
+Diese Texte wurden zunächst als eigene PHP-Übersetzungsaufrufe übernommen.
+Mit #44 werden die vier Geschlechtsbegriffe direkt vom Core geliefert (siehe
+unten) und aus den eigenen Katalogen entfernt. Der Runtime-Test prüft die
+übrigen Original-Legendentexte und benennt die vier Core-Begriffe ausdrücklich;
+die Core-Tests prüfen die tatsächliche Weitergabe ihrer Werte.
+
+## Geschlechtsbegriffe aus dem Core (#44)
+
+Die vier Geschlechtsbegriffe der Legende gehören nicht zum Modulkatalog.
+`CoreSexLabels` prüft, ob das Core-Enum `Fisharebest\Webtrees\Enums\Sex`
+existiert: In 2.3 kommen die Werte aus `Sex::from($code)->label()`, in 2.2 aus
+`SexXValue::values()`. Damit verwendet das Modul auch die jeweiligen Core-Kontexte
+für unbekanntes Geschlecht und Other, ohne eine parallele Übersetzung zu pflegen.
+
+| Core | Other (X) | Unknown (U), Deutsch |
+|---|---|---|
+| webtrees 2.2 | Andere | unbekannt |
+| webtrees 2.3 | Divers | Unbekannt |
+
+Die Wörterbuchschlüssel für den Original-Renderer bleiben `Male`, `Female`,
+`Other`, `Unknown`. Die übersetzten Core-Werte werden über den bestehenden `_`-Hook
+weitergereicht. Die vier ehemaligen eigenen POT-/PO-/MO-Einträge sind entfernt;
+auch eine kontextfreie Core-Übersetzung wird dadurch nicht mehr überschrieben.
+
+Im geprüften 2.3-Core berücksichtigt der PO-Leser die Übersetzung für Divers
+trotz fuzzy-Markierung. Die Core-Tests prüfen die tatsächliche
+Bezeichnung in Englisch und Deutsch sowie die Abwesenheit eigener Einträge.
+Die Bestätigung oder Änderung der Core-Übersetzung bleibt Sache von Weblate.

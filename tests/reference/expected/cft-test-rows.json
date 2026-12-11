@@ -191,7 +191,7 @@
       "pai_h": null,
       "pai_m": "I_SHARED_M",
       "sex_h": "M",
-      "sex_m": "F",
+      "sex_m": "O",
       "status": "a",
       "viva_m": "N",
       "vivo_h": "N"
@@ -213,7 +213,7 @@
         "I_AUNT"
       ],
       "filhos": 2,
-      "genero": "MF",
+      "genero": "MO",
       "ger": 3,
       "id": 4,
       "id_h": "I_SHARED_M",
@@ -363,7 +363,7 @@
         "I_AUNT"
       ],
       "filhos": 2,
-      "genero": "MF",
+      "genero": "MO",
       "ger": 3,
       "id": 7,
       "id_h": "I_SHARED_M",

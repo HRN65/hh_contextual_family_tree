@@ -1,6 +1,8 @@
 # Synthetischer CFT-Teststammbaum
 
-`cft-test.ged`: GEDCOM 5.5.1, UTF-8, ausschließlich erfundene Daten.
+`cft-test.ged`: UTF-8 mit GEDCOM-5.5.1-Kopf, ausschließlich erfundene Daten.
+Seit #44 enthält die Randfall-Fixture zusätzlich GEDCOM-7-artiges `SEX X`;
+sie ist deshalb keine vollständig standardkonforme 5.5.1-Beispieldatei.
 43 Personen, 19 Familien, ein Einsender. Die Randfälle sind absichtlich teils
 widersprüchlich; sie sind keine Empfehlungen für genealogische Erfassung.
 Referenzjahr für spätere CFT-Erwartungen: **2026**, Säuglingsgrenze 5,
@@ -10,6 +12,7 @@ spätere Auswertung, nicht einen bereits implementierten TreeReader.
 | Fall | XREFs | Erwartung / Besonderheit |
 |---|---|---|
 | Wurzel / Cousinenehe | `I_ROOT`, `F_ROOT`, `F_PATERNAL`, `F_MATERNAL`, `F_SHARED` | Beide Elternlinien führen zu `F_SHARED` über dessen zwei Kinder `I_UNCLE` und `I_AUNT`; Ahnenschwund |
+| Geschlecht X als Partner und Kind | `I_AUNT`, `F_MATERNAL`, `F_SHARED` | `SEX X` wird `O`: dieselbe Person steht als WIFE in der Partnerfamilie und als CHIL bei ihren Eltern |
 | Drei Familien einer Person | `I_MULTI`, `F_MULTI1`–`F_MULTI3` | Drei FAMS in Erfassungsreihenfolge; frühere/spätere Ehemarken |
 | DIV / ANUL | `F_MULTI1`, `F_DIV_UNDATED`, `F_MULTI2`, `F_ANUL_DATED` | Jeweils mit und ohne Datum; Status D bzw. A |
 | Kein MARR | `F_NO_MARR` | CFT-Konvention O gemäß E-1 |
@@ -28,7 +31,7 @@ spätere Auswertung, nicht einen bereits implementierten TreeReader.
 | Familien-/Ereignis-Datenschutz | `F_PRIVATE`, `I_EVENT` | Familien-RESN sowie RESN an MARR, RESI und OCCU |
 | Teilpaare | `F_FATHER_ONLY`, `F_MOTHER_ONLY` | Nur Vater / nur Mutter |
 
-## Tatsächlich geprüfte Importe (6. Dezember 2026)
+## Historische Importe (6. Dezember 2026, vor Ergänzung von SEX X)
 
 | Anwendung | Eingabe | Ergebnis |
 |---|---|---|
@@ -57,3 +60,18 @@ Datumsnormalisierung und Datenschutzrollen werden inzwischen durch die
 Core-Suite für CFT-05/CFT-07/CFT-08 geprüft. Kindercodes und die eigentliche
 PHP-Aufbereitung folgen mit CFT-09. Ein visueller
 Gramps-CFT-PDF-Export ist optional und noch nicht erzeugt.
+
+## Erweiterung Geschlecht X (#44, 12. Dezember 2026)
+
+Die aktualisierte Datei wurde auf beiden webtrees-Cores erneut importiert;
+Anzahl von Personen, Familien, Links, Datums- und Namenseinträgen bleibt gleich.
+Der Reader exportiert für `I_AUNT` nun `sex: O`. Die ursprüngliche Gramps-
+GEDCOM-Importprobe oben wurde mit dieser Erweiterung nicht wiederholt; sie ist
+kein Nachweis für Gramps' eigene Interpretation von `SEX X`.
+
+Die PeopleMap wurde aus dem echten webtrees-Reader neu erzeugt und mit dem
+Original-Preprocessor von CFT 0.9.3 ausgewertet. Nur die drei zugehörigen
+Geschlechtsfelder ändern sich (`sex_m: F → O`, zweimal `genero: MF → MO`).
+Datumswerte, Zuordnungen und übrige Referenzdaten bleiben gleich. Die beiden
+Referenzen laufen außerdem im echten Pyodide-Vertragstest mit dem Original-
+Renderer; zusätzliche Paare prüfen O auf beiden Partnerpositionen und als Kind.

@@ -57,7 +57,7 @@ final class RendererMessages
     /** @return array<string,string> */
     public static function legend(): array
     {
-        return [
+        return CoreSexLabels::labels() + [
             'Contextual Family Trees — Legend' => I18N::translate('Contextual Family Trees — Legend'),
             'Known biological parent(s)' => I18N::translate('Known biological parent(s)'),
             'Husband' => I18N::translate('Husband'), 'Wife' => I18N::translate('Wife'),
@@ -68,8 +68,6 @@ final class RendererMessages
             'Missing dates' => I18N::translate('Missing dates'),
             'Previous marriage' => I18N::translate('Previous marriage'),
             'Subsequent marriage' => I18N::translate('Subsequent marriage'),
-            'Male' => I18N::translate('Male'), 'Female' => I18N::translate('Female'),
-            'Other' => I18N::translate('Other'), 'Unknown' => I18N::translate('Unknown'),
             'Children' => I18N::translate('Children'),
             'Without further news' => I18N::translate('Without further news'),
             'Died in infancy (under 5 years)' => I18N::translate('Died in infancy (under 5 years)'),

@@ -1,0 +1,163 @@
+{
+  "issue": 44,
+  "date": "2026-12-12",
+  "stage": "implementation verification",
+  "mapping": {
+    "M": "M",
+    "F": "F",
+    "X": "O",
+    "other_missing_private": "U"
+  },
+  "fixture": "I_AUNT has SEX X as WIFE in F_MATERNAL and CHIL in F_SHARED; record counts unchanged",
+  "reference_deltas": [
+    [
+      "rows/2/sex_m",
+      "F",
+      "O"
+    ],
+    [
+      "rows/3/genero",
+      "MF",
+      "MO"
+    ],
+    [
+      "rows/6/genero",
+      "MF",
+      "MO"
+    ]
+  ],
+  "core_tests": {
+    "2.2.6": {
+      "tests": 61,
+      "assertions": 931
+    },
+    "2.3.0-dev": {
+      "tests": 61,
+      "assertions": 926,
+      "skipped": 1
+    }
+  },
+  "privacy_roles": [
+    "guest",
+    "member",
+    "editor",
+    "manager",
+    "admin"
+  ],
+  "translation": {
+    "source": "webtrees core only; enum in 2.3, SexXValue.values() in 2.2",
+    "own_sex_entries": false,
+    "de": {
+      "2.2.6": {
+        "Other": "Andere",
+        "Unknown": "unbekannt"
+      },
+      "2.3.0-dev": {
+        "Other": "Divers",
+        "Unknown": "Unbekannt"
+      }
+    },
+    "source_keys": [
+      "Male",
+      "Female",
+      "Other",
+      "Unknown"
+    ],
+    "core_api_comparison": "Real-core locale initialization in English and German; all four hook values match core labels",
+    "generic_Other_not_overridden": true
+  },
+  "renderer_contract": {
+    "schema": "cft-svg-contract/1",
+    "cft_commit": "c1772e83b9c87a153642bf16578404f9af9fcf07",
+    "binding_commit": "d78435630b0d255d2c4e299cfd26dbd2a900b479",
+    "browser": "158.0.4370.61",
+    "rendered_pairs": 248,
+    "option_profiles": 60,
+    "family_roles": [
+      {
+        "hSex": "O",
+        "mSex": "F",
+        "childSex": "O",
+        "left": "I1",
+        "right": "I2"
+      },
+      {
+        "hSex": "M",
+        "mSex": "O",
+        "childSex": "O",
+        "left": "I1",
+        "right": "I2"
+      },
+      {
+        "hSex": "O",
+        "mSex": "O",
+        "childSex": "O",
+        "left": "I1",
+        "right": "I2"
+      },
+      {
+        "hSex": "F",
+        "mSex": "M",
+        "childSex": "O",
+        "left": "I1",
+        "right": "I2"
+      }
+    ],
+    "direct_probes": [
+      "fill-rule",
+      "clip-rule",
+      "text-decoration",
+      "escaped-text",
+      "quoted-font",
+      "vertical-clip",
+      "horizontal-clip"
+    ],
+    "guards": {
+      "rejected": 25,
+      "scoped_svgs": 4,
+      "export_ids": 2
+    },
+    "rendered_tags": [
+      "clipPath",
+      "g",
+      "path",
+      "rect",
+      "svg",
+      "text",
+      "tspan"
+    ],
+    "rendered_attributes": [
+      "clip-path",
+      "d",
+      "data-gramplet-drawing",
+      "fill",
+      "fill-opacity",
+      "font-family",
+      "font-size",
+      "height",
+      "id",
+      "stroke",
+      "stroke-dasharray",
+      "stroke-linecap",
+      "stroke-linejoin",
+      "stroke-miterlimit",
+      "stroke-width",
+      "style",
+      "transform",
+      "viewBox",
+      "width",
+      "x",
+      "xml:space",
+      "xmlns",
+      "y"
+    ],
+    "external_requests": [],
+    "unexpected_requests": []
+  },
+  "followup": "Fourth admin color is explicitly reserved in #24; that configuration UI does not exist yet. No UI from #24 implemented here.",
+  "live_checks": {
+    "2.2.6": "Core-owned German Andere/unbekannt verified in original SVG legend",
+    "2.3.0-dev": "Core-owned German Divers/Unbekannt verified in original SVG legend",
+    "runtime_note": "An earlier local runtime start failed; another run captured HTTP 500 for adapter.py on 2.3, isolated retry passed unchanged product. Recorded in #37, independent of X mapping."
+  }
+}

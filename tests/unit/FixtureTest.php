@@ -66,6 +66,9 @@ final class FixtureTest extends TestCase
         // The same grandparent family is reached through both sides of F_ROOT.
         self::assertStringContainsString('1 FAMC @F_SHARED@', $r['I_UNCLE']);
         self::assertStringContainsString('1 FAMC @F_SHARED@', $r['I_AUNT']);
+        self::assertStringContainsString('1 SEX X', $r['I_AUNT']);
+        self::assertStringContainsString('1 WIFE @I_AUNT@', $r['F_MATERNAL']);
+        self::assertStringContainsString('1 CHIL @I_AUNT@', $r['F_SHARED']);
         foreach (['ABT', 'EST', 'CAL', 'BEF', 'AFT', 'BET 1803 AND 1805', 'FROM 1820 TO 1830'] as $date) {
             self::assertStringContainsString('2 DATE ' . $date, implode("\n", $r));
         }
