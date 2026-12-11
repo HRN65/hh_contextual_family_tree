@@ -15,3 +15,17 @@ Der Fork `hartenthaler/ContextualFamilyTrees` bleibt als Arbeitsbasis für mögl
 Beiträge zum Original erhalten. Das webtrees-Modul lebt im getrennten Repository
 `hartenthaler/hh_contextual_family_tree`. Hier wurden noch keine Upstream-PRs oder
 weiteren Nachrichten an den Autor versandt.
+
+## Aktualisierung vom 11. Dezember 2026
+
+Laut der vom Maintainer übergebenen Abstimmung sagte José am 9. Dezember eine
+eigene Farbe und einen Legendeneintrag für „other“ zu. Mit CFT 0.9.3 beta
+(`c1772e83b9c87a153642bf16578404f9af9fcf07`) ist dies im Original umgesetzt.
+Die Frage zu Geschlecht X ist damit beantwortet; die Übernahme im Modul bleibt #44
+nach dem Upstream-Update #45. Weitere Anpassungen betreffen Rufnamen (#46) und die
+Wurzelauswahl über Familien beider Partner (#47).
+
+Claudes native Cairo-Probe mit `cft-test-people.json` zeigt eine korrigierte
+Rückkehrkurve statt Bertas bisheriger Schleife. Eine Bestätigung mit Pyodide
+steht in #45 aus. Laut Übergabe blieb `cft_preprocessing.py` unverändert.
+Diese Angaben stammen aus der Übergabe; die technische Nachprüfung erfolgt bei #45.

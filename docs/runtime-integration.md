@@ -133,3 +133,35 @@ Wurzel-/Partnerwechsel und Ansichtssteuerung auf dem Original-SVG; siehe
 [Interaktion und Browsernachweise](interaction.md). Diese Umsetzung hebt die
 oben beschriebene Freigabegrenze nicht auf. Das normale Modulpaket enthält
 weiterhin keine Gramps-Connect-Ersatzmodule und zeichnet noch nicht.
+
+## Dauerhafter Worker (#40)
+
+Wurzel- und Partnerwechsel, einschließlich Zurück/Vor, verwenden denselben
+Worker, solange die Runtime-Basis unverändert bleibt. Das Initialisierungs-Promise
+lädt Pyodide, die festen Python-Dateien und die Imports einmal. Zeichenaufträge
+laufen nacheinander, damit sich `runPythonAsync()` und die Python-Globals nicht
+überschneiden. Jeder Auftrag übergibt die neu vom Server freigegebenen Daten
+und aktuellen Übersetzungen; anschließend werden die Übergabe-Globals entfernt.
+
+Die bisherige Ansicht und ihr Antwort-Handler werden bei Navigation entfernt;
+Antworten mit überholter Nachrichten-ID werden ignoriert. Abbruch, Timeout,
+Laufzeitfehler und `pagehide` beenden den Worker. Auch eine geänderte Runtime-Basis
+(etwa nach einem Modulupdate) erzwingt eine neue Instanz. Fehlgeschlagene
+Initialisierung wird nicht als dauerhaft abgelehntes Promise gespeichert.
+Wiederholen und die Rückkehr aus dem Back/Forward-Cache laden neu.
+
+Dies ändert weder den gepinnten CFT-Stand noch die Freigabegrenze für die
+Gramps-Connect-Ersatzmodule. Die Render-Prüfung benötigt weiterhin die getrennten,
+markierten lokalen Testinstallationen; #45 aktualisiert den Renderer separat.
+
+### Messung am 11. Dezember 2026
+
+| Core | Warmes Zeichnen, Median / Maximum | Wasm-Heap |
+|---|---|---|
+| 2.2.6 | 11.8 / 22.0 ms | 30 MiB, stabil |
+| 2.3.0-dev | 16.6 / 29.0 ms | 30 MiB, stabil |
+
+Je Core zehn Wechsel mit zwei Vorfahrengenerationen auf Intel(R) Core(TM) Ultra 7 155H und Edge 158.0.4370.61. Die Runtime und sechs Python-Dateien wurden je Worker nur einmal geladen.
+Die Zeiten betreffen den Worker, nicht Serverabruf oder DOM-Aufbau. Die erste
+Initialisierung ist weiterhin erforderlich; diese Änderung beschleunigt das
+Neuzeichnen. [Messwerte und Grenzen](reports/worker-reuse-2026-12-11.json).

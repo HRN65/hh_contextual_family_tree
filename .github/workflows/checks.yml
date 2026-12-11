@@ -112,6 +112,8 @@ jobs:
         if: steps.renderer.outputs.scripts == 'true'
       - run: npm run lint
         if: steps.renderer.outputs.scripts == 'true'
+      - run: node --test tests/runtime-worker.cjs
+        if: steps.renderer.outputs.scripts == 'true'
       - run: npm run build
         if: steps.renderer.outputs.present == 'true'
       - run: git diff --exit-code -- resources/js/cft.min.js

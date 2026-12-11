@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Reuse the Pyodide worker across root and partner changes instead of loading
+  Python again for every chart. Cancel, timeout, runtime errors and leaving the
+  page dispose it; retry creates a fresh runtime (#40).
+
 - Add a privacy-checked contextual-family-tree button on family pages, preserving
   the selected family for people with several partners, without changing core views (#19).
   Unsupported layouts and error pages remain unaffected; the button is hidden in print.

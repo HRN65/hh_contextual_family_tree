@@ -12,13 +12,19 @@ if (element) {
   const retry = document.getElementById('cft-retry');
   let serial = 0;
   let worker;
+  let workerBase;
   let abort;
   let timer;
   let viewer;
   let focus = false;
-  const stop = () => { worker?.terminate(); abort?.abort(); clearTimeout(timer); };
+  const stop = () => {
+    worker?.terminate(); worker = null; workerBase = null;
+    abort?.abort(); clearTimeout(timer);
+  };
   const clear = () => {
-    stop(); viewer?.dispose(); viewer = null;
+    abort?.abort(); clearTimeout(timer);
+    if (worker) worker.onmessage = null;
+    viewer?.dispose(); viewer = null;
     document.getElementById('cft-chart').replaceChildren();
     for (const button of document.querySelectorAll('[data-cft-view]')) button.disabled = true;
   };
@@ -59,8 +65,17 @@ if (element) {
           || !payload.people_map.people || !payload.request?.family) throw new Error('invalid');
       report('runtime');
       failure = 'runtimeError';
-      worker = new Worker(base.href + 'cft-worker.js');
-      worker.onerror = event => { event.preventDefault(); if (id === serial) { stop(); report('runtimeError'); } };
+      // A new runtime version/base requires a new worker; normal navigation does not.
+      if (worker && workerBase !== base.href) { worker.terminate(); worker = null; }
+      if (!worker) {
+        worker = new Worker(base.href + 'cft-worker.js');
+        workerBase = base.href;
+        const current = worker;
+        worker.onerror = event => {
+          event.preventDefault();
+          if (worker === current) { ++serial; stop(); report('runtimeError'); }
+        };
+      }
       worker.onmessage = ({data}) => {
         if (id !== serial || data.id !== id) return;
         if (data.type === 'progress') { report(data.phase); return; }
@@ -75,7 +90,6 @@ if (element) {
             detail: {regions: result.regions, payload, elapsed: data.elapsed, metrics: data.metrics},
           }));
           clearTimeout(timer);
-          worker.terminate();
           report('ready');
         } catch { stop(); report('invalid'); }
       };
@@ -87,9 +101,9 @@ if (element) {
       if (id === serial) { stop(); report(error.message === 'invalid' ? 'invalid' : failure); }
     }
   };
-  cancel.addEventListener('click', () => { ++serial; navigation.cancel(); clear(); report('cancelled'); });
+  cancel.addEventListener('click', () => { ++serial; navigation.cancel(); stop(); clear(); report('cancelled'); });
   retry.addEventListener('click', () => navigation.navigate(location.href, {push: false}));
-  addEventListener('pagehide', () => { ++serial; clear(); navigation.cancel(); });
+  addEventListener('pagehide', () => { ++serial; stop(); clear(); navigation.cancel(); });
   addEventListener('pageshow', event => {
     if (event.persisted) {
       document.getElementById('cft-options').replaceChildren();

@@ -202,3 +202,23 @@ die markierten synthetischen Installationen auf Port 18832/18833 und prüft
 alle sechs Standard-Themes, tatsächliche Klicknavigation, Gast-/Fehlerseiten,
 unvollständige Familien und Druck. Hierfür sind keine Test-Ersatzmodule nötig.
 [Umfang und Ergebnisse](family-page-entry.md).
+
+## Worker-Wiederverwendung (#40)
+
+`node --test tests/runtime-worker.cjs` prüft ohne Downloads einmalige
+Initialisierung, zehn serialisierte Aufträge, passende Antwort-IDs, Bereinigung
+der Übergabe-Globals und Wiederholung nach Initialisierungs-/Zeichenfehlern.
+Diese Prüfung läuft auch in der Frontend-CI.
+
+`node tests/browser/worker-reuse.cjs` verwendet Edge/Playwright und beide
+markierten lokalen Cores mit den getrennten Test-Ersatzmodulen. Der Test misst
+zehn Wurzelwechsel, fordert einmaliges Laden von `pyodide.js` und Python-Dateien,
+stabilen Wasm-Heap und unter 100 ms warmes Zeichnen für zwei Generationen auf der
+Referenzhardware. Zusätzlich prüft er Zurück/Vor, veraltete Antworten,
+`pagehide`/BFCache-Rückkehr und Wiederholung nach einer fehlgeschlagenen
+Initialisierung. Die Rohmessungen liegen unter `build/issue40/`.
+
+`navigation-errors.cjs` und `runtime-errors.cjs` prüfen ergänzend fehlende Wurzel,
+abgewiesene Navigation, Abbruch, Wiederholung, CSP und Timeout auf beiden Cores.
+Die Zahlen beschreiben Wasm-Heap und Worker-Zeit, keine Gesamt-RAM-Belegung und
+keine vollständige Seitenladezeit. Schwache Hardware bleibt Abnahmepunkt von #36.

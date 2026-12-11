@@ -45,13 +45,7 @@ Die Daten-Grundlage CFT-05 bis CFT-08 ist umgesetzt; siehe
 | CFT-38 | [#37](https://github.com/hartenthaler/hh_contextual_family_tree/issues/37) | Runtime/Worker vorbereitet; Ersatzmodule und vollständige Abnahme noch offen |
 | CFT-39 | [#38](https://github.com/hartenthaler/hh_contextual_family_tree/issues/38) | Interaktionsschicht über Original-Hit-Regionen |
 
-#10 ist umgesetzt. Reihenfolge nach der neuen Übergabe: #37 (Asset-Route,
-Kompression, Paketierung, Worker-Adapter und Anbindung, ohne ungeprüfte
-Gramps-Connect-Ersatzmodule im Produkt) → #18 → #38/#15 → #16/#17.
-E-8 akzeptiert die gebündelte Pyodide-Laufzeit und das größere Paket.
-Lizenz-/Sicherheitsprüfung aus #36 bleibt Voraussetzung für die produktive
-Ersatzmodul-Übernahme. #22 ergänzt nur Hinweis/Popover-Aktion; Farben in
-#24/#28 bleiben ein Vorschlag. PDF beginnt mit Browser-Druck (#25).
+Die verbindliche weitere Reihenfolge steht unten im Arbeitsplan vom 9. Dezember.
 
 ## Phase 2
 
@@ -117,5 +111,47 @@ vorgezogen; die weitergehende PDF-Prüfung bleibt Phase 2.
 Zugriff und tatsächliche Familienzuordnung sind in beiden Cores sowie sechs
 Standard-Themes geprüft; andere Seiten und Fehlerseiten bleiben unverändert.
 Siehe [Familienseiten-Einstieg](family-page-entry.md).
-#20 bleibt für den möglichen Core-Hook in 2.3 offen. Danach bieten sich #21
-(Orts-Popup) und #22 (Fokuskind-Aktion) an.
+#20 bleibt für den möglichen Core-Hook in 2.3 offen. Die nächste Arbeit folgt dem folgenden Arbeitsplan.
+
+## Arbeitsplan vom 11. Dezember 2026
+
+| Plan-ID | Issue | Neues Arbeitspaket |
+|---|---|---|
+| CFT-40 | [#39](https://github.com/hartenthaler/hh_contextual_family_tree/issues/39) | Familienseiten-Button durch den Administrator abschaltbar |
+| CFT-41 | [#40](https://github.com/hartenthaler/hh_contextual_family_tree/issues/40) | Bug: Jeder Wurzelwechsel startet Pyodide neu |
+| CFT-42 | [#41](https://github.com/hartenthaler/hh_contextual_family_tree/issues/41) | Bug: „Bearbeiten“ öffnet den GEDCOM-Rohdaten-Editor |
+| CFT-43 | [#42](https://github.com/hartenthaler/hh_contextual_family_tree/issues/42) | Analyse: SVG-Prüfliste an den Stand der Ersatzmodule binden |
+| CFT-44 | [#43](https://github.com/hartenthaler/hh_contextual_family_tree/issues/43) | Private Kinder gemäß „Private Beziehungen anzeigen“ darstellen |
+| CFT-45 | [#44](https://github.com/hartenthaler/hh_contextual_family_tree/issues/44) | Geschlecht X: vierter Wert aus CFT 0.9.3 |
+| CFT-46 | [#45](https://github.com/hartenthaler/hh_contextual_family_tree/issues/45) | Upstream-Update auf CFT 0.9.3 (c1772e8) |
+| CFT-47 | [#46](https://github.com/hartenthaler/hh_contextual_family_tree/issues/46) | Rufname wie in CFT 0.9.3; Stern-Markierung im Namen entfernen |
+| CFT-48 | [#47](https://github.com/hartenthaler/hh_contextual_family_tree/issues/47) | Wurzelauswahl mit den Ehen beider Partner wie in CFT 0.9.2 |
+
+Verbindliche Reihenfolge:
+
+1. **Phase 1 abschließen:** #40 (Worker dauerhaft halten), #41 (Bearbeitungsziel),
+   #45 (Upstream-Update auf CFT 0.9.3), #42 (SVG-Prüfung gegen 0.9.3),
+   danach #37 nach veröffentlichter GPL-Freigabe
+   und Sicherheitsnachprüfung. Die Messung auf schwacher Hardware für #36 macht der Maintainer.
+2. **Reader und Datenschutz:** #44 (Geschlecht X), #46 (Rufname), #47 (Wurzelauswahl
+   beider Partner), dann #43 (private Kinder nach Baum-Einstellung) und #27 (Privacy Assistant).
+3. **Einstellungen:** #39 (Admin-Seite und Familienseiten-Button), #24 (Admin-/Nutzeroptionen),
+   #28 (Themes und Barrierearmut).
+4. **Funktionen:** #22 (Fokuskind), #21 (Orts-Popup), #25 (Export/Browser-Druck),
+   #26 (Personentab, setzt #40 voraus).
+
+Während #37 auf Doug wartet, können die folgenden Blöcke mit ausschließlich lokalen
+Test-Ersatzmodulen entwickelt werden. Keine Ersatzmodule vor Freigabe ins Produkt übernehmen.
+#20 wartet auf Greg; bei Zustimmung hat der Core-PR Vorrang. #34 begleitet die
+Abstimmung mit José und Doug; #35 bündelt die Dokumentation zum Ende von Phase 2.
+
+E-9 legt weißen Diagrammhintergrund und die beiden Paletten CFT-Papierpalette
+(Standard) und Modulfarben fest. José hat „other“ mit eigener Farbe und Legende
+in CFT 0.9.3 umgesetzt. #44 übernimmt GEDCOM `SEX X` als PeopleMap-Wert `O`;
+die Modulfarben erhalten eine vierte Farbe. Das Modul verwendet bis zur Umsetzung
+weiterhin den bisherigen Renderer; die Planungsaktualisierung ist kein Upstream-Update.
+
+## Umsetzung #40
+
+Worker-Wiederverwendung und Fehlerbehandlung sind auf beiden Cores geprüft;
+[Messwerte](reports/worker-reuse-2026-12-11.json). Danach folgt #41, anschließend #45 → #42 → #37.

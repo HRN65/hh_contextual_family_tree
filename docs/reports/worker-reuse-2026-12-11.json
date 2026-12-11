@@ -1,0 +1,58 @@
+{
+  "issue": 40,
+  "date": "2026-12-11",
+  "upstream_commit": "c31170180e39a8dad9c0ac0f92847e2b61d234c5",
+  "test_renderer": "AGPL test-only bindings d78435630b0d255d2c4e299cfd26dbd2a900b479, isolated marked installations",
+  "checks": {
+    "worker_contract_tests": 3,
+    "runtime_package_tests": 4,
+    "resource_loading": "pyodide.js and six Python modules once per worker",
+    "navigation": "10 switches, back/forward, no-root, denied navigation, cancellation and stale responses",
+    "recovery": "initialization failure/retry, pagehide/BFCache, CSP and deadline"
+  },
+  "measurements": [
+    {
+      "core": "2.2.6",
+      "browser": "158.0.4370.61",
+      "cpu": "Intel(R) Core(TM) Ultra 7 155H",
+      "switches": 10,
+      "initial_worker_ms": 3849.5,
+      "warm_worker_ms": {
+        "min": 10.699999988079071,
+        "median": 11.75,
+        "max": 22
+      },
+      "wasm_heap_bytes": [
+        31457280
+      ],
+      "workers": {
+        "created": 1,
+        "terminated": 0
+      }
+    },
+    {
+      "core": "2.3.0-dev",
+      "browser": "158.0.4370.61",
+      "cpu": "Intel(R) Core(TM) Ultra 7 155H",
+      "switches": 10,
+      "initial_worker_ms": 5194.199999988079,
+      "warm_worker_ms": {
+        "min": 11.699999988079071,
+        "median": 16.55000001192093,
+        "max": 29
+      },
+      "wasm_heap_bytes": [
+        31457280
+      ],
+      "workers": {
+        "created": 1,
+        "terminated": 0
+      }
+    }
+  ],
+  "limitations": [
+    "Wasm heap is not total browser RAM",
+    "Worker timing excludes server data loading and DOM mounting",
+    "No weak hardware test; prerequisites in #36/#37 unchanged"
+  ]
+}
