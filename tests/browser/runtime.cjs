@@ -2,6 +2,7 @@
 // Rendered mode requires test-only replacements installed in the disposable sites.
 const {chromium} = require('playwright');
 const fs = require('node:fs');
+const esbuild = require('esbuild');
 const http = require('node:http');
 const zlib = require('node:zlib');
 const assert = require('node:assert/strict');
@@ -21,11 +22,12 @@ const raw = (url, headers) => new Promise((resolve, reject) => {
   const browser = await chromium.launch({channel: 'msedge', headless: true});
   try {
     const guard = await browser.newPage();
-    await guard.addScriptTag({content: fs.readFileSync('resources/js/svg-validation.js', 'utf8')
-      .replace('export function validateSvg', 'function validateSvg')});
+    const bundle = esbuild.buildSync({entryPoints: ['resources/js/svg-validation.js'], bundle: true,
+      format: 'iife', globalName: 'CftValidation', write: false}).outputFiles[0].text;
+    await guard.addScriptTag({content: bundle});
     const checked = await guard.evaluate(() => {
       const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="742"><text>Safe &amp; text</text></svg>';
-      const accepted = validateSvg({svg, regions: []}, new Set()).svg.textContent;
+      const accepted = CftValidation.validateSvg({svg, regions: []}, new Set()).svg.textContent;
       const attacks = [svg.replace('<text>', '<script>'),
         svg.replace('<text>', '<text onclick="alert(1)">'),
         svg.replace('<text>', '<text style="fill:url(https://example.invalid/x)">'),
@@ -33,9 +35,9 @@ const raw = (url, headers) => new Promise((resolve, reject) => {
         '<!DOCTYPE svg [<!ENTITY x SYSTEM "file:///etc/passwd">]>' + svg];
       let blocked = 0;
       for (const input of attacks) {
-        try { validateSvg({svg: input, regions: []}, new Set()); } catch { blocked++; }
+        try { CftValidation.validateSvg({svg: input, regions: []}, new Set()); } catch { blocked++; }
       }
-      try { validateSvg({svg, regions: [{person_id: 'hidden', kind: 'person', x: 0, y: 0, width: 1, height: 1}]}, new Set()); }
+      try { CftValidation.validateSvg({svg, regions: [{person_id: 'hidden', kind: 'person', x: 0, y: 0, width: 1, height: 1}]}, new Set()); }
       catch { blocked++; }
       return {accepted, blocked};
     });

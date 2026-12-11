@@ -1,9 +1,15 @@
+import {prefixSvgIds} from './svg-ids.js';
 import {attachInteraction} from './interaction.js';
 import {attachViewport} from './viewport.js';
 import {attachLegend} from './legend.js';
 import {attachExport} from './export.js';
 
+let instance = 0;
+
 export function mountViewer(svg, regions, payload, config, navigate, focus, legendSvg) {
+  const scope = ++instance;
+  svg = prefixSvgIds(svg, 'cft-chart-' + scope);
+  legendSvg = prefixSvgIds(legendSvg, 'cft-legend-' + scope);
   const chart = document.getElementById('cft-chart');
   const scene = document.createElement('div');
   scene.className = 'cft-scene';

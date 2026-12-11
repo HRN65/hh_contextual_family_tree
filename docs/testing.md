@@ -243,3 +243,26 @@ Pins statt der alten 0.9.1-Ausgabe. Die Pixelgrenze für Personen-/Kind-Geometri
 bleibt unverändert. Unterschiede der Schrift-Tintenbereiche werden separat
 berichtet. Legende, SVG/PNG-Export und Druckansicht prüft `legend-export.cjs`;
 Personen-/Kind-Klickflächen und Navigation prüft `interactions.cjs`.
+
+## Gepinnter SVG-Vertrag (#42)
+
+```sh
+npm ci
+python tests/prepare-svg-contract.py
+npx playwright install chromium
+node tests/browser/svg-contract.cjs
+```
+
+Unter Windows kann `CFT_BROWSER_CHANNEL=msedge` den installierten Edge wählen.
+`--bindings <Pfad>` am Vorbereitungsskript verwendet vorhandene Testdateien,
+prüft aber dieselben Hashes. Kein Produktverzeichnis wird durch das Skript geändert.
+Die CI installiert Chromium samt Systemabhängigkeiten und lädt `result.json` als
+Testartefakt hoch. Der Test benötigt keinen Core oder eine echte Datenbank;
+SVG-/Exportintegration wird zusätzlich auf beiden lokalen Cores geprüft.
+
+Der Vertrag hält CFT-/Ersatzmodul-Commits, Dateiprüfsummen, Optionenschlüssel,
+Grenzen und Ausgabevokabular fest. Neue Pins oder neue Merkmale erfordern eine
+bewusste Vertragsaktualisierung und den vollständigen Lauf vor Übernahme in #37.
+Die Optionsmatrix nutzt ausschließlich festes Test-Python neben dem unveränderten
+Produkt-Worker; sie erweitert nicht die produktive Nachrichten-Schnittstelle.
+[Details, Escaping und ID-Prüfungen](svg-contract-analysis.md#umsetzung-vom-12-dezember-2026).

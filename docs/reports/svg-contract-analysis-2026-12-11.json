@@ -1,0 +1,182 @@
+{
+  "issue": 42,
+  "stage": "analysis only; product SVG validator unchanged",
+  "date": "2026-12-11",
+  "cft_commit": "c1772e83b9c87a153642bf16578404f9af9fcf07",
+  "test_bindings_commit": "d78435630b0d255d2c4e299cfd26dbd2a900b479",
+  "candidate": {
+    "commit": "5fc48c7013d8cd39fd3c96b5265d051890498fd9",
+    "date": "2026-12-11T18:45:04Z",
+    "files": [
+      {
+        "file": "cairo/__init__.py",
+        "sha256": "4a5d2cc788e3a4205e54f338b18deaabc538f6a09857a8b02752d2d6d34120c1",
+        "same_as_test_pin": true
+      },
+      {
+        "file": "gi/repository/Pango.py",
+        "sha256": "9182724b133e056d006e92a3b33af27e38aae2c9ac32e60ca5070dbc4151d880",
+        "same_as_test_pin": true
+      },
+      {
+        "file": "gi/repository/PangoCairo.py",
+        "sha256": "cb232ca59e48d82132f18efeb35ae14338c2857befa2497269f8f0bac92a4ae5",
+        "same_as_test_pin": true
+      }
+    ]
+  },
+  "browser_analysis": {
+    "browser": "158.0.4370.61",
+    "cases": 242,
+    "option_profiles": 60,
+    "failures": [],
+    "tags": [
+      "clipPath",
+      "g",
+      "path",
+      "rect",
+      "svg",
+      "text",
+      "tspan"
+    ],
+    "attributes": [
+      "clip-path",
+      "d",
+      "data-gramplet-drawing",
+      "fill",
+      "fill-opacity",
+      "font-family",
+      "font-size",
+      "height",
+      "id",
+      "stroke",
+      "stroke-dasharray",
+      "stroke-linecap",
+      "stroke-linejoin",
+      "stroke-miterlimit",
+      "stroke-width",
+      "style",
+      "transform",
+      "viewBox",
+      "width",
+      "x",
+      "xml:space",
+      "xmlns",
+      "y"
+    ],
+    "legend_ids": 0,
+    "feature_results": {
+      "fill-rule": {
+        "accepted": false,
+        "tags": [
+          "path"
+        ]
+      },
+      "clip-rule": {
+        "accepted": false,
+        "tags": [
+          "clipPath",
+          "path",
+          "g",
+          "rect"
+        ]
+      },
+      "text-decoration": {
+        "accepted": false,
+        "tags": [
+          "text",
+          "tspan"
+        ]
+      },
+      "link": {
+        "accepted": false,
+        "tags": [
+          "a",
+          "title",
+          "path"
+        ]
+      }
+    },
+    "collision": {
+      "allocated_surfaces": 85,
+      "duplicate_ids": true,
+      "document_lookup_resolves_first": true,
+      "export_ids": [
+        "plot-c36400_1",
+        "legend-c36400_1"
+      ],
+      "export_unique": true
+    }
+  },
+  "option_profiles": [
+    "default",
+    "show_title=false",
+    "show_title=true",
+    "show_footer=false",
+    "show_footer=true",
+    "show_dates=false",
+    "show_dates=true",
+    "show_ages=false",
+    "show_ages=true",
+    "multiple_marriages=false",
+    "multiple_marriages=true",
+    "show_interaction_hints=false",
+    "show_interaction_hints=true",
+    "auto_couple_span=false",
+    "auto_couple_span=true",
+    "use_gramps_colors=false",
+    "use_gramps_colors=true",
+    "font_factor=min",
+    "font_factor=max",
+    "title_font_factor=min",
+    "title_font_factor=max",
+    "name_length=min",
+    "name_length=max",
+    "long_arrow_offset_x=min",
+    "long_arrow_offset_x=max",
+    "long_arrow_offset_y=min",
+    "long_arrow_offset_y=max",
+    "arrow_return_clearance=min",
+    "arrow_return_clearance=max",
+    "arrow_return_vertical_clearance=min",
+    "arrow_return_vertical_clearance=max",
+    "line_factor=min",
+    "line_factor=max",
+    "arrow_curvature=min",
+    "arrow_curvature=max",
+    "long_arrow_curvature=min",
+    "long_arrow_curvature=max",
+    "arrowhead_factor=min",
+    "arrowhead_factor=max",
+    "ring_alpha=min",
+    "ring_alpha=max",
+    "missing_dot_factor=min",
+    "missing_dot_factor=max",
+    "max_age=min",
+    "max_age=max",
+    "couple_time_span=min",
+    "couple_time_span=max",
+    "annotation_font_factor=min",
+    "annotation_font_factor=max",
+    "annotation_width=min",
+    "annotation_width=max",
+    "annotation_anchor_x=min",
+    "annotation_anchor_x=max",
+    "annotation_anchor_y=min",
+    "annotation_anchor_y=max",
+    "annotation-text",
+    "combined-min",
+    "combined-max",
+    "palette-0",
+    "palette-1"
+  ],
+  "methodology": "242 plot/legend pairs generated with unmodified Cairo/Pango files and original CFT renderer under native Python (text-size fallback); actual SVG parsed/validated and collision experiment viewed in Edge. Real Pyodide default render comparisons are separately documented in #45.",
+  "limits": [
+    "One-at-a-time numeric limits and booleans plus selected combined profiles; not exhaustive Cartesian product",
+    "Temporary fake Gramps config exercises both color schemes; future module setting transport is not implemented here",
+    "Native-Python fallback text measurement is not a Pyodide visual or performance test",
+    "Natural modulo collision proof uses retained synthetic surfaces; it does not estimate probability for a chart/legend pair",
+    "Current CFT legend emits no IDs; no current chart/legend collision observed",
+    "Other Gramps Connect files, license publication and security review are outside this source-byte comparison"
+  ]
+}

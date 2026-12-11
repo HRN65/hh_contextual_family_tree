@@ -122,3 +122,15 @@ jobs:
           python-version: '3.12'
       - name: Pinned runtime, compression and original-adapter regression tests
         run: python3 -I -m unittest discover -s tests/runtime -v
+      - name: Fetch and verify isolated renderer bindings for the SVG contract
+        run: python3 tests/prepare-svg-contract.py
+      - name: Install Chromium for the pinned Pyodide SVG contract
+        run: npx playwright install --with-deps chromium
+      - name: Real Pyodide options, escaping, SVG guards and identifier contract
+        run: node tests/browser/svg-contract.cjs
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: svg-contract-result
+          path: build/svg-contract/result.json
+          if-no-files-found: ignore

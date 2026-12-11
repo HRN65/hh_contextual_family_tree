@@ -193,3 +193,51 @@ DOM-Aufbau und Gesamt-RAM sind nicht enthalten. Schwache Hardware bleibt #36.
 [Messwerte](reports/upstream-093-2026-12-11.json) und [Vergleichsbilder](upstream.md).
 Die Voraussetzung für reguläres Zeichnen in #37 bleibt bestehen; das Produkt
 enthält weiterhin keine Gramps-Connect-Ersatzmodule.
+
+## Analyse des SVG-Vertrags (#42)
+
+Die Analyse vom 11. Dezember vergleicht den Test-Ersatz-Pin mit dem aktuell
+geprüften Gramps-Connect-Commit `5fc48c7`. Alle drei Ersatzdateien sind bytegleich.
+Die im Issue genannten drei Attribute sind deshalb keine erst später eingeführte
+Änderung. CFT 0.9.3 fordert sie nicht an; 242 untersuchte Diagramm-/Legendenpaare
+mit 60 Optionsprofilen bestehen die heutige SVG-Prüfung unverändert.
+
+Empfehlung für die nächste Umsetzung: `fill-rule`, `clip-rule` und
+`text-decoration` nur mit festgelegten Element-/Enum-Grenzen ergänzen,
+Namensräume und lokale Clip-Bezüge genauer prüfen und unbekannte Ausgabe
+weiterhin zurückweisen. Kein automatisches Entfernen unbekannter Attribute.
+
+Gekürzte Surface-IDs können kollidieren; ein Browser-Versuch mit zwei erzeugten
+SVGs bestätigt falsche Clip-Zuordnung. Die heutige Legende hat keine IDs,
+deshalb wurde zwischen aktuellem Diagramm und Legende kein Konflikt gefunden.
+Der Export trennt IDs bereits, die Bildschirm-Einfügung noch nicht.
+Vorgeschlagen ist eine gemeinsame ID-/Referenzbehandlung für beide Wege.
+
+[Analyse, Inventar und Testplan](svg-contract-analysis.md) ·
+[Versionen und Messbericht](reports/svg-contract-analysis-2026-12-11.json).
+Der vorstehende Abschnitt beschreibt den Analysestand vom 11. Dezember. Die
+Analyse-Matrix verwendete native Python-Ersatzmodule und Browservalidierung; die
+anschließende Umsetzung verwendet nun einen echten Pyodide-Vertragstest.
+
+## Umsetzung des SVG-Vertrags (#42)
+
+Die drei bekannten Präsentationsattribute sind mit festen Element-/Enum-Grenzen
+freigegeben; SVG-Links, `href`, eingehende `title`, Skripte und unbekannte Angaben
+bleiben gesperrt. Namensräume und auflösbare lokale Clip-Bezüge werden geprüft.
+Die gemeinsame ID-Hilfsfunktion trennt Diagramm, Legende und weitere Viewer-
+Instanzen vor DOM-Einfügung; der Export verwendet dieselbe geprüfte Umschreibung.
+Keine Änderung an den Original-Python-Dateien oder ihrer Geometrie.
+
+Der neue Pyodide-Vertragstest prüft 244 Diagramm-/Legendenpaare mit 60 Profilen,
+direkte Produzentenproben, Escaping und fehlerhafte Eingaben. Die festen
+Ersatzdatei-Hashes werden vor Ausführung geprüft, auch negativ mit absichtlich
+geänderten Bytes. Testdateien bleiben in `build/`; sie gelangen nicht ins Produkt.
+Die CI führt den Test mit gepinntem Playwright und Chromium aus.
+[Umfang und Ergebnisse](svg-contract-analysis.md#umsetzung-vom-12-dezember-2026).
+
+Der eigenständige Testserver setzt die gleiche relevante Same-origin-/Wasm-CSP
+wie die webtrees-Umgebung. Ohne diese Richtlinie verweigert Pyodide 314.0.8 den
+Start im heutigen klassischen Worker: Sein Loader prüft `importScripts(data:…)`.
+Dies ist ein separater Runtime-/CSP-Befund für #37; #42 verändert weder
+Worker-Typ noch Loader. Eine explizite Lösung muss bei der Runtime-Abnahme geprüft
+werden, statt den SVG-Vertragstest als CSP-unabhängigen Laufzeitnachweis zu lesen.

@@ -1,0 +1,94 @@
+{
+  "schema": "cft-svg-contract/1",
+  "cft_commit": "c1772e83b9c87a153642bf16578404f9af9fcf07",
+  "binding_commit": "d78435630b0d255d2c4e299cfd26dbd2a900b479",
+  "browser": "158.0.4370.61",
+  "rendered_pairs": 244,
+  "option_profiles": 60,
+  "direct_probes": [
+    "fill-rule",
+    "clip-rule",
+    "text-decoration",
+    "escaped-text",
+    "quoted-font",
+    "vertical-clip",
+    "horizontal-clip"
+  ],
+  "guards": {
+    "rejected": 25,
+    "scoped_svgs": 4,
+    "export_ids": 2
+  },
+  "rendered_tags": [
+    "clipPath",
+    "g",
+    "path",
+    "rect",
+    "svg",
+    "text",
+    "tspan"
+  ],
+  "rendered_attributes": [
+    "clip-path",
+    "d",
+    "data-gramplet-drawing",
+    "fill",
+    "fill-opacity",
+    "font-family",
+    "font-size",
+    "height",
+    "id",
+    "stroke",
+    "stroke-dasharray",
+    "stroke-linecap",
+    "stroke-linejoin",
+    "stroke-miterlimit",
+    "stroke-width",
+    "style",
+    "transform",
+    "viewBox",
+    "width",
+    "x",
+    "xml:space",
+    "xmlns",
+    "y"
+  ],
+  "external_requests": [],
+  "unexpected_requests": [],
+  "date": "2026-12-12",
+  "stage": "implementation verification",
+  "scope": "Real Pyodide with isolated test-only Cairo/Pango files; no Gramps Connect files installed in product",
+  "coverage": [
+    "Both reference inputs at G=2/6 and 60 profiles",
+    "Dense 510-person fixture",
+    "Font factors 0.5/2, M/F/O/U, paper and Gramps color schemes",
+    "HTML-like text, ampersand, quotes, asterisk, very long RTL name and annotation",
+    "Explicit producer fill-rule, clip-rule, underline, escaped text, quoted font, and clip shapes",
+    "Rejected SVG links/title/script/external resources, bad enums/namespaces and clip references",
+    "Four screen scopes plus export reference remapping without source mutation",
+    "Modified-binding negative intake test"
+  ],
+  "limits": [
+    "Not a complete Cartesian product of options",
+    "Test-only option/config hooks exercise original renderer; no UI options from #24 are implemented here",
+    "Local browser run uses Edge; CI is configured to run Chromium after publication",
+    "Local server uses the same-origin script/Worker CSP relevant to webtrees; classic-Worker loader behavior without this CSP is recorded separately in #37"
+  ],
+  "additional_checks": {
+    "runtime_tests": 5,
+    "worker_contract_tests": 3,
+    "live_cores": [
+      "webtrees 2.2.6",
+      "webtrees 2.3.0-dev"
+    ],
+    "live_cases": [
+      "DE legend and persistence",
+      "SVG/PNG 1x/2x/4x",
+      "print document",
+      "person popovers and root/partner/history navigation",
+      "keyboard/zoom/pan/fullscreen/resize/touch"
+    ],
+    "standalone_export": "clip-ID composition, long Unicode metadata, text safety, bounds, PNG failure cleanup",
+    "static": "ESLint, reproducible minified bundle and git diff check"
+  }
+}

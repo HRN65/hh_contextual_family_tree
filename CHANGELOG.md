@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Keep SVG clipping independent across graphics and add pinned renderer-contract
+  checks for options, safe text output and compatibility (#42).
+
 - Update the unchanged original CFT sources to 0.9.3 beta (`c1772e8`), with improved
   connecting-arrow curves and text placement, plus distinct Other/Unknown legend entries (#45).
 

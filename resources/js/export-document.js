@@ -1,3 +1,5 @@
+import {prefixSvgIds} from './svg-ids.js';
+
 const ns = 'http://www.w3.org/2000/svg';
 export const CITATION = 'Borges, J. (2019). A contextual family tree visualization design. Information Visualization 18(4), 439–454.';
 export const DOI = 'https://doi.org/10.1177/1473871619845095';
@@ -30,15 +32,7 @@ function dimensions(svg) {
 }
 
 function copy(svg, prefix, x, y) {
-  const clone = svg.cloneNode(true);
-  const ids = new Map([...clone.querySelectorAll('[id]')].map(node => [node.id, prefix + '-' + node.id]));
-  if (clone.id) ids.set(clone.id, prefix + '-' + clone.id);
-  for (const node of [clone, ...clone.querySelectorAll('*')]) {
-    if (node.id) node.id = ids.get(node.id);
-    const clip = node.getAttribute('clip-path');
-    if (clip) node.setAttribute('clip-path', clip.replace(/url\(#([a-zA-Z0-9_-]+)\)/g,
-      (_match, id) => `url(#${ids.get(id) || id})`));
-  }
+  const clone = prefixSvgIds(svg, prefix);
   // Root UI sizing is replaced by explicit intrinsic dimensions, not a viewport transform.
   clone.removeAttribute('style');
   clone.setAttribute('x', x);

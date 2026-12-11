@@ -173,3 +173,20 @@ Nächster Schritt #42, danach #37 bei
 veröffentlichter Lizenz und abgeschlossener Sicherheitsprüfung. Im nächsten Block folgt die Reader-Kette
 #44 → #46 → #47 vor #43/#27; sie kann während
 weiterer Wartezeit auf Doug mit lokalen Test-Ersatzmodulen bearbeitet werden.
+
+## Analyse #42
+
+[SVG-Vertragsanalyse](svg-contract-analysis.md) liegt lokal vor. Die bestehende
+Prüfung funktioniert für die untersuchten CFT-0.9.3-Optionen. Vorgeschlagen sind
+enge Freigaben der drei bekannten Attribute, eindeutige ID-Bezüge vor DOM-
+Einfügung und ein dauerhafter Vertragstest. Die anschließende lokale Umsetzung ist unten dokumentiert;
+#42 bleibt bis zur Veröffentlichung offen. #37 bleibt eine separate
+Lizenz-/Sicherheitsabnahme. Nächster Funktionsblock danach: #44 → #46 → #47.
+
+## Umsetzung #42
+
+SVG-Prüfung, gemeinsame ID-Behandlung und gepinnter Pyodide-Vertragstest sind
+umgesetzt; Claudes Escaping-/Optionsfälle sind enthalten. Die CI führt den
+Vertragstest aus. [Prüfergebnis](reports/svg-contract-2026-12-12.json).
+Runtime-/Lizenz-/CSP-Abnahme bleibt separat #37;
+danach bzw. während der Wartezeit folgt #44 → #46 → #47 vor #43/#27.

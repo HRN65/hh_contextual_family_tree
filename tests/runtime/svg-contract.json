@@ -1,0 +1,159 @@
+{
+  "schema": "cft-svg-contract/1",
+  "cft_commit": "c1772e83b9c87a153642bf16578404f9af9fcf07",
+  "pyodide": "314.0.8",
+  "original_files": {
+    "cft_preprocessing.py": "2fdfe648357aff93192562fb6b348e3cc984f9424ba781a25d5cd547c32bf133",
+    "cft_cairo_renderer.py": "7781ce70e6dd3400a8b72c16da3a22d7229d69b4f3d71e130334691b8efe93a6"
+  },
+  "binding_repository": "dsblank/gramps-connect",
+  "binding_commit": "d78435630b0d255d2c4e299cfd26dbd2a900b479",
+  "binding_files": {
+    "cairo/__init__.py": "4a5d2cc788e3a4205e54f338b18deaabc538f6a09857a8b02752d2d6d34120c1",
+    "gi/repository/Pango.py": "9182724b133e056d006e92a3b33af27e38aae2c9ac32e60ca5070dbc4151d880",
+    "gi/repository/PangoCairo.py": "cb232ca59e48d82132f18efeb35ae14338c2857befa2497269f8f0bac92a4ae5"
+  },
+  "options": [
+    "annotation",
+    "annotation_anchor_x",
+    "annotation_anchor_y",
+    "annotation_font_factor",
+    "annotation_width",
+    "arrow_curvature",
+    "arrow_return_clearance",
+    "arrow_return_vertical_clearance",
+    "arrowhead_factor",
+    "auto_couple_span",
+    "couple_time_span",
+    "font_factor",
+    "font_family",
+    "line_factor",
+    "long_arrow_curvature",
+    "long_arrow_offset_x",
+    "long_arrow_offset_y",
+    "max_age",
+    "missing_dot_factor",
+    "multiple_marriages",
+    "name_length",
+    "ring_alpha",
+    "show_ages",
+    "show_dates",
+    "show_footer",
+    "show_interaction_hints",
+    "show_title",
+    "title_font_factor",
+    "use_gramps_colors"
+  ],
+  "ranges": {
+    "font_factor": [
+      0.5,
+      2.0
+    ],
+    "title_font_factor": [
+      0.5,
+      2.0
+    ],
+    "name_length": [
+      4,
+      30
+    ],
+    "long_arrow_offset_x": [
+      -1.0,
+      1.0
+    ],
+    "long_arrow_offset_y": [
+      -1.0,
+      1.0
+    ],
+    "arrow_return_clearance": [
+      0.0,
+      2.5
+    ],
+    "arrow_return_vertical_clearance": [
+      0.0,
+      2.5
+    ],
+    "line_factor": [
+      0.5,
+      3.0
+    ],
+    "arrow_curvature": [
+      0.0,
+      2.5
+    ],
+    "long_arrow_curvature": [
+      0.0,
+      2.5
+    ],
+    "arrowhead_factor": [
+      0.3,
+      2.0
+    ],
+    "ring_alpha": [
+      0.0,
+      1.0
+    ],
+    "missing_dot_factor": [
+      0.25,
+      2.0
+    ],
+    "max_age": [
+      65,
+      130
+    ],
+    "couple_time_span": [
+      100,
+      250
+    ],
+    "annotation_font_factor": [
+      0.5,
+      2.0
+    ],
+    "annotation_width": [
+      10,
+      50
+    ],
+    "annotation_anchor_x": [
+      0.0,
+      100.0
+    ],
+    "annotation_anchor_y": [
+      0.0,
+      100.0
+    ]
+  },
+  "rendered_tags": [
+    "clipPath",
+    "g",
+    "path",
+    "rect",
+    "svg",
+    "text",
+    "tspan"
+  ],
+  "rendered_attributes": [
+    "clip-path",
+    "d",
+    "data-gramplet-drawing",
+    "fill",
+    "fill-opacity",
+    "font-family",
+    "font-size",
+    "height",
+    "id",
+    "stroke",
+    "stroke-dasharray",
+    "stroke-linecap",
+    "stroke-linejoin",
+    "stroke-miterlimit",
+    "stroke-width",
+    "style",
+    "transform",
+    "viewBox",
+    "width",
+    "x",
+    "xml:space",
+    "xmlns",
+    "y"
+  ]
+}
