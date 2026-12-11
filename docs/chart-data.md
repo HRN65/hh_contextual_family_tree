@@ -25,10 +25,13 @@ Erfolgreiche Antworten tragen die Version `cft-chart-data/1`:
 
 Die PeopleMap ist im [Referenzvertrag](../tests/reference/README.md) beschrieben.
 Ein Personen-Detail enthält `xref`, Klartext-`name`, `interactive`, `url`, `edit_url`, `root_url`,
-`events` und die Liste `families`. Bearbeitungslinks gibt es nur mit Core-Recht;
-`root_url` bei einem zugänglichen vollständigen eigenen Paar oder als Rückfall
-bei einer vollständigen biologischen Herkunftsfamilie. Sonst stehen
-diese Aktionen auf `null`. Die erneute Navigation prüft den Zugriff selbständig.
+`events` und die Liste `families`. `url` führt zur normalen Personenseite.
+`edit_url` bleibt als Kompatibilitätsfeld erhalten: bei `canEdit()` identisch mit
+`url`, sonst `null`; es führt nicht mehr zum Rohdaten-Editor (#41). Das Popover
+zeigt nur einen Personenaktionslink. Die Bearbeitung erfolgt über die normalen
+webtrees-Funktionen auf der Personenseite. `root_url` ist bei einem zugänglichen
+vollständigen eigenen Paar oder als Rückfall bei einer vollständigen biologischen
+Herkunftsfamilie gesetzt, sonst `null`. Die erneute Navigation prüft den Zugriff selbständig.
 `interactive` ist nur bei freigegebenem Namen und sichtbarem NAME-Fakt wahr;
 fehlende oder maskierte Detaildatensätze erhalten keine Klickflächen.
 Familiendetails enthalten `xref`, `url`, zwei erlaubte `partners` mit

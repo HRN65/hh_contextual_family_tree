@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Open the ordinary person page for editing, where webtrees applies the user's
+  permissions; remove the duplicate raw-GEDCOM-editor action from person popovers (#41).
+
 - Reuse the Pyodide worker across root and partner changes instead of loading
   Python again for every chart. Cancel, timeout, runtime errors and leaving the
   page dispose it; retry creates a fresh runtime (#40).

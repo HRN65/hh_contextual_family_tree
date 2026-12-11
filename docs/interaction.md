@@ -1,6 +1,6 @@
 # Interaktion und Ansichtssteuerung (#38, #15)
 
-Stand: 8. Dezember 2026. Die Implementierung setzt auf dem unveränderten
+Stand: 11. Dezember 2026. Die Implementierung setzt auf dem unveränderten
 Original-SVG und dessen validierten Hit-Regionen auf. Die Freigabe der
 Renderer-Ersatzmodule aus #36/#37 bleibt Voraussetzung für reguläres Zeichnen;
 die vollständigen Browserprüfungen verwenden ausschließlich die markierten
@@ -11,6 +11,7 @@ lokalen Testinstallationen mit erfundenen Daten und separaten Test-Ersatzmodulen
 | Aktion | Maus / Touch | Tastatur |
 |---|---|---|
 | Person oder Kind ansehen | Klicken / Tippen | Tab zur Person, Enter oder Leertaste |
+| Person bearbeiten | „Personenseite“, dort die normalen webtrees-Bearbeitungsfunktionen gemäß Recht | Link per Tab/Enter öffnen |
 | Neue Wurzel | Doppelklick oder „Als Wurzel“ im Detailfenster | Shift+Enter |
 | Mehrere eigene Familien | Partner im Detailfenster auswählen, dann „Als Wurzel“ | Auswahl mit Standardtasten bedienen |
 | Detailfenster schließen | „Schließen“ oder außerhalb tippen | Escape, mit Fokus zurück zur Person |
@@ -29,8 +30,12 @@ Wurzel verwenden. Ohne zulässiges Paar erscheint der vorhandene Hinweis.
 `ChartDetails` liefert die zulässigen Personendaten getrennt von der PeopleMap.
 `interactive` ist nur bei freigegebenem Namen und mindestens einem sichtbaren
 NAME-Fakt wahr. Fehlende Details, geschützte Namen und Platzhalter erzeugen
-keine Klickflächen. Bearbeitungslinks kommen ausschließlich vom Server nach
-webtrees-Rechteprüfung. Benutzerdefinierte URLs werden nicht erfunden.
+keine Klickflächen. Der einzige Personenaktionslink führt zur normalen Personenseite
+(ohne Namensslug). Dort steuert webtrees die Bearbeitungsfunktionen mit `canEdit()`.
+Ein zusätzlicher „Bearbeiten“-Button mit demselben Ziel entfällt (#41); auch ein
+Rohdaten-Link aus einer älteren Antwort wird nicht als Aktion dargestellt.
+Das API-Feld `edit_url` bleibt für `cft-chart-data/1` erhalten: nur bei `canEdit()`
+gesetzt, identisch mit `url`, sonst `null`. Benutzerdefinierte URLs werden nicht erfunden.
 
 Bootstrap-Popover aus webtrees zeigen Klartextknoten für Namen, Ereignisse und
 Orte; Daten werden niemals als HTML eingesetzt. Links müssen HTTP(S) und vom
@@ -54,8 +59,10 @@ Zurück/Vorwärts lädt die entsprechende Seite und Daten erneut, ohne einen
 veralteten Datensnapshot wiederzuverwenden. Eine neue Wurzel wird eingepasst und
 fokussiert. Direkte Links und der normale Formular-POST funktionieren weiterhin.
 
-Vor jeder Navigation werden alte Popover, Overlays, Listener, Worker und
-ResizeObserver entfernt. Gleichzeitige Navigationen und verspätete Ergebnisse
+Vor jeder Navigation werden alte Popover, Overlays, Listener und ResizeObserver
+entfernt. Der Worker bleibt gemäß #40 erhalten; nur Abbruch, Timeout,
+Laufzeitfehler, `pagehide` oder eine geänderte Runtime-Basis ersetzen ihn.
+Gleichzeitige Navigationen und verspätete Ergebnisse
 werden anhand einer laufenden Kennung verworfen; Laden ist abbrechbar und
 begrenzt. Nach Fehlern oder Abbruch liest „Erneut versuchen“ die aktuelle URL
 neu, damit Personenauswahl und Diagramm konsistent bleiben. Rückkehr aus dem
@@ -65,7 +72,11 @@ nicht dauerhaft im Browser gespeichert.
 ## Nachweise
 
 - `tests/core/ChartDataTest.php`: Namens-/Faktenrechte, explizite Interaktivität,
-  Bearbeitungsrechte und Herkunftsfamilie als Wurzel.
+  Herkunftsfamilie als Wurzel und Bearbeitungsziel für Besucher, Mitglied,
+  Bearbeiter, Baumverwalter und Administrator auf beiden Cores.
+- `tests/browser/person-actions.cjs`: genau ein Personenaktionslink; auch ein
+  älterer oder ungültiger `edit_url` erzeugt keine Rohdaten- oder Doppelaktion.
+  Dieser Browser-Test benötigt keinen laufenden Core oder Python-Renderer.
 - `tests/browser/interactions.cjs`: tatsächliches Rendering, Bootstrap-Popover,
   Maus/Tastatur, Partnerwahl, Doppelklick, Verlauf ohne Dokumentwechsel,
   Formular/TomSelect, Zoom/Pan, Vollbild, Größenänderung und emulierte Touch-Pinch.

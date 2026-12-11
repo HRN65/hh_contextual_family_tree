@@ -14,6 +14,10 @@ $GLOBALS['cft_member'] = $users->create('member', 'Synthetic member', 'member@ex
 $tree->setUserPreference($GLOBALS['cft_member'], 'canedit', 'access');
 $GLOBALS['cft_admin'] = $users->create('admin', 'Synthetic admin', 'admin@example.invalid', 'test-only');
 $GLOBALS['cft_admin']->setPreference('canadmin', '1');
+foreach (['editor' => 'edit', 'manager' => 'admin'] as $name => $role) {
+    $GLOBALS['cft_' . $name] = $users->create($name, 'Synthetic ' . $name, $name . '@example.invalid', 'test-only');
+    $tree->setUserPreference($GLOBALS['cft_' . $name], 'canedit', $role);
+}
 // Test extra cases use the same schema; none are real genealogical data.
 foreach ([
     "0 @I_NAME@ INDI\n1 NAME Hidden /Name/\n2 RESN confidential\n1 SEX M\n1 BIRT\n2 DATE 1800\n1 FAMS @F_LINK@",

@@ -87,6 +87,23 @@ final class ChartDataTest extends TestCase
         self::assertTrue($data['persons']['I_MULTI']['interactive']);
     }
 
+    public function testPersonPageIsTheOnlyEditingDestinationAndRespectsEachRole(): void
+    {
+        foreach (['guest' => false, 'member' => false, 'editor' => true, 'manager' => true, 'admin' => true] as $role => $canEdit) {
+            $this->role($role);
+            $person = Registry::individualFactory()->make('I_MULTI', $GLOBALS['cft_tree']);
+            self::assertNotNull($person);
+            self::assertSame($canEdit, $person->canEdit(), $role);
+            $data = $this->data($this->request());
+            foreach ($data['persons'] as $detail) {
+                // No raw-editor route, no protected name slug; edit permission is still core-owned.
+                self::assertSame($canEdit ? $detail['url'] : null, $detail['edit_url'], $role);
+                parse_str((string) parse_url($detail['url'], PHP_URL_QUERY), $query);
+                self::assertSame('/tree/cft-test/individual/' . $detail['xref'], $query['route'], $role);
+            }
+        }
+    }
+
     public function testMalformedAndSpoofedParametersAndUnsupportedMethodsAreRejected(): void
     {
         foreach ([['generations' => '7'], ['generations' => ['2']], ['family' => ['F_ROOT']],

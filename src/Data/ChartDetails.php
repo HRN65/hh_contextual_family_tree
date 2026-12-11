@@ -64,9 +64,11 @@ final class ChartDetails
                 $parents = $reader->parents($person);
                 $canRoot = $parents['selected'][0] !== '' && $parents['selected'][1] !== '';
             }
-            $persons[$xref] = $this->identity($person) + [
+            $identity = $this->identity($person);
+            $persons[$xref] = $identity + [
                 'interactive' => $person->canShowName() && $this->visibility->facts($person, ['NAME']) !== [],
-                'edit_url' => $person->canEdit() ? $this->recordUrl($person, 'EditRawRecord') : null,
+                // Compatibility alias: editing is offered by the core on the person page.
+                'edit_url' => $person->canEdit() ? $identity['url'] : null,
                 'root_url' => !$canRoot ? null : route(ChartPage::class,
                     ['tree' => $this->visibility->tree->name(), 'xref' => $person->xref(), 'generations' => $map->generations]),
                 'events' => $this->facts($person, ['BIRT', 'CHR', 'BAPM', 'DEAT', 'BURI', 'CREM']),
@@ -86,8 +88,7 @@ final class ChartDetails
     private function recordUrl(GedcomRecord $record, string $page): string
     {
         $modern = 'Fisharebest\\Webtrees\\Http\\Controllers\\' . $page;
-        $legacy = 'Fisharebest\\Webtrees\\Http\\RequestHandlers\\'
-            . ($page === 'EditRawRecord' ? 'EditRawRecordPage' : $page);
+        $legacy = 'Fisharebest\\Webtrees\\Http\\RequestHandlers\\' . $page;
         // Avoid record->url(): a core-generated slug can contain a protected NAME.
         return route(class_exists($modern) ? $modern : $legacy,
             ['tree' => $this->visibility->tree->name(), 'xref' => $record->xref()]);

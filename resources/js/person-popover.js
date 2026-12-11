@@ -72,12 +72,12 @@ export function personContent(person, payload, labels, navigate) {
     });
     actions.append(button);
   }
-  for (const [label, url] of [[labels.person, person.url], [labels.edit, person.edit_url]]) {
-    if (localUrl(url)) {
-      const action = link(label, url);
-      action.className = 'btn btn-sm btn-outline-secondary';
-      actions.append(action);
-    }
+  // The core person page supplies its ordinary editing actions according to canEdit().
+  // Do not add a duplicate button or expose a raw-editor link from older payloads.
+  if (localUrl(person.url)) {
+    const action = link(labels.person, person.url);
+    action.className = 'btn btn-sm btn-outline-secondary';
+    actions.append(action);
   }
   content.append(actions);
   return content;

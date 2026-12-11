@@ -155,3 +155,11 @@ weiterhin den bisherigen Renderer; die Planungsaktualisierung ist kein Upstream-
 
 Worker-Wiederverwendung und Fehlerbehandlung sind auf beiden Cores geprüft;
 [Messwerte](reports/worker-reuse-2026-12-11.json). Danach folgt #41, anschließend #45 → #42 → #37.
+
+## Umsetzung #41
+
+Das Popover öffnet nur die reguläre Personenseite; dort gelten die
+webtrees-Bearbeitungsrechte. Kein Rohdaten-Editor oder doppelter Aktionsbutton.
+Rollenmatrix auf beiden Cores und Browser-Duplikatschutz sind geprüft;
+[Bedienkonzept](interaction.md).
+Als Nächstes #45, danach #42 und #37.
