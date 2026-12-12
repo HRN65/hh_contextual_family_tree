@@ -113,11 +113,12 @@ Ein generelles `canShow()` allein ersetzt diese Prüfung nicht.
 | E-8 | **Entschieden am 7. Dezember 2026:** Die Pyodide-Laufzeit gehört zum Modulpaket; ein deutlich größeres ZIP ist akzeptiert. Große Assets zusätzlich als `.br`/`.gz` mitliefern; Auswahl nach `Accept-Encoding`, korrekte `Content-Encoding`-/`Vary`-/Cache-Header und unkomprimierter Rückfall. Kalten Transfer neu messen und Paket-/Transfergröße im README nennen (#37) |
 | E-9 | **Entschieden am 9. Dezember 2026:** Das Diagramm bleibt in allen Themes ein weißes Papierblatt. Zwei Paletten: CFT-Papierpalette (Standard) oder Modulfarben über `use_gramps_colors` und `gramps.gen.config` im Worker. Bildschirm, Export und Druck verwenden dieselben Farben (#24/#28). Ergänzung vom 11. Dezember: Mit CFT 0.9.3 vier Geschlechtswerte männlich, weiblich, other und unbekannt; `SEX X` wird gemäß #44 zu `O` |
 
-Die Architekturentscheidung ist verbindlich. Veröffentlichung der zugesagten
-GPL-Zusatzfreigabe, Nachprüfung von Dougs Browser-Sicherheitsänderungen und der
-Test auf einem echten schwachen Gerät bleiben offene Abnahmepunkte aus #36.
-Sie setzen E-7 nicht erneut auf offen. Ersatzmodule erst nach Lizenz- und
-Sicherheitsprüfung produktiv übernehmen; siehe [Machbarkeitstest](spike-pyodide.md).
+Die Architekturentscheidung ist verbindlich. Die GPL-3.0-or-later-Freigabe der
+Ersatzmodule ist veröffentlicht und am 12. Dezember 2026 geprüft. #37 wird als
+Runtime-Grundlage geschlossen; Produkt-Paketierung/Aktivierung (#49),
+Runtime-/Sicherheitsabnahme mit Worker/CSP (#50) und Messungen auf einem echten
+schwachen Gerät (#51) bleiben ausdrücklich offen. #36 bleibt offen; E-7 wird
+dadurch nicht erneut zur Entscheidung gestellt. Siehe [Einbindungsstand](runtime-integration.md).
 
 ## Offene Punkte und Phasen
 

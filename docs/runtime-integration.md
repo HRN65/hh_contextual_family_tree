@@ -1,6 +1,7 @@
 # Lokale Pyodide-Einbindung (#37) und Übersetzungen (#18)
 
-Stand: 8. Dezember 2026. **#37 ist vorbereitet, aber nicht vollständig abgenommen.**
+Stand: 12. Dezember 2026. **#37 ist als Runtime-Grundlage abgeschlossen; offene
+Produkt- und Abnahmeaufgaben wurden nach #49, #50 und #51 übertragen.**
 Die reguläre Auslieferung enthält Pyodide, die gepinnten Originalquellen,
 Worker-Adapter und Oberfläche. Sie enthält **keine** Cairo/Pango-Ersatzmodule
 aus Gramps Connect. Deshalb bleibt `renderer_ready` im Produkt `false`.
@@ -75,8 +76,8 @@ Paarebenen einschließlich der Wurzelfamilie. SVG und Personen-/Kind-/Namens-
 Hit-Regionen werden vor DOM-Übernahme geprüft: begrenzte Größe und Knotenanzahl,
 zugelassene SVG-Elemente/Attribute, ausschließlich lokale Clip-Verweise,
 keine Scripts, Ereignisattribute oder fremden Ressourcen. Hit-Kennungen müssen
-in der freigegebenen PeopleMap vorkommen. #38 und #15 schließen später die
-Interaktion und Navigation an; die Werkzeugleiste bleibt vorerst deaktiviert.
+in der freigegebenen PeopleMap vorkommen. Interaktion und Navigation aus #38/#15
+sind inzwischen implementiert; im regulären Paket fehlt weiterhin der Renderer.
 
 Ladephasen, Abbruch, erneutes Laden, 30-Sekunden-Timeout und blockierte Worker
 haben verständliche Meldungen. Veraltete Ergebnisse dürfen die neue Ansicht nicht
@@ -86,14 +87,28 @@ Python-Code; nur fest gepinnte Quellen werden geladen.
 
 ## Lizenz- und Sicherheitsstand
 
-Am geprüften Gramps-Connect-HEAD
-`2c821af7fa7cf583373356d501c9921a0e392cad` war das Haupt-LICENSE weiter AGPL,
-ohne zusätzliche GPL-Freigabe in den drei benötigten Ersatzdateien oder einer
-gesonderten Lizenzdatei. Dougs Zusage bleibt daher „Veröffentlichung ausstehend“.
-Die Browser-Diffs gegenüber dem Spike-Pin betreffen unter anderem Worker,
-Gramplet-Ausgabe, Bootstrap und Dialoge; das bestätigt keinen Abschluss seiner
-angekündigten Sicherheitsrunde. Zusätzliche Freigabe und fertige Änderungen
-bleiben vor produktiver Übernahme zu prüfen.
+Am 12. Dezember 2026 wurde [Dougs PR #176](https://github.com/dsblank/gramps-connect/pull/176)
+geprüft: `scripts/pyodide-stubs/` steht mit eigener LICENSE, README und SPDX-Köpfen
+unter GPL-3.0-or-later. Geprüfter Quell-Pin:
+`8a6d010a46b314e69bd339dc548243e654f37462`; PR-Merge:
+`01d6f44025ee4ec0df442d441756f32805d1220c`. Der übrige Gramps-Connect-Code bleibt AGPL.
+Die drei benötigten Dateien unterscheiden sich vom bisherigen Test-Pin `d784356…`
+ausschließlich durch zwei Copyright-/Lizenzkopfzeilen. Die Textmessung über
+OffscreenCanvas liegt im Cairo-Ersatzmodul; sie benötigt keine AGPL-Oberfläche.
+
+Die Lizenzblockade ist damit beseitigt. Die tatsächliche Übernahme mit neuen
+Prüfsummen, LICENSE/README/Herkunft, Paketprüfungen und Aktivierung wird in #49
+umgesetzt. Bis dahin bleiben der bisherige Test-Pin und `renderer_ready: false`
+im Produkt unverändert; die Dokumentationsänderung ist keine Aktivierung.
+
+Upstream `738af1a0b924edf196b4bd87ea477e1e4b666efc` schützt Gramps Connects
+Gramplet-Ausgabe mit DOMPurify und begrenzten Bildquellen. Die drei Ersatzdateien
+sind davon nicht betroffen. Unsere eigene SVG-Prüfung bleibt strenger:
+`image`, `href` und `xlink:href` werden vollständig abgelehnt, ebenso Scripts,
+Ereignisattribute und fremde Ressourcen. Keine Freigabe von data:- oder
+Same-origin-Bildern erforderlich. Runtime-/Sicherheitsnachtests einschließlich
+Worker/CSP und des intermittierenden `adapter.py`-HTTP-500 liegen in #50.
+Echte schwache Hardware wird getrennt in #51 geprüft; #36 bleibt offen.
 
 ## Prüfungen und Messungen
 
@@ -238,6 +253,6 @@ Die CI führt den Test mit gepinntem Playwright und Chromium aus.
 Der eigenständige Testserver setzt die gleiche relevante Same-origin-/Wasm-CSP
 wie die webtrees-Umgebung. Ohne diese Richtlinie verweigert Pyodide 314.0.8 den
 Start im heutigen klassischen Worker: Sein Loader prüft `importScripts(data:…)`.
-Dies ist ein separater Runtime-/CSP-Befund für #37; #42 verändert weder
+Dies ist ein separater Runtime-/CSP-Befund aus #37, jetzt in #50; #42 verändert weder
 Worker-Typ noch Loader. Eine explizite Lösung muss bei der Runtime-Abnahme geprüft
 werden, statt den SVG-Vertragstest als CSP-unabhängigen Laufzeitnachweis zu lesen.

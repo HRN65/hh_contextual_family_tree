@@ -34,7 +34,7 @@ Katalog ungeprüft übernommen. Die Urheberschaft des Originals steht in den
 Deutsch und Englisch wurden über die echte Core-Sprachauswahl auf beiden
 laufenden Testinstallationen geprüft. Die vollständigen Renderertexte wurden
 mit den getrennten synthetischen Test-Ersatzmodulen geprüft; das reguläre
-Modulpaket wartet weiterhin auf die Voraussetzungen aus #37.
+Modulpaket wartet weiterhin auf Paketierung/Aktivierung (#49) und Runtime-Abnahme (#50).
 
 ## Original 0.9.3
 

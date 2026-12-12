@@ -28,11 +28,14 @@ Fachliche Referenz: Borges (2019), *A contextual family tree visualization desig
 Information Visualization 18(4), 439–454, DOI 10.1177/1473871619845095.
 
 Pyodide 314.0.8 (MPL-2.0) und Python 3.14.2 sind mit Paketmetadaten und
-Lizenztexten unter `resources/runtime/licenses/` dokumentiert. Am geprüften
-Gramps-Connect-HEAD `2c821af7fa7cf583373356d501c9921a0e392cad` war die
-zusätzliche GPL-Freigabe noch nicht veröffentlicht. Der
-[Einbindungsbericht](runtime-integration.md) trennt Produkt und Test-Ersatzmodule
-und hält die offene Sicherheitsnachprüfung fest.
+Lizenztexten unter `resources/runtime/licenses/` dokumentiert. Die GPL-3.0-or-later-
+Freigabe der benötigten Gramps-Connect-Ersatzmodule ist seit Commit
+`8a6d010a46b314e69bd339dc548243e654f37462` veröffentlicht und am 12. Dezember
+geprüft (PR #176; der Rest des Projekts bleibt AGPL). Die drei Dateien sind bis
+auf die Lizenzkopfzeilen unverändert. Produkt-Paketierung/Aktivierung folgt in
+#49, Runtime-/Sicherheitsabnahme in #50 und schwache Hardware in #51. Der
+[Einbindungsbericht](runtime-integration.md) trennt diese Aufgaben vom weiterhin
+nicht aktivierten Produkt und dem bisherigen Test-Pin.
 
 ## Übernahme von CFT 0.9.3 (#45)
 

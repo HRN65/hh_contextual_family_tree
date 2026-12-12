@@ -150,8 +150,10 @@ lokalen Test-Ersatzmodulen. `tests/runtime/test_runtime.py` prüft Pins, rohe/
 gzip/Brotli-Dateien und beide Adapter-Referenzen. Die drei Browser-Skripte
 `runtime.cjs`, `runtime-fixtures.cjs`, `runtime-errors.cjs` prüfen DE/EN, native
 Geometrie, 2/6 Generationen, einen dichten Baum, HTTP-Caching sowie Abbruch,
-Wiederholung, reale Worker-CSP und Deadline. Die schwache physische Hardware
-und die Upstream-Lizenz-/Sicherheitsnachprüfung bleiben offen.
+Wiederholung, reale Worker-CSP und Deadline. Die GPL-Freigabe ist inzwischen
+veröffentlicht und geprüft. Paketierung/Aktivierung liegt in #49, die explizite
+Worker-/CSP- und Runtime-/Sicherheitsabnahme in #50, echte schwache Hardware in #51.
+Die offene HTTP-500-Beobachtung für adapter.py wird ebenfalls in #50 untersucht.
 
 ## Personeninteraktion und Viewport (#38/#15)
 
@@ -262,7 +264,7 @@ SVG-/Exportintegration wird zusätzlich auf beiden lokalen Cores geprüft.
 
 Der Vertrag hält CFT-/Ersatzmodul-Commits, Dateiprüfsummen, Optionenschlüssel,
 Grenzen und Ausgabevokabular fest. Neue Pins oder neue Merkmale erfordern eine
-bewusste Vertragsaktualisierung und den vollständigen Lauf vor Übernahme in #37.
+bewusste Vertragsaktualisierung und den vollständigen Lauf vor Übernahme in #49.
 Die Optionsmatrix nutzt ausschließlich festes Test-Python neben dem unveränderten
 Produkt-Worker; sie erweitert nicht die produktive Nachrichten-Schnittstelle.
 [Details, Escaping und ID-Prüfungen](svg-contract-analysis.md#umsetzung-vom-12-dezember-2026).

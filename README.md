@@ -15,9 +15,10 @@ in the webtrees module system and supplies metadata and German/English texts.
 The server-side date and family reader now supplies a privacy-checked PeopleMap.
 The chart menu and options page are available. A separate data endpoint supplies
 privacy-checked PeopleMap, person/family details and places. The local Pyodide/worker integration is prepared, but the distributable module
-still cannot draw the diagram: approved renderer bindings remain pending upstream.
+still cannot draw the diagram: the GPL-approved bindings have not yet been packaged and enabled (#49).
 Person details, view controls, the original legend and SVG/PNG export are
-implemented against the original SVG; regular rendering still awaits those bindings.
+implemented against the original SVG; runtime acceptance remains tracked in #50
+and weak-device measurements in #51.
 
 ## Purpose
 
@@ -53,8 +54,8 @@ No additional Composer installation is needed inside the module.
 Phase 0 supplies the [synthetic test tree](tests/fixtures/README.md), real-core
 integration checks, PHPStan level 8, PHPUnit and the pinned Python reference
 harness. See the [testing guide](docs/testing.md) for commands, verified versions
-and the Gramps import compatibility note. Regular rendering still awaits the
-upstream binding prerequisites.
+and the Gramps import compatibility note. The runtime foundation (#37) is complete;
+its remaining acceptance tasks are tracked separately in #49–#51.
 
 Run `php tests/module.php /path/to/webtrees-with-vendor` against each supported
 webtrees version. Regenerate translations with
@@ -70,8 +71,12 @@ or **25.8 MB** installed. Runtime representations total 13.67 MB uncompressed,
 See the [measurements and limitations](docs/runtime-integration.md).
 
 **The regular package does not display a diagram yet.** The Gramps-Connect
-Cairo/Pango replacements are excluded pending the published additional GPL
-license and security review. Full rendering has only been tested in isolated
+Cairo/Pango replacements now have a published GPL-3.0-or-later license, verified
+from [Doug Blank’s PR #176](https://github.com/dsblank/gramps-connect/pull/176).
+Their inclusion and activation remain in [#49](https://github.com/hartenthaler/hh_contextual_family_tree/issues/49),
+worker/CSP and startup acceptance in [#50](https://github.com/hartenthaler/hh_contextual_family_tree/issues/50),
+and real weak-device measurements in [#51](https://github.com/hartenthaler/hh_contextual_family_tree/issues/51).
+Full rendering has only been tested in isolated
 local installations with fictional data and separate test-only bindings.
 
 Upload the complete `hh_contextual_family_tree` folder to `modules_v4/`, including

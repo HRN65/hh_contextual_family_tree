@@ -1,7 +1,8 @@
 # Legende und Export (#16/#17)
 
 Stand: 8. Dezember 2026. Implementiert und auf beiden gepinnten webtrees-
-Cores geprüft. Die reguläre Renderer-Freigabe aus #36/#37 bleibt offen. Alle
+Cores geprüft. Die GPL-Lizenz ist inzwischen geprüft; Paketierung/Aktivierung
+(#49) und Runtime-Abnahme (#50) bleiben offen. Alle
 vollständigen Browserprüfungen verwenden die markierten lokalen Installationen
 mit erfundenen Daten und separaten Test-Ersatzmodulen. Diese Ersatzmodule sind
 weder Bestandteil des Produkts noch des Entwicklungs-ZIP.

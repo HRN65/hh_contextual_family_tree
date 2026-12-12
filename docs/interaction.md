@@ -1,8 +1,8 @@
 # Interaktion und Ansichtssteuerung (#38, #15)
 
 Stand: 11. Dezember 2026. Die Implementierung setzt auf dem unveränderten
-Original-SVG und dessen validierten Hit-Regionen auf. Die Freigabe der
-Renderer-Ersatzmodule aus #36/#37 bleibt Voraussetzung für reguläres Zeichnen;
+Original-SVG und dessen validierten Hit-Regionen auf. Die GPL-Lizenz ist inzwischen
+geprüft; Paketierung/Aktivierung (#49) und Runtime-Abnahme (#50) stehen noch aus;
 die vollständigen Browserprüfungen verwenden ausschließlich die markierten
 lokalen Testinstallationen mit erfundenen Daten und separaten Test-Ersatzmodulen.
 

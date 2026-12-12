@@ -14,8 +14,11 @@
   Their editable sources live in `resources/python/` and `resources/js/`.
 
 No Gramps-Connect Cairo/Pango replacement modules are distributed in this
-directory. `renderer_ready` is deliberately false pending the published
-additional GPL license and upstream browser-security review.
+directory. The GPL-3.0-or-later license for `scripts/pyodide-stubs/` was
+published at Gramps Connect commit `8a6d010a46b314e69bd339dc548243e654f37462`
+and verified on 12 December 2026. `renderer_ready` remains false until the
+packaging/activation (#49) and runtime/security acceptance (#50) are completed.
+Real weak-device measurements are tracked in #51.
 
 Regenerate files with `python scripts/package-runtime.py`. It checks the npm
 SHA-512 integrity and original CFT SHA-256 values, and creates gzip/Brotli

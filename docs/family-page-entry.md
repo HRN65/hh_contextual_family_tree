@@ -3,7 +3,7 @@
 Stand: 8. Dezember 2026. Umgesetzt und in webtrees 2.2.6 sowie dem
 gepinnten 2.3-dev-Core geprüft. Der Button funktioniert unabhängig vom
 vorgeschlagenen Core-Hook aus #20 und benötigt keine Core-Dateiänderungen.
-Die reguläre Diagrammausgabe wartet weiterhin auf die Voraussetzungen #36/#37.
+Die reguläre Diagrammausgabe wartet auf Paketierung/Aktivierung (#49) und Runtime-Abnahme (#50).
 
 ## Bedienung und Familienkontext
 

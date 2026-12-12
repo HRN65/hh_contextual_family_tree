@@ -1,5 +1,21 @@
 # Projektplan und GitHub-Issues
 
+## Aktueller Runtime-Stand (12. Dezember 2026)
+
+#37 ist als umgesetzte Runtime-Grundlage abgeschlossen. Dougs GPL-Freigabe ist
+veröffentlicht und geprüft. Die noch offenen Arbeiten haben eigene Issues:
+
+| Issue | Verbleibender Umfang |
+|---|---|
+| [#49](https://github.com/hartenthaler/hh_contextual_family_tree/issues/49) | GPL-Bindings mit Herkunft/Lizenzen paketieren, Prüfsummen aktualisieren, Renderer nach Abnahme aktivieren |
+| [#50](https://github.com/hartenthaler/hh_contextual_family_tree/issues/50) | Runtime-/Sicherheitsabnahme, explizite Worker-/CSP-Lösung und intermittierender Asset-HTTP-500 |
+| [#51](https://github.com/hartenthaler/hh_contextual_family_tree/issues/51) | Wiederholte Performance-/Speichermessungen auf echter älterer/schwacher Hardware |
+
+Das reguläre Paket zeichnet weiterhin nicht (`renderer_ready: false`). #36 bleibt
+offen. Frühere datierte Umsetzungsabschnitte unten dokumentieren ihren damaligen
+Stand; ihre Verweise auf die Lizenzblockade sind durch diese Aufteilung abgelöst.
+
+
 Stand: 7. Dezember 2026. E-7 ist für ausschließlich Variante P entschieden.
 Die ursprünglichen Arbeitspakete stammen aus Claudes Entwurfskonzept v0.1;
 CFT-38 und CFT-39 ersetzen die überholten Port-Pakete.
@@ -41,8 +57,8 @@ Die Daten-Grundlage CFT-05 bis CFT-08 ist umgesetzt; siehe
 | CFT-16 | [#16](https://github.com/hartenthaler/hh_contextual_family_tree/issues/16) | Legende |
 | CFT-17 | [#17](https://github.com/hartenthaler/hh_contextual_family_tree/issues/17) | SVG-Export |
 | CFT-18 | [#18](https://github.com/hartenthaler/hh_contextual_family_tree/issues/18) | Übersetzungen Deutsch und Englisch (umgesetzt) |
-| CFT-37 | [#36](https://github.com/hartenthaler/hh_contextual_family_tree/issues/36) | Machbarkeit geprüft; E-7 entschieden: P; Lizenz/Sicherheit/schwaches Gerät noch offen |
-| CFT-38 | [#37](https://github.com/hartenthaler/hh_contextual_family_tree/issues/37) | Runtime/Worker vorbereitet; Ersatzmodule und vollständige Abnahme noch offen |
+| CFT-37 | [#36](https://github.com/hartenthaler/hh_contextual_family_tree/issues/36) | Machbarkeit geprüft; E-7 entschieden: P; GPL geprüft, Abnahme in #49/#50/#51 noch offen |
+| CFT-38 | [#37](https://github.com/hartenthaler/hh_contextual_family_tree/issues/37) | Runtime-Grundlage abgeschlossen; Restaufgaben nach #49/#50/#51 übertragen |
 | CFT-39 | [#38](https://github.com/hartenthaler/hh_contextual_family_tree/issues/38) | Interaktionsschicht über Original-Hit-Regionen |
 
 Die verbindliche weitere Reihenfolge steht unten im Arbeitsplan vom 9. Dezember.
@@ -80,13 +96,13 @@ Die verbindliche weitere Reihenfolge steht unten im Arbeitsplan vom 9. Dezember.
 | CFT-36 | [#35](https://github.com/hartenthaler/hh_contextual_family_tree/issues/35) | Nutzer- und Entwicklerdokumentation |
 
 Modulbasis, Reader, Datenschutz, ChartPage, CI und Referenztests sind umgesetzt.
-Die Runtime und Renderer-Anbindung sind vorbereitet; reguläres Zeichnen wartet auf die offenen Voraussetzungen aus #36/#37.
+Die Runtime und Renderer-Anbindung sind vorbereitet; reguläres Zeichnen wartet auf #49/#50. Hardware-Abnahme: #51.
 Die maschinenlesbare Übernahme mit Kriterien steht in [issues.json](issues.json).
 
 Stand #37/#18 vom 8. Dezember: Runtime, Kompression, Worker-Anbindung und
 Übersetzungen sind implementiert und mit getrennten lokalen Test-Ersatzmodulen
-geprüft. #18 ist fertig; #37 bleibt für GPL-Veröffentlichung, Sicherheitsnachprüfung
-und echte schwache Hardware offen. Noch kein reguläres Diagramm auf einem
+geprüft. #18 ist fertig; die restlichen Aufgaben aus #37 liegen seit 12. Dezember in #49 (Paketierung),
+#50 (Runtime-/Sicherheitsabnahme) und #51 (schwache Hardware). Noch kein reguläres Diagramm auf einem
 eigenen Server. [Details und Uploadumfang](runtime-integration.md).
 
 ## Umsetzung #38 und #15 (8. Dezember 2026)
@@ -131,8 +147,8 @@ Verbindliche Reihenfolge:
 
 1. **Phase 1 abschließen:** #40 (Worker dauerhaft halten), #41 (Bearbeitungsziel),
    #45 (Upstream-Update auf CFT 0.9.3), #42 (SVG-Prüfung gegen 0.9.3),
-   danach #37 nach veröffentlichter GPL-Freigabe
-   und Sicherheitsnachprüfung. Die Messung auf schwacher Hardware für #36 macht der Maintainer.
+   danach #50 (Runtime-/Sicherheitsabnahme) und #49 (GPL-Bindings paketieren/aktivieren).
+   #37 ist abgeschlossen; #51 (echte schwache Hardware) übernimmt der Maintainer.
 2. **Reader und Datenschutz:** #44 (Geschlecht X), #46 (Rufname), #47 (Wurzelauswahl
    beider Partner), dann #43 (private Kinder nach Baum-Einstellung) und #27 (Privacy Assistant).
 3. **Einstellungen:** #39 (Admin-Seite und Familienseiten-Button), #24 (Admin-/Nutzeroptionen),
@@ -140,8 +156,8 @@ Verbindliche Reihenfolge:
 4. **Funktionen:** #22 (Fokuskind), #21 (Orts-Popup), #25 (Export/Browser-Druck),
    #26 (Personentab, setzt #40 voraus).
 
-Während #37 auf Doug wartet, können die folgenden Blöcke mit ausschließlich lokalen
-Test-Ersatzmodulen entwickelt werden. Keine Ersatzmodule vor Freigabe ins Produkt übernehmen.
+Die GPL-Freigabe von Doug liegt vor und ist geprüft. Bis #49/#50 abgeschlossen
+sind, bleiben produktive Bindings deaktiviert; getrennte Testinstallationen sind weiterhin möglich.
 #20 wartet auf Greg; bei Zustimmung hat der Core-PR Vorrang. #34 begleitet die
 Abstimmung mit José und Doug; #35 bündelt die Dokumentation zum Ende von Phase 2.
 
