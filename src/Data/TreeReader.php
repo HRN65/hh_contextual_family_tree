@@ -12,8 +12,9 @@ use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Privacy\VisibilityPolicy;
 use InvalidArgumentException;
 use LengthException;
 
-// Adapter semantics derived from cft_gramps_adapter.py at c31170180e39a8dad9c0ac0f92847e2b61d234c5.
-// Compute/render reference: c1772e83b9c87a153642bf16578404f9af9fcf07; new reader features tracked in #44/#46/#47.
+// Adapter semantics derived from CFT 0.9.3 cft_gramps_adapter.py,
+// upstream c1772e83b9c87a153642bf16578404f9af9fcf07.
+// Compute/render reference: c1772e83b9c87a153642bf16578404f9af9fcf07.
 // Copyright (C) 2019-2026 José Luís Cabral de Moura Borges (original, GPL-2.0-or-later)
 // Copyright (C) 2026 Hermann Hartenthaler (webtrees adapter)
 // SPDX-License-Identifier: GPL-3.0-or-later

@@ -19,7 +19,7 @@ if os.name == 'nt' and os.environ.get('GRAMPS_ROOT'):
         handles.append(os.add_dll_directory(str(directory)))
 if os.environ.get('CFT_NATIVE_BINDINGS'):
     sys.path.insert(0, os.environ['CFT_NATIVE_BINDINGS'])
-sys.path[:0] = [str(ROOT / 'resources/runtime'), str(ROOT / 'resources/python')]
+sys.path[:0] = [str(ROOT / 'resources/runtime')]
 import cairo
 import gi
 gi.require_version('Pango', '1.0')

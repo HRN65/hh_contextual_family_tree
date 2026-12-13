@@ -1,5 +1,10 @@
 # Change log
 
+## Unreleased
+
+- Remove duplicate build sources from installable packages and verify their
+  contents against entry-point references and the runtime manifest.
+
 ## 2.2.6.0 — 2026-12-13
 
 - Add a compact, lazily loaded person tab with two ancestor generations, zoom/fit,

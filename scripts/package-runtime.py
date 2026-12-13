@@ -91,7 +91,7 @@ for name, checksum in CONFIG['files'].items():
            + '/' + CONFIG['source_directory'] + '/' + name)
     raw = download(CONFIG['commit'] + '-' + name.replace('/', '-'), url)
     asset(name, checked(raw, checksum, name), 'text/plain; charset=utf-8')
-asset('adapter.py', (ROOT / 'resources/python/adapter.py').read_text(encoding='utf-8').encode(), 'text/plain; charset=utf-8')
+asset('adapter.py', (destination / 'adapter.py').read_bytes(), 'text/plain; charset=utf-8')
 asset('cft-worker.js', (ROOT / 'resources/js/cft-worker.js').read_text(encoding='utf-8').encode(), 'application/javascript')
 notices = destination / 'licenses'
 notices.mkdir(exist_ok=True)

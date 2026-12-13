@@ -9,6 +9,7 @@ from pathlib import Path
 import zipfile
 
 from runtime_bindings import verify
+from package_contents import production_files, verify_archive
 
 parser = argparse.ArgumentParser()
 parser.add_argument('--output', type=Path)
@@ -18,10 +19,9 @@ manifest = json.loads((root / 'resources/runtime/manifest.json').read_text(encod
 verify(root / 'resources/runtime', manifest)
 if manifest.get('renderer_ready') is not True:
     raise SystemExit('Regular development package requires the accepted renderer')
-files = [root / name for name in ['module.php', 'autoload.php', 'latest-version.txt', 'LICENSE', 'composer.json', 'README.md', 'CHANGELOG.md']]
-for directory in ['src', 'resources']:
-    files.extend(p for p in (root / directory).rglob('*')
-                 if p.is_file() and '__pycache__' not in p.parts and p.suffix != '.pyc')
+names = production_files(root, manifest)
+files = [root / name for name in names]
+
 target = args.output or root / 'build/hh_contextual_family_tree-test.zip'
 target.parent.mkdir(exist_ok=True)
 with zipfile.ZipFile(target, 'w', compression=zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
@@ -31,6 +31,7 @@ with zipfile.ZipFile(target, 'w', compression=zipfile.ZIP_DEFLATED, compressleve
         info.compress_type = zipfile.ZIP_DEFLATED
         info.external_attr = 0o100644 << 16
         archive.writestr(info, path.read_bytes(), compresslevel=9)
+verify_archive(target, names)
 print(json.dumps({'zip': str(target), 'zip_bytes': target.stat().st_size,
                   'installed_bytes': sum(p.stat().st_size for p in files), 'files': len(files),
                   'renderer_ready': manifest['renderer_ready']}))

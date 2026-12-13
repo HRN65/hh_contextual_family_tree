@@ -15,10 +15,11 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[2]
 RUNTIME = ROOT / 'resources/runtime'
-sys.path[:0] = [str(ROOT / 'scripts'), str(ROOT / 'resources/python'), str(RUNTIME), str(ROOT / 'tests/reference')]
+sys.path[:0] = [str(ROOT / 'scripts'), str(RUNTIME), str(ROOT / 'tests/reference')]
 adapter = importlib.import_module('adapter')
 reference = importlib.import_module('compare')
 bindings = importlib.import_module('runtime_bindings')
+contents = importlib.import_module('package_contents')
 
 
 class RuntimeTest(unittest.TestCase):
@@ -49,8 +50,6 @@ class RuntimeTest(unittest.TestCase):
         contract = json.loads((ROOT / 'tests/runtime/svg-contract.json').read_text(encoding='utf-8'))
         self.assertEqual(contract['binding_commit'], bindings.CONFIG['commit'])
         self.assertEqual(contract['binding_files'], bindings.CONFIG['files'])
-        self.assertEqual((RUNTIME / 'adapter.py').read_bytes(),
-                         (ROOT / 'resources/python/adapter.py').read_text(encoding='utf-8').encode())
         self.assertEqual((RUNTIME / 'cft-worker.js').read_bytes(),
                          (ROOT / 'resources/js/cft-worker.js').read_text(encoding='utf-8').encode())
         for name, row in manifest['files'].items():
@@ -123,6 +122,46 @@ class RuntimeTest(unittest.TestCase):
                 raw = archive.read(prefix + bindings.NOTICE_DIRECTORY + '/' + name)
                 self.assertEqual(hashlib.sha256(raw).hexdigest(), checksum)
             self.assertFalse(any('__pycache__' in name or name.endswith('.pyc') for name in archive.namelist()))
+            files = archive.namelist()
+            self.assertNotIn('hh_contextual_family_tree/resources/python/adapter.py', files)
+            self.assertNotIn('hh_contextual_family_tree/resources/js/cft-worker.js', files)
+            self.assertIn('hh_contextual_family_tree/resources/js/family-page.js', files)
+            self.assertIn('hh_contextual_family_tree/resources/js/cft.min.js', files)
+            self.assertEqual({name for name in files if '/resources/js/' in name}, {
+                'hh_contextual_family_tree/resources/js/cft.min.js',
+                'hh_contextual_family_tree/resources/js/family-page.js',
+            })
+            contents.verify_archive(ROOT / 'build/hh_contextual_family_tree-test.zip',
+                                    contents.production_files(ROOT, manifest))
+
+    def test_release_inventory_follows_entry_references_and_rejects_unknown_zip_files(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / 'src').mkdir()
+            (root / 'resources/views').mkdir(parents=True)
+            (root / 'module.php').write_text(r'<?php return new Example\Entry();', encoding='utf-8')
+            (root / 'src/Entry.php').write_text(
+                "<?php\nnamespace Example;\nuse Example\\Used;\n"
+                "class Entry { function show() { view('x::example'); assetUrl('js/loaded.js'); } }",
+                encoding='utf-8')
+            (root / 'src/Used.php').write_text('<?php\nnamespace Example;\nclass Used {}', encoding='utf-8')
+            (root / 'src/Unused.php').write_text('<?php\nnamespace Example;\nclass Unused {}', encoding='utf-8')
+            (root / 'resources/views/example.phtml').write_text('Visible', encoding='utf-8')
+            selected = contents.loaded_files(root)
+            self.assertIn('src/Entry.php', selected)
+            self.assertIn('src/Used.php', selected)
+            self.assertIn('resources/views/example.phtml', selected)
+            self.assertIn('resources/js/loaded.js', selected)
+            self.assertNotIn('src/Unused.php', selected)
+            for extra in ['resources/js/cft-worker.js', 'resources/js/unreferenced.js',
+                          'resources/runtime/unlisted.txt']:
+                with self.subTest(extra=extra):
+                    archive = root / 'invalid.zip'
+                    with zipfile.ZipFile(archive, 'w') as product:
+                        product.writestr('hh_contextual_family_tree/module.php', '<?php')
+                        product.writestr('hh_contextual_family_tree/' + extra, 'Not loaded')
+                    with self.assertRaisesRegex(ValueError, 'Unexpected archive entries'):
+                        contents.verify_archive(archive, ['module.php'])
 
     def test_adapter_preserves_both_golden_outputs(self):
         for name in ['sample', 'cft-test']:

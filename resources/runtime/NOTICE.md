@@ -11,7 +11,8 @@
   The files are unchanged; their SHA-256 values are pinned in `manifest.json`
   and `scripts/package-runtime.py`. Full GPL text in `licenses/`.
 - `adapter.py` and `cft-worker.js`: © 2026 Hermann Hartenthaler, GPL-3.0-or-later.
-  Their editable sources live in `resources/python/` and `resources/js/`.
+  The adapter source lives in `resources/runtime/adapter.py`; the worker source
+  lives in `resources/js/cft-worker.js` and is packaged only in its runtime location.
 
 - Cairo/Pango stand-ins: © 2026 Doug Blank, GPL-3.0-or-later.
   Source: <https://github.com/dsblank/gramps-connect/tree/8a6d010a46b314e69bd339dc548243e654f37462/scripts/pyodide-stubs>.

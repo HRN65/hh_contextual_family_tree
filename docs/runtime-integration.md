@@ -28,8 +28,9 @@ Den **vollständigen Modulordner** nach `modules_v4/hh_contextual_family_tree/`
 übertragen: `src/`, `resources/` einschließlich `runtime/`, `module.php`,
 `autoload.php`, `latest-version.txt`, `LICENSE`, `composer.json` und `README.md`.
 `build/`, `tests/`, `node_modules/` und Entwicklungspakete gehören nicht auf den Server.
-`python scripts/package-module.py` erstellt das vollständige Entwicklungs-ZIP;
-es wurde noch kein Release veröffentlicht.
+`python scripts/package-module.py` erstellt das vollständige Installations-ZIP.
+Release [2.2.6.0](https://github.com/hartenthaler/hh_contextual_family_tree/releases/tag/v2.2.6.0)
+ist veröffentlicht; dessen Archiv und Prüfsumme bleiben unverändert.
 
 ## Paket und Auslieferung
 
@@ -353,3 +354,30 @@ Abnahme ersetzt keine Messung auf schwacher Hardware und keine Zertifizierung
 aller Browser oder Serverkonfigurationen.
 
 [Prüfbericht](reports/runtime-acceptance-2026-12-13.json).
+
+## Paketbereinigung nach 2.2.6.0
+
+`resources/runtime/adapter.py` ist die einzige bearbeitbare Adapterquelle.
+Die frühere CRLF-Doppelkopie `resources/python/adapter.py` wurde entfernt;
+Runtime-Build und Tests verwenden die Runtime-Quelle. Änderungen daran müssen
+weiterhin über den Runtime-Build in Manifest und Kompressionsvarianten übernommen
+werden. Der Worker wird aus `resources/js/cft-worker.js` gebaut, aber ausschließlich
+als `resources/runtime/cft-worker.js` mit seinen Manifest-Repräsentationen paketiert.
+
+`scripts/package_contents.py` bestimmt das Produktinventar aus dem Moduleinstieg,
+den referenzierten lokalen PHP-Klassen, Views und literalen Asset-Verweisen sowie
+dem Runtime-Manifest. Nicht geladene JS-Buildquellen und der nicht registrierte
+alte PeopleMap-Request-Handler bleiben im Repository, gelangen aber nicht ins ZIP.
+Die Erkennung ist auf die vorhandenen literalen Verweise zugeschnitten; neue
+reflektive oder dynamisch zusammengesetzte Abhängigkeiten müssen ausdrücklich
+berücksichtigt werden. Sie ersetzt keine allgemeine PHP-Datenflussanalyse.
+
+Metadaten, Lizenz-/Herkunftstexte und editierbare Übersetzungskataloge sind bewusst
+aufgeführte notwendige Begleitdateien. Alle Runtime-Dateien und Kompressionsvarianten
+werden gegen Manifest-Größe und SHA-256 geprüft. Unbekannte Runtime-Dateien sowie
+zusätzliche, fehlende oder doppelte ZIP-Einträge führen zum Buildfehler.
+Der bestehende Runtime-Test in der CI prüft diesen Paketvertrag, einschließlich
+negativer Beispiele für unreferenzierte Dateien.
+
+Diese Bereinigung bereitet das nächste Paket vor und ersetzt nicht das bereits
+veröffentlichte Release 2.2.6.0. Es wurde kein neues Release erstellt.

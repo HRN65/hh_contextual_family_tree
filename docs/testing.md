@@ -413,3 +413,14 @@ Set `CFT_TAB_CAPTURE=1` to capture fictional HTML/JSON under `build/`, then run
 `node tests/browser/person-tab.cjs`. This browser check simulates the Worker:
 no additional Pyodide/renderer matrix or running-server acceptance is implied.
 [Tab behavior and privacy](person-tab.md).
+
+### Closed package inventory after 2.2.6.0
+
+`python scripts/package-module.py` verifies all runtime representations and checks
+the finished ZIP against its entry-point/manifest/support inventory. JS build inputs
+stay in the repository; only PHP-referenced JS assets and manifest runtime files
+are shipped. Metadata, licenses and editable catalogs have an explicit support list.
+The normal `tests/runtime` CI job covers package presence, absence of duplicate
+adapter/worker sources, dependency reachability and rejection of extra ZIP entries.
+The focused local check uses the two package tests plus existing pin/representation
+and golden-output tests; no Pyodide/browser matrix is needed for this cleanup.
