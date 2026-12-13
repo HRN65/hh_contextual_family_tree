@@ -39,7 +39,10 @@ final class ChartDetails
         $reader = new FamilyReader($this->visibility);
         $persons = [];
         $families = [];
-        foreach (array_keys($map->people) as $xref) {
+        foreach ($map->people as $xref => $data) {
+            if (($data['private'] ?? false) === true) {
+                continue;
+            }
             $person = Registry::individualFactory()->make((string) $xref, $this->visibility->tree);
             if ($person === null || !$this->visibility->person($person)) {
                 $this->visibility->deny();

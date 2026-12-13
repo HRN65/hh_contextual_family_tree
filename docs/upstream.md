@@ -17,7 +17,7 @@ Original werden bewusst übernommen und im Changelog mit Commit dokumentiert.
 Die beiden gepinnten Originaldateien sind jetzt unverändert unter
 `resources/runtime/` paketiert; ihre Prüfsummen und Lizenzen werden geprüft.
 Die drei GPL-freigegebenen Gramps-Connect-Stand-ins sind inzwischen unverändert
-paketiert (#49); ihre Aktivierung wartet auf #50.
+paketiert und aktiviert (#49/#50); der Maintainer-Servertest war erfolgreich.
 
 Der Harness prüft die exakten Bytes der Python-Referenz. Unter Windows muss
 `cft_preprocessing.py` deshalb mit den LF-Zeilenenden des Git-Blobs vorliegen.
@@ -34,9 +34,9 @@ Freigabe der benötigten Gramps-Connect-Ersatzmodule ist seit Commit
 `8a6d010a46b314e69bd339dc548243e654f37462` veröffentlicht und am 12. Dezember
 geprüft (PR #176; der Rest des Projekts bleibt AGPL). Die drei Dateien sind bis
 auf die Lizenzkopfzeilen unverändert. Die Paketierung aus #49 ist umgesetzt;
-Aktivierung folgt nach Runtime-/Sicherheitsabnahme in #50. Schwache Hardware: #51. Der
-[Einbindungsbericht](runtime-integration.md) trennt diese Aufgaben vom weiterhin
-nicht aktivierten Produkt; Testvertrag und Produkt verwenden jetzt denselben GPL-Pin.
+Aktivierung und Runtime-/Sicherheitsabnahme (#50) sind umgesetzt. Schwache Hardware: #51.
+Der [Einbindungsbericht](runtime-integration.md) dokumentiert die reguläre
+Auslieferung; Testvertrag und Produkt verwenden denselben GPL-Pin.
 
 ## Übernahme von CFT 0.9.3 (#45)
 
@@ -53,8 +53,8 @@ Vier-Kategorien-Legende stammen aus dem Original. Die deutschen Einträge
 `de-local.po` übernommen. Mit #44 übernimmt das Modul diese Bezeichnungen direkt
 vom jeweiligen Core und entfernt die eigenen vier Geschlechtsübersetzungen.
 Neue Reader-Funktionen des Gramps-Adapters werden getrennt übernommen:
-Geschlecht X (#44, inzwischen umgesetzt), Rufname (#46), Wurzelauswahl
-beider Partner (#47).
+Geschlecht X (#44), Rufname (#46) und Wurzelauswahl
+beider Partner (#47) sind inzwischen umgesetzt.
 Die Herkunftskommentare der PHP-Reader nennen daher weiterhin den Stand ihrer
 ursprünglichen Ableitung und ergänzen den aktuellen Compute-/Render-Pin.
 

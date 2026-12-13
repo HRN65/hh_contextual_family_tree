@@ -1,20 +1,16 @@
 # Entwurfskonzept: hh_contextual_family_tree
 
-Stand: 0.5, 8. Dezember 2026. Redaktionell übertragen aus Claudes Konzept v0.1
-vom 5. Dezember 2026. Aktualisiert um den
-angelegten Fork und die [Analyse bestehender Diagramm-Module](reference-modules.md).
-Dieses Dokument beschreibt die Architektur. Modulgerüst, Datumsnormalisierung,
-Wurzelauswahl und zugriffsgeprüfter TreeReader sind umgesetzt;
-ChartPage und Diagramm-Menü sind ebenfalls umgesetzt. Der Datenendpunkt ist mit #10 umgesetzt; produktive Darstellung folgt.
-0.3: Generationen-Offsets geklärt, Renderer-Alternative P aus der
-[Gramps-Connect-Analyse](gramps-connect-analysis.md) aufgenommen.
-0.4: E-7 verbindlich für ausschließlich Variante P entschieden.
+Stand: 0.6, 13. Dezember 2026. Architektur aus Claudes Konzept, nach E-7
+verbindlich Variante P: unverändertes Python-Original im lokalen Pyodide-Worker.
+Reader, Datenendpunkt, Diagrammseite, Interaktion, Legende, Export und dauerhafter
+Worker sind umgesetzt. GPL-Bindings sind geprüft, regulär paketiert und aktiv;
+Runtime-/CSP-Abnahme und Maintainer-Servertest waren erfolgreich.
 
-Die lokale Einbindung aus #37 ist vorbereitet: paketierte Runtime/Originale,
-verhandelte Kompression, Worker, SVG-Prüfung und übersetzte Lade-/Fehlerzustände.
-Die reguläre Renderer-Freigabe bleibt ausgeschaltet, bis Lizenz/Sicherheit der
-Ersatzmodule geprüft sind. Aktueller Umfang und Installation stehen unter
-[Runtime-Einbindung](runtime-integration.md); #18 ist umgesetzt.
+Rufnamen (#46), Familienwahl über beide Partner (#47) und anonyme private Kinder
+nach Core-Einstellung (#43) ergänzen den Adapter. Zusätzliche Einstellungen und
+Bedienfunktionen bleiben Phase 2, soziale Familien und weitere Entwürfe Phase 3.
+[Restarbeiten in Reihenfolge](roadmap.md#phase-2-completion-order) ·
+[Runtime und Installation](runtime-integration.md) · [Nutzerhilfe](help-de.md).
 
 ## Aufbau und Datenfluss: Variante P
 

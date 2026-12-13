@@ -57,4 +57,5 @@ def draw(payload, labels):
     finally:
         renderer.LEGEND_STATES = original_states
     return {'svg': surface.to_svg(), 'legend_svg': legend.to_svg(),
-            'regions': [asdict(region) for region in regions]}
+            'regions': [asdict(region) for region in regions
+                        if not document['people'].get(region.person_id, {}).get('private', False)]}

@@ -207,6 +207,23 @@ async function securityAndIds(page) {
       assert.ok(found.text.includes('<b>') && found.text.includes('&') && found.text.includes('*'));
       rendered++;
     }
+    activeCase='anonymous-child';
+    const anonymous=JSON.parse(read('tests/reference/fixtures/sample-people.json'));
+    anonymous.people['private-synthetic']={id:'private-synthetic',name:'',name_parts:['','',[], ''],
+      sex:'U',alive:'U',birth:null,death:null,life_events:[],marriages:[],private:true,
+      father:anonymous.root.h,mother:anonymous.root.m,
+      biological_parent_pairs:[[anonymous.root.h,anonymous.root.m]],has_biological_descendants:false};
+    const masked=await request({payload:payload(anonymous,2),options:{}});
+    await inventory(masked,Object.keys(anonymous.people));
+    assert.ok(!masked.regions.some(r=>r.person_id==='private-synthetic'));
+    const ordinary=structuredClone(anonymous);
+    ordinary.people['private-synthetic'].private=false;
+    const clickable=await request({payload:payload(ordinary,2),options:{}});
+    assert.ok(clickable.regions.some(r=>r.person_id==='private-synthetic' && r.kind==='child'));
+    // Masking removes interaction only; the original neutral glyph stays in the chart.
+    const drawing=svg=>svg.replace(/c[0-9]+_/g,'generated');
+    assert.equal(drawing(masked.svg),drawing(clickable.svg));
+    rendered+=2;
     const familyRoles=[];
     for (const [hSex,mSex] of [['O','F'],['M','O'],['O','O'],['F','M']]) {
       activeCase=`family-roles/${hSex}/${mSex}`;

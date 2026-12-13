@@ -12,7 +12,6 @@ use Fisharebest\Webtrees\Registry;
 use Fisharebest\Webtrees\Validator;
 use Hartenthaler\Webtrees\Module\ContextualFamilyTree\ContextualFamilyTreeModule;
 use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Data\TreeReader;
-use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Data\FamilyReader;
 use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Data\RootSelection;
 use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Privacy\VisibilityPolicy;
 use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Runtime\RuntimeFiles;
@@ -84,7 +83,7 @@ final class ChartPage implements RequestHandlerInterface
             'form_action' => $this->module->chartUrl($individual),
             'person_search_url' => route($selector, ['tree' => $tree->name(), 'at' => '']),
             'person_url' => route($personPage, ['tree' => $tree->name(), 'xref' => $xref]),
-            'partners' => $this->partners($selection, $xref, $visibility),
+            'partners' => $this->partners($selection),
             'script_url' => $this->module->assetUrl('js/cft.min.js'),
             'css_url' => $this->module->assetUrl('css/chart.css'),
             'runtime_config' => $this->runtimeConfig($request, $selection, (int) $generations),
@@ -109,26 +108,13 @@ final class ChartPage implements RequestHandlerInterface
             'interaction' => RendererMessages::interaction()];
     }
 
-    /** @return list<array{xref:string,label:string,sort:array{bool,int}}> */
-    private function partners(RootSelection $selection, string $xref, VisibilityPolicy $visibility): array
+    /** @return list<array{xref:string,label:string}> */
+    private function partners(RootSelection $selection): array
     {
-        $reader = new FamilyReader($visibility);
         $partners = [];
         foreach ($selection->choices as $choice) {
-            $family = Registry::familyFactory()->make($choice['xref'], $visibility->tree);
-            if ($family === null) {
-                continue;
-            }
-            $spouse = Registry::individualFactory()->make($choice['h'] === $xref ? $choice['m'] : $choice['h'], $visibility->tree);
-            $date = $reader->union($family, '')->date;
-            $label = $spouse === null ? $choice['label'] : $visibility->name($spouse);
-            if ($date !== null) {
-                $label .= ' — ' . $date->year;
-            }
-            $sort = $date === null ? [true, 0] : [false, $date->sortValue];
-            $partners[] = ['xref' => $choice['xref'], 'label' => $label, 'sort' => $sort];
+            $partners[] = ['xref' => $choice['xref'], 'label' => $choice['label']];
         }
-        usort($partners, static fn (array $a, array $b): int => $a['sort'] <=> $b['sort']);
         return $partners;
     }
 }

@@ -15,7 +15,7 @@ use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Privacy\VisibilityPolicy;
 // Copyright (C) 2026 Hermann Hartenthaler (webtrees adapter)
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-/** Reads only mutually visible links. No raw GEDCOM or privacy-bypassing collection methods. */
+/** Visible biological links plus a separate core-authorized anonymous-child path. */
 final class FamilyReader
 {
     /** @var list<string> */
@@ -32,7 +32,7 @@ final class FamilyReader
     public function partners(Family $family): array
     {
         $partners = ['HUSB' => null, 'WIFE' => null];
-        foreach ($this->visibility->facts($family, ['HUSB', 'WIFE']) as $fact) {
+        foreach ($this->visibility->familyLinkFacts($family, ['HUSB', 'WIFE']) as $fact) {
             $person = $fact->target();
             $tag = substr($fact->tag(), 4);
             if ($person instanceof Individual && $this->visibility->person($person) && $partners[$tag] === null) {
@@ -48,7 +48,7 @@ final class FamilyReader
         $families = [];
         foreach ($this->visibility->facts($person, ['FAMS']) as $fact) {
             $family = $fact->target();
-            if (!$family instanceof Family || !$this->visibility->family($family)) {
+            if (!$family instanceof Family || !$this->visibility->familyLinks($family)) {
                 continue;
             }
             [$h, $m] = $this->partners($family);
@@ -68,10 +68,10 @@ final class FamilyReader
                 continue;
             }
             $family = $fact->target();
-            if (!$family instanceof Family || !$this->visibility->family($family)) {
+            if (!$family instanceof Family || !$this->visibility->familyLinks($family)) {
                 continue;
             }
-            foreach ($this->visibility->facts($family, ['CHIL']) as $childLink) {
+            foreach ($this->visibility->familyLinkFacts($family, ['CHIL']) as $childLink) {
                 if ($childLink->target()?->xref() === $person->xref()) {
                     $families[$family->xref()] = $family;
                 }
@@ -115,7 +115,7 @@ final class FamilyReader
     public function children(Family $family): array
     {
         $children = [];
-        foreach ($this->visibility->facts($family, ['CHIL']) as $fact) {
+        foreach ($this->visibility->familyLinkFacts($family, ['CHIL']) as $fact) {
             $child = $fact->target();
             if (!$child instanceof Individual || !$this->visibility->person($child)) {
                 continue;
@@ -124,6 +124,27 @@ final class FamilyReader
                 if ($parents->xref() === $family->xref()) {
                     $children[$child->xref()] = $child;
                 }
+            }
+        }
+        return array_values($children);
+    }
+
+    /** Core-authorized existence only; callers must never serialize these records.
+     *  @return list<Individual>
+     */
+    public function privateChildren(Family $family): array
+    {
+        if (!$this->visibility->familyLinks($family)
+            || $this->visibility->tree->getPreference('SHOW_PRIVATE_RELATIONSHIPS') !== '1') {
+            return [];
+        }
+        $children = [];
+        $links = $this->visibility->anonymousChildLinks($family);
+        // The core applies its private-relationships rule here. No explicit Hidden access level.
+        foreach ($family->children() as $child) {
+            if (isset($links[$child->xref()]) && $child->tree()->id() === $this->visibility->tree->id()
+                && !$this->visibility->person($child)) {
+                $children[$child->xref()] = $child;
             }
         }
         return array_values($children);

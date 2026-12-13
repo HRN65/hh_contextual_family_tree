@@ -136,6 +136,18 @@ class RuntimeTest(unittest.TestCase):
                 self.assertEqual(reference.to_json(rows), expected['rows'])
                 self.assertEqual(reference.to_json(others), expected['others'])
 
+    def test_anonymous_child_keeps_unknown_status_and_follows_dated_children(self):
+        document = json.loads((ROOT / 'tests/reference/fixtures/sample-people.json').read_text(encoding='utf-8'))
+        h, m = document['root']['h'], document['root']['m']
+        document['people']['private-synthetic'] = dict(
+            id='private-synthetic', name='', name_parts=['', '', [], ''], sex='U', alive='U',
+            birth=None, death=None, life_events=[], father=h, mother=m,
+            biological_parent_pairs=[[h, m]], marriages=[], has_biological_descendants=False, private=True)
+        rows, _ = adapter.prepare(document)
+        row = rows[0]
+        self.assertEqual(row['child_ids'][-1], 'private-synthetic')
+        self.assertEqual(row['status'][-1], 'n')
+
     def test_focus_metadata_uses_existing_person_and_original_geometry(self):
         document = json.loads((ROOT / 'tests/reference/fixtures/cft-test-people.json').read_text(encoding='utf-8'))
         rows, _ = adapter.prepare(document)

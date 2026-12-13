@@ -1,10 +1,9 @@
 # Interaktion und Ansichtssteuerung (#38, #15)
 
-Stand: 11. Dezember 2026. Die Implementierung setzt auf dem unveränderten
-Original-SVG und dessen validierten Hit-Regionen auf. Die GPL-Lizenz ist inzwischen
-geprüft; Paketierung (#49, umgesetzt) und ausstehende Aktivierung und Runtime-Abnahme (#50) stehen noch aus;
-die vollständigen Browserprüfungen verwenden ausschließlich die markierten
-lokalen Testinstallationen mit erfundenen Daten und den paketierten GPL-Bindings mit isolierter Testaktivierung.
+Stand: 13. Dezember 2026. Die Implementierung setzt auf dem unveränderten
+Original-SVG und dessen validierten Hit-Regionen auf. GPL-Bindings sind regulär
+paketiert und aktiviert; Runtime-/CSP-Abnahme und Maintainer-Servertest waren
+erfolgreich. Anonyme private Kinder erhalten keine Hit-Regionen (#43).
 
 ## Bedienung
 
@@ -95,3 +94,13 @@ Aktualisierung vom 13. Dezember 2026: Die Paketierung und Runtime-Abnahme aus
 Renderer mit Modul-Worker. Frühere Hinweise auf fehlende Bindings bzw. eine
 noch ausstehende Aktivierung beschreiben den damaligen Stand. Hardware-Messung
 auf einem echten schwachen Gerät bleibt #51. [Aktueller Einbindungsstand](runtime-integration.md).
+
+## Erweiterte Familienauswahl (#47)
+
+Das Formular zeigt die vollständigen sichtbaren Familien beider Partner mit
+beiden Namen und sichtbarem Heiratsjahr, zeitlich sortiert und ohne Doppelte.
+Nach der Wahl einer weiteren Verbindung werden die Familien des neuen Paares
+angeboten. Die ursprüngliche Personenkennung in der URL darf dabei erhalten
+bleiben; die gewünschte Familie muss über freigegebene reziproke Verbindungen
+erreichbar sein. Zurück/Vorwärts prüft diesen Pfad erneut. Das Fokuskind wird
+nur in seiner tatsächlichen biologischen Herkunftsfamilie hervorgehoben.

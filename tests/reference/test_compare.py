@@ -89,6 +89,19 @@ class UpstreamTest(unittest.TestCase):
         finally:
             broken.unlink(missing_ok=True)
 
+    def test_optional_call_name_preserves_legacy_name_parts(self):
+        cft = compare.load_upstream(UPSTREAM)
+        document = json.loads(SAMPLE.read_text(encoding='utf-8'))
+        key = next(iter(document['people']))
+        parts = ['Anna Maria', 'Example', [['', 'Example', '']]]
+        for names in [parts, parts + ['Maria']]:
+            document['people'][key]['name_parts'] = names
+            decoded = compare.decode_people(cft, document)[key]['name_parts']
+            self.assertEqual(len(decoded), len(names))
+            self.assertEqual(decoded[:2], tuple(parts[:2]))
+            if len(names) == 4:
+                self.assertEqual(decoded[3], 'Maria')
+
     def test_reference_year_is_required(self):
         document = json.loads(SAMPLE.read_text(encoding='utf-8'))
         del document['reference_year']

@@ -1,5 +1,11 @@
 # Pyodide-Machbarkeitstest (#36 / CFT-37)
 
+> Aktueller Stand (13. Dezember 2026): Die GPL-Freigabe ist veröffentlicht,
+> geprüft und im regulären Paket aktiv (#49/#50); der Maintainer-Servertest war
+> erfolgreich. Die Hardware-Messreihe #51 ist unabhängig und blockiert nichts. #36 ist abgeschlossen. Datierte ältere
+> Abschnitte mit Lizenz-/Aktivierungsblockade dokumentieren historische Tests.
+> Siehe [Abstimmung](coordination.md) und [aktuellen Plan](roadmap.md#phase-2-completion-order).
+
 Stand: **7. Dezember 2026**. Technischer Prototyp unter
 `build/spike-pyodide/`; im damaligen Stand gehörten weder Laufzeit noch
 Ersatzmodule zum Modulpaket. Die Einbindung vom 8. Dezember ist separat im

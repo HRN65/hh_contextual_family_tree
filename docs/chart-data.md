@@ -1,6 +1,6 @@
 # ChartData-Endpunkt (#10)
 
-Stand: 7. Dezember 2026. `GET /tree/{tree}/cft-data/{xref}` ist die getrennte
+Stand: 13. Dezember 2026. `GET /tree/{tree}/cft-data/{xref}` ist die getrennte
 JSON-Route zur Diagrammseite. Bei nicht umgeschriebenen URLs beispielsweise
 `index.php?route=/tree/example/cft-data/I1&generations=2&family=F1`.
 Der Endpunkt führt weder `compute()` noch `paint()` aus und liefert keine Geometrie.
@@ -8,8 +8,8 @@ Der Endpunkt führt weder `compute()` noch `paint()` aus und liefert keine Geome
 ## Eingaben und Antwortvertrag
 
 `xref` kommt ausschließlich aus dem Pfad; ein zusätzliches Query-`xref` wird
-abgewiesen. `family` ist optional, muss aber eine zugängliche eigene Familie oder
-biologische Elternfamilie der Person sein. `generations` ist eine ganze Zahl
+abgewiesen. `family` ist optional, muss aber von einer zugänglichen eigenen oder biologischen Elternfamilie aus
+über vollständige sichtbare Familien beider Partner erreichbar sein (#47). `generations` ist eine ganze Zahl
 zwischen 1 und 6, Standard 2. Leere/mehrwertige Parameter sind ungültig.
 
 Erfolgreiche Antworten tragen die Version `cft-chart-data/1`:
@@ -20,7 +20,7 @@ Erfolgreiche Antworten tragen die Version `cft-chart-data/1`:
 | `request` | Validierte Person, tatsächlich gewählte Familie oder `null`, sichtbare Ahnengenerationen G |
 | `renderer.visible_generations` | G+1 für die Original-Scene |
 | `people_map` | Unverändertes Referenzformat `cft-people-map/1`, einschließlich G+2 interner Generationen, Referenzjahr, Wurzel, Auswahl/Fokuskind und Warnungen |
-| `persons` | Objekt nach Personen-XREF für die Personen der PeopleMap |
+| `persons` | Objekt nach sichtbaren Personen-XREFs; keine Einträge für anonyme private Kinder |
 | `families` | Objekt nach Familien-XREF für deren zulässige eigene Familien |
 
 Die PeopleMap ist im [Referenzvertrag](../tests/reference/README.md) beschrieben.
@@ -109,3 +109,11 @@ und Fixture-Import aus; HTTP-Messungen enthalten den vollständigen lokalen Requ
 PHP-Spitzenspeicher enthält auch den vorherigen Fixture-Import und ist kein
 isolierter Handler-Verbrauch. Ein Shared-Hosting-Leistungsnachweis liegt damit
 nicht vor; N-02 bleibt ein Ziel und #33 das Paket für weitere Leistungstests.
+
+## Anonyme Kinder (#43)
+
+Bei aktivierter Core-Baum-Option für private Beziehungen kann `people_map`
+zusätzlich neutrale `private:true`-Datensätze mit zufälligen Antwort-IDs enthalten.
+Diese haben keine personenbezogenen Daten und erscheinen weder in `persons` noch
+in den Hit-Regionen. Bei ausgeschalteter Option fehlen sie vollständig.
+Originalfamilienereignisse bleiben unter den unveränderten Core-Faktenrechten.

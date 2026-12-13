@@ -9,7 +9,7 @@ use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Privacy\VisibilityPolicy;
 
 // Adapter semantics derived from cft_gramps_adapter.py at c31170180e39a8dad9c0ac0f92847e2b61d234c5.
 // Compute/render reference: c1772e83b9c87a153642bf16578404f9af9fcf07.
-// SEX X supported; remaining reader features tracked in #46/#47.
+// SEX X and the fourth call-name component follow the pinned 0.9.3 adapter.
 // Copyright (C) 2019-2026 José Luís Cabral de Moura Borges (original, GPL-2.0-or-later)
 // Copyright (C) 2026 Hermann Hartenthaler (webtrees adapter)
 // SPDX-License-Identifier: GPL-3.0-or-later
@@ -38,6 +38,34 @@ final readonly class PersonReader
             }
         }
         return ['date' => null, 'tag' => null, 'present' => $present];
+    }
+
+    /** @return array{string,string,list<array{string,string,string}>,string} */
+    private function nameParts(Individual $person, string $name): array
+    {
+        $parts = [$name, '', [], ''];
+        if (!$person->canShowName()) {
+            return $parts;
+        }
+        foreach ($this->visibility->facts($person, ['NAME']) as $fact) {
+            $raw = $fact->value();
+            if (preg_match('~^(.*?) ?/([^/]*)/(.*)$~', $raw, $matches)) {
+                $surname = str_replace('*', '', $matches[2]);
+                $parts = [trim(str_replace('*', '', $matches[1])), $surname, [['', $surname, '']], ''];
+            }
+            $callName = trim(str_replace('*', '', $fact->attribute('_RUFNAME')));
+            if ($callName === '') {
+                // Match webtrees' starred-name convention, including compound call names.
+                $given = $fact->attribute('GIVN');
+                $given = str_contains($given, '*') ? $given : explode('/', $raw, 2)[0];
+                preg_match_all('/(\S+)\*/u', $given, $marked);
+                $words = array_map(static fn (string $word): string => str_replace('*', '', $word), $marked[1]);
+                $callName = implode(' ', $words);
+            }
+            $parts[3] = $callName;
+            break;
+        }
+        return $parts;
     }
 
     /** @return array<string,mixed> */
@@ -69,15 +97,7 @@ final readonly class PersonReader
             }
         }
         $name = $this->visibility->name($person);
-        $nameParts = [$name, '', []];
-        if ($person->canShowName()) {
-            foreach ($this->visibility->facts($person, ['NAME']) as $fact) {
-                if (preg_match('~^(.*?) ?/([^/]*)/(.*)$~', $fact->value(), $matches)) {
-                    $nameParts = [trim($matches[1]), $matches[2], [['', $matches[2], '']]];
-                }
-                break;
-            }
-        }
+        $nameParts = $this->nameParts($person, $name);
         $sex = 'U';
         foreach ($this->visibility->facts($person, ['SEX']) as $fact) {
             $sex = match ($fact->value()) { 'M' => 'M', 'F' => 'F', 'X' => 'O', default => 'U' };

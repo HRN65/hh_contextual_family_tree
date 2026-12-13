@@ -103,3 +103,9 @@ Die Core-PHPUnit-Suite erzeugt den Reader-Export erneut und vergleicht ihn mit
 der eingecheckten Fixture. Für eine bewusste Neubewertung wird der Export aus
 `build/cft-test-people.json` übernommen und dessen Golden-Output mit `compare.py run`
 neu erzeugt. CFT-38 ergänzt den Vergleich mit der Original-Ausführung im Pyodide-Worker.
+
+Seit #46 liefert webtrees einen optionalen vierten `name_parts`-Bestandteil
+für den Rufnamen. Der Harness akzeptiert sowohl die bisherige Dreierform als
+auch die Viererform und übernimmt den vierten Wert unverändert an das Original.
+Die GEDCOM-Reader-Fixture und ihr Golden-Output enthalten die markierten und
+explizit erfassten Rufnamen; die unabhängige Sample-Fixture bleibt unverändert.

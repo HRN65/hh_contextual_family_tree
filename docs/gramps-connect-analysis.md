@@ -1,5 +1,10 @@
 # CFT in Gramps Connect: Analyse und Folgerungen
 
+> Historische Analyse vom 6. Dezember. Aktuell sind die benötigten drei Stand-ins
+> unter GPL-3.0-or-later freigegeben und regulär eingebunden (#49/#50).
+> Die AGPL-Angaben unten beziehen sich auf den damaligen Stand bzw. die übrige
+> Gramps-Connect-Anwendung. [Aktuelle Abstimmung](coordination.md).
+
 Stand: 6. Dezember 2026 (Claude). Code-Review, keine Live-Prüfung. §5 ergänzt um den Blogbeitrag vom 6. Dezember 2026.
 
 | Quelle | Stand |

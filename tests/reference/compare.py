@@ -116,8 +116,13 @@ def decode_people(cft, document: dict) -> dict:
                                  for i, d in enumerate(raw.get('life_events', [])))
         p['biological_parent_pairs'] = tuple(tuple(pair) for pair in raw.get('biological_parent_pairs', []))
         if p.get('name_parts') is not None:
-            first, surname, parts = p['name_parts']
+            names = p['name_parts']
+            if len(names) not in (3, 4):
+                raise InputError(f'{where}.name_parts: expected three or four components')
+            first, surname, parts = names[:3]
             p['name_parts'] = (first, surname, tuple(tuple(x) for x in parts))
+            if len(names) == 4:
+                p['name_parts'] += (names[3],)
         marriages = []
         for i, m in enumerate(raw.get('marriages', [])):
             if m.get('status') not in ('M', 'D', 'A', 'O'):

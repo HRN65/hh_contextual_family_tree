@@ -27,7 +27,7 @@ final class FixtureTest extends TestCase
     public function testAllPointersResolveAndFamilyLinksAreReciprocal(): void
     {
         $records = $this->records();
-        self::assertCount(63, $records); // 43 INDI, 19 FAM, one SUBM
+        self::assertCount(66, $records); // 45 INDI, 20 FAM, one SUBM
         foreach ($records as $xref => $record) {
             preg_match_all('/^\d+ (\w+) @([A-Za-z0-9_]+)@$/m', $record, $links, PREG_SET_ORDER);
             foreach ($links as [, $tag, $target]) {

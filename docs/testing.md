@@ -318,3 +318,31 @@ Aktualisierung vom 13. Dezember 2026: Die Paketierung und Runtime-Abnahme aus
 Renderer mit Modul-Worker. Frühere Hinweise auf fehlende Bindings bzw. eine
 noch ausstehende Aktivierung beschreiben den damaligen Stand. Hardware-Messung
 auf einem echten schwachen Gerät bleibt #51. [Aktueller Einbindungsstand](runtime-integration.md).
+
+## Abnahme #46, #47 und #43 — 13. Dezember 2026
+
+[Prüfbericht](reports/reader-features-2026-12-13.json): je 70 Core-Tests mit
+1207 Assertions (2.2) bzw. 1202 Assertions und einem Aura-spezifischen Skip (2.3),
+PHPStan Level 8 auf beiden Cores; drei Fixture-Tests, 14 Referenz-Selbsttests,
+neun Runtime-Tests und vier Worker-Tests. Der echte Pyodide-Vertrag umfasst jetzt
+250 Diagramm-/Legendenpaare mit 60 Optionsprofilen und 31 negativen SVG-Fällen.
+Die anonyme Kinderglyphe bleibt geometrisch erhalten, während die Klickfläche
+entfällt. Das Original ordnet sie als `n` nach den datierten Kindern ein.
+
+Die Core-Matrix enthält Besucher, Mitglieder, Baumverwalter und Administratoren,
+beide Baum-Einstellungen sowie geschützte Namen, Familien und CHIL-Fakten.
+Ein zusätzlicher Regressionstest sichert die Trennung von Strukturansicht und
+Originalfamilien-Faktenrechten einschließlich des Core-Sichtbarkeitscaches.
+
+Für laufende Browserprüfungen wurden neue markierte Wegwerf-Installationen in
+`build/2260-sites/core22` und `core23` erzeugt. Bestehende Testinstallationen wurden
+nicht überschrieben. `runtime.cjs rendered` prüft DE/EN und tatsächliche
+MIME-/Kompressions-/Cache-Auslieferung auf beiden Cores. Der gezielte Nachtest
+`node tests/browser/reader-features.cjs` verwendet diese beiden Installationen
+auf Loopback-Ports 18832/18833. Er ändert ausschließlich deren Baum-Option und
+stellt ihren vorherigen Wert im `finally` wieder her. Keine echte Genealogie.
+
+Die ausführbaren Rollen-/Datenschutztests laufen in CI gegen beide gepinnten Cores;
+der reale Pyodide-Vertrag läuft im Frontend-Job. Die laufenden Core-Browsertests
+werden lokal zusätzlich ausgeführt. Eine neue vollständige Hardware-/Browser-
+Zertifizierung wird daraus nicht abgeleitet (#51).

@@ -75,3 +75,15 @@ Geschlechtsfelder ändern sich (`sex_m: F → O`, zweimal `genero: MF → MO`).
 Datumswerte, Zuordnungen und übrige Referenzdaten bleiben gleich. Die beiden
 Referenzen laufen außerdem im echten Pyodide-Vertragstest mit dem Original-
 Renderer; zusätzliche Paare prüfen O auf beiden Partnerpositionen und als Kind.
+
+Die Rufnamenfälle aus #46 verwenden `Felix Karl* /Cousin/` und Miras
+explizites `NAME:_RUFNAME Mirjam` (Mira Cousin). Der Reader liefert Karl bzw.
+Mirjam als vierten Namensbestandteil, ohne Sternzeichen. Personenzahlen und
+Verknüpfungen bleiben unverändert.
+
+## Ergänzung #43
+
+Ein isoliertes öffentliches Elternpaar mit privatem Kind testet die Baum-Option
+für private Beziehungen, ohne die bestehende Referenz-Wurzel zu verändern.
+Die Fixture enthält jetzt 45 Personen und 20 Familien. Die frühere Aussage zu
+unveränderten Anzahlen bezieht sich ausschließlich auf die Rufnamenänderung #46.

@@ -153,3 +153,47 @@ Der vorhandene Gramps-Farbmodus des Renderers kennt `colors.other-alive`; im
 kontrollierten Vertragstest wird diese vierte Farbe ebenfalls geprüft. Die
 Admin-/Nutzeroberfläche für Modulfarben bleibt #24 (Vorgabe: vier statt drei
 Farben); #44 zieht die übrigen noch nicht vorhandenen Einstellungen nicht vor.
+
+## Rufnamen (#46)
+
+`name_parts` enthält jetzt vier Komponenten: Vornamen, Nachname, strukturierte
+Namensbestandteile und Rufname (leer, wenn nicht erfasst). Aus dem ersten sichtbaren
+NAME-Fakt wird vorrangig `_RUFNAME` gelesen; andernfalls die mit `*` markierten
+Vornamen, einschließlich mehrerer markierter Teile. GIVN-Markierungen werden
+berücksichtigt. Alle ausgegebenen Namen sind ohne Stern: PeopleMap, Details,
+Familienauswahl und Titel. Der vollständige Name bleibt erhalten; der Original-
+Renderer verwendet den vierten Bestandteil für die kurze Beschriftung und den
+Titel/Exportnamen. Geschützte NAME-Fakten liefern keine Rufnamen.
+
+## Private Kinderglyphen und Familienauswahl (#43, #47)
+
+`SHOW_PRIVATE_RELATIONSHIPS=0` entfernt nicht sichtbare Kinder vollständig;
+bei `1` werden nur vom Core freigegebene Kindbeziehungen anonym maskiert.
+Zusätzliche CHIL-Restriktionen bleiben wirksam. Platzhalter besitzen zufällige,
+pro Antwort neue IDs, leere Namen, unbekanntes Geschlecht/Lebensstatus und keine
+Daten, Ereignisse oder Aktionen. Die Elternpaarfelder dienen allein dem Anschluss
+an das Renderer-Layout und behaupten keine biologische Zuordnung des verborgenen
+Kindes. Sie stehen nach datierten Kindern. Vorfahren werden nicht anonym durchlaufen.
+
+Der Core schützt Familien auch bei einem einzelnen privaten Kind. Für öffentliche
+Partnerverknüpfungen wird deshalb eine ausschließlich strukturelle temporäre
+Familienansicht ohne private CHIL-Blöcke durch die Core-Rechteprüfung gelesen.
+Ihr Sichtbarkeitscache wird isoliert und anschließend wiederhergestellt; die
+Originalfamilie und deren Fakten bleiben geschützt. Diese Ansicht darf niemals
+für Ereignisse, Namen oder die Serialisierung verwendet werden.
+
+Familienauswahl und Wurzelvalidierung folgen den vollständigen sichtbaren Familien
+beider Partner, auch über weitere Partnerwechsel. Datumssortierung und Gleichstand
+per Familienkennung sind deterministisch. Nur reziproke freigegebene Links werden
+verfolgt; unverbundene/geschützte Familien bleiben unerreichbar. Suche begrenzt auf
+10.000 Familien; eine Überschreitung führt zur generischen Ablehnung.
+
+### Bezug zum Privacy Assistant
+
+Die lokale Prüfung von `hh_privacy_assistant/src/PrivacyAssistantModule.php`
+zeigt den Schutz sensibler Fakten über GEDCOM `RESN` sowie administrative
+Prüfaufgaben. Eine öffentliche alternative Beziehungssichtbarkeits-API oder
+Umsetzung von `SHOW_PRIVATE_RELATIONSHIPS` ist dort nicht vorhanden. #43 bleibt
+deshalb bei der Core-Baum-Option und `Fact::canShow()`; es wird weder eine
+Pflichtabhängigkeit noch eine konkurrierende Freigaberegel eingeführt. Der
+umfassende Zusammenspiel-Test bleibt als eigenes Arbeitspaket #27 offen.

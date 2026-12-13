@@ -19,7 +19,7 @@ use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Data\RootSelection;
  * @var array<string,mixed> $runtime_config
  * @var int $generations
  * @var RootSelection $selection
- * @var list<array{xref:string,label:string,sort:array{bool,int}}> $partners
+ * @var list<array{xref:string,label:string}> $partners
  */
 
 ?>
@@ -70,9 +70,9 @@ use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Data\RootSelection;
     <p class="wt-chart-contextual-origin"><?= e(I18N::translate('Root: family of origin of %s', $individual_name)) ?></p>
 <?php endif ?>
 
-<?php if (count($partners) > 1 && $selection->focus === null) : ?>
+<?php if (count($partners) > 1) : ?>
     <form method="post" action="<?= e($form_action) ?>" class="mb-3 d-print-none" data-cft-options>
-        <label for="cft-partner" class="form-label"><?= MoreI18N::xlate('Spouse') ?></label>
+        <label for="cft-partner" class="form-label"><?= MoreI18N::xlate('Family') ?></label>
         <div class="input-group">
             <select id="cft-partner" name="family" class="form-select" data-cft-partner>
                 <?php foreach ($partners as $partner) : ?>

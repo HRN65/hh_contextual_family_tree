@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Contextual Family Tree\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 23:40+0100\n"
+"POT-Creation-Date: 2026-12-13 14:48+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -76,22 +76,22 @@ msgid "Show this family in the contextual family tree"
 msgstr ""
 
 #: src/ContextualFamilyTreeModule.php:90
-msgid "Contextual Family Tree for webtrees, based on the design by José Luís Borges. In development."
+msgid "Contextual Family Tree chart for webtrees, based on the design by José Luís Borges."
 msgstr ""
 
 #: src/Data/FamilyReader.php:108
 msgid "More than one visible biological parent couple is recorded; the first is used."
 msgstr ""
 
-#: src/Data/FamilyReader.php:164
+#: src/Data/FamilyReader.php:185
 msgid "Repeated visible unions of the same couple have been combined."
 msgstr ""
 
-#: src/Data/TreeReader.php:86 src/Presentation/RendererMessages.php:53
+#: src/Data/TreeReader.php:152 src/Presentation/RendererMessages.php:53
 msgid "No accessible couple is available for this contextual family tree."
 msgstr ""
 
-#: src/Data/TreeReader.php:144
+#: src/Data/TreeReader.php:229 src/Data/TreeReader.php:244
 msgid "This family tree contains too many records for one request."
 msgstr ""
 
@@ -99,13 +99,13 @@ msgstr ""
 msgid "Method not allowed."
 msgstr ""
 
-#: src/Http/ChartData.php:47 src/Http/ChartPage.php:54
+#: src/Http/ChartData.php:47 src/Http/ChartPage.php:53
 #: src/Http/PeopleMapRequest.php:37
 msgid "Invalid contextual family tree parameters."
 msgstr ""
 
 #: src/Http/ChartData.php:66 src/Http/PeopleMapRequest.php:42
-#: src/Privacy/VisibilityPolicy.php:50
+#: src/Privacy/VisibilityPolicy.php:51
 msgid "The requested family tree data is not available."
 msgstr ""
 

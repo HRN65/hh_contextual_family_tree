@@ -1,31 +1,42 @@
-# Abstimmung mit dem CFT-Autor
+# Abstimmung mit José Luís Borges und Doug Blank
 
-Stand: 6. Dezember 2026.
+Stand: 13. Dezember 2026.
 
-Hermann Hartenthaler hat José Luís Borges über das Interesse an einem webtrees-
-Port informiert und die Fragen zu Adoption/Pflege und Datenschutz angesprochen.
-Der Autor hat die Initiative begrüßt, die Portierung unterstützt und sich für
-Austausch sowie Erweiterungen des ursprünglichen Entwurfs offen gezeigt.
+José unterstützt die webtrees-Portierung und den weiteren Austausch. Adoption und
+Pflege sind als Erweiterungsthemen für Phase 3 abgestimmt, noch nicht als konkrete
+Darstellung entschieden. Zeitachse und Annotationen werden ebenfalls weiter
+abgestimmt. Urheberschaft, Original und Paper bleiben deutlich genannt.
 
-Diese Unterstützung ist noch keine Detailentscheidung über eine bestimmte
-Darstellung sozialer Familien oder einer Kalenderachse. Diese Themen bleiben
-Teil der Abstimmung in Phase 3. Urheberschaft, GPL-Lizenz und Paper werden genannt.
+CFT 0.9.3 (`c1772e83b9c87a153642bf16578404f9af9fcf07`) ist unverändert eingebunden.
+Geschlecht Other/Unknown (#44), Rufnamen (#46) und die Familienauswahl über beide
+Partner (#47) sind im Modul übernommen. Der Fork bleibt für mögliche Beiträge
+zum Original erhalten; daraus folgt keine bereits versandte Upstream-Änderung.
 
-Der Fork `hartenthaler/ContextualFamilyTrees` bleibt als Arbeitsbasis für mögliche
-Beiträge zum Original erhalten. Das webtrees-Modul lebt im getrennten Repository
-`hartenthaler/hh_contextual_family_tree`. Hier wurden noch keine Upstream-PRs oder
-weiteren Nachrichten an den Autor versandt.
+## Dougs freigegebene Browser-Bindings
 
-## Aktualisierung vom 11. Dezember 2026
+Doug hat `scripts/pyodide-stubs/` in Gramps Connect unter GPL-3.0-or-later
+veröffentlicht ([PR #176](https://github.com/dsblank/gramps-connect/pull/176)).
+Der geprüfte Pin lautet `8a6d010a46b314e69bd339dc548243e654f37462`.
+Das Modul übernimmt unverändert die drei geprüften Cairo/Pango-Dateien, die
+Lizenz und Herkunftshinweise. Die OffscreenCanvas-Textmessung liegt im Cairo-
+Stand-in selbst; es gibt keine Abhängigkeit von der AGPL-Anwendung.
+Die übrigen Teile von Gramps Connect bleiben AGPL. Dies ist keine Freigabe des
+gesamten Projekts und keine Doppellizenz aller Beiträge.
 
-Laut der vom Maintainer übergebenen Abstimmung sagte José am 9. Dezember eine
-eigene Farbe und einen Legendeneintrag für „other“ zu. Mit CFT 0.9.3 beta
-(`c1772e83b9c87a153642bf16578404f9af9fcf07`) ist dies im Original umgesetzt.
-Die Frage zu Geschlecht X ist damit beantwortet; die Übernahme im Modul bleibt #44
-nach dem Upstream-Update #45. Weitere Anpassungen betreffen Rufnamen (#46) und die
-Wurzelauswahl über Familien beider Partner (#47).
+Die Paketierung und Aktivierung (#49), SVG-Vertragsprüfung (#42) und Runtime-/
+CSP-Abnahme (#50) sind umgesetzt. Hermann hat die reguläre Fassung auf seinem
+Server erfolgreich getestet. E-7 bleibt ausschließlich Variante P (Pyodide).
+Die separate Messung auf echter schwacher Hardware bleibt unabhängig in #51;
+#36 ist mit Verweis darauf abgeschlossen. Nach Maintainer-Entscheidung blockiert
+die Messung weder Phase 2 noch weitere Freigaben. Der Servertest ist kein Hardware-Benchmark.
 
-Claudes native Cairo-Probe mit `cft-test-people.json` zeigt eine korrigierte
-Rückkehrkurve statt Bertas bisheriger Schleife. Eine Bestätigung mit Pyodide
-steht in #45 aus. Laut Übergabe blieb `cft_preprocessing.py` unverändert.
-Diese Angaben stammen aus der Übergabe; die technische Nachprüfung erfolgt bei #45.
+Dougs Sicherheitsänderung `738af1a` betrifft die Gramps-Connect-Oberfläche,
+nicht diese drei Stand-ins. Unsere eigene enge SVG-Allow-List bleibt maßgeblich;
+Bilder und externe Verweise sind weiterhin ausgeschlossen.
+
+## Noch offen
+
+#34 begleitet die weitere Abstimmung. #29–#32 erfordern eigene Entwurfsentscheidungen,
+#33 behandelt große Bäume. Für einen Familienkontext im Core-Diagrammmenü ist
+[webtrees #5584](https://github.com/fisharebest/webtrees/issues/5584) offen.
+Gregs Antwort steht aus (#20); der funktionierende 2.2-Einstieg bleibt bestehen.

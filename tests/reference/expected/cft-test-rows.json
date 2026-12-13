@@ -29,7 +29,7 @@
       "mae_h": "I_GRANDMA",
       "mae_m": "I_AUNT",
       "name_parts_h": [
-        "Felix",
+        "Felix Karl",
         "Cousin",
         [
           [
@@ -37,7 +37,8 @@
             "Cousin",
             ""
           ]
-        ]
+        ],
+        "Karl"
       ],
       "name_parts_m": [
         "Mira",
@@ -48,7 +49,8 @@
             "Cousin",
             ""
           ]
-        ]
+        ],
+        "Mirjam"
       ],
       "nasc_h": 1950,
       "nasc_h_c": "s",
@@ -56,7 +58,7 @@
       "nasc_m": 1952,
       "nasc_m_c": "s",
       "nasc_m_month": null,
-      "nome_h": "Felix Cousin",
+      "nome_h": "Felix Karl Cousin",
       "nome_m": "Mira Cousin",
       "pai_h": "I_UNCLE",
       "pai_m": "I_GRANDPA",
@@ -102,7 +104,8 @@
             "Shared",
             ""
           ]
-        ]
+        ],
+        ""
       ],
       "name_parts_m": [
         "Clara",
@@ -113,7 +116,8 @@
             "Other",
             ""
           ]
-        ]
+        ],
+        ""
       ],
       "nasc_h": 1920,
       "nasc_h_c": "s",
@@ -167,7 +171,8 @@
             "Other",
             ""
           ]
-        ]
+        ],
+        ""
       ],
       "name_parts_m": [
         "Berta",
@@ -178,7 +183,8 @@
             "Shared",
             ""
           ]
-        ]
+        ],
+        ""
       ],
       "nasc_h": 1918,
       "nasc_h_c": "s",
@@ -233,7 +239,8 @@
             "Ancestor",
             ""
           ]
-        ]
+        ],
+        ""
       ],
       "name_parts_m": [
         "Frieda",
@@ -244,7 +251,8 @@
             "Ancestor",
             ""
           ]
-        ]
+        ],
+        ""
       ],
       "nasc_h": 1890,
       "nasc_h_c": "s",
@@ -383,7 +391,8 @@
             "Ancestor",
             ""
           ]
-        ]
+        ],
+        ""
       ],
       "name_parts_m": [
         "Frieda",
@@ -394,7 +403,8 @@
             "Ancestor",
             ""
           ]
-        ]
+        ],
+        ""
       ],
       "nasc_h": 1890,
       "nasc_h_c": "s",

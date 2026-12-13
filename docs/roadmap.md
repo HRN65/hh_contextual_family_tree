@@ -1,11 +1,54 @@
 # Projektplan und GitHub-Issues
 
+## Phase 2 completion order
+
+Verbindlicher Arbeitsplan vom 13. Dezember 2026; ersetzt die historischen
+Reihenfolgen weiter unten. #46, #47 und #43 sind umgesetzt. #35 dokumentiert den
+aktuellen nutzbaren Stand auf Deutsch und Englisch.
+
+1. **Datenschutzabgleich #27:** #43 im Zusammenspiel mit den Core-Einstellungen
+   und dem Privacy Assistant prüfen, ohne eine Modulabhängigkeit einzuführen.
+2. **Gemeldete Darstellungsfehler #52, #53, #54:** fehlendes früh verstorbenes Kind
+   zunächst synthetisch reproduzieren; danach Popup-Ereignisse chronologisch und
+   Ereignis/Datum vor dem Partner anzeigen. Diese Popups gehören zum webtrees-Modul.
+3. **Einstellungen #39 → #24:** Admin-Grundlage und abschaltbaren Familienbutton,
+   dann Administrator-/Nutzeroptionen einschließlich vierter Modulfarbe umsetzen.
+4. **Darstellung #28:** Themes, Dunkelmodus, Kontrast und Tastaturbedienung prüfen;
+   Rendererfarben auch für den Export konsistent übergeben.
+5. **Bedienfunktionen #22 → #21 → #26:** Fokuskind-Hinweis/Popover-Aktion,
+   Orts-Popup und anschließend Personentab. Die Originalzeichnung des Fokuskinds bleibt.
+6. **Exportabnahme #25 und Abschluss:** vorhandene PNG-/Druckfunktionen einschließlich
+   Browser-PDF systematisch abnehmen, Datenschutz-/Browsermatrix wiederholen und
+   Anleitung/Versionshinweise nachführen.
+
+Neue Rückmeldungen:
+
+| Issue | Nächste Untersuchung |
+|---|---|
+| [#52](https://github.com/hartenthaler/hh_contextual_family_tree/issues/52) | Fehlendes Kind ohne Vornamen, nach einem Tag verstorben |
+| [#53](https://github.com/hartenthaler/hh_contextual_family_tree/issues/53) | Chronologische Popup-Ereignisse |
+| [#54](https://github.com/hartenthaler/hh_contextual_family_tree/issues/54) | Ereignis/Datum vor Partnernamen im Popup |
+
+**Unabhängige externe Themen:** #20 wartet auf Gregs Antwort in
+[webtrees #5584](https://github.com/fisharebest/webtrees/issues/5584). Das blockiert
+nicht die weitere Arbeit für 2.2; der bestehende Button bleibt der Einstieg.
+#36 ist abgeschlossen. Die Messung auf schwacher Hardware ist ausschließlich
+die unabhängige Aufgabe #51 und keine Voraussetzung für Phase 2 oder Freigaben.
+Phase 3 (#29–#33) bleibt gesondert: soziale Familien, Zeitachse, Annotationen und
+Skalierung großer Bäume in Abstimmung mit José und Doug.
+
+## Historischer Plan und Umsetzungsnachweise
+
+Die folgenden datierten Abschnitte halten den damaligen Stand fest. Aussagen
+über noch gesperrte Bindings oder fehlendes reguläres Rendering sind überholt:
+Die GPL-Bindings sind paketiert und aktiv, der Servertest war erfolgreich.
+
 ## Aktueller Runtime-Stand (13. Dezember 2026)
 
 #49 und #50 sind lokal umgesetzt und technisch abgenommen: GPL-Stand-ins im
 regulären ZIP, expliziter Modul-Worker, unveränderte CSP und geklärter lokaler
 HTTP-500-Befund (fehlendes fileinfo). Der Renderer ist im Paket aktiviert.
-#51 und #36 bleiben für die Hardware-Abnahme offen.
+#36 ist abgeschlossen; #51 bleibt unabhängig und ohne Blockadewirkung offen.
 Die nachfolgende Aufteilung dokumentiert den Auftrag vom 12. Dezember.
 
 #37 ist als umgesetzte Runtime-Grundlage abgeschlossen. Dougs GPL-Freigabe ist
@@ -18,8 +61,7 @@ veröffentlicht und geprüft. Die übertragenen Aufgaben haben eigene Issues:
 | [#51](https://github.com/hartenthaler/hh_contextual_family_tree/issues/51) | Wiederholte Performance-/Speichermessungen auf echter älterer/schwacher Hardware |
 
 Die GPL-Bindings aus #49 sind paketiert und nach #50 im regulären ZIP aktiviert
-(`renderer_ready: true`). #36 bleibt
-offen. Frühere datierte Umsetzungsabschnitte unten dokumentieren ihren damaligen
+(`renderer_ready: true`). #36 ist abgeschlossen; #51 ist keine Voraussetzung. Frühere datierte Umsetzungsabschnitte unten dokumentieren ihren damaligen
 Stand; ihre Verweise auf die Lizenzblockade sind durch diese Aufteilung abgelöst.
 
 
@@ -64,7 +106,7 @@ Die Daten-Grundlage CFT-05 bis CFT-08 ist umgesetzt; siehe
 | CFT-16 | [#16](https://github.com/hartenthaler/hh_contextual_family_tree/issues/16) | Legende |
 | CFT-17 | [#17](https://github.com/hartenthaler/hh_contextual_family_tree/issues/17) | SVG-Export |
 | CFT-18 | [#18](https://github.com/hartenthaler/hh_contextual_family_tree/issues/18) | Übersetzungen Deutsch und Englisch (umgesetzt) |
-| CFT-37 | [#36](https://github.com/hartenthaler/hh_contextual_family_tree/issues/36) | Machbarkeit geprüft; E-7 entschieden: P; GPL geprüft, Abnahme in #49/#50/#51 noch offen |
+| CFT-37 | [#36](https://github.com/hartenthaler/hh_contextual_family_tree/issues/36) | Abgeschlossen: Machbarkeit, GPL und Runtime geprüft; Messung #51 unabhängig |
 | CFT-38 | [#37](https://github.com/hartenthaler/hh_contextual_family_tree/issues/37) | Runtime-Grundlage abgeschlossen; Restaufgaben nach #49/#50/#51 übertragen |
 | CFT-39 | [#38](https://github.com/hartenthaler/hh_contextual_family_tree/issues/38) | Interaktionsschicht über Original-Hit-Regionen |
 

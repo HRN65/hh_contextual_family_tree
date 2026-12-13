@@ -87,7 +87,7 @@ final class ContextualFamilyTreeModule extends AbstractModule implements
 
     public function description(): string
     {
-        return I18N::translate('Contextual Family Tree for webtrees, based on the design by José Luís Borges. In development.');
+        return I18N::translate('Contextual Family Tree chart for webtrees, based on the design by José Luís Borges.');
     }
 
     public function customModuleAuthorName(): string

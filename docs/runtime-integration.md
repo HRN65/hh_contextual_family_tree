@@ -1,5 +1,11 @@
 # Lokale Pyodide-Einbindung (#37) und Übersetzungen (#18)
 
+> Aktueller Stand (13. Dezember 2026): Die GPL-Freigabe ist veröffentlicht,
+> geprüft und im regulären Paket aktiv (#49/#50); der Maintainer-Servertest war
+> erfolgreich. Die Hardware-Messreihe #51 ist unabhängig und blockiert nichts. #36 ist abgeschlossen. Datierte ältere
+> Abschnitte mit Lizenz-/Aktivierungsblockade dokumentieren historische Tests.
+> Siehe [Abstimmung](coordination.md) und [aktuellen Plan](roadmap.md#phase-2-completion-order).
+
 Stand: 13. Dezember 2026. **#49/#50 sind lokal umgesetzt und geprüft; das reguläre
 Paket aktiviert den Renderer.** #37 ist als Runtime-Grundlage abgeschlossen.
 Die Messung auf echter älterer/schwacher Hardware bleibt in #51 offen.
@@ -106,7 +112,7 @@ sind davon nicht betroffen. Unsere eigene SVG-Prüfung bleibt strenger:
 Ereignisattribute und fremde Ressourcen. Keine Freigabe von data:- oder
 Same-origin-Bildern erforderlich. Runtime-/Sicherheitsnachtests einschließlich
 Worker/CSP und des intermittierenden `adapter.py`-HTTP-500 liegen in #50.
-Echte schwache Hardware wird getrennt in #51 geprüft; #36 bleibt offen.
+Echte schwache Hardware wird unabhängig in #51 geprüft; #36 ist abgeschlossen.
 
 ## Prüfungen und Messungen
 

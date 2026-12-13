@@ -1,103 +1,208 @@
-# Contextual Family Tree for webtrees
+# 🌳 **webtrees** module for Contextual Family Tree (hh_contextual_family_tree)
 
-![Status](https://img.shields.io/badge/status-in%20development-orange)
+![Version](https://img.shields.io/badge/version-2.2.6.0-blue)
+![Downloads](https://img.shields.io/github/downloads/hartenthaler/hh_contextual_family_tree/total?label=downloads)
 [![License: GPL v3](https://img.shields.io/badge/License-GPL%20v3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0.html)
 
 ![webtrees major version](https://img.shields.io/badge/webtrees-v2.2.x-green)
 ![webtrees major version](https://img.shields.io/badge/webtrees-v2.3.x-green)
 ![PHP version](https://img.shields.io/badge/PHP-%E2%89%A58.2-blue)
 
-A webtrees module based on the Contextual Family Tree (CFT) design
-by **José Luís Cabral de Moura Borges**, author of the Gramps CFT gramplet.
+This [webtrees](https://www.webtrees.net/) custom module adds an interactive
+**Contextual family tree** chart. It shows ancestors as couples in their family
+context: lifespans, unions, children, early deaths, missing dates and pedigree collapse.
 
-**Status: in development, version 0.1.0 (unreleased).** The regular module package
-now renders the original CFT diagram through locally bundled Pyodide and
-GPL-approved Cairo/Pango stand-ins. It provides privacy-checked family data,
-person details, view controls, the original legend and SVG/PNG export with printing.
-The chart menu, individual-box menus and family-page entry support webtrees 2.2
-and 2.3. Measurements on a real older or low-powered device remain in #51.
+The visualization is the work of **José Luís Cabral de Moura Borges**. This module
+runs his original CFT calculation and SVG drawing code in the browser, adapted to
+webtrees data, permissions and privacy rules. [English user guide](docs/help.md) ·
+[Deutsche Anleitung](docs/help-de.md).
 
-## Purpose
+## 📚 Contents
 
-Show ancestor couples in their family context: lifespans, marriages, children,
-child mortality, pedigree collapse and missing information. Entry points are
-the Charts menu, individual-box menus and a family-page button that preserves
-the selected family. An individual-page tab is planned for a later phase.
+* [Purpose](#-purpose)
+* [Scope](#-scope)
+* [Main features](#-main-features)
+* [Configuration and use](#-configuration-and-use)
+* [Architecture](#-architecture)
+* [Screenshots](#-screenshots)
+* [Requirements](#-requirements)
+* [Installation](#-installation)
+* [Upgrade](#-upgrade)
+* [Translation](#-translation)
+* [Credits](#-credits)
+* [Support](#-support)
+* [License](#-license)
+* [Planned extensions](#-planned-extensions)
 
-## Development
+## 🎯 Purpose
 
-- [Requirements and agreed decisions](docs/requirements.md)
-- [Architecture and implementation plan](docs/architecture.md)
-- [Project issues and phase plan](docs/roadmap.md)
-- [Lessons from huhwt-wtlin and GVExport](docs/reference-modules.md)
-- [Gramps Connect and the chosen Pyodide architecture](docs/gramps-connect-analysis.md)
-- [Porting notes and Python/PHP differences](docs/porting-notes.md)
-- [Testing strategy](docs/testing.md)
-- [Runtime integration, installation and current limits](docs/runtime-integration.md)
-- [English/German translation workflow](docs/translations.md)
-- [Person details, navigation and view controls](docs/interaction.md)
-- [Legend, SVG/PNG export and printing](docs/legend-export.md)
-- [Family-page entry and compatibility](docs/family-page-entry.md)
-- [Date, tree-reader and privacy contract](docs/tree-reader.md)
-- [Chart-data endpoint and response contract](docs/chart-data.md)
-- [Upstream coordination](docs/coordination.md)
-- [Original source and pinned reference](docs/upstream.md)
-
-For development, copy this directory to `webtrees/modules_v4/hh_contextual_family_tree`.
-The foundation supports webtrees 2.2 and 2.3 and PHP 8.2 or later, subject to the
-requirements of the installed webtrees version. Rendering requires WebAssembly
-and module workers in the browser. The diagram is enabled in the regular package.
-No additional Composer installation is needed inside the module.
-
-Phase 0 supplies the [synthetic test tree](tests/fixtures/README.md), real-core
-integration checks, PHPStan level 8, PHPUnit and the pinned Python reference
-harness. See the [testing guide](docs/testing.md) for commands, verified versions
-and the Gramps import compatibility note. The runtime foundation (#37) is complete;
-packaging and runtime acceptance (#49/#50) are locally verified. Weak-device
-measurements remain tracked separately in #51.
-
-Run `php tests/module.php /path/to/webtrees-with-vendor` against each supported
-webtrees version. Regenerate translations with
-`php scripts/update-translations.php /path/to/gettext/bin`.
-
-## Runtime packaging and test installation
-
-The module bundles Pyodide 314.0.8 and the pinned original CFT sources, locally,
-with gzip/Brotli alternatives (E-8) and the approved GPL Cairo/Pango stand-ins.
-The development ZIP is about **18.4 MB**, or **25.9 MB** installed. Runtime
-representations total 13.71 MB uncompressed, 6.38 MB gzip or 5.51 MB Brotli.
-An isolated render test using the ZIP transferred about 5.51 MB cold and
-0 runtime bytes with a warm cache.
-See the [measurements and limitations](docs/runtime-integration.md).
-
-The regular ZIP includes the unchanged GPL bindings, their LICENSE, README and
-provenance from commit `8a6d010a46b314e69bd339dc548243e654f37462`.
-Thanks to **Doug Blank** for publishing the stand-ins under GPL-3.0-or-later
-in [PR #176](https://github.com/dsblank/gramps-connect/pull/176).
-Worker startup, CSP restrictions, retry, root changes, legend and export were
-checked on both local webtrees test installations with fictional data (#50).
-The runtime uses local assets without a CDN; genealogy is kept in memory.
-Real weak-device measurements remain open in [#51](https://github.com/hartenthaler/hh_contextual_family_tree/issues/51).
-
-Upload the complete `hh_contextual_family_tree` folder to `modules_v4/`, including
-`src/`, `resources/` (with `runtime/`), `module.php`, `autoload.php`,
-`latest-version.txt`, `LICENSE`, `composer.json` and this README.
-Do not upload `build/`, `tests/`, `node_modules/` or development dependencies.
-`python scripts/package-module.py` builds a complete development ZIP; it is not
-a published release. Selecting two ancestor generations means two levels above
-the root family, which is shown in addition.
-
-## Credits and license
-
-Original CFT: [jlmborges/ContextualFamilyTrees](https://github.com/jlmborges/ContextualFamilyTrees),
-© 2019–2026 José Luís Cabral de Moura Borges, GPL-2.0-or-later.
-The [fork](https://github.com/hartenthaler/ContextualFamilyTrees) preserves the
-original project for reference and contributions upstream.
+An ordinary ancestor chart emphasizes descent. CFT adds the context in which
+ancestors lived: how long people lived, which unions were recorded, how many
+children belonged to each family and which children died young. Repeated
+ancestors remain recognizable across different branches.
 
 Research reference: Borges, J. (2019), *A contextual family tree visualization
 design*, Information Visualization 18(4), 439–454.
 [DOI: 10.1177/1473871619845095](https://doi.org/10.1177/1473871619845095).
 
-The webtrees module is maintained by Hermann Hartenthaler and distributed under
-GPL-3.0-or-later, the standard webtrees license. See [LICENSE](LICENSE).
-Ported source files must retain their original copyright and license notices.
+## 🔎 Scope
+
+The chart focuses on biological ancestor families and their children. Recorded
+adoptive or foster parent assignments do not silently become biological ancestry.
+The original CFT design and its drawing conventions are preserved. Missing dates
+can be estimated for layout; such estimates do not change the stored genealogy.
+
+webtrees controls access to the tree, module, people, names, families, links and
+facts. The tree's **Show private relationships** preference controls anonymous
+private-child glyphs: enabled means neutral, non-interactive placeholders without
+identifying information; disabled means those children are omitted. Protected
+ancestors stop the corresponding ancestry branch.
+
+## 💡 Main features
+
+* Entry from the Charts menu, an individual-box menu or a family-page button.
+* Person search and selection of the root family, including unions of both partners.
+* Chronological family choices with both partner names and the marriage year when visible.
+* One to six ancestor generations above the root couple; the root couple is additional.
+* A focus-child indication when the selected person's family of origin is the root.
+* Lifespan boxes, child glyphs, repeated ancestors and the original explanatory legend.
+* Recorded call names from `_RUFNAME` or webtrees' star notation; no stars in displayed names.
+* Male, female, other (`SEX X`) and unknown, using the core's localized labels.
+* Person popups with visible events, places, family context and links to ordinary webtrees pages.
+* Click for details, double-click to change the root, zoom, pan, fit and full screen.
+* Back/forward navigation and reuse of the browser runtime between root changes.
+* SVG export, PNG at 1×/2×/4×, optional legend and a browser print view.
+* English/German interface with standard terminology supplied by webtrees itself.
+
+## ⚙️ Configuration and use
+
+**Administrators** install and enable the module and configure access through the
+ordinary webtrees module and chart administration. Tree privacy preferences apply
+to the chart; there is no separate permission system. Additional module-specific
+administrator options and palettes are planned, not current configuration controls.
+
+**Users** choose a person, a family and the number of ancestor generations. For
+someone without a complete union, an accessible biological family of origin can
+be used, with the person marked as focus child. Selecting another union updates
+the family list to the unions of that couple's two partners.
+
+Open the legend to interpret missing-date markings and child glyphs. Use the
+export menu for SVG, PNG or Print; the browser can offer PDF through its print
+interface. See the [English](docs/help.md) or [German](docs/help-de.md) guide for
+keyboard controls, examples, privacy behavior and troubleshooting.
+
+## 🧩 Architecture
+
+PHP reads only the permitted webtrees data and supplies it to a local Pyodide
+module worker. The unchanged CFT 0.9.3 calculation and renderer create the SVG;
+JavaScript supplies webtrees controls, safe interaction and export around it.
+The runtime, original sources and GPL-approved Cairo/Pango stand-ins are bundled
+locally. There is no CDN requirement and no runtime Composer installation.
+Genealogy remains in memory, without persistent browser storage.
+
+The package is about **18.4 MB**, or **25.9 MB** installed, including gzip/Brotli
+alternatives. A first local runtime transfer was about **5.51 MB**; a warm cache
+avoids downloading the runtime again. Timing depends on the device and data.
+[Runtime details and measurements](docs/runtime-integration.md) ·
+[Original-source pins and notices](docs/upstream.md).
+
+## 🖼️ Screenshots
+
+Example using entirely fictional genealogy and the original CFT 0.9.3 renderer:
+
+![Contextual family tree with lifespans and child glyphs](docs/images/cft-093-pyodide.png)
+
+## ✅ Requirements
+
+* webtrees 2.2.x or 2.3.x and the PHP version required by that webtrees release.
+  The module's own syntax supports PHP 8.2 or later.
+* A browser supporting WebAssembly and module workers.
+* A site policy allowing same-origin scripts/workers and WebAssembly compilation.
+
+The module applies the webtrees security policy without enabling arbitrary
+scripts or loading third-party images. Blocked runtime startup produces a
+retryable message. No Gramps installation is required on the server or client.
+
+## 📦 Installation
+
+1. Obtain the complete module package or source folder from this repository.
+2. Place the folder **hh_contextual_family_tree** in **modules_v4**.
+3. Include `src/`, `resources/` with its complete `runtime/` directory, `module.php`,
+   `autoload.php`, `latest-version.txt`, `LICENSE`, `composer.json` and `README.md`.
+4. Enable the module and its chart access in webtrees administration.
+5. Open **Charts → Contextual family tree** for an accessible person.
+
+Do not upload `build/`, `tests/`, `node_modules/` or development dependencies.
+Do not install additional stand-ins or edit the runtime manifest by hand.
+
+## 🔄 Upgrade
+
+Replace the complete module folder, including runtime assets and translations.
+Avoid mixing files from different versions. Reopen or reload the chart after an
+upgrade; runtime assets use versioned URLs. Genealogical records are not changed.
+[Change log](CHANGELOG.md).
+
+## 🌐 Translation
+
+English is the source language; German is included. Standard webtrees terms are
+reused through the local `MoreI18N` adapter and must not be added to this module's
+POT/PO/MO files. The original renderer receives the translated strings through its
+existing translation hook. [Translation workflow](docs/translations.md).
+
+## 🙏 Credits
+
+* **José Luís Cabral de Moura Borges**, University of Porto, for the CFT design,
+  research paper, original Gramps implementation and support for this adaptation.
+  [Original project](https://github.com/jlmborges/ContextualFamilyTrees) ·
+  [Project website](https://pages.up.pt/~up211706/cft/contextual-family-tree.html).
+* **Doug Blank** for demonstrating unchanged CFT rendering in Gramps Connect,
+  the browser Cairo/Pango stand-ins, the technical exchange and publishing those
+  stand-ins under GPL-3.0-or-later so they can be used in this GPL module.
+  [Doug's explanation](https://github.com/dsblank/gramps-connect/blob/main/blog/posts/2026-12-06-contextual-family-trees.md) ·
+  [License contribution, PR #176](https://github.com/dsblank/gramps-connect/pull/176).
+* **Brian McCullough**, acknowledged by the original CFT project for Gramps
+  integration, packaging, internationalization and documentation.
+* The webtrees, Pyodide and Python contributors for the underlying platforms.
+
+Maintained for webtrees by Hermann Hartenthaler. The
+[upstream fork](https://github.com/hartenthaler/ContextualFamilyTrees) is retained
+for comparison and possible contributions to the original project.
+
+## ❓ Support
+
+Report bugs or suggestions in the [module issues](https://github.com/hartenthaler/hh_contextual_family_tree/issues).
+Include webtrees/module/browser versions and an anonymized example where possible.
+General webtrees help is available in the [webtrees forum](https://www.webtrees.net/index.php/forum).
+User documentation: [English](docs/help.md) · [Deutsch](docs/help-de.md).
+[Technical documentation and tests](docs/testing.md) · [Project plan](docs/roadmap.md).
+
+## 📄 License
+
+This module uses **GPL-3.0-or-later**, the standard webtrees license.
+Copyright © 2026 Hermann Hartenthaler. See [LICENSE](LICENSE).
+
+The original CFT code is © 2019–2026 José Luís Cabral de Moura Borges and remains
+**GPL-2.0-or-later**. Its original files and notices are retained unchanged.
+
+Doug Blank's `scripts/pyodide-stubs/` directory was published under
+**GPL-3.0-or-later** with its own LICENSE, README and SPDX headers in
+[commit 8a6d010](https://github.com/dsblank/gramps-connect/commit/8a6d010a46b314e69bd339dc548243e654f37462).
+This module includes only the unchanged Cairo, Pango and PangoCairo stand-ins
+from that approved source, with their notices in
+[resources/runtime/licenses/gramps-connect](resources/runtime/licenses/gramps-connect).
+This is a license for that directory; the remaining Gramps Connect application
+stays AGPL and is not included here.
+
+Pyodide is MPL-2.0; Python and its bundled components retain their own licenses.
+[Bundled-source and license inventory](resources/runtime/NOTICE.md).
+
+## 🧭 Planned extensions
+
+Phase 2 completes the remaining webtrees integration, administrator/user options,
+place details and accessibility; [the ordered plan](docs/roadmap.md#phase-2-completion-order)
+also lists the current popup and child-display follow-ups.
+
+The agreed **Phase 3 discussion topics** with the CFT author are optional views
+for adoptive/foster families, an optional time axis and annotations. Large-tree
+performance is also tracked. These are coordinated directions for further work,
+not already implemented features or an agreement on their final visual design.

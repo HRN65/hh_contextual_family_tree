@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Contextual Family Tree\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 23:40+0100\n"
+"POT-Creation-Date: 2026-12-13 14:48+0100\n"
 "PO-Revision-Date: 2026-12-08 00:00+0100\n"
 "Last-Translator: Hermann Hartenthaler\n"
 "Language-Team: German\n"
@@ -71,22 +71,22 @@ msgid "Show this family in the contextual family tree"
 msgstr "Diese Familie im Kontext-Familienbaum anzeigen"
 
 #: src/ContextualFamilyTreeModule.php:90
-msgid "Contextual Family Tree for webtrees, based on the design by José Luís Borges. In development."
-msgstr "Kontext-Familienbaum für webtrees nach dem Entwurf von José Luís Borges. In Entwicklung."
+msgid "Contextual Family Tree chart for webtrees, based on the design by José Luís Borges."
+msgstr "Kontext-Familienbaum für webtrees nach dem Entwurf von José Luís Borges."
 
 #: src/Data/FamilyReader.php:108
 msgid "More than one visible biological parent couple is recorded; the first is used."
 msgstr "Es sind mehrere sichtbare biologische Elternpaare erfasst; das erste wird verwendet."
 
-#: src/Data/FamilyReader.php:164
+#: src/Data/FamilyReader.php:185
 msgid "Repeated visible unions of the same couple have been combined."
 msgstr "Mehrfach erfasste sichtbare Verbindungen desselben Paares wurden zusammengeführt."
 
-#: src/Data/TreeReader.php:86 src/Presentation/RendererMessages.php:53
+#: src/Data/TreeReader.php:152 src/Presentation/RendererMessages.php:53
 msgid "No accessible couple is available for this contextual family tree."
 msgstr "Für diesen Kontext-Familienbaum steht kein zugängliches Paar zur Verfügung."
 
-#: src/Data/TreeReader.php:144
+#: src/Data/TreeReader.php:229 src/Data/TreeReader.php:244
 msgid "This family tree contains too many records for one request."
 msgstr "Dieser Stammbaum enthält zu viele Datensätze für eine einzelne Anfrage."
 
@@ -94,13 +94,13 @@ msgstr "Dieser Stammbaum enthält zu viele Datensätze für eine einzelne Anfrag
 msgid "Method not allowed."
 msgstr "HTTP-Methode nicht erlaubt."
 
-#: src/Http/ChartData.php:47 src/Http/ChartPage.php:54
+#: src/Http/ChartData.php:47 src/Http/ChartPage.php:53
 #: src/Http/PeopleMapRequest.php:37
 msgid "Invalid contextual family tree parameters."
 msgstr "Ungültige Parameter für den Kontext-Familienbaum."
 
 #: src/Http/ChartData.php:66 src/Http/PeopleMapRequest.php:42
-#: src/Privacy/VisibilityPolicy.php:50
+#: src/Privacy/VisibilityPolicy.php:51
 msgid "The requested family tree data is not available."
 msgstr "Die angeforderten Stammbaumdaten sind nicht verfügbar."
 

@@ -76,14 +76,14 @@ Ehen, Kindern, Kindersterblichkeit, Ahnenschwund und Datenlücken dargestellt.
 |---|---|
 | D-01 | Baum-, Modul-, Personen-, Familien- und Ereigniszugriff serverseitig prüfen; keine geschützten XREFs oder Daten ausliefern |
 | D-02 | Bei nicht zugänglichen Vorfahren die weitere Verfolgung dieses Astes abbrechen; keine Struktur aus privaten Daten herleiten |
-| D-03 | Kinderglyphen und Anzahlen nur im Rahmen der webtrees-Sichtbarkeitsregeln; Admin kann zulässige Platzhalter weiter einschränken |
+| D-03 | Kinderglyphen und Anzahlen nach Core-Sichtbarkeitsregeln und Baum-Option für private Beziehungen; mögliche zusätzliche Einschränkung erst mit #24 |
 | D-04 | Unsichtbare Fakten nicht für Schätzungen, Lebenszeichen, Status, Orte oder Warnungen verwenden |
 | D-05 | Namens- und Beziehungssichtbarkeit getrennt von Datensichtbarkeit prüfen; Core-Einstellungen zu privaten Beziehungen respektieren |
 | D-06 | Prüfpfade mit den bestehenden webtrees-Modulen abgleichen; keine eigenen konkurrierenden Datenschutzregeln schaffen |
 
 Der frühe Entwurf schlug pauschale anonyme Glyphen für private Kinder vor.
-Ob deren Existenz überhaupt sichtbar sein darf, muss vor der Implementierung
-unter D-03 anhand der Core-Einstellungen geprüft werden (Issue CFT-08).
+Die Existenzanzeige folgt seit #43 der geprüften Core-Baum-Einstellung
+(siehe Präzisierung D-03 unten); zusätzliche Fakt-/Linkrechte bleiben wirksam.
 Ein generelles `canShow()` allein ersetzt diese Prüfung nicht.
 
 ## Nichtfunktionale Anforderungen
@@ -117,7 +117,7 @@ Die Architekturentscheidung ist verbindlich. Die GPL-3.0-or-later-Freigabe der
 Ersatzmodule ist veröffentlicht und am 12. Dezember 2026 geprüft. #37 wird als
 Runtime-Grundlage geschlossen; Produkt-Paketierung/Aktivierung (#49) und Runtime-/Sicherheitsabnahme mit
 Modul-Worker/CSP (#50) sind am 13. Dezember lokal umgesetzt und geprüft.
-Messungen auf einem echten schwachen Gerät (#51) bleiben ausdrücklich offen. #36 bleibt offen; E-7 wird
+Messungen auf einem echten schwachen Gerät bleiben unabhängig in #51 offen und blockieren nichts. #36 ist abgeschlossen; E-7 wird
 dadurch nicht erneut zur Entscheidung gestellt. Siehe [Einbindungsstand](runtime-integration.md).
 
 ## Offene Punkte und Phasen
@@ -154,3 +154,16 @@ der Wurzelfamilie; diese wird zusätzlich angezeigt. Die Auswahl ist ausdrückli
 so beschriftet. Der Datenvertrag G+2/G+1 bleibt erhalten. Der bereitgestellte
 Modulstand enthält Runtime und Originalquellen, aber noch keine ungeprüften
 Cairo/Pango-Ersatzmodule; siehe [aktuellen Umfang](runtime-integration.md).
+
+## Präzisierung D-03 — 13. Dezember 2026 (#43)
+
+Die Baum-Einstellung `SHOW_PRIVATE_RELATIONSHIPS` entscheidet über private Kinder:
+bei 0 keine Glyphen, bei 1 ausschließlich Core-autorisierte neutrale Platzhalter.
+Keine Namen, Kennungen, Geschlechter, Daten, Geburtsreihenfolge, Popups oder Pfade
+zu privaten Vorfahren werden offengelegt. Explizite Fakt-/Linkrestriktionen bleiben
+wirksam. Es gibt derzeit keine zusätzliche moduleigene Admin-Option dazu.
+
+## Abnahmeentscheidung — 13. Dezember 2026
+
+Der Maintainer schließt #36 ab. Messungen auf echter schwacher Hardware liegen
+allein in #51 und sind keine Voraussetzung für Phase 2 oder weitere Freigaben.

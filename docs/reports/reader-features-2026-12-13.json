@@ -1,0 +1,106 @@
+{
+  "schema": "cft-reader-features-acceptance/1",
+  "date": "2026-12-13",
+  "issues": [
+    43,
+    46,
+    47,
+    35
+  ],
+  "module_version": "2.2.6.0",
+  "core22": {
+    "tests": 70,
+    "assertions": 1207,
+    "phpstan_level": 8
+  },
+  "core23": {
+    "tests": 70,
+    "assertions": 1202,
+    "skipped": 1,
+    "skip_reason": "Aura-only routing regression does not apply to RouteCollection",
+    "phpstan_level": 8
+  },
+  "fixture": {
+    "tests": 3,
+    "assertions": 378
+  },
+  "reference_self_tests": 14,
+  "runtime_tests": 9,
+  "worker_tests": 4,
+  "real_pyodide": {
+    "rendered_pairs": 250,
+    "option_profiles": 60,
+    "negative_svg_cases": 31,
+    "anonymous_child": "Same neutral glyph; no hit region; original compute gives n after dated children"
+  },
+  "live_core_tests": {
+    "versions": [
+      "2.2.6",
+      "2.3.0-dev"
+    ],
+    "ui_languages": [
+      "en-US",
+      "de"
+    ],
+    "regular_package": true,
+    "mime_compression_cache": "passed",
+    "private_children": [
+      {
+        "core": "core22",
+        "role": "guest",
+        "setting": "0",
+        "anonymous": 0
+      },
+      {
+        "core": "core22",
+        "role": "admin",
+        "setting": "0",
+        "anonymous": 0
+      },
+      {
+        "core": "core22",
+        "role": "guest",
+        "setting": "1",
+        "anonymous": 1
+      },
+      {
+        "core": "core22",
+        "role": "admin",
+        "setting": "1",
+        "anonymous": 0
+      },
+      {
+        "core": "core23",
+        "role": "guest",
+        "setting": "0",
+        "anonymous": 0
+      },
+      {
+        "core": "core23",
+        "role": "admin",
+        "setting": "0",
+        "anonymous": 0
+      },
+      {
+        "core": "core23",
+        "role": "guest",
+        "setting": "1",
+        "anonymous": 1
+      },
+      {
+        "core": "core23",
+        "role": "admin",
+        "setting": "1",
+        "anonymous": 0
+      }
+    ],
+    "root_selection": "Both-partner family changes via form and back/forward passed on both cores",
+    "call_names": "Fourth name component and visible Karl label verified on both cores",
+    "worker_reuse": "10 actual family changes, stable heap, back/forward and pagehide/retry passed on both cores"
+  },
+  "limits": [
+    "No real weak-device measurement; independent follow-up #51, no gate; #36 closed by maintainer decision.",
+    "Popup-order and unnamed-child follow-ups #52-54 are recorded, not fixed in this change.",
+    "No GitHub release or tag is created by the version bump."
+  ]
+}

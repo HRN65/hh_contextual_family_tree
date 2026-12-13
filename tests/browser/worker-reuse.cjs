@@ -49,8 +49,10 @@ const fs = require('node:fs');
       await rendered(1);
       for (let i = 0; i < 10; i++) {
         await page.locator('#cft-partner').selectOption(i % 2 ? 'F_MULTI1' : 'F_MULTI2');
-        await page.locator('.wt-page-options button[type=submit]').click();
+        await page.locator('form').filter({has:page.locator('#cft-partner')})
+          .locator('button[type=submit]').click();
         await rendered(i + 2);
+        assert.equal(new URL(page.url()).searchParams.get('family'), i % 2 ? 'F_MULTI1' : 'F_MULTI2');
       }
       const snapshot = await page.evaluate(() => ({renders: window.cftRenders, workers: window.cftWorkers}));
       assert.deepEqual(snapshot.workers, {created: 1, terminated: 0});

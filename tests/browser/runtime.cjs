@@ -132,7 +132,7 @@ const raw = (url, headers) => new Promise((resolve, reject) => {
         if (mode === 'pending') {
           await page.goto(`http://127.0.0.1:${port}/index.php?route=/tree/cft-test/cft/I_MULTI&generations=2`);
           assert.equal(await page.locator('label[for="cft-partner"]').textContent(),
-            lang === 'de' ? 'Partner/in' : 'Spouse');
+            lang === 'de' ? 'Familie' : 'Family');
         }
       }
       assert.deepEqual(errors, []);

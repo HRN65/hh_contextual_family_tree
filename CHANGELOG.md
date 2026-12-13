@@ -1,6 +1,13 @@
 # Change log
 
-## Unreleased
+## 2.2.6.0 — 2026-12-13
+
+- Show anonymous, non-interactive private-child glyphs only when permitted by
+  the webtrees tree preference; preserve protection of records and facts (#43).
+- Offer chronological root-family choices through the unions of both partners (#47).
+- Add English/German user guides and clarify installation, privacy and export (#35).
+- Use recorded call names from `_RUFNAME` or webtrees star notation, removing
+  the star from displayed names while preserving name privacy (#46).
 
 - Enable the original diagram in the regular package using local module workers;
   detect blocked WebAssembly promptly and verify startup/retry under webtrees CSP (#49/#50).

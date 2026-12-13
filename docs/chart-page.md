@@ -1,6 +1,6 @@
 # Diagrammseite und Einstieg (#11)
 
-Stand: 8. Dezember 2026. Das Modul bietet jetzt Einträge im Diagramm-Menü und
+Stand: 13. Dezember 2026. Das Modul bietet jetzt Einträge im Diagramm-Menü und
 im Menü einer Personenbox sowie die HTML-Route `/tree/{tree}/cft/{xref}`.
 Core-Autovervollständigung, Vorfahrengenerationen 1–6 oberhalb der zusätzlich
 gezeigten Wurzelfamilie und die Partnerauswahl verwenden
@@ -13,14 +13,13 @@ Navigation die kanonische Antwort innerhalb derselben Seite. Ein Personenwechsel
 gewählte Familie. Herkunftsfamilie/Fokuskind und fehlende Wurzel erhalten eigene
 Hinweise. Bei fehlender Wurzel führt ein Link zur Personenseite.
 
-Die Werkzeugleiste folgt dem vereinbarten Bedienkonzept: Zoom −/+, Einpassen,
-Vollbild, Legende, Export und Einstellungen. Zoom, Einpassen und Vollbild
-werden nach erfolgreichem Rendering aktiviert; Legende, Export und Einstellungen
-bleiben bis zu ihren Arbeitspaketen deaktiviert. Die Seite erklärt ausdrücklich,
-dass das Diagramm noch nicht verfügbar ist; die neue Laufzeit-Anbindung enthält getrennte Lade-/Fehlerzustände.
-Die reguläre Auslieferung bleibt ohne Diagramm, solange die Ersatzmodule fehlen.
-Der vollständige lokale Test verwendet ausschließlich synthetische Daten und
-separat installierte Test-Ersatzmodule ([Details](runtime-integration.md)).
+Die Werkzeugleiste bietet Zoom −/+, Einpassen, Vollbild, Legende und Export.
+Der Renderer ist regulär aktiviert; zusätzliche Einstellungen folgen mit #24.
+Die Familienauswahl enthält beide Partnernamen, sichtbares Heiratsjahr und die
+Familien beider Partner. Weitere Familienwechsel bleiben über zugängliche
+reziproke Verknüpfungen möglich (#47). Fehlende oder geschützte Verbindungen
+werden nicht zur Navigation freigegeben. Lade-/Fehlerzustände bleiben getrennt.
+[Bedienung](help-de.md) · [Runtime](runtime-integration.md).
 
 Die Seite serialisiert keine PeopleMap und legt keinen JSON-Endpunkt an.
 #10 liefert die Daten jetzt getrennt; #9 und #12–#14 sind nach E-7 entfallen. Authentifizierung,

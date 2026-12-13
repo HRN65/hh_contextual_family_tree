@@ -31,7 +31,7 @@ final class TreeReaderTest extends TestCase
     {
         $reader = new TreeReader($this->role('admin'));
         $own = $reader->rootFamilies('I_MULTI');
-        self::assertSame(['F_MULTI1', 'F_MULTI2', 'F_MULTI3'], array_column($own->choices, 'xref'));
+        self::assertSame(['F_MULTI1', 'F_MULTI2', 'F_ANUL_DATED', 'F_MULTI3'], array_column($own->choices, 'xref'));
         self::assertNull($own->focus);
         self::assertSame('F_MULTI2', $reader->rootFamilies('I_MULTI', 'F_MULTI2')->selected);
         self::assertCount(3, $reader->rootFamilies('I_MULTI', 'F_MULTI2')->choices);
@@ -44,6 +44,62 @@ final class TreeReaderTest extends TestCase
         self::assertNull($none->selected);
         self::assertNotEmpty($none->message);
         self::assertNull($reader->rootFamilies('I_FATHER_ONLY')->selected);
+    }
+
+    public function testRootChoicesFollowBothPartnersAndRevalidateVisiblePaths(): void
+    {
+        $reader = new TreeReader($this->role('admin'));
+        $next = $reader->rootFamilies('I_MULTI', 'F_ANUL_DATED');
+        self::assertSame('F_ANUL_DATED', $next->selected);
+        self::assertNull($next->focus);
+        self::assertContains('F_DIV_UNDATED', array_column($next->choices, 'xref'));
+        self::assertContains('F_MULTI1', array_column($next->choices, 'xref'));
+        self::assertNotContains('F_MULTI2', array_column($next->choices, 'xref'));
+        $map = $reader->read('I_MULTI', 'F_DIV_UNDATED', 1, 2026);
+        self::assertSame(['I_ANUL', 'I_DIV'], [$map->husband, $map->wife]);
+        self::assertNull($map->selection->focus);
+        self::assertSame(count($next->choices), count(array_unique(array_column($next->choices, 'xref'))));
+        foreach ($next->choices as $choice) {
+            self::assertStringContainsString(' + ', $choice['label']);
+        }
+        $pdo = class_exists(Fisharebest\Webtrees\Schema\WebtreesSchema::class)
+            ? Fisharebest\Webtrees\DB::connection()->pdo() : Fisharebest\Webtrees\DB::connection()->getPdo();
+        $select = $pdo->prepare('SELECT f_gedcom FROM wt_families WHERE f_id=? AND f_file=?');
+        $select->execute(['F_ANUL_DATED', $GLOBALS['cft_tree']->id()]);
+        $original = $select->fetchColumn();
+        $update = $pdo->prepare('UPDATE wt_families SET f_gedcom=? WHERE f_id=? AND f_file=?');
+        $update->execute([str_replace('1 WIFE @I_SPOUSE1@', "1 WIFE @I_SPOUSE1@\n2 RESN confidential", $original),
+            'F_ANUL_DATED', $GLOBALS['cft_tree']->id()]);
+        try {
+            $reader = new TreeReader($this->role('member'));
+            self::assertNotContains('F_ANUL_DATED', array_column($reader->rootFamilies('I_MULTI')->choices, 'xref'));
+            $this->expectException(Fisharebest\Webtrees\Http\Exceptions\HttpNotFoundException::class);
+            $reader->rootFamilies('I_MULTI', 'F_DIV_UNDATED');
+        } finally {
+            $update->execute([$original, 'F_ANUL_DATED', $GLOBALS['cft_tree']->id()]);
+            $this->role('admin');
+        }
+    }
+
+    public function testInitialRootAndChoicesUseMarriageDateThenFamilyId(): void
+    {
+        foreach ([
+            "0 @I_ROOTSORT_M@ INDI\n1 NAME Initial /Partner/\n1 BIRT\n2 DATE 1800"
+                . "\n1 FAMS @F_ROOTSORT_UNKNOWN@\n1 FAMS @F_ROOTSORT_B@\n1 FAMS @F_ROOTSORT_A@",
+            "0 @I_ROOTSORT_F@ INDI\n1 NAME Other /Partner/\n1 BIRT\n2 DATE 1800"
+                . "\n1 FAMS @F_ROOTSORT_UNKNOWN@\n1 FAMS @F_ROOTSORT_B@\n1 FAMS @F_ROOTSORT_A@",
+            "0 @F_ROOTSORT_UNKNOWN@ FAM\n1 HUSB @I_ROOTSORT_M@\n1 WIFE @I_ROOTSORT_F@",
+            "0 @F_ROOTSORT_B@ FAM\n1 HUSB @I_ROOTSORT_M@\n1 WIFE @I_ROOTSORT_F@\n1 MARR\n2 DATE 1820",
+            "0 @F_ROOTSORT_A@ FAM\n1 HUSB @I_ROOTSORT_M@\n1 WIFE @I_ROOTSORT_F@\n1 MARR\n2 DATE 1820",
+        ] as $record) {
+            $GLOBALS['cft_importer']->importRecord($record, $GLOBALS['cft_tree'], false);
+        }
+        $reader = new TreeReader($this->role('admin'));
+        $selection = $reader->rootFamilies('I_ROOTSORT_M');
+        self::assertSame('F_ROOTSORT_A', $selection->selected);
+        self::assertSame(['F_ROOTSORT_A', 'F_ROOTSORT_B', 'F_ROOTSORT_UNKNOWN'], array_column($selection->choices, 'xref'));
+        self::assertSame('Initial Partner + Other Partner — 1820', $selection->choices[0]['label']);
+        self::assertSame($selection->selected, $reader->rootFamilies('I_ROOTSORT_F')->selected);
     }
 
     public function testBiologicalPedigreeAndFirstCompleteParents(): void
@@ -108,6 +164,42 @@ final class TreeReaderTest extends TestCase
             mkdir($directory, 0777, true);
         }
         file_put_contents($directory . '/cft-test-people.json', json_encode($result, JSON_PRETTY_PRINT | JSON_THROW_ON_ERROR));
+    }
+
+    public function testCallNamesAndStarRemovalUseOnlyVisibleNameFacts(): void
+    {
+        $cases = [
+            ['Anna Maria* /Call/', "\n2 _RUFNAME Lina", 'Lina'],
+            ['Anna Maria* /Call/', '', 'Maria'],
+            ['Anne* Marie* /Call/', '', 'Anne Marie'],
+            ['Anna Maria /Call/', "\n2 GIVN Anna Maria*", 'Maria'],
+            ['Anna Maria /Call/', '', ''],
+        ];
+        foreach ($cases as $index => [$name, $attributes, $expected]) {
+            $xref = 'I_CALL_' . $index;
+            $GLOBALS['cft_importer']->importRecord("0 @$xref@ INDI\n1 NAME $name$attributes\n1 BIRT\n2 DATE 1800",
+                $GLOBALS['cft_tree'], false);
+            foreach (['guest', 'member', 'admin'] as $role) {
+                $visibility = $this->role($role);
+                $person = Registry::individualFactory()->make($xref, $visibility->tree);
+                $data = (new PersonReader($visibility, new FamilyReader($visibility)))->read($person);
+                self::assertSame($expected, $data['name_parts'][3]);
+                self::assertStringNotContainsString('*', json_encode($data, JSON_THROW_ON_ERROR));
+                self::assertSame(str_replace('*', '', str_replace('/', '', $name)), $visibility->name($person));
+            }
+        }
+        $GLOBALS['cft_importer']->importRecord("0 @I_CALL_HIDDEN@ INDI\n1 NAME Secret Call* /Hidden/"
+            . "\n2 _RUFNAME Confidential\n2 RESN confidential\n1 BIRT\n2 DATE 1800", $GLOBALS['cft_tree'], false);
+        foreach (['guest', 'member', 'admin'] as $role) {
+            $visibility = $this->role($role);
+            $person = Registry::individualFactory()->make('I_CALL_HIDDEN', $visibility->tree);
+            $data = (new PersonReader($visibility, new FamilyReader($visibility)))->read($person);
+            self::assertSame($role === 'admin' ? 'Confidential' : '', $data['name_parts'][3]);
+            if ($role !== 'admin') {
+                self::assertStringNotContainsString('Secret', json_encode($data));
+                self::assertStringNotContainsString('Confidential', json_encode($data));
+            }
+        }
     }
 
     public function testSexCodesUseOnlyVisibleFactsAndKeepUnknownSeparateFromOther(): void
@@ -219,6 +311,89 @@ final class TreeReaderTest extends TestCase
         } finally {
             $tree->setPreference('SHOW_PRIVATE_RELATIONSHIPS', $original);
         }
+    }
+
+    public function testPrivateChildrenFollowCorePreferenceWithoutIdentifiersOrFacts(): void
+    {
+        $tree = $GLOBALS['cft_tree'];
+        $original = $tree->getPreference('SHOW_PRIVATE_RELATIONSHIPS');
+        try {
+            foreach (['0', '1'] as $setting) {
+                $tree->setPreference('SHOW_PRIVATE_RELATIONSHIPS', $setting);
+                foreach (['guest', 'member', 'manager', 'admin'] as $role) {
+                    $reader = new TreeReader($this->role($role));
+                    $data = $reader->read('I_PRIV_PARENT_M', null, 2, 2026);
+                    $private = array_filter($data->people, static fn (array $p): bool => $p['private'] ?? false);
+                    $expected = $role === 'guest' && $setting === '1' ? 1 : 0;
+                    self::assertCount($expected, $private, $role . '/' . $setting);
+                    self::assertSame($role !== 'guest', isset($data->people['I_PRIVATE']));
+                    if ($role === 'guest') {
+                        self::assertStringNotContainsString('I_PRIVATE', json_encode($data));
+                        self::assertStringNotContainsString('1985', json_encode($data));
+                    }
+                    foreach ($private as $id => $child) {
+                        self::assertStringStartsWith('private-', $id);
+                        self::assertSame('', $child['name']);
+                        self::assertSame(['', '', [], ''], $child['name_parts']);
+                        self::assertSame('U', $child['sex']);
+                        self::assertNull($child['birth']);
+                        self::assertNull($child['death']);
+                        self::assertSame([], $child['life_events']);
+                        self::assertSame([], $child['marriages']);
+                        self::assertFalse($child['has_biological_descendants']);
+                    }
+                    if ($expected === 1) {
+                        $other = $reader->read('I_PRIV_PARENT_M', null, 2, 2026);
+                        self::assertNotEquals(array_keys($private), array_keys(array_filter($other->people,
+                            static fn (array $p): bool => $p['private'] ?? false)));
+                    }
+                }
+            }
+        } finally {
+            $tree->setPreference('SHOW_PRIVATE_RELATIONSHIPS', $original);
+        }
+        $reader = new TreeReader($this->role('guest'));
+        $parents = (new FamilyReader($this->role('guest')))->parents(
+            Registry::individualFactory()->make('I_EVENT', $tree));
+        self::assertSame(['', ''], $parents['selected']);
+    }
+
+    public function testExplicitChildLinkRestrictionDoesNotCreateAnAnonymousGlyph(): void
+    {
+        $tree = $GLOBALS['cft_tree'];
+        $preference = $tree->getPreference('SHOW_PRIVATE_RELATIONSHIPS');
+        $pdo = class_exists(Fisharebest\Webtrees\Schema\WebtreesSchema::class)
+            ? Fisharebest\Webtrees\DB::connection()->pdo() : Fisharebest\Webtrees\DB::connection()->getPdo();
+        $select = $pdo->prepare('SELECT f_gedcom FROM wt_families WHERE f_id=? AND f_file=?');
+        $select->execute(['F_PRIVATE_CHILDREN', $tree->id()]);
+        $gedcom = $select->fetchColumn();
+        $update = $pdo->prepare('UPDATE wt_families SET f_gedcom=? WHERE f_id=? AND f_file=?');
+        try {
+            $tree->setPreference('SHOW_PRIVATE_RELATIONSHIPS', '1');
+            $update->execute([str_replace('1 CHIL @I_PRIVATE@',
+                "1 CHIL @I_PRIVATE@\n2 RESN confidential", $gedcom), 'F_PRIVATE_CHILDREN', $tree->id()]);
+            $data = (new TreeReader($this->role('guest')))->read('I_PRIV_PARENT_M', null, 2, 2026);
+            self::assertSame([], array_filter($data->people, static fn (array $p): bool => $p['private'] ?? false));
+        } finally {
+            $update->execute([$gedcom, 'F_PRIVATE_CHILDREN', $tree->id()]);
+            $tree->setPreference('SHOW_PRIVATE_RELATIONSHIPS', $preference);
+            Registry::cache(new CacheFactory());
+        }
+    }
+
+    public function testFamilyStructureDoesNotUnlockFactsOrPoisonTheCoreCache(): void
+    {
+        $visibility = $this->role('guest');
+        $family = Registry::familyFactory()->make('F_PRIVATE_CHILDREN', $GLOBALS['cft_tree']);
+        $cache = Registry::cache();
+        self::assertFalse($family->canShow());
+        self::assertTrue($visibility->familyLinks($family));
+        self::assertCount(2, $visibility->familyLinkFacts($family, ['HUSB', 'WIFE']));
+        self::assertSame($cache, Registry::cache());
+        self::assertFalse($family->canShow());
+        self::assertSame([], $visibility->facts($family, ['MARR']));
+        self::assertSame([], $visibility->familyLinkFacts($family, ['MARR']));
+        self::assertFalse($visibility->familyLinks(Registry::familyFactory()->make('F_FAM_PRIVATE', $GLOBALS['cft_tree'])));
     }
 
     public function testDirectJsonRequestsRecheckRootsParametersAndModuleAccess(): void

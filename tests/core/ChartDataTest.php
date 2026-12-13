@@ -126,6 +126,30 @@ final class ChartDataTest extends TestCase
         self::assertTrue($data['persons']['I_ROOT']['interactive']);
     }
 
+    public function testAnonymousChildrenNeverReceiveDetailsOrExposePrivateRecordData(): void
+    {
+        $tree = $GLOBALS['cft_tree'];
+        $original = $tree->getPreference('SHOW_PRIVATE_RELATIONSHIPS');
+        try {
+            foreach (['0', '1'] as $setting) {
+                $tree->setPreference('SHOW_PRIVATE_RELATIONSHIPS', $setting);
+                $this->role('guest');
+                $data = $this->data($this->request('I_PRIV_PARENT_M', ['family' => 'F_PRIVATE_CHILDREN']));
+                $anonymous = array_filter($data['people_map']['people'], static fn (array $p): bool => $p['private'] ?? false);
+                self::assertCount($setting === '1' ? 1 : 0, $anonymous);
+                foreach (array_keys($anonymous) as $id) {
+                    self::assertArrayNotHasKey($id, $data['persons']);
+                }
+                $json = json_encode($data, JSON_THROW_ON_ERROR);
+                foreach (['I_PRIVATE', '1985', '1850'] as $hidden) {
+                    self::assertStringNotContainsString($hidden, $json);
+                }
+            }
+        } finally {
+            $tree->setPreference('SHOW_PRIVATE_RELATIONSHIPS', $original);
+        }
+    }
+
     public function testPrivateAndUnrelatedRequestsHaveTheSameGenericError(): void
     {
         $this->role('guest');
