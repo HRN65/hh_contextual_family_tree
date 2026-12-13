@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Fit the print/PDF chart to the available page area instead of a fixed height,
+  keeping smaller paper formats on one page. Verify vector PDF output with
+  selectable text and embedded fonts in Edge and Chrome (#25).
+
 - Complete focus-child navigation with an explicit partner-family root action,
   offered only when an accessible own family exists (#22).
 

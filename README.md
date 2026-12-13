@@ -82,7 +82,7 @@ measures. CFT has no dependency on that module or `hh_privacy_assistant`.
   signed-in users can choose their own place sources and PLAC format.
 * Click for details, double-click to change the root, zoom, pan, fit and full screen.
 * Back/forward navigation and reuse of the browser runtime between root changes.
-* SVG export, PNG at 1×/2×/4×, optional legend and a browser print view.
+* SVG export, PNG at 1×/2×/4×, optional legend and a one-page browser print/PDF view.
 * English/German interface with standard terminology supplied by webtrees itself.
 
 ## ⚙️ Configuration and use

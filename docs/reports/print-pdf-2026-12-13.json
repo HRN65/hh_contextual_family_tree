@@ -1,0 +1,113 @@
+{
+  "date": "2026-12-13",
+  "scope": "Four PDFs from the production print document, using previously generated fictional original SVGs from webtrees 2.2/2.3. No new server or Pyodide matrix.",
+  "baselineBug": "A fixed 185 mm SVG height generated two pages on A5 landscape; adapting SVG height to the page area produces one page.",
+  "limits": [
+    "Native print dialogs and physical printers not automated.",
+    "Paper-size override applied through print CSS, not a native dialog.",
+    "Chrome and Edge tested; Firefox/Safari not certified by these checks.",
+    "Text baseline bounds are a targeted check, not a geometric proof for every glyph."
+  ],
+  "cases": [
+    {
+      "channel": "msedge",
+      "version": "158.0.4370.61",
+      "format": "A4 landscape",
+      "file": "msedge-A4-landscape.pdf",
+      "source": "build\\issue16-17\\18832-legend.svg",
+      "requiredText": [
+        "Rosa Focus",
+        "Legende"
+      ],
+      "nativeDialog": "not automated; exact print DOM printed headlessly",
+      "pages": 1,
+      "pagePoints": [
+        841.91998,
+        594.95996
+      ],
+      "embeddedFonts": [
+        "/AAAAAA+ArialMT",
+        "/BAAAAA+SegoeUI"
+      ],
+      "textExtractable": true,
+      "textBaselinesInsidePage": true,
+      "vectorPathOperations": 1260,
+      "rasterImages": 0
+    },
+    {
+      "channel": "msedge",
+      "version": "158.0.4370.61",
+      "format": "A5 landscape",
+      "file": "msedge-A5-landscape.pdf",
+      "source": "build\\issue16-17\\18832-legend.svg",
+      "requiredText": [
+        "Rosa Focus",
+        "Legende"
+      ],
+      "nativeDialog": "not automated; exact print DOM printed headlessly",
+      "pages": 1,
+      "pagePoints": [
+        594.95996,
+        420.0
+      ],
+      "embeddedFonts": [
+        "/AAAAAA+ArialMT",
+        "/BAAAAA+SegoeUI"
+      ],
+      "textExtractable": true,
+      "textBaselinesInsidePage": true,
+      "vectorPathOperations": 1260,
+      "rasterImages": 0
+    },
+    {
+      "channel": "chrome",
+      "version": "158.0.8127.108",
+      "format": "A4 landscape",
+      "file": "chrome-A4-landscape.pdf",
+      "source": "build\\issue16-17\\18833-legend.svg",
+      "requiredText": [
+        "Rosa Focus",
+        "Legende"
+      ],
+      "nativeDialog": "not automated; exact print DOM printed headlessly",
+      "pages": 1,
+      "pagePoints": [
+        841.91998,
+        594.95996
+      ],
+      "embeddedFonts": [
+        "/AAAAAA+ArialMT",
+        "/BAAAAA+SegoeUI"
+      ],
+      "textExtractable": true,
+      "textBaselinesInsidePage": true,
+      "vectorPathOperations": 1260,
+      "rasterImages": 0
+    },
+    {
+      "channel": "chrome",
+      "version": "158.0.8127.108",
+      "format": "A5 landscape",
+      "file": "chrome-A5-landscape.pdf",
+      "source": "build\\issue16-17\\18833-legend.svg",
+      "requiredText": [
+        "Rosa Focus",
+        "Legende"
+      ],
+      "nativeDialog": "not automated; exact print DOM printed headlessly",
+      "pages": 1,
+      "pagePoints": [
+        594.95996,
+        420.0
+      ],
+      "embeddedFonts": [
+        "/AAAAAA+ArialMT",
+        "/BAAAAA+SegoeUI"
+      ],
+      "textExtractable": true,
+      "textBaselinesInsidePage": true,
+      "vectorPathOperations": 1260,
+      "rasterImages": 0
+    }
+  ]
+}

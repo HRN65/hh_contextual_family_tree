@@ -14,13 +14,16 @@ aktuellen nutzbaren Stand auf Deutsch und Englisch.
 3. **Einstellungen #39 → #24 — umgesetzt:** gemeinsame Admin-Seite mit
    Button-Schalter, persönliche Optionen mit Reset und vier Modulfarben.
    [Bedienung und gezielte Prüfungen](settings.md).
-4. **Darstellung #28:** Themes, Dunkelmodus, Kontrast und Tastaturbedienung prüfen;
-   Rendererfarben auch für den Export konsistent übergeben.
-5. **Bedienfunktionen #22 → #21 → #26:** Fokuskind-Hinweis/Popover-Aktion,
-   konfigurierbare Ortsanzeige und anschließend Personentab. Die Originalzeichnung des Fokuskinds bleibt.
-6. **Exportabnahme #25 und Abschluss:** vorhandene PNG-/Druckfunktionen einschließlich
-   Browser-PDF systematisch abnehmen, Datenschutz-/Browsermatrix wiederholen und
-   Anleitung/Versionshinweise nachführen.
+4. **Bedienfunktionen #22 → #21 — abgeschlossen:** Fokuskind-Aktion und
+   konfigurierbare Ortsanzeige sind veröffentlicht. #26 (Personentab) wird separat geführt.
+5. **Exportabnahme #25 — abgeschlossen:** vorhandenen PNG-Export weiterverwenden;
+   Druckeinpassung korrigiert und vier echte Edge-/Chrome-PDFs gezielt geprüft.
+   [Nachweis und Grenzen](legend-export.md#drucken-und-pdf-25).
+
+**Maintainer-Entscheidung:** #20 (Core-Hook, wartet auf Greg) und #28 (Themes,
+Dunkelmodus und Barrierearmut) sind in Phase 3 verschoben. Sie blockieren den
+Phase-2-Exportabschluss nicht. #55 wartet auf Josés Entscheidung zur Quellreihenfolge;
+#51 bleibt eine unabhängige Hardware-Messung.
 
 Neue Rückmeldungen:
 

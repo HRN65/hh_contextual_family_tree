@@ -189,8 +189,11 @@ keine laufende webtrees-Installation: Clip-ID-Kollisionen, lange Unicode-Texte,
 Text-/Dateinamenssicherheit und unveränderte Quellgrafik. Der Runtime-Test prüft
 zusätzlich die Literalabdeckung der Original-Legendentexte.
 
-Der Druckdialog ist im Test abgefangen. Ein vollständiger PDF-/Vektor-/Schrift-
-Nachweis in weiteren Browsern bleibt #25; siehe [Details](legend-export.md).
+Der Druckdialog ist im ursprünglichen Test abgefangen. Die ergänzende gezielte
+PDF-Prüfung (#25) erzeugt echte Dateien aus diesem Druckdokument in Edge/Chrome;
+Vektoren, Unicode-Text und eingebettete Schriften sind nachgewiesen. Die native
+Dialogbedienung und weitere Browser sind nicht umfassend geprüft;
+siehe [Details](legend-export.md).
 
 ## Familienseiten-Button (#19)
 
@@ -385,3 +388,19 @@ permissive extension location factory. They use fictional records only.
 `node tests/browser/place-details.cjs` checks multiple popup places, text escaping,
 safe links and legacy payload compatibility without loading Python or webtrees.
 These are targeted checks, not a full renderer or running-server acceptance test.
+
+### Targeted PDF checks (#25)
+
+`node tests/browser/print-pdf.cjs` creates four small PDFs (Edge/Chrome, A4/A5
+landscape) from the actual production print document with fictional SVG content.
+No live webtrees server or Pyodide startup is required. With `CFT_PDF_ORIGINAL=1`,
+it reuses the already generated fictional `build/issue16-17/18832-legend.svg` and
+`18833-legend.svg` instead of starting another rendering matrix.
+
+Install the development-only PDF reader with
+`python -m pip install --target build/pdf-tools pypdf==6.5.0`, then run
+`python tests/check-print-pdf.py`. The check verifies one page, paper dimensions,
+extractable Unicode text, embedded fonts, text baselines inside the page and
+vector paths without image rasterization. PDFs and detailed output stay under
+ignored `build/issue25`; the summarized original-SVG run is recorded in
+[the report](reports/print-pdf-2026-12-13.json).

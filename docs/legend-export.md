@@ -52,20 +52,34 @@ Pixel je Kante begrenzt; Fehler oder zu große Ausgaben führen zu einem Hinweis
 auf eine kleinere Auflösung bzw. SVG. Objekt-URLs werden nach Gebrauch oder
 Navigation freigegeben; ein abgebrochener View erzeugt keinen späten Download.
 
-## Drucken und Abgrenzung zu #25
+## Drucken und PDF (#25)
 
 Ein temporäres gleichursprüngliches Druckdokument enthält ausschließlich das
-Export-SVG. `@page` schlägt A4-Querformat mit 10 mm Rand vor; die Grafik ist auf
-eine Höhe von 185 mm eingepasst. Browser-Kopf-/Fußzeilen können im Druckdialog
-abgeschaltet werden. Seitenmenüs, Formulare und Interaktionselemente werden
-nicht gedruckt. Das Dokument wird nach dem Drucken bzw. bei Navigation entfernt.
+Export-SVG. `@page` schlägt A4-Querformat mit 10 mm Rand vor; die Grafik passt
+sich unter Beibehaltung ihres Seitenverhältnisses an die verfügbare Druckfläche
+an. Die frühere feste Höhe von 185 mm erzeugte auf A5-Querformat zwei Seiten.
+Browser-Kopf-/Fußzeilen sollten im Druckdialog abgeschaltet werden. Seitenmenüs,
+Formulare und Interaktionselemente werden nicht gedruckt. Das Dokument wird
+nach dem Drucken bzw. bei Navigation entfernt.
 
-Die Browserprüfung kontrolliert den tatsächlichen Aufruf von `print()` und den
-erzeugten Druck-DOM samt Stylesheet; der native Druckdialog wird dabei
-abgefangen. Dies ist **keine** umfassende PDF-/Druckerfreigabe. Papierformat-
-Überschreibungen, Schriften, Vektorerhalt und weitere Browser sind Bestandteil
-von #25. PNG und die grundlegende Druckansicht aus dessen Planung sind bereits
-in #17 vorgezogen; ein eigener PDF-Konverter ist nicht eingebaut.
+Für PDF im Exportmenü **Drucken** wählen und im Browser **Als PDF speichern**.
+Es gibt keinen eigenen PDF-Konverter, keine zusätzliche Produktbibliothek und
+keinen Konvertierungsdienst. Die vorhandenen SVG- und PNG-Ausgaben bleiben
+unabhängig vom sichtbaren Zoom-Ausschnitt.
+
+Die gezielte Abnahme erzeugt echte PDFs in Edge und Chrome für A4- und
+A5-Querformat. Sie verwendet das vom Produkt erzeugte Druckdokument, das nach
+Abfangen von `print()` unverändert in einer isolierten Testseite gedruckt wird.
+Vorhandene Original-SVG-Ausgaben mit Legende aus den Tests gegen webtrees 2.2/2.3
+werden wiederverwendet; dafür wird keine neue Runtime-/Servermatrix gestartet.
+Die vier PDFs haben je eine Seite, auswählbaren Unicode-Text, eingebettete
+Schriften und Vektorpfade; das Diagramm wird nicht als Rasterbild ausgegeben.
+Eine gerenderte A5-Ausgabe wurde zusätzlich visuell kontrolliert.
+[Mess- und Prüfnachweis](reports/print-pdf-2026-12-13.json).
+
+Die native Dialogbedienung und physische Drucker sind nicht automatisiert.
+Der Papierformatwechsel wird über Druck-CSS nachgestellt. Firefox/Safari sowie
+individuelle Browser-/Druckereinstellungen sind damit nicht umfassend freigegeben.
 
 ## Nachweise
 
@@ -76,6 +90,9 @@ in #17 vorgezogen; ein eigener PDF-Konverter ist nicht eingebaut.
 - `tests/browser/export-document.cjs`: Kollisionen von Clip-IDs, lange und
   spezielle Unicode-Metadaten, sichere Textausgabe, Textgrenzen, Dateiname und
   unveränderte Ausgangsgrafik, unabhängig von den Test-Ersatzmodulen.
+- `tests/browser/print-pdf.cjs` und `tests/check-print-pdf.py`: echte PDFs,
+  Seiteneinpassung, Unicode-Text, Schrift-Einbettung, Vektorpfade und Ausschluss
+  einer Rasterisierung. Nur Entwicklungswerkzeuge; keine Paketabhängigkeit.
 - `tests/runtime/test_runtime.py`: Original-Legendentexte extrahierbar,
   unveränderte Upstream-Prüfsummen, komprimierte Adapterdateien und beide
   Golden-Outputs. Core-Tests prüfen den vollständigen deutschen Katalog.

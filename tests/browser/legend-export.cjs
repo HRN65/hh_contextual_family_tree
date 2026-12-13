@@ -118,7 +118,7 @@ fs.mkdirSync(folder, {recursive: true});
       await page.locator('[data-cft-export="print"]').click();
       await page.waitForFunction(() => Boolean(window.cftPrinted));
       const printed = await page.evaluate(() => window.cftPrinted);
-      assert.ok(printed.includes('A4 landscape') && printed.includes('185mm'));
+      assert.ok(printed.includes('A4 landscape') && printed.includes('height:100%'));
       const child = await page.locator('iframe.cft-print-frame').elementHandle();
       const printFrame = await child.contentFrame();
       assert.equal(await printFrame.locator('svg[data-cft-export-part="plot"]').count(), 1);

@@ -80,6 +80,12 @@ may become available after signing in; this follows webtrees access rules.
 
 ## Export and print
 
+Choose **Print**, then **Save as PDF** in the browser. The chart and optional
+legend fit one page; A4 landscape is suggested. Disable the browser's own headers
+and footers. Edge/Chrome PDF output has been checked for selectable text and
+embedded fonts. No external conversion service is used.
+
+
 Export **SVG** for a vector image or **PNG** at 1×, 2× or 4×. Choose whether to
 include the legend. Export uses the full chart, not only the current zoomed area;
 buttons and popups are excluded. The print view supports the browser's print/PDF

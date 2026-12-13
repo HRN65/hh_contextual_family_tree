@@ -293,7 +293,7 @@
   },
   {
     "planId": "CFT-20",
-    "phase": 2,
+    "phase": 3,
     "title": "Upstream-Vorschlag für einen Familienseiten-Hook",
     "acceptance": "Plan-ID: CFT-20\n\n## Ziel\n\nDas Diagrammmenü einer Familienseite soll den ausgewählten Familienkontext an\nDiagrammmodule übergeben können. So bleibt bei mehreren Partnern eindeutig,\nwelche Familie zur Wurzel wird. Der vorhandene modulinterne Einstieg für\nwebtrees 2.2 (#19) bleibt bis zu einer geeigneten Core-Schnittstelle bestehen.\n\n## Stand vom 13. Dezember 2026\n\nDa Greg auf den Forumsbeitrag nicht geantwortet hat, wurde das Anliegen direkt\nim webtrees-Repository eingestellt:\n\n**[webtrees #5584 — Charts menu on the family page: pass the family to chart modules](https://github.com/fisharebest/webtrees/issues/5584).**\n\nDas Core-Issue ist offen; Gregs Antwort steht weiterhin aus. Die eigene ergänzende\nAnmerkung zur Platzierung der Familienseiten-Buttons ist keine Core-Zusage.\n\n## Weitere Schritte\n\n- [ ] Antwort und vorgeschlagene Schnittstelle im Core-Issue abwarten.\n- [ ] Bei Zustimmung die Integration prüfen und gegebenenfalls Core-Beitrag abstimmen.\n- [ ] 2.2-Einstieg und Datenschutzprüfungen erhalten; keine Core-Dateien verändern.\n\nDie weitere Phase-2-Arbeit für webtrees 2.2 wird dadurch nicht blockiert.\n",
     "requirements": "E-3",
@@ -375,7 +375,8 @@
     ],
     "issueNumber": 25,
     "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/25",
-    "renderer": "Original-SVG aus #37/#17; PDF zunächst Browser-Druck, eigener SVG-zu-PDF-Export nur bei konkretem Bedarf."
+    "renderer": "Original-SVG aus #37/#17; PDF zunächst Browser-Druck, eigener SVG-zu-PDF-Export nur bei konkretem Bedarf.",
+    "status": "Abgeschlossen: vorhandener PNG-Export weiterverwendet; Druckfläche statt fester SVG-Höhe, vier echte PDFs in Edge/Chrome (A4/A5), eine Seite, auswählbarer Unicode-Text, eingebettete Schriften, Vektorpfade ohne Rasterbild. Native Dialoge/Drucker und Firefox/Safari nicht umfassend geprüft."
   },
   {
     "planId": "CFT-26",
@@ -406,7 +407,7 @@
   },
   {
     "planId": "CFT-29",
-    "phase": 2,
+    "phase": 3,
     "title": "Themes, Dunkelmodus und Barrierearmut",
     "acceptance": "Plan-ID: CFT-29\n\nÜbernommen aus Claudes Entwurfskonzept v0.1, angepasst am 6. Dezember 2026.\n\n## Ziel und Abnahmekriterien\n\nAlle Standard-Themes, helle/dunkle Darstellung, Kontraste, ARIA, Fokus, Tastatur und Touch testen. SVG-Inhalte dürfen auf schmalen Ansichten keine Bedienelemente verdrängen.\n\n## Diagramm in hellen und dunklen Themes (Maintainer-Entscheidung vom 9. Dezember 2026)\n\n- Das Diagramm erscheint in allen Themes als „Papierblatt“ mit dem weißen Hintergrund des Originals (`BACKGROUND`). Werkzeugleiste, Popover, Legende und Dialoge folgen dem Theme.\n- Bildschirm, Export und Druck zeigen damit dieselben Farben.\n- Kontraste der Bedienelemente auf dem Blatt (Fokusrahmen, Hit-Regionen) für helle und dunkle Themes prüfen.\n- Farbanpassungen am Diagramm selbst laufen über die Palettenmodi aus #24.\n\n## Bezug\n\nN-04, N-07\n\n[Lastenheft](https://github.com/hartenthaler/hh_contextual_family_tree/blob/main/docs/requirements.md) · [Entwurfskonzept](https://github.com/hartenthaler/hh_contextual_family_tree/blob/main/docs/architecture.md)\n\n\n",
     "requirements": "N-04, N-07",

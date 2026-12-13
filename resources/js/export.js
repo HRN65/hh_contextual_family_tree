@@ -55,8 +55,8 @@ export function attachExport(plot, legend, payload, config) {
     }, {once: true});
     // Static HTML only. Genealogy is imported above as a constructed SVG DOM.
     frame.srcdoc = '<!doctype html><html><head><title></title><style>'
-      + '@page{size:A4 landscape;margin:10mm}html,body{margin:0;padding:0}'
-      + 'svg{display:block;width:100%;height:185mm;break-inside:avoid}'
+      + '@page{size:A4 landscape;margin:10mm}html,body{margin:0;padding:0;width:100%;height:100%}'
+      + 'svg{display:block;width:100%;height:100%;break-inside:avoid}'
       + '</style></head><body></body></html>';
     document.body.append(frame);
     setTimeout(remove, 60000);

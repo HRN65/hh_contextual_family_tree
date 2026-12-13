@@ -84,6 +84,13 @@ Nach der Anmeldung können entsprechend den webtrees-Rechten weitere Angaben ers
 
 ## Export und Druck
 
+Für PDF **Drucken** und im Browser **Als PDF speichern** wählen. Diagramm und
+optionale Legende werden auf eine Seite eingepasst; vorgeschlagen ist A4 quer.
+Die eigenen Kopf-/Fußzeilen des Browsers ausschalten. PDF-Ausgaben aus Edge und
+Chrome sind auf auswählbaren Text und eingebettete Schriften geprüft. Ein externer
+Konvertierungsdienst wird nicht verwendet.
+
+
 **SVG** liefert eine Vektorgrafik, **PNG** ein Bild mit 1×, 2× oder 4× Auflösung.
 Die Legende kann mit ausgegeben werden. Exportiert wird das gesamte Diagramm,
 nicht nur der gezoomte Ausschnitt; Buttons und Popups entfallen. Die Druckansicht
