@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Configure popup places using PLAC, historical and/or current shared-place
+  hierarchies, with administrator defaults and personal overrides. Offer full,
+  locality-only and country-name/ISO-code PLAC formats while preserving core
+  privacy checks and the webtrees display preference as the default (#21).
+
 - Add administrator defaults and a personal chart-settings dialog with reset,
   original renderer options, four-color module palettes and matching chart/legend/export
   output; allow disabling the family-page button (#24/#39).

@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Contextual Family Tree\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-13 16:27+0100\n"
+"POT-Creation-Date: 2026-12-13 20:57+0100\n"
 "PO-Revision-Date: 2026-12-08 00:00+0100\n"
 "Last-Translator: Hermann Hartenthaler\n"
 "Language-Team: German\n"
@@ -343,77 +343,117 @@ msgid "Preparing the export…"
 msgstr "Der Export wird vorbereitet…"
 
 #: src/Settings/ChartSettings.php:29
+msgid "Places: use GEDCOM PLAC"
+msgstr "Orte: GEDCOM PLAC verwenden"
+
+#: src/Settings/ChartSettings.php:30
+msgid "Places: use shared-place hierarchy at the event date"
+msgstr "Orte: _LOC-Hierarchie zum Ereigniszeitpunkt verwenden"
+
+#: src/Settings/ChartSettings.php:32
+msgid "Places: use current shared-place hierarchy"
+msgstr "Orte: heutige _LOC-Hierarchie verwenden"
+
+#: src/Settings/ChartSettings.php:34
+msgid "GEDCOM PLAC display format"
+msgstr "Darstellungsformat für GEDCOM PLAC"
+
+#: src/Settings/ChartSettings.php:36
+msgid "Follow the webtrees place display preference"
+msgstr "webtrees-Vorgabe für die Ortsdarstellung verwenden"
+
+#: src/Settings/ChartSettings.php:37
+msgid "Complete place"
+msgstr "Vollständiger Ort"
+
+#: src/Settings/ChartSettings.php:38
+msgid "Locality only"
+msgstr "Nur Ort"
+
+#: src/Settings/ChartSettings.php:39
+msgid "Locality and country name"
+msgstr "Ort und Ländername"
+
+#: src/Settings/ChartSettings.php:40
+msgid "Locality and two-letter country code"
+msgstr "Ort und zweistelliger Ländercode"
+
+#: src/Settings/ChartSettings.php:41
+msgid "Locality and three-letter country code"
+msgstr "Ort und dreistelliger Ländercode"
+
+#: src/Settings/ChartSettings.php:43
 msgid "Default ancestor generations"
 msgstr "Standardzahl der Vorfahrengenerationen"
 
-#: src/Settings/ChartSettings.php:31
+#: src/Settings/ChartSettings.php:45
 msgid "Maximum lifespan in years"
 msgstr "Höchstalter in Jahren"
 
-#: src/Settings/ChartSettings.php:33
+#: src/Settings/ChartSettings.php:47
 msgid "Display dates in the chart"
 msgstr "Datumsangaben im Diagramm anzeigen"
 
-#: src/Settings/ChartSettings.php:34
+#: src/Settings/ChartSettings.php:48
 msgid "Display ages in the chart"
 msgstr "Altersangaben im Diagramm anzeigen"
 
-#: src/Settings/ChartSettings.php:35
+#: src/Settings/ChartSettings.php:49
 msgid "Display other marriages"
 msgstr "Weitere Ehen anzeigen"
 
-#: src/Settings/ChartSettings.php:36
+#: src/Settings/ChartSettings.php:50
 msgid "Display the chart title"
 msgstr "Diagrammtitel anzeigen"
 
-#: src/Settings/ChartSettings.php:37
+#: src/Settings/ChartSettings.php:51
 msgid "Display the chart footer"
 msgstr "Diagrammfußzeile anzeigen"
 
-#: src/Settings/ChartSettings.php:38
+#: src/Settings/ChartSettings.php:52
 msgid "Chart font size factor"
 msgstr "Schriftgrößenfaktor des Diagramms"
 
-#: src/Settings/ChartSettings.php:40
+#: src/Settings/ChartSettings.php:54
 msgid "Maximum name length in chart boxes"
 msgstr "Maximale Namenslänge in den Diagrammkästen"
 
-#: src/Settings/ChartSettings.php:42
+#: src/Settings/ChartSettings.php:56
 msgid "Determine the couple timespan automatically"
 msgstr "Zeitspanne der Paarkästen automatisch bestimmen"
 
-#: src/Settings/ChartSettings.php:44
+#: src/Settings/ChartSettings.php:58
 msgid "Years per couple box height"
 msgstr "Jahre pro Höhe eines Paarkastens"
 
-#: src/Settings/ChartSettings.php:46
+#: src/Settings/ChartSettings.php:60
 msgid "Chart color palette"
 msgstr "Farbpalette des Diagramms"
 
-#: src/Settings/ChartSettings.php:47
+#: src/Settings/ChartSettings.php:61
 msgid "Return arrow vertical clearance"
 msgstr "Vertikaler Freiraum für zurückkehrende Pfeile"
 
-#: src/Settings/ChartSettings.php:50
+#: src/Settings/ChartSettings.php:64
 msgid "Long arrow horizontal offset"
 msgstr "Horizontaler Versatz langer Pfeile"
 
-#: src/Settings/ChartSettings.php:52
+#: src/Settings/ChartSettings.php:66
 msgid "Long arrow vertical offset"
 msgstr "Vertikaler Versatz langer Pfeile"
 
-#: src/Settings/ChartSettings.php:145
+#: src/Settings/ChartSettings.php:165
 msgid "Module palette: male"
 msgstr "Modulfarbe: männlich"
 
-#: src/Settings/ChartSettings.php:146
+#: src/Settings/ChartSettings.php:166
 msgid "Module palette: female"
 msgstr "Modulfarbe: weiblich"
 
-#: src/Settings/ChartSettings.php:147
+#: src/Settings/ChartSettings.php:167
 msgid "Module palette: other"
 msgstr "Modulfarbe: anderes Geschlecht"
 
-#: src/Settings/ChartSettings.php:148
+#: src/Settings/ChartSettings.php:168
 msgid "Module palette: unknown"
 msgstr "Modulfarbe: unbekanntes Geschlecht"

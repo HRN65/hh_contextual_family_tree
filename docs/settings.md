@@ -77,3 +77,33 @@ No external storage, rendering service or module dependency is introduced.
   subsequent default drawing without color leakage.
 - Lint, build, targeted PHPStan and gettext compilation. No full suites, theme matrix,
   performance runs or broad browser tests were run for this change.
+
+## Place display (#21)
+
+Administrator defaults and personal overrides include three place sources:
+GEDCOM `PLAC` (initially enabled), `_LOC` hierarchy at the event date, and current
+`_LOC` hierarchy. Any combination is possible. If all are switched off, PLAC is
+restored. No additional place icon or popup is created.
+
+PLAC initially follows the existing webtrees place-display preference. Other
+choices are complete place, locality alone, locality and country name, or locality
+and ISO2/ISO3 country code. The locality is the first comma-separated component;
+country is the last. Unknown country names, including historical ones, are
+preserved. Existing country names retain their recorded language; ISO codes are
+expanded using the core country list (English fallback on webtrees 2.3).
+
+Shared-place hierarchies remain complete. Standard `PLAC/_LOC` and legacy event
+`_LOC` references work without a Shared Places extension. NAME and parent `_LOC`
+facts with DATE are selected for the event's entire date range, or for today.
+An applicable dated fact takes precedence over an undated fallback. Invalid or
+missing event dates produce no historical source; no event date is guessed.
+The first applicable fact in GEDCOM order wins if several dated facts overlap.
+This does not attempt extension-specific language selection or geocoding.
+
+Identical label/full-name pairs are shown once, retaining the first source's link
+(PLAC, historical hierarchy, current hierarchy). Full names remain in tooltips.
+Core record and fact restrictions are checked at every shared-place node, including
+names and parent links, independently of extension-specific location classes.
+A private/missing parent stops the hierarchy at the visible prefix; a private
+root/name is omitted. Cyclic hierarchies or more than 32 levels are omitted.
+No protected identifiers, counts or placeholders are transmitted.

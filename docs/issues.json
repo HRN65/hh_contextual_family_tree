@@ -308,15 +308,16 @@
   {
     "planId": "CFT-21",
     "phase": 2,
-    "title": "Orts-Icon und Orts-Popup",
-    "acceptance": "Icon nur bei sichtbaren Orten anzeigen. Popup mit Geburts-/Tauf-, Heirats-, Sterbe- und Bestattungsorten und vorhandenen Ortslinks; Tastaturbedienung ermöglichen.",
+    "title": "Konfigurierbare Ortsanzeige in Personen-Popups",
+    "acceptance": "Admin-Standards und persönliche Auswahl von PLAC, historischer und heutiger _LOC-Hierarchie. PLAC wahlweise nach webtrees-Vorgabe, vollständig, Ort allein oder mit Ländername/ISO2/ISO3. Vollständige _LOC-Hierarchien, Ortslinks, Deduplizierung und Core-Datenschutz für alle Knoten und Fakten. Kein zusätzliches Orts-Icon.",
     "requirements": "F-25, D-04",
     "labels": [
       "frontend",
       "privacy"
     ],
     "issueNumber": 21,
-    "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/21"
+    "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/21",
+    "status": "Umgesetzt: konfigurierbare Ortsanzeige mit Admin-Vorgaben, persönlichen Einstellungen, PLAC-Formaten, datierten _LOC-Hierarchien, Ortslinks und Core-Datenschutz; drei gezielte Ortstests je Core-Version und kleine Frontend-Prüfung bestanden."
   },
   {
     "planId": "CFT-22",

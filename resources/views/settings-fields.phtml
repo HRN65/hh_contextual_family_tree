@@ -22,6 +22,15 @@ use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Settings\ChartSettings;
                         <?= I18N::translate('Administrator module palette') ?>
                     </option>
                 </select>
+            <?php elseif (isset($field['choices'])) : ?>
+                <label class="form-label" for="<?= e($id) ?>"><?= e($field['label']) ?></label>
+                <select class="form-select" id="<?= e($id) ?>" name="options[<?= e($key) ?>]">
+                    <?php foreach ($field['choices'] as $value => $label) : ?>
+                        <option value="<?= $value ?>" <?= $options[$key] === $value ? 'selected' : '' ?>>
+                            <?= e($label) ?>
+                        </option>
+                    <?php endforeach ?>
+                </select>
             <?php elseif (is_bool($field['default'])) : ?>
                 <input type="hidden" name="options[<?= e($key) ?>]" value="0">
                 <div class="form-check">

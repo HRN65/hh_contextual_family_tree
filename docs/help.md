@@ -99,3 +99,12 @@ Report problems with module/webtrees/browser versions, expected and actual
 behavior and, if possible, a fictional GEDCOM reproduction. Avoid posting private
 family data. Known popup ordering and unnamed-child investigations are tracked
 in #52–#54; see the repository issues for current status.
+
+## Choose place sources
+
+In the administrator configuration or your personal gear dialog, choose GEDCOM
+PLAC, the shared-place hierarchy at the event date, and/or its current hierarchy.
+Choose a PLAC format from the webtrees default, full place, locality alone, or
+locality with country name or ISO code. Shared-place hierarchies stay complete;
+no historical hierarchy is inferred without a usable event date. These choices
+apply to the places already shown with events in the person popup.

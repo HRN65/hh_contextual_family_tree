@@ -77,7 +77,9 @@ measures. CFT has no dependency on that module or `hh_privacy_assistant`.
   deceased children remain visible even without a known birth or age.
 * Recorded call names from `_RUFNAME` or webtrees' star notation; no stars in displayed names.
 * Male, female, other (`SEX X`) and unknown, using the core's localized labels.
-* Person popups with visible events, places, family context and links to ordinary webtrees pages.
+* Person popups with visible events, configurable PLAC/shared-place hierarchies,
+  family context and links to ordinary webtrees pages. Administrators set defaults;
+  signed-in users can choose their own place sources and PLAC format.
 * Click for details, double-click to change the root, zoom, pan, fit and full screen.
 * Back/forward navigation and reuse of the browser runtime between root changes.
 * SVG export, PNG at 1×/2×/4×, optional legend and a browser print view.
@@ -206,12 +208,16 @@ from that approved source, with their notices in
 This is a license for that directory; the remaining Gramps Connect application
 stays AGPL and is not included here.
 
+The bundled multilingual country-code lookup is derived from world_countries
+via GVExport and hh_extended_family, under **CC BY-SA 4.0**.
+[Country data provenance and license](resources/data/README.md).
+
 Pyodide is MPL-2.0; Python and its bundled components retain their own licenses.
 [Bundled-source and license inventory](resources/runtime/NOTICE.md).
 
 ## 🧭 Planned extensions
 
-Phase 2 completes the remaining webtrees integration, place details and accessibility; [the ordered plan](docs/roadmap.md#phase-2-completion-order)
+Phase 2 completes the remaining webtrees integration and accessibility; [the ordered plan](docs/roadmap.md#phase-2-completion-order)
 also lists the current popup and child-display follow-ups.
 
 The agreed **Phase 3 discussion topics** with the CFT author are optional views

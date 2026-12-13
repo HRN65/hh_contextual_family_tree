@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Contextual Family Tree\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-13 16:27+0100\n"
+"POT-Creation-Date: 2026-12-13 20:57+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -348,77 +348,117 @@ msgid "Preparing the export…"
 msgstr ""
 
 #: src/Settings/ChartSettings.php:29
-msgid "Default ancestor generations"
+msgid "Places: use GEDCOM PLAC"
 msgstr ""
 
-#: src/Settings/ChartSettings.php:31
-msgid "Maximum lifespan in years"
+#: src/Settings/ChartSettings.php:30
+msgid "Places: use shared-place hierarchy at the event date"
 msgstr ""
 
-#: src/Settings/ChartSettings.php:33
-msgid "Display dates in the chart"
+#: src/Settings/ChartSettings.php:32
+msgid "Places: use current shared-place hierarchy"
 msgstr ""
 
 #: src/Settings/ChartSettings.php:34
-msgid "Display ages in the chart"
-msgstr ""
-
-#: src/Settings/ChartSettings.php:35
-msgid "Display other marriages"
+msgid "GEDCOM PLAC display format"
 msgstr ""
 
 #: src/Settings/ChartSettings.php:36
-msgid "Display the chart title"
+msgid "Follow the webtrees place display preference"
 msgstr ""
 
 #: src/Settings/ChartSettings.php:37
-msgid "Display the chart footer"
+msgid "Complete place"
 msgstr ""
 
 #: src/Settings/ChartSettings.php:38
-msgid "Chart font size factor"
+msgid "Locality only"
+msgstr ""
+
+#: src/Settings/ChartSettings.php:39
+msgid "Locality and country name"
 msgstr ""
 
 #: src/Settings/ChartSettings.php:40
-msgid "Maximum name length in chart boxes"
+msgid "Locality and two-letter country code"
 msgstr ""
 
-#: src/Settings/ChartSettings.php:42
-msgid "Determine the couple timespan automatically"
+#: src/Settings/ChartSettings.php:41
+msgid "Locality and three-letter country code"
 msgstr ""
 
-#: src/Settings/ChartSettings.php:44
-msgid "Years per couple box height"
+#: src/Settings/ChartSettings.php:43
+msgid "Default ancestor generations"
 msgstr ""
 
-#: src/Settings/ChartSettings.php:46
-msgid "Chart color palette"
+#: src/Settings/ChartSettings.php:45
+msgid "Maximum lifespan in years"
 msgstr ""
 
 #: src/Settings/ChartSettings.php:47
-msgid "Return arrow vertical clearance"
+msgid "Display dates in the chart"
+msgstr ""
+
+#: src/Settings/ChartSettings.php:48
+msgid "Display ages in the chart"
+msgstr ""
+
+#: src/Settings/ChartSettings.php:49
+msgid "Display other marriages"
 msgstr ""
 
 #: src/Settings/ChartSettings.php:50
-msgid "Long arrow horizontal offset"
+msgid "Display the chart title"
+msgstr ""
+
+#: src/Settings/ChartSettings.php:51
+msgid "Display the chart footer"
 msgstr ""
 
 #: src/Settings/ChartSettings.php:52
+msgid "Chart font size factor"
+msgstr ""
+
+#: src/Settings/ChartSettings.php:54
+msgid "Maximum name length in chart boxes"
+msgstr ""
+
+#: src/Settings/ChartSettings.php:56
+msgid "Determine the couple timespan automatically"
+msgstr ""
+
+#: src/Settings/ChartSettings.php:58
+msgid "Years per couple box height"
+msgstr ""
+
+#: src/Settings/ChartSettings.php:60
+msgid "Chart color palette"
+msgstr ""
+
+#: src/Settings/ChartSettings.php:61
+msgid "Return arrow vertical clearance"
+msgstr ""
+
+#: src/Settings/ChartSettings.php:64
+msgid "Long arrow horizontal offset"
+msgstr ""
+
+#: src/Settings/ChartSettings.php:66
 msgid "Long arrow vertical offset"
 msgstr ""
 
-#: src/Settings/ChartSettings.php:145
+#: src/Settings/ChartSettings.php:165
 msgid "Module palette: male"
 msgstr ""
 
-#: src/Settings/ChartSettings.php:146
+#: src/Settings/ChartSettings.php:166
 msgid "Module palette: female"
 msgstr ""
 
-#: src/Settings/ChartSettings.php:147
+#: src/Settings/ChartSettings.php:167
 msgid "Module palette: other"
 msgstr ""
 
-#: src/Settings/ChartSettings.php:148
+#: src/Settings/ChartSettings.php:168
 msgid "Module palette: unknown"
 msgstr ""

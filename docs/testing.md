@@ -374,3 +374,14 @@ mit/ohne AGE ergänzt. **Dieser abschließende Browserlauf ist noch ausstehend:*
 Die automatische Freigabeprüfung für den lokalen Edge-Prozess scheiterte am
 Kontingentlimit, nicht an einer Sicherheitsentscheidung. Die früheren Browserläufe
 mit bekannten Geburtsdaten ersetzen diese Prüfung des aktualisierten Adapters nicht.
+
+### Targeted place-display checks (#21)
+
+With `CFT_CORE` pointing to either disposable core checkout:
+`php -d extension=php_pdo_sqlite.dll tests/tools/vendor/bin/phpunit -c phpunit-core.xml --filter PlaceDisplayTest`.
+The three short methods cover PLAC formats and preferences, historical/current
+hierarchies with deduplication, and core privacy/cache isolation even with a
+permissive extension location factory. They use fictional records only.
+`node tests/browser/place-details.cjs` checks multiple popup places, text escaping,
+safe links and legacy payload compatibility without loading Python or webtrees.
+These are targeted checks, not a full renderer or running-server acceptance test.

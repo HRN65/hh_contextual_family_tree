@@ -105,3 +105,12 @@ Bitte Fehler mit Modul-, webtrees- und Browserversion, erwartetem und tatsächli
 Verhalten und möglichst einer erfundenen GEDCOM-Datei melden. Keine privaten
 Familiendaten veröffentlichen. Die Sortierung der Popup-Angaben und ein fehlendes
 Kind ohne Vornamen werden in #52–#54 untersucht; maßgeblich ist der aktuelle Issue-Stand.
+
+## Ortsdarstellung wählen
+
+In der Modulverwaltung oder im persönlichen Zahnrad-Dialog lassen sich GEDCOM
+PLAC, die _LOC-Hierarchie zum Ereigniszeitpunkt und/oder die heutige Hierarchie
+wählen. Für PLAC stehen die webtrees-Vorgabe, vollständiger Ort, Ort allein und
+Ort mit Ländername oder ISO-Ländercode zur Auswahl. _LOC-Hierarchien bleiben
+vollständig. Ohne brauchbares Ereignisdatum wird keine historische Hierarchie
+angenommen. Die Auswahl gilt für die Ortsangaben bei Ereignissen im Personen-Popup.

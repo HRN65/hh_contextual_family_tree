@@ -17,7 +17,7 @@ aktuellen nutzbaren Stand auf Deutsch und Englisch.
 4. **Darstellung #28:** Themes, Dunkelmodus, Kontrast und Tastaturbedienung prüfen;
    Rendererfarben auch für den Export konsistent übergeben.
 5. **Bedienfunktionen #22 → #21 → #26:** Fokuskind-Hinweis/Popover-Aktion,
-   Orts-Popup und anschließend Personentab. Die Originalzeichnung des Fokuskinds bleibt.
+   konfigurierbare Ortsanzeige und anschließend Personentab. Die Originalzeichnung des Fokuskinds bleibt.
 6. **Exportabnahme #25 und Abschluss:** vorhandene PNG-/Druckfunktionen einschließlich
    Browser-PDF systematisch abnehmen, Datenschutz-/Browsermatrix wiederholen und
    Anleitung/Versionshinweise nachführen.
@@ -119,7 +119,7 @@ Die verbindliche weitere Reihenfolge steht unten im Arbeitsplan vom 9. Dezember.
 |---|---|---|
 | CFT-19 | [#19](https://github.com/hartenthaler/hh_contextual_family_tree/issues/19) | Familienseiten-Button: Variante B |
 | CFT-20 | [#20](https://github.com/hartenthaler/hh_contextual_family_tree/issues/20) | Upstream-Vorschlag für einen Familienseiten-Hook |
-| CFT-21 | [#21](https://github.com/hartenthaler/hh_contextual_family_tree/issues/21) | Orts-Icon und Orts-Popup |
+| CFT-21 | [#21](https://github.com/hartenthaler/hh_contextual_family_tree/issues/21) | Konfigurierbare Ortsanzeige in Personen-Popups (umgesetzt) |
 | CFT-22 | [#22](https://github.com/hartenthaler/hh_contextual_family_tree/issues/22) | Fokuskind |
 | CFT-23 | [#23](https://github.com/hartenthaler/hh_contextual_family_tree/issues/23) | Durch #37/#38 ersetzt; Original-Routing bleibt erhalten |
 | CFT-24 | [#24](https://github.com/hartenthaler/hh_contextual_family_tree/issues/24) | Administrator- und Nutzereinstellungen |
@@ -203,7 +203,7 @@ Verbindliche Reihenfolge:
    beider Partner), dann #43 (private Kinder nach Baum-Einstellung) und #27 (Privacy Assistant).
 3. **Einstellungen:** #39 (Admin-Seite und Familienseiten-Button), #24 (Admin-/Nutzeroptionen),
    #28 (Themes und Barrierearmut).
-4. **Funktionen:** #22 (Fokuskind), #21 (Orts-Popup), #25 (Export/Browser-Druck),
+4. **Funktionen:** #22 (Fokuskind), #21 (konfigurierbare Ortsanzeige), #25 (Export/Browser-Druck),
    #26 (Personentab, setzt #40 voraus).
 
 Die GPL-Freigabe von Doug liegt vor und ist geprüft. Bis #49/#50 abgeschlossen

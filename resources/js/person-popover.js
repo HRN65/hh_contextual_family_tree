@@ -28,11 +28,11 @@ function events(container, facts, labels, family = null) {
     if (family) {
       row.append(document.createTextNode(fact.date ? ' — ' : ''), link(family.label, family.url));
     }
-    if (fact.place) {
+    for (const entry of fact.places ?? (fact.place ? [fact.place] : [])) {
       row.append(document.createTextNode(' — '));
-      const place = link(fact.place.label, fact.place.url);
+      const place = link(entry.label, entry.url);
       place.dataset.cftPlace = '';
-      place.title = fact.place.full_name || labels.place;
+      place.title = entry.full_name || labels.place;
       row.append(place);
     }
     container.append(row);

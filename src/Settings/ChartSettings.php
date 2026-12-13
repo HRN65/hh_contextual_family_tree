@@ -20,12 +20,26 @@ final readonly class ChartSettings
     }
 
     /** @return array<string,array{
-     *      label:string,default:bool|int|float,min?:int|float,max?:int|float,step?:int|float
+     *      label:string,default:bool|int|float,min?:int|float,max?:int|float,step?:int|float,choices?:array<int,string>
      *  }>
      */
     public static function fields(): array
     {
         return [
+            'place_plac' => ['label' => I18N::translate('Places: use GEDCOM PLAC'), 'default' => true],
+            'place_loc_historical' => ['label' => I18N::translate('Places: use shared-place hierarchy at the event date'),
+                'default' => false],
+            'place_loc_current' => ['label' => I18N::translate('Places: use current shared-place hierarchy'),
+                'default' => false],
+            'place_format' => ['label' => I18N::translate('GEDCOM PLAC display format'), 'default' => -1,
+                'choices' => [
+                    -1 => I18N::translate('Follow the webtrees place display preference'),
+                    0 => I18N::translate('Complete place'),
+                    5 => I18N::translate('Locality only'),
+                    10 => I18N::translate('Locality and country name'),
+                    20 => I18N::translate('Locality and two-letter country code'),
+                    30 => I18N::translate('Locality and three-letter country code'),
+                ]],
             'generations' => ['label' => I18N::translate('Default ancestor generations'), 'default' => 2,
                 'min' => 1, 'max' => 6, 'step' => 1],
             'max_age' => ['label' => I18N::translate('Maximum lifespan in years'), 'default' => 95,
@@ -66,6 +80,9 @@ final readonly class ChartSettings
             $value = $values[$key] ?? $fallback;
             if (is_bool($field['default'])) {
                 $result[$key] = is_bool($value) ? $value : in_array($value, [1, '1', 'true', 'on'], true);
+            } elseif (isset($field['choices'])) {
+                $result[$key] = (is_int($value) || (is_string($value) && preg_match('/^-?[0-9]+$/D', $value)))
+                    && array_key_exists((int) $value, $field['choices']) ? (int) $value : $fallback;
             } elseif (isset($field['min'], $field['max'])
                 && is_scalar($value) && is_numeric($value) && is_finite((float) $value)) {
                 $number = max($field['min'], min($field['max'], (float) $value));
@@ -73,6 +90,9 @@ final readonly class ChartSettings
             } else {
                 $result[$key] = $fallback;
             }
+        }
+        if (!$result['place_plac'] && !$result['place_loc_historical'] && !$result['place_loc_current']) {
+            $result['place_plac'] = true;
         }
         return $result;
     }

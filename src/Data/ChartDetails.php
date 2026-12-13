@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace Hartenthaler\Webtrees\Module\ContextualFamilyTree\Data;
 
-use Fisharebest\Webtrees\Fact;
 use Fisharebest\Webtrees\GedcomRecord;
 use Fisharebest\Webtrees\Individual;
 use Fisharebest\Webtrees\Registry;
 use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Http\ChartPage;
 use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Privacy\VisibilityPolicy;
+use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Data\Places\EventPlaces;
 use LengthException;
 
 // Copyright (C) 2026 Hermann Hartenthaler
@@ -23,11 +23,12 @@ final class ChartDetails
 
     private int $events = 0;
 
-    /** @var array<string,array{label:string,full_name:string,url:string}> */
-    private array $places = [];
+    private readonly EventPlaces $eventPlaces;
 
-    public function __construct(private readonly VisibilityPolicy $visibility)
+    /** @param array<string,bool|int|float> $options */
+    public function __construct(private readonly VisibilityPolicy $visibility, array $options = [])
     {
+        $this->eventPlaces = new EventPlaces($visibility, $options);
     }
 
     /** @return array{persons:object,families:object} */
@@ -35,7 +36,6 @@ final class ChartDetails
     {
         $this->visibility->assertScope();
         $this->events = 0;
-        $this->places = [];
         $reader = new FamilyReader($this->visibility);
         $persons = [];
         $families = [];
@@ -108,29 +108,14 @@ final class ChartDetails
                 throw new LengthException();
             }
             $date = $fact->date();
+            $places = $this->eventPlaces->read($fact);
             $events[] = ['tag' => $fact->tag(), 'label' => $this->text($fact->label()),
                 'date' => $this->text($date->display($this->visibility->tree)),
                 'sort_value' => $date->isOK() ? $date->minimumJulianDay() : null,
                 'date_original' => $this->bounded($fact->attribute('DATE')),
-                'place' => $this->place($fact)];
+                'places' => $places, 'place' => $places[0] ?? null];
         }
         return $events;
-    }
-
-    /** @return array<string,mixed>|null */
-    private function place(Fact $fact): array|null
-    {
-        $name = $this->bounded($fact->attribute('PLAC'));
-        if ($name === '') {
-            return null;
-        }
-        if (!isset($this->places[$name])) {
-            $place = $fact->place();
-            $this->places[$name] = ['label' => $this->text($place->shortName()),
-                'full_name' => $this->text($place->fullName()), 'url' => $place->url()];
-        }
-        // Only formatting is shared within this read; coordinates belong to this visible fact.
-        return $this->places[$name] + ['latitude' => $fact->latitude(), 'longitude' => $fact->longitude()];
     }
 
     private function text(string $html): string

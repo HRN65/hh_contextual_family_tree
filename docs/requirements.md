@@ -61,7 +61,7 @@ Ehen, Kindern, Kindersterblichkeit, Ahnenschwund und Datenlücken dargestellt.
 | F-22 | Personen-Popover mit zugänglichen Namen, Daten, Ehen und Personenlink | 1 |
 | F-23 | Ein- und ausblendbare Legende mit Zitation | 1 |
 | F-24 | Fokuskind vergrößern und beschriften | 2 |
-| F-25 | Orts-Icon mit Popup für Geburts-/Tauf-, Heirats-, Sterbe- und Bestattungsorte und vorhandene Ortslinks | 2 |
+| F-25 | Konfigurierbare Ortsanzeige in Personen-Popups: PLAC und/oder historische/heutige _LOC-Hierarchie, PLAC-Formatwahl, sichtbare Ortslinks und Datenschutz | 2 |
 | F-26 | Feinrouting einschließlich Rückwärtsankunft und nahezu senkrechter Linien | 2 |
 | F-27 | Optionale Zeitachse nach Abstimmung mit dem Autor | 3 |
 | F-28 | Freitext-Annotation einschließlich Export | 3 |
@@ -107,7 +107,7 @@ Ein generelles `canShow()` allein ersetzt diese Prüfung nicht.
 | E-2 | Erstes vollständiges biologisches Elternpaar in FAMC-Reihenfolge, Warnung bei mehreren |
 | E-3 | Familienseiten-Button für webtrees 2.2 über ModuleGlobalInterface/JavaScript unabhängig von Gregs Antwort fortsetzen (8. Dezember 2026); Core-Hook für 2.3 separat in #20 abwarten. Spätere Umschaltung anhand des tatsächlich verfügbaren Interfaces, nicht allein anhand der Versionsnummer |
 | E-4 | Zeitachse mit dem Autor abstimmen |
-| E-5 | Ortsangaben über Icon und Popup, nicht nur Tooltip |
+| E-5 | Aktualisiert durch #21: Ortsangaben im vorhandenen Personen-Popup; Quellen und PLAC-Format durch Admin und Nutzer wählbar, kein zusätzliches Orts-Icon |
 | E-6 | Eigenständiges Modul ohne Großfamilien-Verlinkung (6. Dezember 2026); ursprüngliches Arbeitspaket 27 entfällt |
 | E-7 | **Entschieden am 7. Dezember 2026 durch den Maintainer: ausschließlich Variante P.** Gepinnter Original-Code (`compute()`/`paint()`) läuft per lokalem Pyodide im Browser-Worker; kein PHP-/JavaScript-Port von Aufbereitung, Geometrie oder Routing. #9 entfällt; #12–#14/#23 werden durch #37/#38 ersetzt; #10 liefert PeopleMap plus Popover-/Ortsdaten; #15–#17 setzen auf dem Original-SVG auf |
 | E-8 | **Entschieden am 7. Dezember 2026:** Die Pyodide-Laufzeit gehört zum Modulpaket; ein deutlich größeres ZIP ist akzeptiert. Große Assets zusätzlich als `.br`/`.gz` mitliefern; Auswahl nach `Accept-Encoding`, korrekte `Content-Encoding`-/`Vary`-/Cache-Header und unkomprimierter Rückfall. Kalten Transfer neu messen und Paket-/Transfergröße im README nennen (#37) |
