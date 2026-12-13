@@ -76,7 +76,7 @@ Ehen, Kindern, Kindersterblichkeit, Ahnenschwund und Datenlücken dargestellt.
 |---|---|
 | D-01 | Baum-, Modul-, Personen-, Familien- und Ereigniszugriff serverseitig prüfen; keine geschützten XREFs oder Daten ausliefern |
 | D-02 | Bei nicht zugänglichen Vorfahren die weitere Verfolgung dieses Astes abbrechen; keine Struktur aus privaten Daten herleiten |
-| D-03 | Kinderglyphen und Anzahlen nach Core-Sichtbarkeitsregeln und Baum-Option für private Beziehungen; mögliche zusätzliche Einschränkung erst mit #24 |
+| D-03 | Kinderglyphen und Anzahlen nach Core-Sichtbarkeitsregeln und Baum-Option für private Beziehungen; keine Lockerung über Darstellungsoptionen |
 | D-04 | Unsichtbare Fakten nicht für Schätzungen, Lebenszeichen, Status, Orte oder Warnungen verwenden |
 | D-05 | Namens- und Beziehungssichtbarkeit getrennt von Datensichtbarkeit prüfen; Core-Einstellungen zu privaten Beziehungen respektieren |
 | D-06 | Prüfpfade mit den bestehenden webtrees-Modulen abgleichen; keine eigenen konkurrierenden Datenschutzregeln schaffen |
@@ -143,8 +143,7 @@ Die genaue Position des Familienseiten-Buttons und sein Hook müssen getestet we
 Die vollständigen [Arbeitspakete](roadmap.md) enthalten die ursprünglichen Plan-IDs,
 damit F-07 und CFT-27 nicht durch eine Neunummerierung versehentlich wieder auftauchen.
 
-Die Farbstrategie für #24/#28 ist noch nicht entschieden. Vorschlag: Theme-/
-E-9: weißes Diagrammblatt und zwei Paletten über Renderer-Optionen, damit Export und Bildschirm
+E-9 ist verbindlich: weißes Diagrammblatt und zwei Paletten über Renderer-Optionen, damit Export und Bildschirm
 übereinstimmen. PDF zunächst über Browser-Druck prüfen (#25); eigener PDF-Export
 nur bei konkretem Bedarf. Umsetzungsreihenfolge: #10 → #37 (ohne ungeprüfte
 Ersatzmodule im Produkt) → #18 → #38/#15 → #16/#17.

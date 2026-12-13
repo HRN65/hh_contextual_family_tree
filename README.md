@@ -58,8 +58,9 @@ private-child glyphs: enabled means neutral, non-interactive placeholders withou
 identifying information; disabled means those children are omitted. Protected
 ancestors stop the corresponding ancestry branch.
 
-The browser remembers only the legend's open/closed state in local storage;
-genealogical chart data stays in memory. Users can save exports themselves.
+The browser remembers the legend's open/closed state in local storage; personal
+chart preferences are saved in the webtrees user profile. Genealogical chart data
+stays in memory. Users can save exports themselves.
 Optional notices for `hh_legal_notice` describe this preference and the protection
 measures. CFT has no dependency on that module or `hh_privacy_assistant`.
 [Privacy integration and notice text](docs/privacy-integration.md).
@@ -86,13 +87,17 @@ measures. CFT has no dependency on that module or `hh_privacy_assistant`.
 
 **Administrators** install and enable the module and configure access through the
 ordinary webtrees module and chart administration. Tree privacy preferences apply
-to the chart; there is no separate permission system. Additional module-specific
-administrator options and palettes are planned, not current configuration controls.
+to the chart; there is no separate permission system. The module configuration sets
+chart defaults, four module colors and visibility of the family-page button.
 
 **Users** choose a person, a family and the number of ancestor generations. For
 someone without a complete union, an accessible biological family of origin can
 be used, with the person marked as focus child. Selecting another union updates
 the family list to the unions of that couple's two partners.
+
+Signed-in users open the gear dialog to save personal display preferences or
+restore administrator defaults; guests use administrator defaults. Numeric values
+are bounded, and display choices cannot relax privacy rules. [Settings](docs/settings.md).
 
 Open the legend to interpret missing-date markings and child glyphs. Use the
 export menu for SVG, PNG or Print; the browser can offer PDF through its print
@@ -206,8 +211,7 @@ Pyodide is MPL-2.0; Python and its bundled components retain their own licenses.
 
 ## 🧭 Planned extensions
 
-Phase 2 completes the remaining webtrees integration, administrator/user options,
-place details and accessibility; [the ordered plan](docs/roadmap.md#phase-2-completion-order)
+Phase 2 completes the remaining webtrees integration, place details and accessibility; [the ordered plan](docs/roadmap.md#phase-2-completion-order)
 also lists the current popup and child-display follow-ups.
 
 The agreed **Phase 3 discussion topics** with the CFT author are optional views

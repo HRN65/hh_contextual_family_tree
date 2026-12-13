@@ -359,7 +359,8 @@
       "frontend"
     ],
     "issueNumber": 24,
-    "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/24"
+    "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/24",
+    "status": "Umgesetzt: Admin-Vorgaben, persönliche Optionen mit Reset, Bereichsprüfung, gemeinsame Render-/Legendenoptionen, vier Modulfarben und max_age für compute. Drei gezielte Tests je Core und sieben Pyodide-Zeichnungen bestanden."
   },
   {
     "planId": "CFT-25",
@@ -547,7 +548,8 @@
     ],
     "issueNumber": 39,
     "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/39",
-    "acceptance": "Plan-ID: CFT-40\n\n## Ziel\n\nDer Administrator kann den Button „Kontext-Familienbaum“ auf der Familienseite (#19) abschalten. Der Eintrag im Diagramm-Menü und das Diagramm selbst bleiben davon unberührt.\n\n## Abnahmekriterien\n\n- [ ] Modul-Einstellung „Button auf der Familienseite anzeigen“ (Standard: an), gespeichert mit `setPreference()`. Ein Schalter gilt für alle Bäume (Maintainer-Entscheidung vom 9. Dezember 2026).\n- [ ] Einstellungsseite über `ModuleConfigInterface` (Admin-Bereich des Moduls). Gemeinsame Seite mit den Admin-Vorgaben aus #24; bis #24 genügt dieser eine Schalter.\n- [ ] `FamilyPageLink::render()` prüft die Einstellung **vor** jeder Daten- und Rechteprüfung. Bei „aus“ werden weder Template noch `family-page.js` ausgegeben, und es entsteht keine Datenbankabfrage.\n- [ ] Gilt ebenso für den künftigen Core-Weg über `ModuleFamilyChartInterface` (#20): Ist der Button abgeschaltet, liefert auch `chartMenuFamily()` keinen Eintrag, sobald das Interface implementiert ist.\n- [ ] Tests: Einstellung an/aus auf webtrees 2.2 und 2.3 (Familienseite mit und ohne Button, keine Fehler auf anderen Seiten), Übersetzung de/en.\n\n## Bezug\n\nF-05, F-40 · #19, #20, #24\n\n[Lastenheft](https://github.com/hartenthaler/hh_contextual_family_tree/blob/main/docs/requirements.md) · [Entwurfskonzept](https://github.com/hartenthaler/hh_contextual_family_tree/blob/main/docs/architecture.md)\n"
+    "acceptance": "Plan-ID: CFT-40\n\n## Ziel\n\nDer Administrator kann den Button „Kontext-Familienbaum“ auf der Familienseite (#19) abschalten. Der Eintrag im Diagramm-Menü und das Diagramm selbst bleiben davon unberührt.\n\n## Abnahmekriterien\n\n- [ ] Modul-Einstellung „Button auf der Familienseite anzeigen“ (Standard: an), gespeichert mit `setPreference()`. Ein Schalter gilt für alle Bäume (Maintainer-Entscheidung vom 9. Dezember 2026).\n- [ ] Einstellungsseite über `ModuleConfigInterface` (Admin-Bereich des Moduls). Gemeinsame Seite mit den Admin-Vorgaben aus #24; bis #24 genügt dieser eine Schalter.\n- [ ] `FamilyPageLink::render()` prüft die Einstellung **vor** jeder Daten- und Rechteprüfung. Bei „aus“ werden weder Template noch `family-page.js` ausgegeben, und es entsteht keine Datenbankabfrage.\n- [ ] Gilt ebenso für den künftigen Core-Weg über `ModuleFamilyChartInterface` (#20): Ist der Button abgeschaltet, liefert auch `chartMenuFamily()` keinen Eintrag, sobald das Interface implementiert ist.\n- [ ] Tests: Einstellung an/aus auf webtrees 2.2 und 2.3 (Familienseite mit und ohne Button, keine Fehler auf anderen Seiten), Übersetzung de/en.\n\n## Bezug\n\nF-05, F-40 · #19, #20, #24\n\n[Lastenheft](https://github.com/hartenthaler/hh_contextual_family_tree/blob/main/docs/requirements.md) · [Entwurfskonzept](https://github.com/hartenthaler/hh_contextual_family_tree/blob/main/docs/architecture.md)\n",
+    "status": "Im Rahmen #24 umgesetzt: gemeinsamer Admin-Schalter, standardmäßig an; frühe Abschaltung des Familienbuttons vor genealogischen Abfragen. Normale Moduleinstellungsabfrage bleibt."
   },
   {
     "planId": "CFT-41",

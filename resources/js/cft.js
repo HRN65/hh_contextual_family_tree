@@ -1,4 +1,5 @@
 import './chart-page.js';
+import './settings.js';
 import {validateSvg} from './svg-validation.js';
 import {mountViewer} from './viewer.js';
 import {attachNavigation} from './navigation.js';

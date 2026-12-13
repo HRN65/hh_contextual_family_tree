@@ -1,0 +1,41 @@
+<?php
+
+declare(strict_types=1);
+
+use Fisharebest\Webtrees\I18N;
+use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Internationalization\MoreI18N;
+use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Settings\ChartSettings;
+
+/** @var \Hartenthaler\Webtrees\Module\ContextualFamilyTree\ContextualFamilyTreeModule $module */
+/** @var array<string,bool|int|float> $options */
+/** @var array<string,string> $colors */
+/** @var string $title */
+?>
+<h2><?= e($title) ?></h2>
+<p><?= I18N::translate('These defaults apply to guests. Signed-in users can save their own chart preferences.') ?></p>
+<form method="post" novalidate action="<?= e($module->getConfigLink()) ?>">
+    <?= csrf_field() ?>
+    <input type="hidden" name="show_family_page_button" value="0">
+    <label class="form-check mb-4">
+        <input type="checkbox" class="form-check-input" name="show_family_page_button" value="1"
+               <?= $module->showFamilyPageButton() ? 'checked' : '' ?>>
+        <span class="form-check-label"><?= I18N::translate('Show the chart button on family pages') ?></span>
+    </label>
+    <?= view($module->name() . '::settings-fields', ['options' => $options, 'prefix' => 'cft-admin']) ?>
+    <div class="row g-3 mt-3">
+        <?php foreach (ChartSettings::colorLabels() as $key => $label) : ?>
+            <div class="col-6 col-md-3">
+                <label class="form-label" for="cft-<?= e($key) ?>"><?= e($label) ?></label>
+                <input class="form-control form-control-color" type="color" id="cft-<?= e($key) ?>"
+                       name="colors[<?= e($key) ?>]" value="<?= e($colors[$key]) ?>">
+            </div>
+        <?php endforeach ?>
+    </div>
+    <p class="mt-3"><?= I18N::translate('The chart background stays white in both palettes, including exports.') ?></p>
+    <div class="d-flex gap-2 mt-4">
+        <button class="btn btn-primary" type="submit"><?= MoreI18N::xlate('save') ?></button>
+        <button class="btn btn-outline-secondary" type="submit" name="settings_action" value="reset" formnovalidate>
+            <?= I18N::translate('Restore original chart defaults') ?>
+        </button>
+    </div>
+</form>

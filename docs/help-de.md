@@ -58,8 +58,11 @@ Zurück/Vorwärts im Browser stellt die Auswahl mit erneuter Zugriffsprüfung he
 
 Administratoren aktivieren Modul und Diagrammzugriff in der webtrees-Verwaltung.
 Die Datenschutzregeln für Baum, Personen, Familien, Namen und Fakten gelten auch
-hier. Weitere moduleigene Optionen und Farbpaletten sind geplant und derzeit
-noch keine verfügbaren Einstellungen.
+hier. Die Modulkonfiguration legt Diagrammstandards, vier Modulfarben und die Anzeige
+des Familienseiten-Buttons fest. Angemeldete Nutzer können über das Zahnrad eigene
+Darstellungsoptionen übernehmen oder die Admin-Vorgaben wiederherstellen. Gäste
+verwenden die Admin-Vorgaben. Diagramm, Legende und Export verwenden dieselbe
+Palette und einen weißen Hintergrund. [Details zu Einstellungen](settings.md).
 
 Ist **Private Beziehungen anzeigen** in den Baum-Einstellungen eingeschaltet,
 kann ein geschütztes Kind als neutrales anonymes Symbol erscheinen, soweit

@@ -55,8 +55,11 @@ Browser Back/Forward restores the selection with fresh permission checks.
 ## Privacy and configuration
 
 Administrators enable the module and chart access in normal webtrees administration.
-Tree, person, family, name and fact privacy settings apply. Additional module-specific
-settings and palettes are planned; they are not yet available controls.
+Tree, person, family, name and fact privacy settings apply. The module configuration sets chart defaults, the four module colors and whether
+to show its family-page button. Signed-in users can open the gear dialog, apply
+personal display settings or restore administrator defaults. Guests use the admin
+defaults. Chart, legend and export share the selected palette and white background.
+[Full settings guide](settings.md).
 
 With **Show private relationships** enabled in the tree preferences, a private
 child may appear as a neutral, anonymous glyph if webtrees permits that relationship

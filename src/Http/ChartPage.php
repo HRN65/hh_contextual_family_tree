@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Hartenthaler\Webtrees\Module\ContextualFamilyTree\Http;
 
+use Fisharebest\Webtrees\Auth;
 use Fisharebest\Webtrees\Gedcom;
 use Fisharebest\Webtrees\Http\Exceptions\HttpBadRequestException;
 use Fisharebest\Webtrees\Http\ViewResponseTrait;
@@ -16,6 +17,7 @@ use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Data\RootSelection;
 use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Privacy\VisibilityPolicy;
 use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Runtime\RuntimeFiles;
 use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Presentation\RendererMessages;
+use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Settings\ChartSettings;
 use Nyholm\Psr7\Response;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
@@ -44,7 +46,8 @@ final class ChartPage implements RequestHandlerInterface
         $values = $post ? (array) $request->getParsedBody() : $request->getQueryParams();
         $xref = $post ? ($values['xref'] ?? '') : $current;
         $family = $values['family'] ?? null;
-        $generations = $values['generations'] ?? '2';
+        $settings = new ChartSettings($this->module);
+        $generations = $values['generations'] ?? $settings->effective()['generations'];
         if (!is_string($xref) || !preg_match('/^' . Gedcom::REGEX_XREF . '$/D', $xref)
             || ($family !== null && (!is_string($family)
                 || ($family !== '' && !preg_match('/^' . Gedcom::REGEX_XREF . '$/D', $family))))
@@ -61,6 +64,19 @@ final class ChartPage implements RequestHandlerInterface
             $visibility->deny();
         }
         if ($post) {
+            if (isset($values['settings_action'])) {
+                if (!Auth::check()) {
+                    return new Response(403);
+                }
+                if ($values['settings_action'] === 'reset') {
+                    $settings->resetUser();
+                } elseif ($values['settings_action'] === 'apply' && is_array($values['options'] ?? null)) {
+                    $settings->saveUser($values['options']);
+                } else {
+                    return new Response(400);
+                }
+                $generations = $settings->effective()['generations'];
+            }
             return new Response(303, ['Location' => $this->module->chartUrl($individual,
                 ['family' => $selection->selected, 'generations' => (int) $generations]),
                 'Cache-Control' => 'private, no-store']);
@@ -77,6 +93,8 @@ final class ChartPage implements RequestHandlerInterface
             ? 'Fisharebest\\Webtrees\\Http\\Controllers\\IndividualPage'
             : 'Fisharebest\\Webtrees\\Http\\RequestHandlers\\IndividualPage';
         return $this->viewResponse($this->module->name() . '::chart-page', [
+            'settings_options' => $settings->effective(), 'can_configure' => Auth::check(),
+            'view_namespace' => $this->module->name(),
             'title' => $this->module->title(), 'tree' => $tree, 'individual' => $individual,
             'individual_name' => $visibility->name($individual), 'selection' => $selection,
             'generations' => (int) $generations,

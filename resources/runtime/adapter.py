@@ -3,8 +3,11 @@
 Copyright (C) 2026 Hermann Hartenthaler, GPL-3.0-or-later.
 No Gramps-Connect code or replacement implementation is included here.
 """
+from contextlib import contextmanager
 from dataclasses import asdict
 import re
+import sys
+import types
 from cft_preprocessing import CFTDate, compute
 
 
@@ -44,7 +47,7 @@ def recorded_age_status(value, infant_age, minor_age):
     return None
 
 
-def prepare(document, *, infant_age=5, minor_age=18):
+def prepare(document, *, infant_age=5, minor_age=18, max_age=95):
     people = {}
     for key, raw in document['people'].items():
         person = dict(raw)
@@ -59,7 +62,7 @@ def prepare(document, *, infant_age=5, minor_age=18):
         people[key] = person
     root = document['root']
     rows, others = compute(people, root['h'], root['m'], document['generations'],
-                           reference_year=document['reference_year'], infant_age=infant_age, minor_age=minor_age)
+                           reference_year=document['reference_year'], infant_age=infant_age, minor_age=minor_age, max_age=max_age)
     for row in rows:
         statuses = list(row.get('status') or '')
         for index, person_id in enumerate(row.get('child_ids', [])):
@@ -78,31 +81,56 @@ def prepare(document, *, infant_age=5, minor_age=18):
     return rows, others
 
 
+@contextmanager
+def module_palette(colors):
+    """Use the original Gramps palette path, scoped to this one draw request."""
+    if not isinstance(colors, dict):
+        yield
+        return
+    name = 'gramps.gen.config'
+    previous = sys.modules.get(name)
+    provider = types.ModuleType(name)
+    values = {f'colors.{sex}-alive': [colors.get(f'{sex}_color')] * 2
+              for sex in ('male', 'female', 'other', 'unknown')}
+    values['colors.scheme'] = 0
+    provider.config = types.SimpleNamespace(get=lambda key: values[key])
+    sys.modules[name] = provider
+    try:
+        yield
+    finally:
+        if previous is None:
+            sys.modules.pop(name, None)
+        else:
+            sys.modules[name] = previous
+
+
 def draw(payload, labels):
     # Uses the packaged, pinned GPL Cairo/Pango stand-ins.
     import cairo
     from gi.repository import Pango, PangoCairo
     import cft_cairo_renderer as renderer
     document = payload['people_map']
-    rows, others = prepare(document)
+    options = renderer.visual_options({**payload['renderer'].get('options', {}), 'font_family': 'sans-serif'})
+    rows, others = prepare(document, max_age=options['max_age'])
     renderer._ = lambda message: labels.get(message, message)
     scene = {'couples': rows, 'other_marriages': others,
              'visible_generations': payload['renderer']['visible_generations'],
              'reference_year': document['reference_year'], 'tree_name': payload.get('tree_name', '')}
     surface = cairo.ImageSurface(cairo.FORMAT_ARGB32, 1200, 742)
     regions = []
-    renderer.paint(cairo.Context(surface), 1200, 742, scene, (Pango, PangoCairo),
-                   renderer.visual_options({'font_family': 'sans-serif'}), hit_regions=regions)
-    # Use the original legend painter and glyphs; adapt only its translatable labels.
-    legend = cairo.ImageSurface(cairo.FORMAT_ARGB32, 660, 760)
-    original_states = renderer.LEGEND_STATES
-    try:
-        renderer.LEGEND_STATES = tuple((code, color, f'{code}: {labels.get(label, label)}')
-                                      for code, color, label in original_states)
-        renderer.paint_legend(cairo.Context(legend), 660, 760, (Pango, PangoCairo),
-                              renderer.visual_options({'font_family': 'sans-serif'}))
-    finally:
-        renderer.LEGEND_STATES = original_states
+    with module_palette(payload['renderer'].get('palette')):
+        renderer.paint(cairo.Context(surface), 1200, 742, scene, (Pango, PangoCairo),
+                       options, hit_regions=regions)
+        # Use the original legend painter and glyphs; adapt only its translatable labels.
+        legend = cairo.ImageSurface(cairo.FORMAT_ARGB32, 660, 760)
+        original_states = renderer.LEGEND_STATES
+        try:
+            renderer.LEGEND_STATES = tuple((code, color, f'{code}: {labels.get(label, label)}')
+                                          for code, color, label in original_states)
+            renderer.paint_legend(cairo.Context(legend), 660, 760, (Pango, PangoCairo),
+                                  options)
+        finally:
+            renderer.LEGEND_STATES = original_states
     return {'svg': surface.to_svg(), 'legend_svg': legend.to_svg(),
             'regions': [asdict(region) for region in regions
                         if not document['people'].get(region.person_id, {}).get('private', False)]}

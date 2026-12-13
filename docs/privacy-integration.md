@@ -44,7 +44,9 @@ und Englisch vorhanden und enthalten keine konkreten Personen oder Datensätze.
 - **Anzeigepräferenz:** `localStorage` speichert unter `hh-cft-legend-open` nur
   `1` oder `0` für geöffnet/geschlossen. Dieser Wert bleibt zwischen Besuchen
   erhalten, bis er geändert oder der Browserspeicher gelöscht wird. Er enthält
-  keine Genealogie. Gemeldet als `personal_data`, Kategorie `display-preferences`,
+  keine Genealogie. Angemeldete Nutzer speichern darüber hinaus persönliche
+  Darstellungsoptionen im webtrees-Nutzerprofil; auch diese enthalten keine
+  Personen-/Familienkennungen. Gemeldet als `personal_data`, Kategorie `display-preferences`,
   `special_category: false`.
 - **Schutzmaßnahmen:** serverseitige webtrees-Zugriffsprüfung, lokale Berechnung
   im Browser mit mitgelieferten Ressourcen ohne externen Darstellungsdienst und
@@ -68,6 +70,8 @@ Die Diagrammdaten werden dabei im Arbeitsspeicher verarbeitet. Auf Wunsch könne
 Nutzer Diagramme als Datei speichern oder drucken. Der Browser merkt sich außerdem
 lokal, ob die Legende geöffnet oder geschlossen ist; diese Einstellung enthält
 keine genealogischen Daten und kann durch Löschen des Browserspeichers entfernt werden.
+Angemeldete Nutzer können zusätzlich persönliche Diagrammeinstellungen in ihrem
+Nutzerprofil speichern und über den Einstellungsdialog zurücksetzen.
 
 Diese Angaben beschreiben Zweck, Datenfluss und Speichervorgänge. Angaben zur
 Rechtsgrundlage und zu websiteweiten Fristen bleiben in der vom Betreiber

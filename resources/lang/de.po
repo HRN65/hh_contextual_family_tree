@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Contextual Family Tree\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-13 16:09+0100\n"
+"POT-Creation-Date: 2026-12-13 16:27+0100\n"
 "PO-Revision-Date: 2026-12-08 00:00+0100\n"
 "Last-Translator: Hermann Hartenthaler\n"
 "Language-Team: German\n"
@@ -29,40 +29,45 @@ msgstr "Wurzel: Herkunftsfamilie von %s"
 msgid "View individual"
 msgstr "Person ansehen"
 
-#: resources/views/chart-page.phtml:98
+#: resources/views/chart-page.phtml:103
 msgid "Chart controls"
 msgstr "Diagrammsteuerung"
 
-#: resources/views/chart-page.phtml:102
+#: resources/views/chart-page.phtml:107
 msgid "Fit to window"
 msgstr "Einpassen"
 
-#: resources/views/chart-page.phtml:105 resources/views/chart-page.phtml:133
+#: resources/views/chart-page.phtml:110 resources/views/chart-page.phtml:141
 msgid "Legend"
 msgstr "Legende"
 
-#: resources/views/chart-page.phtml:112
+#: resources/views/chart-page.phtml:117
 msgid "Include legend"
 msgstr "Legende einschließen"
 
-#: resources/views/chart-page.phtml:118
+#: resources/views/chart-page.phtml:123
 msgid "Print"
 msgstr "Drucken"
 
-#: resources/views/chart-page.phtml:128
+#: resources/views/chart-page.phtml:129 resources/views/chart-page.phtml:130
+#: resources/views/settings-user.phtml:20
+msgid "Chart preferences"
+msgstr "Diagrammeinstellungen"
+
+#: resources/views/chart-page.phtml:136
 msgid "Try again"
 msgstr "Erneut versuchen"
 
-#: resources/views/chart-page.phtml:130
+#: resources/views/chart-page.phtml:138
 msgid "Click a person for details; double-click to change the root. Use +/− to zoom, arrow keys to move, 0 to fit, and F for full screen."
 msgstr "Klicken Sie auf eine Person für Details; ein Doppelklick wechselt die Wurzel. Mit +/− zoomen, mit Pfeiltasten verschieben, mit 0 einpassen und mit F das Vollbild öffnen."
 
-#: resources/views/chart-page.phtml:132 src/ContextualFamilyTreeModule.php:85
+#: resources/views/chart-page.phtml:140 src/ContextualFamilyTreeModule.php:107
 #: src/Presentation/RendererMessages.php:91
 msgid "Contextual family tree"
 msgstr "Kontext-Familienbaum"
 
-#: resources/views/chart-page.phtml:141
+#: resources/views/chart-page.phtml:149
 msgid "JavaScript is required to display the diagram."
 msgstr "Zur Anzeige des Diagramms wird JavaScript benötigt."
 
@@ -70,31 +75,71 @@ msgstr "Zur Anzeige des Diagramms wird JavaScript benötigt."
 msgid "Show this family in the contextual family tree"
 msgstr "Diese Familie im Kontext-Familienbaum anzeigen"
 
-#: src/ContextualFamilyTreeModule.php:90
+#: resources/views/settings-admin.phtml:15
+msgid "These defaults apply to guests. Signed-in users can save their own chart preferences."
+msgstr "Diese Vorgaben gelten für Gäste. Angemeldete Nutzer können eigene Diagrammeinstellungen speichern."
+
+#: resources/views/settings-admin.phtml:22
+msgid "Show the chart button on family pages"
+msgstr "Diagramm-Button auf Familienseiten anzeigen"
+
+#: resources/views/settings-admin.phtml:34
+msgid "The chart background stays white in both palettes, including exports."
+msgstr "Der Diagrammhintergrund bleibt bei beiden Paletten weiß, auch beim Export."
+
+#: resources/views/settings-admin.phtml:38
+msgid "Restore original chart defaults"
+msgstr "Ursprüngliche Diagrammvorgaben wiederherstellen"
+
+#: resources/views/settings-fields.phtml:19
+msgid "CFT paper palette"
+msgstr "CFT-Papierpalette"
+
+#: resources/views/settings-fields.phtml:22
+msgid "Administrator module palette"
+msgstr "Vom Administrator festgelegte Modulfarben"
+
+#: resources/views/settings-user.phtml:26
+msgid "Only display preferences are saved in your user profile, never family tree data."
+msgstr "In Ihrem Nutzerprofil werden nur Darstellungsoptionen gespeichert, keine genealogischen Daten."
+
+#: resources/views/settings-user.phtml:40
+msgid "Apply chart preferences"
+msgstr "Diagrammeinstellungen übernehmen"
+
+#: resources/views/settings-user.phtml:44
+msgid "Restore administrator defaults"
+msgstr "Admin-Vorgaben wiederherstellen"
+
+#: src/ContextualFamilyTreeModule.php:112
 msgid "Contextual Family Tree chart for webtrees, based on the design by José Luís Borges."
 msgstr "Kontext-Familienbaum für webtrees nach dem Entwurf von José Luís Borges."
 
-#: src/ContextualFamilyTreeModule.php:122
+#: src/ContextualFamilyTreeModule.php:144
 msgid "Contextual family tree display preferences"
 msgstr "Anzeigeeinstellungen für den Kontext-Familienbaum"
 
-#: src/ContextualFamilyTreeModule.php:125
-msgid "The browser remembers the legend visibility between visits. This preference contains no genealogy."
-msgstr "Der Browser merkt sich zwischen Besuchen, ob die Legende geöffnet oder geschlossen ist. Diese Einstellung enthält keine genealogischen Daten."
+#: src/ContextualFamilyTreeModule.php:147
+msgid "The legend preference is saved in browser storage. Personal chart settings are saved in the user profile."
+msgstr "Die Legendeneinstellung wird im lokalen Browserspeicher gespeichert. Persönliche Diagrammeinstellungen stehen im Nutzerprofil."
 
-#: src/ContextualFamilyTreeModule.php:127
+#: src/ContextualFamilyTreeModule.php:149
 msgid "Legend visibility (open or closed)"
 msgstr "Sichtbarkeit der Legende (geöffnet oder geschlossen)"
 
-#: src/ContextualFamilyTreeModule.php:131
+#: src/ContextualFamilyTreeModule.php:150
+msgid "Personal chart display settings"
+msgstr "Persönliche Darstellungsoptionen des Diagramms"
+
+#: src/ContextualFamilyTreeModule.php:154
 msgid "The server checks webtrees permissions before sending family tree data to the browser."
 msgstr "Der Server prüft die webtrees-Zugriffsrechte, bevor er genealogische Daten an den Browser übermittelt."
 
-#: src/ContextualFamilyTreeModule.php:134
+#: src/ContextualFamilyTreeModule.php:157
 msgid "Charts are calculated in the browser with local resources, without external rendering services."
 msgstr "Die Diagramme werden im Browser mit lokal bereitgestellten Ressourcen berechnet, ohne externe Darstellungsdienste."
 
-#: src/ContextualFamilyTreeModule.php:137
+#: src/ContextualFamilyTreeModule.php:160
 msgid "Genealogical chart data stays in memory; the module does not save it in browser storage."
 msgstr "Genealogische Diagrammdaten bleiben im Arbeitsspeicher; das Modul speichert sie nicht im lokalen Browserspeicher."
 
@@ -114,21 +159,21 @@ msgstr "Für diesen Kontext-Familienbaum steht kein zugängliches Paar zur Verf�
 msgid "This family tree contains too many records for one request."
 msgstr "Dieser Stammbaum enthält zu viele Datensätze für eine einzelne Anfrage."
 
-#: src/Http/ChartData.php:36
+#: src/Http/ChartData.php:37
 msgid "Method not allowed."
 msgstr "HTTP-Methode nicht erlaubt."
 
-#: src/Http/ChartData.php:47 src/Http/ChartPage.php:53
+#: src/Http/ChartData.php:49 src/Http/ChartPage.php:56
 #: src/Http/PeopleMapRequest.php:37
 msgid "Invalid contextual family tree parameters."
 msgstr "Ungültige Parameter für den Kontext-Familienbaum."
 
-#: src/Http/ChartData.php:66 src/Http/PeopleMapRequest.php:42
+#: src/Http/ChartData.php:69 src/Http/PeopleMapRequest.php:42
 #: src/Privacy/VisibilityPolicy.php:51
 msgid "The requested family tree data is not available."
 msgstr "Die angeforderten Stammbaumdaten sind nicht verfügbar."
 
-#: src/Http/ChartData.php:69
+#: src/Http/ChartData.php:72
 msgid "The requested chart data exceeds the processing limit."
 msgstr "Die angeforderten Diagrammdaten überschreiten die Verarbeitungsgrenze."
 
@@ -296,3 +341,79 @@ msgstr "Das Diagramm konnte nicht exportiert werden. Versuchen Sie eine niedrige
 #: src/Presentation/RendererMessages.php:96
 msgid "Preparing the export…"
 msgstr "Der Export wird vorbereitet…"
+
+#: src/Settings/ChartSettings.php:29
+msgid "Default ancestor generations"
+msgstr "Standardzahl der Vorfahrengenerationen"
+
+#: src/Settings/ChartSettings.php:31
+msgid "Maximum lifespan in years"
+msgstr "Höchstalter in Jahren"
+
+#: src/Settings/ChartSettings.php:33
+msgid "Display dates in the chart"
+msgstr "Datumsangaben im Diagramm anzeigen"
+
+#: src/Settings/ChartSettings.php:34
+msgid "Display ages in the chart"
+msgstr "Altersangaben im Diagramm anzeigen"
+
+#: src/Settings/ChartSettings.php:35
+msgid "Display other marriages"
+msgstr "Weitere Ehen anzeigen"
+
+#: src/Settings/ChartSettings.php:36
+msgid "Display the chart title"
+msgstr "Diagrammtitel anzeigen"
+
+#: src/Settings/ChartSettings.php:37
+msgid "Display the chart footer"
+msgstr "Diagrammfußzeile anzeigen"
+
+#: src/Settings/ChartSettings.php:38
+msgid "Chart font size factor"
+msgstr "Schriftgrößenfaktor des Diagramms"
+
+#: src/Settings/ChartSettings.php:40
+msgid "Maximum name length in chart boxes"
+msgstr "Maximale Namenslänge in den Diagrammkästen"
+
+#: src/Settings/ChartSettings.php:42
+msgid "Determine the couple timespan automatically"
+msgstr "Zeitspanne der Paarkästen automatisch bestimmen"
+
+#: src/Settings/ChartSettings.php:44
+msgid "Years per couple box height"
+msgstr "Jahre pro Höhe eines Paarkastens"
+
+#: src/Settings/ChartSettings.php:46
+msgid "Chart color palette"
+msgstr "Farbpalette des Diagramms"
+
+#: src/Settings/ChartSettings.php:47
+msgid "Return arrow vertical clearance"
+msgstr "Vertikaler Freiraum für zurückkehrende Pfeile"
+
+#: src/Settings/ChartSettings.php:50
+msgid "Long arrow horizontal offset"
+msgstr "Horizontaler Versatz langer Pfeile"
+
+#: src/Settings/ChartSettings.php:52
+msgid "Long arrow vertical offset"
+msgstr "Vertikaler Versatz langer Pfeile"
+
+#: src/Settings/ChartSettings.php:145
+msgid "Module palette: male"
+msgstr "Modulfarbe: männlich"
+
+#: src/Settings/ChartSettings.php:146
+msgid "Module palette: female"
+msgstr "Modulfarbe: weiblich"
+
+#: src/Settings/ChartSettings.php:147
+msgid "Module palette: other"
+msgstr "Modulfarbe: anderes Geschlecht"
+
+#: src/Settings/ChartSettings.php:148
+msgid "Module palette: unknown"
+msgstr "Modulfarbe: unbekanntes Geschlecht"

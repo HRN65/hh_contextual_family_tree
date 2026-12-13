@@ -10,6 +10,8 @@ use Fisharebest\Webtrees\Menu;
 use Fisharebest\Webtrees\Module\AbstractModule;
 use Fisharebest\Webtrees\Module\ModuleChartInterface;
 use Fisharebest\Webtrees\Module\ModuleChartTrait;
+use Fisharebest\Webtrees\Module\ModuleConfigInterface;
+use Fisharebest\Webtrees\Module\ModuleConfigTrait;
 use Fisharebest\Webtrees\Module\ModuleCustomInterface;
 use Fisharebest\Webtrees\Module\ModuleCustomTrait;
 use Fisharebest\Webtrees\Module\ModuleGlobalInterface;
@@ -21,6 +23,10 @@ use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Http\ChartData;
 use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Http\RuntimeAsset;
 use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Runtime\RuntimeFiles;
 use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Presentation\FamilyPageLink;
+use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Settings\ChartSettings;
+use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Http\SettingsPage;
+use Psr\Http\Message\ResponseInterface;
+use Psr\Http\Message\ServerRequestInterface;
 use ReflectionObject;
 
 // Copyright (C) 2026 Hermann Hartenthaler
@@ -28,11 +34,27 @@ use ReflectionObject;
 
 /** Chart registration, contextual family entry and optional browser runtime. */
 final class ContextualFamilyTreeModule extends AbstractModule implements
-    ModuleCustomInterface, ModuleChartInterface, ModuleGlobalInterface
+    ModuleCustomInterface, ModuleChartInterface, ModuleGlobalInterface, ModuleConfigInterface
 {
     use ModuleCustomTrait;
     use ModuleChartTrait;
     use ModuleGlobalTrait;
+    use ModuleConfigTrait;
+
+    public function getAdminAction(ServerRequestInterface $request): ResponseInterface
+    {
+        return (new SettingsPage($this))->get($request);
+    }
+
+    public function postAdminAction(ServerRequestInterface $request): ResponseInterface
+    {
+        return (new SettingsPage($this))->post($request);
+    }
+
+    public function showFamilyPageButton(): bool
+    {
+        return $this->getPreference('show_family_page_button', '1') === '1';
+    }
 
     public function bodyContent(): string
     {
@@ -77,7 +99,7 @@ final class ContextualFamilyTreeModule extends AbstractModule implements
     public function chartUrl(Individual $individual, array $parameters = []): string
     {
         return route(ChartPage::class, ['tree' => $individual->tree()->name(), 'xref' => $individual->xref()]
-            + $parameters + ['generations' => 2]);
+            + $parameters + ['generations' => (new ChartSettings($this))->generations()]);
     }
 
     public function title(): string
@@ -122,9 +144,10 @@ final class ContextualFamilyTreeModule extends AbstractModule implements
                 'name' => I18N::translate('Contextual family tree display preferences'),
                 'special_category' => false,
                 'description' => I18N::translate(
-                    'The browser remembers the legend visibility between visits. This preference contains no genealogy.'
+                    'The legend preference is saved in browser storage. Personal chart settings are saved in the user profile.'
                 ),
-                'data' => [I18N::translate('Legend visibility (open or closed)')],
+                'data' => [I18N::translate('Legend visibility (open or closed)'),
+                    I18N::translate('Personal chart display settings')],
             ]],
             'security_measures' => [
                 I18N::translate(

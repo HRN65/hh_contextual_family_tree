@@ -7,7 +7,7 @@ Worker sind umgesetzt. GPL-Bindings sind geprüft, regulär paketiert und aktiv;
 Runtime-/CSP-Abnahme und Maintainer-Servertest waren erfolgreich.
 
 Rufnamen (#46), Familienwahl über beide Partner (#47) und anonyme private Kinder
-nach Core-Einstellung (#43) ergänzen den Adapter. Zusätzliche Einstellungen und
+nach Core-Einstellung (#43) ergänzen den Adapter. Admin-/Nutzereinstellungen (#24) sind umgesetzt; weitere
 Bedienfunktionen bleiben Phase 2, soziale Familien und weitere Entwürfe Phase 3.
 [Restarbeiten in Reihenfolge](roadmap.md#phase-2-completion-order) ·
 [Runtime und Installation](runtime-integration.md) · [Nutzerhilfe](help-de.md).
@@ -115,7 +115,9 @@ lokalen Algorithmus ersetzt.
 
 Admin-Vorgaben und Nutzerpräferenzen sind getrennt: Generationen, Daten, Alter,
 weitere Ehen, Farben, Höchstalter, Zeitmaßstab, Titel und Footer. Gäste verwenden
-Admin-Vorgaben. Datenschutzoptionen lassen sich durch Nutzer nicht lockern.
+Admin-Vorgaben. Persönliche Abweichungen liegen im webtrees-Nutzerprofil; der
+Zahnraddialog kann sie zurücksetzen. Datenschutzoptionen lassen sich durch Nutzer
+nicht lockern. [Optionen und Datenfluss](settings.md).
 Genealogiedaten verbleiben standardmäßig im Arbeitsspeicher, nicht dauerhaft in IndexedDB.
 
 Zuerst werden Chart-Menü und Personenbox-Menü über die vorhandenen Core-

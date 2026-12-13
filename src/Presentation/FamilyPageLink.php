@@ -28,6 +28,9 @@ final readonly class FamilyPageLink
 
     public function render(): string
     {
+        if (!$this->module->showFamilyPageButton()) {
+            return '';
+        }
         try {
             $request = Registry::container()->get(ServerRequestInterface::class);
             $url = $this->url($request);

@@ -12,6 +12,7 @@ use Hartenthaler\Webtrees\Module\ContextualFamilyTree\ContextualFamilyTreeModule
 use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Data\ChartDetails;
 use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Data\TreeReader;
 use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Privacy\VisibilityPolicy;
+use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Settings\ChartSettings;
 use LengthException;
 use Nyholm\Psr7\Response;
 use Psr\Http\Message\ResponseInterface;
@@ -38,7 +39,8 @@ final readonly class ChartData implements RequestHandlerInterface
         $query = $request->getQueryParams();
         $xref = $request->getAttribute('xref');
         $family = $query['family'] ?? null;
-        $generations = $query['generations'] ?? '2';
+        $settings = new ChartSettings($this->module);
+        $generations = $query['generations'] ?? $settings->effective()['generations'];
         $pattern = '/^' . Gedcom::REGEX_XREF . '$/D';
         if (!is_string($xref) || !preg_match($pattern, $xref) || isset($query['xref'])
             || ($family !== null && (!is_string($family) || !preg_match($pattern, $family)))
@@ -55,7 +57,8 @@ final readonly class ChartData implements RequestHandlerInterface
             $map = (new TreeReader($visibility))->read($xref, $family, (int) $generations);
             $data = ['schema' => 'cft-chart-data/1',
                 'request' => ['xref' => $xref, 'family' => $map->selection->selected, 'generations' => (int) $generations],
-                'renderer' => ['visible_generations' => (int) $generations + 1],
+                'renderer' => ['visible_generations' => (int) $generations + 1,
+                    'options' => $settings->effective(), 'palette' => $settings->colors()],
                 'people_map' => $map->jsonSerialize()] + (new ChartDetails($visibility))->read($map);
             $json = json_encode($data, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE);
             if (strlen($json) > self::MAX_BYTES) {

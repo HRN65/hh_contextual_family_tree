@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Add administrator defaults and a personal chart-settings dialog with reset,
+  original renderer options, four-color module palettes and matching chart/legend/export
+  output; allow disabling the family-page button (#24/#39).
+
 - Document the shared webtrees privacy checks with Privacy Assistant and report
   legend preferences and chart safeguards to the optional Legal Notice module (#27).
 

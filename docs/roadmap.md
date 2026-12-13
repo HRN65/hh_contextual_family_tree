@@ -11,8 +11,9 @@ aktuellen nutzbaren Stand auf Deutsch und Englisch.
 2. **Gemeldete Darstellungsfehler #52, #53, #54:** fehlendes früh verstorbenes Kind
    zunächst synthetisch reproduzieren; danach Popup-Ereignisse chronologisch und
    Ereignis/Datum vor dem Partner anzeigen. Diese Popups gehören zum webtrees-Modul.
-3. **Einstellungen #39 → #24:** Admin-Grundlage und abschaltbaren Familienbutton,
-   dann Administrator-/Nutzeroptionen einschließlich vierter Modulfarbe umsetzen.
+3. **Einstellungen #39 → #24 — umgesetzt:** gemeinsame Admin-Seite mit
+   Button-Schalter, persönliche Optionen mit Reset und vier Modulfarben.
+   [Bedienung und gezielte Prüfungen](settings.md).
 4. **Darstellung #28:** Themes, Dunkelmodus, Kontrast und Tastaturbedienung prüfen;
    Rendererfarben auch für den Export konsistent übergeben.
 5. **Bedienfunktionen #22 → #21 → #26:** Fokuskind-Hinweis/Popover-Aktion,

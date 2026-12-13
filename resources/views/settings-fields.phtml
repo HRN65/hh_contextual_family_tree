@@ -1,0 +1,40 @@
+<?php
+
+declare(strict_types=1);
+
+use Fisharebest\Webtrees\I18N;
+use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Settings\ChartSettings;
+
+/** @var array<string,bool|int|float> $options */
+/** @var string $prefix */
+?>
+<div class="row g-3">
+    <?php foreach (ChartSettings::fields() as $key => $field) : ?>
+        <div class="col-12 col-md-6">
+            <?php $id = $prefix . '-' . $key; ?>
+            <?php if ($key === 'use_gramps_colors') : ?>
+                <label class="form-label" for="<?= e($id) ?>"><?= e($field['label']) ?></label>
+                <select class="form-select" id="<?= e($id) ?>" name="options[<?= e($key) ?>]">
+                    <option value="0" <?= !$options[$key] ? 'selected' : '' ?>>
+                        <?= I18N::translate('CFT paper palette') ?>
+                    </option>
+                    <option value="1" <?= $options[$key] ? 'selected' : '' ?>>
+                        <?= I18N::translate('Administrator module palette') ?>
+                    </option>
+                </select>
+            <?php elseif (is_bool($field['default'])) : ?>
+                <input type="hidden" name="options[<?= e($key) ?>]" value="0">
+                <div class="form-check">
+                    <input type="checkbox" class="form-check-input" id="<?= e($id) ?>"
+                           name="options[<?= e($key) ?>]" value="1" <?= $options[$key] ? 'checked' : '' ?>>
+                    <label class="form-check-label" for="<?= e($id) ?>"><?= e($field['label']) ?></label>
+                </div>
+            <?php else : ?>
+                <label class="form-label" for="<?= e($id) ?>"><?= e($field['label']) ?></label>
+                <input type="number" class="form-control" id="<?= e($id) ?>" name="options[<?= e($key) ?>]"
+                       min="<?= $field['min'] ?>" max="<?= $field['max'] ?>" step="<?= $field['step'] ?>"
+                       value="<?= e((string) $options[$key]) ?>" required>
+            <?php endif ?>
+        </div>
+    <?php endforeach ?>
+</div>

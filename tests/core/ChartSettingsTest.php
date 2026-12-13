@@ -1,0 +1,138 @@
+<?php
+
+declare(strict_types=1);
+
+use Fisharebest\Webtrees\Auth;
+use Fisharebest\Webtrees\Contracts\UserInterface;
+use Fisharebest\Webtrees\Factories\CacheFactory;
+use Fisharebest\Webtrees\Http\Middleware\LoadRoutes;
+use Fisharebest\Webtrees\Module\ModuleChartInterface;
+use Fisharebest\Webtrees\Module\ModuleThemeInterface;
+use Fisharebest\Webtrees\Module\WebtreesTheme;
+use Fisharebest\Webtrees\Registry;
+use Fisharebest\Webtrees\Services\ModuleService;
+use Fisharebest\Webtrees\Tree;
+use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Http\ChartPage;
+use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Settings\ChartSettings;
+use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Http\ChartData;
+use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Presentation\FamilyPageLink;
+use Nyholm\Psr7\Response;
+use Nyholm\Psr7\ServerRequest;
+use PHPUnit\Framework\TestCase;
+use Psr\Http\Message\ResponseInterface;
+use Psr\Http\Message\ServerRequestInterface;
+use Psr\Http\Server\RequestHandlerInterface;
+
+final class ChartSettingsTest extends TestCase
+{
+    protected function setUp(): void
+    {
+        $_SESSION = ['wt_user' => $GLOBALS['cft_admin']->id()];
+        Registry::cache(new CacheFactory());
+        $GLOBALS['cft_module']->setEnabled(true);
+        $request = (new ServerRequest('GET', 'http://localhost/index.php'))
+            ->withAttribute('base_url', 'http://localhost')->withAttribute('tree', $GLOBALS['cft_tree'])
+            ->withAttribute('user', Auth::user())->withAttribute('xref', 'I_MULTI')->withAttribute('client-ip', '127.0.0.1');
+        Registry::container()->set(ServerRequestInterface::class, $request);
+        Registry::container()->set(UserInterface::class, Auth::user());
+        Registry::container()->set(Tree::class, $GLOBALS['cft_tree']);
+        $theme = new WebtreesTheme();
+        $theme->setName('webtrees');
+        Registry::container()->set(ModuleThemeInterface::class, $theme);
+        Registry::container()->get(LoadRoutes::class)->process($request, new class implements RequestHandlerInterface {
+            public function handle(ServerRequestInterface $request): ResponseInterface
+            {
+                return new Response();
+            }
+        });
+        Registry::container()->get(ModuleService::class)->bootModules($theme);
+        $map = Registry::routeFactory()->routeMap();
+        $route = method_exists($map, 'getRoute') ? $map->getRoute(ChartPage::class) : $map->get(ChartPage::class);
+        $request = $request->withAttribute('route', $route);
+        Registry::container()->set(ServerRequestInterface::class, $request);
+    }
+
+
+    protected function tearDown(): void
+    {
+        $module = $GLOBALS['cft_module'];
+        $module->setPreference('chart_options', '{}');
+        $module->setPreference('show_family_page_button', '1');
+        (new ChartSettings($module))->saveColors([]);
+        foreach (['admin', 'member'] as $role) {
+            $GLOBALS['cft_' . $role]->setPreference(ChartSettings::USER_KEY, '');
+        }
+    }
+
+    public function testBoundsRolesAndPersonalReset(): void
+    {
+        $settings = new ChartSettings($GLOBALS['cft_module']);
+        $settings->saveDefaults(['max_age' => 999, 'generations' => 4]);
+        self::assertSame(130, $settings->defaults()['max_age']);
+        $settings->saveUser(['max_age' => 10, 'font_factor' => 9, 'font_family' => 'fake', 'privacy' => 0]);
+        self::assertSame(65, $settings->effective()['max_age']);
+        self::assertSame(2.0, $settings->effective()['font_factor']);
+        self::assertArrayNotHasKey('font_family', $settings->effective());
+        self::assertArrayNotHasKey('privacy', $settings->effective());
+        $_SESSION = [];
+        Registry::cache(new CacheFactory());
+        self::assertSame(130, $settings->effective()['max_age']);
+        self::assertSame(4, $settings->generations());
+        $_SESSION = ['wt_user' => $GLOBALS['cft_admin']->id()];
+        Registry::cache(new CacheFactory());
+        $settings->resetUser();
+        self::assertSame($settings->defaults(), $settings->effective());
+    }
+
+    public function testAdminPageAndFamilyButtonSwitch(): void
+    {
+        $module = $GLOBALS['cft_module'];
+        $request = Registry::container()->get(ServerRequestInterface::class);
+        self::assertSame(200, $module->getAdminAction($request)->getStatusCode());
+        self::assertSame(303, $module->postAdminAction($request->withParsedBody([
+            'show_family_page_button' => '0', 'options' => ['show_dates' => '0'],
+            'colors' => ['other_color' => '#123456'],
+        ]))->getStatusCode());
+        self::assertFalse($module->showFamilyPageButton());
+        self::assertFalse((new ChartSettings($module))->effective()['show_dates']);
+        self::assertSame('#123456', (new ChartSettings($module))->colors()['other_color']);
+        $familyRequest = $request->withAttribute('xref', 'F_MULTI1')->withAttribute('route',
+            (object) ['handler' => 'Fisharebest\\Webtrees\\Http\\RequestHandlers\\FamilyPage']);
+        Registry::container()->set(ServerRequestInterface::class, $familyRequest);
+        self::assertSame('', (new FamilyPageLink($module))->render());
+        $module->setPreference('show_family_page_button', '1');
+        self::assertStringContainsString('family-page.js', (new FamilyPageLink($module))->render());
+        $module->postAdminAction($request->withParsedBody(['settings_action' => 'reset']));
+        self::assertSame(95, (new ChartSettings($module))->defaults()['max_age']);
+        self::assertSame(ChartSettings::colorDefaults(), (new ChartSettings($module))->colors());
+        $_SESSION = [];
+        Registry::cache(new CacheFactory());
+        self::assertSame(403, $module->postAdminAction($request)->getStatusCode());
+        self::assertSame(403, $module->getAdminAction($request)->getStatusCode());
+    }
+
+    public function testDialogSaveAndEndpointOptions(): void
+    {
+        $module = $GLOBALS['cft_module'];
+        $request = Registry::container()->get(ServerRequestInterface::class);
+        $page = new ChartPage($module);
+        $response = $page->handle($request->withMethod('POST')->withParsedBody([
+            'xref' => 'I_MULTI', 'family' => 'F_MULTI1', 'generations' => '2', 'settings_action' => 'apply',
+            'options' => ['max_age' => 120, 'generations' => 3, 'show_dates' => '0'],
+        ]));
+        self::assertSame(303, $response->getStatusCode());
+        self::assertStringContainsString('generations=3', $response->getHeaderLine('Location'));
+        $query = $request->withMethod('GET')->withQueryParams(['family' => 'F_MULTI1', 'generations' => '3']);
+        $html = (string) $page->handle($query)->getBody();
+        self::assertStringContainsString('id="cft-settings"', $html);
+        self::assertStringContainsString('data-cft-settings-form', $html);
+        $data = json_decode((string) (new ChartData($module))->handle($query)->getBody(), true);
+        self::assertSame(120, $data['renderer']['options']['max_age']);
+        self::assertFalse($data['renderer']['options']['show_dates']);
+        self::assertArrayHasKey('other_color', $data['renderer']['palette']);
+        $page->handle($request->withMethod('POST')->withParsedBody([
+            'xref' => 'I_MULTI', 'family' => 'F_MULTI1', 'generations' => '3', 'settings_action' => 'reset',
+        ]));
+        self::assertSame(95, (new ChartSettings($module))->effective()['max_age']);
+    }
+}

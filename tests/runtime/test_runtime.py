@@ -144,6 +144,18 @@ class RuntimeTest(unittest.TestCase):
         self.assertEqual(rows[0]['status'], 'iiiinn')
         self.assertEqual(set(rows[0]['genero']), {'M', 'F', 'U'})
 
+    def test_configured_maximum_age_reaches_compute_and_palette_is_scoped(self):
+        from unittest.mock import patch
+        document = json.loads((ROOT / 'tests/reference/fixtures/sample-people.json').read_text(encoding='utf-8'))
+        with patch.object(adapter, 'compute', wraps=adapter.compute) as compute:
+            adapter.prepare(document, max_age=120)
+            self.assertEqual(compute.call_args.kwargs['max_age'], 120)
+        previous = sys.modules.get('gramps.gen.config')
+        with adapter.module_palette({'other_color':'#123456'}):
+            provider = sys.modules['gramps.gen.config']
+            self.assertEqual(provider.config.get('colors.other-alive'), ['#123456', '#123456'])
+        self.assertIs(sys.modules.get('gramps.gen.config'), previous)
+
     def test_recorded_death_age_is_used_only_when_unambiguous(self):
         cases = {'1d':'i', '0y 1m 2d':'i', '11m':'i', '4y':'i', '4y 11m':'i',
                  '5y':'m', '17y':'m', '18y':'s', '80y':'s', '<1y':'i', '>20y':'s',
