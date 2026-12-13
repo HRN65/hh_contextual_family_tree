@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace Hartenthaler\Webtrees\Module\ContextualFamilyTree\Http;
 
 use Fisharebest\Webtrees\Auth;
+use Fisharebest\Webtrees\FlashMessages;
+use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Internationalization\MoreI18N;
 use Fisharebest\Webtrees\Http\ViewResponseTrait;
 use Hartenthaler\Webtrees\Module\ContextualFamilyTree\ContextualFamilyTreeModule;
 use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Settings\ChartSettings;
@@ -48,6 +50,8 @@ final class SettingsPage
         $settings->saveColors(!$reset && is_array($values['colors'] ?? null) ? $values['colors'] : []);
         $this->module->setPreference('show_family_page_button',
             $reset || ($values['show_family_page_button'] ?? '0') === '1' ? '1' : '0');
+        FlashMessages::addMessage(MoreI18N::xlate('The preferences for the module “%s” have been updated.',
+            $this->module->title()), 'success');
         return new Response(303, ['Location' => $this->module->getConfigLink(),
             'Cache-Control' => 'private, no-store']);
     }

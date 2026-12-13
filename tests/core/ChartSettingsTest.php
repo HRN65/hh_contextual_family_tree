@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use Fisharebest\Webtrees\Auth;
+use Fisharebest\Webtrees\FlashMessages;
 use Fisharebest\Webtrees\Contracts\UserInterface;
 use Fisharebest\Webtrees\Factories\CacheFactory;
 use Fisharebest\Webtrees\Http\Middleware\LoadRoutes;
@@ -93,6 +94,11 @@ final class ChartSettingsTest extends TestCase
             'show_family_page_button' => '0', 'options' => ['show_dates' => '0'],
             'colors' => ['other_color' => '#123456'],
         ]))->getStatusCode());
+        $messages = FlashMessages::getMessages();
+        self::assertCount(1, $messages);
+        self::assertSame('success', $messages[0]->status);
+        self::assertStringContainsString($module->title(), $messages[0]->text);
+        self::assertSame([], FlashMessages::getMessages());
         self::assertFalse($module->showFamilyPageButton());
         self::assertFalse((new ChartSettings($module))->effective()['show_dates']);
         self::assertSame('#123456', (new ChartSettings($module))->colors()['other_color']);
@@ -103,12 +109,16 @@ final class ChartSettingsTest extends TestCase
         $module->setPreference('show_family_page_button', '1');
         self::assertStringContainsString('family-page.js', (new FamilyPageLink($module))->render());
         $module->postAdminAction($request->withParsedBody(['settings_action' => 'reset']));
+        $messages = FlashMessages::getMessages();
+        self::assertCount(1, $messages);
+        self::assertSame('success', $messages[0]->status);
         self::assertSame(95, (new ChartSettings($module))->defaults()['max_age']);
         self::assertSame(ChartSettings::colorDefaults(), (new ChartSettings($module))->colors());
         $_SESSION = [];
         Registry::cache(new CacheFactory());
         self::assertSame(403, $module->postAdminAction($request)->getStatusCode());
         self::assertSame(403, $module->getAdminAction($request)->getStatusCode());
+        self::assertSame([], FlashMessages::getMessages());
     }
 
     public function testDialogSaveAndEndpointOptions(): void

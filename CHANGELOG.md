@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Confirm saved or reset administrator settings with the standard webtrees
+  success message.
+
 - Remove duplicate build sources from installable packages and verify their
   contents against entry-point references and the runtime manifest.
 
