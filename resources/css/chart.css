@@ -35,3 +35,5 @@
     .cft-scene { position: static; transform: none !important; width: 100% !important; height: auto !important; }
     #cft-chart .cft-hit-overlay, .cft-popover { display: none; }
 }
+
+.cft-person-tab #cft-chart { height: clamp(280px, 45vh, 540px); }

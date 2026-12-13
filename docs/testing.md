@@ -404,3 +404,12 @@ extractable Unicode text, embedded fonts, text baselines inside the page and
 vector paths without image rasterization. PDFs and detailed output stay under
 ignored `build/issue25`; the summarized original-SVG run is recorded in
 [the report](reports/print-pdf-2026-12-13.json).
+
+### Targeted person-tab checks (#26)
+
+With `CFT_CORE` pointing to either marked disposable core checkout, run
+`php -d extension=php_pdo_sqlite.dll tests/tools/vendor/bin/phpunit -c phpunit-core.xml --filter PersonTabTest`.
+Set `CFT_TAB_CAPTURE=1` to capture fictional HTML/JSON under `build/`, then run
+`node tests/browser/person-tab.cjs`. This browser check simulates the Worker:
+no additional Pyodide/renderer matrix or running-server acceptance is implied.
+[Tab behavior and privacy](person-tab.md).

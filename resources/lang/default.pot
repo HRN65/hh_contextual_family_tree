@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Contextual Family Tree\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-13 21:38+0100\n"
+"POT-Creation-Date: 2026-12-13 21:59+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -25,7 +25,7 @@ msgstr ""
 msgid "The root family is shown in addition."
 msgstr ""
 
-#: resources/views/chart-page.phtml:70
+#: resources/views/chart-page.phtml:70 resources/views/person-tab.phtml:20
 #, php-format
 msgid "Root: family of origin of %s"
 msgstr ""
@@ -34,11 +34,11 @@ msgstr ""
 msgid "View individual"
 msgstr ""
 
-#: resources/views/chart-page.phtml:103
+#: resources/views/chart-page.phtml:103 resources/views/person-tab.phtml:32
 msgid "Chart controls"
 msgstr ""
 
-#: resources/views/chart-page.phtml:107
+#: resources/views/chart-page.phtml:107 resources/views/person-tab.phtml:39
 msgid "Fit to window"
 msgstr ""
 
@@ -59,7 +59,7 @@ msgstr ""
 msgid "Chart preferences"
 msgstr ""
 
-#: resources/views/chart-page.phtml:136
+#: resources/views/chart-page.phtml:136 resources/views/person-tab.phtml:28
 msgid "Try again"
 msgstr ""
 
@@ -67,17 +67,25 @@ msgstr ""
 msgid "Click a person for details; double-click to change the root. Use +/− to zoom, arrow keys to move, 0 to fit, and F for full screen."
 msgstr ""
 
-#: resources/views/chart-page.phtml:140 src/ContextualFamilyTreeModule.php:107
+#: resources/views/chart-page.phtml:140 src/ContextualFamilyTreeModule.php:138
 #: src/Presentation/RendererMessages.php:92
 msgid "Contextual family tree"
 msgstr ""
 
-#: resources/views/chart-page.phtml:149
+#: resources/views/chart-page.phtml:149 resources/views/person-tab.phtml:50
 msgid "JavaScript is required to display the diagram."
 msgstr ""
 
 #: resources/views/family-page-link.phtml:14
 msgid "Show this family in the contextual family tree"
+msgstr ""
+
+#: resources/views/person-tab.phtml:42
+msgid "Open full chart"
+msgstr ""
+
+#: resources/views/person-tab.phtml:45
+msgid "Click a person to open their individual page. Use +/− to zoom and 0 to fit."
 msgstr ""
 
 #: resources/views/settings-admin.phtml:15
@@ -116,35 +124,35 @@ msgstr ""
 msgid "Restore administrator defaults"
 msgstr ""
 
-#: src/ContextualFamilyTreeModule.php:112
+#: src/ContextualFamilyTreeModule.php:143
 msgid "Contextual Family Tree chart for webtrees, based on the design by José Luís Borges."
 msgstr ""
 
-#: src/ContextualFamilyTreeModule.php:144
+#: src/ContextualFamilyTreeModule.php:175
 msgid "Contextual family tree display preferences"
 msgstr ""
 
-#: src/ContextualFamilyTreeModule.php:147
+#: src/ContextualFamilyTreeModule.php:178
 msgid "The legend preference is saved in browser storage. Personal chart settings are saved in the user profile."
 msgstr ""
 
-#: src/ContextualFamilyTreeModule.php:149
+#: src/ContextualFamilyTreeModule.php:180
 msgid "Legend visibility (open or closed)"
 msgstr ""
 
-#: src/ContextualFamilyTreeModule.php:150
+#: src/ContextualFamilyTreeModule.php:181
 msgid "Personal chart display settings"
 msgstr ""
 
-#: src/ContextualFamilyTreeModule.php:154
+#: src/ContextualFamilyTreeModule.php:185
 msgid "The server checks webtrees permissions before sending family tree data to the browser."
 msgstr ""
 
-#: src/ContextualFamilyTreeModule.php:157
+#: src/ContextualFamilyTreeModule.php:188
 msgid "Charts are calculated in the browser with local resources, without external rendering services."
 msgstr ""
 
-#: src/ContextualFamilyTreeModule.php:160
+#: src/ContextualFamilyTreeModule.php:191
 msgid "Genealogical chart data stays in memory; the module does not save it in browser storage."
 msgstr ""
 
@@ -168,17 +176,17 @@ msgstr ""
 msgid "Method not allowed."
 msgstr ""
 
-#: src/Http/ChartData.php:49 src/Http/ChartPage.php:56
+#: src/Http/ChartData.php:52 src/Http/ChartPage.php:55
 #: src/Http/PeopleMapRequest.php:37
 msgid "Invalid contextual family tree parameters."
 msgstr ""
 
-#: src/Http/ChartData.php:69 src/Http/PeopleMapRequest.php:42
-#: src/Privacy/VisibilityPolicy.php:51
+#: src/Http/ChartData.php:80 src/Http/PeopleMapRequest.php:42
+#: src/Privacy/VisibilityPolicy.php:55
 msgid "The requested family tree data is not available."
 msgstr ""
 
-#: src/Http/ChartData.php:72
+#: src/Http/ChartData.php:83
 msgid "The requested chart data exceeds the processing limit."
 msgstr ""
 

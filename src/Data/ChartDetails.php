@@ -32,7 +32,7 @@ final class ChartDetails
     }
 
     /** @return array{persons:object,families:object} */
-    public function read(PeopleMap $map): array
+    public function read(PeopleMap $map, bool $compact = false): array
     {
         $this->visibility->assertScope();
         $this->events = 0;
@@ -46,6 +46,13 @@ final class ChartDetails
             $person = Registry::individualFactory()->make((string) $xref, $this->visibility->tree);
             if ($person === null || !$this->visibility->person($person)) {
                 $this->visibility->deny();
+            }
+            if ($compact) {
+                // The tab links directly to the core person page; no popup events or family links are needed.
+                $persons[$xref] = $this->identity($person) + [
+                    'interactive' => $person->canShowName() && $this->visibility->facts($person, ['NAME']) !== [],
+                ];
+                continue;
             }
             $own = [];
             foreach ($reader->spouseFamilies($person) as $family) {

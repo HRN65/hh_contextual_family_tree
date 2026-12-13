@@ -81,6 +81,8 @@ measures. CFT has no dependency on that module or `hh_privacy_assistant`.
   family context and links to ordinary webtrees pages. Administrators set defaults;
   signed-in users can choose their own place sources and PLAC format.
 * Click for details, double-click to change the root, zoom, pan, fit and full screen.
+* A compact person tab loads on opening, shows two ancestor generations and links
+  directly to person pages or the full chart with the same root.
 * Back/forward navigation and reuse of the browser runtime between root changes.
 * SVG export, PNG at 1×/2×/4×, optional legend and a one-page browser print/PDF view.
 * English/German interface with standard terminology supplied by webtrees itself.

@@ -21,15 +21,16 @@ export function mountViewer(svg, regions, payload, config, navigate, focus, lege
   scene.style.height = `${height}px`;
   scene.append(svg);
   chart.replaceChildren(scene);
-  const interaction = attachInteraction(scene, svg, regions, payload, config.interaction, navigate);
+  const interaction = attachInteraction(scene, svg, regions, payload, config.interaction,
+    navigate, config.compact === true);
   const viewport = attachViewport(chart, scene, width, height, config.interaction);
-  const legend = attachLegend(legendSvg);
-  const download = attachExport(svg, legendSvg, payload, config);
+  const legend = config.compact ? null : attachLegend(legendSvg);
+  const download = config.compact ? null : attachExport(svg, legendSvg, payload, config);
   if (focus) {
     const root = payload.request.xref || payload.people_map.root.h;
     [...interaction.overlay.querySelectorAll('[data-person]')].find(item => item.dataset.person === root)?.focus({preventScroll: true});
   }
   return {svg, dispose: () => {
-    interaction.dispose(); viewport.dispose(); legend.dispose(); download.dispose(); scene.remove();
+    interaction.dispose(); viewport.dispose(); legend?.dispose(); download?.dispose(); scene.remove();
   }};
 }

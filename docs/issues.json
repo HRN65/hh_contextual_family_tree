@@ -389,7 +389,8 @@
       "frontend"
     ],
     "issueNumber": 26,
-    "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/26"
+    "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/26",
+    "status": "Umgesetzt: standardmäßiger AJAX-Tab mit gemeinsamem Root-/Datenschutz-/Runtime-Pfad, zwei Ahnengenerationen, Zoom/Einpassen und direkter Personennavigation. Tab-Recht auch am JSON-Endpunkt; keine Popup-Daten. Gezielt auf beiden Cores und im Browser mit simuliertem Worker geprüft."
   },
   {
     "planId": "CFT-28",

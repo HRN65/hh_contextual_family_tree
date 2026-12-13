@@ -15,6 +15,7 @@ use Fisharebest\Webtrees\I18N;
 use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Internationalization\MoreI18N;
 use Fisharebest\Webtrees\Individual;
 use Fisharebest\Webtrees\Module\ModuleChartInterface;
+use Fisharebest\Webtrees\Module\ModuleTabInterface;
 use Fisharebest\Webtrees\Module\ModuleInterface;
 use Fisharebest\Webtrees\Registry;
 use Fisharebest\Webtrees\Services\TreeService;
@@ -30,7 +31,7 @@ final readonly class VisibilityPolicy
     {
     }
 
-    public function assertScope(): void
+    public function assertScope(bool $tab = false): void
     {
         $accessible = Registry::container()->get(TreeService::class)->all()
             ->first(fn (Tree $tree): bool => $tree->id() === $this->tree->id());
@@ -39,6 +40,9 @@ final readonly class VisibilityPolicy
         }
         try {
             Auth::checkComponentAccess($this->module, ModuleChartInterface::class, $this->tree, Auth::user());
+            if ($tab) {
+                Auth::checkComponentAccess($this->module, ModuleTabInterface::class, $this->tree, Auth::user());
+            }
         } catch (HttpException) {
             // 2.2 uses HttpAccessDeniedException; 2.3 uses HttpForbiddenException.
             $this->deny();

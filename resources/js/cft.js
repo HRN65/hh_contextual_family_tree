@@ -3,10 +3,12 @@ import './settings.js';
 import {validateSvg} from './svg-validation.js';
 import {mountViewer} from './viewer.js';
 import {attachNavigation} from './navigation.js';
+import {localUrl} from './person-popover.js';
 
 const element = document.getElementById('cft-config');
 if (element) {
   let config = JSON.parse(element.textContent);
+  const compact = config.compact === true;
   const status = document.getElementById('cft-status');
   const controls = document.getElementById('cft-load-controls');
   const cancel = document.getElementById('cft-cancel');
@@ -37,7 +39,10 @@ if (element) {
     controls.hidden = cancel.hidden && retry.hidden;
     if (!['data', 'runtime', 'drawing'].includes(code)) document.getElementById('cft-loading')?.classList.add('d-none');
   };
-  const navigation = attachNavigation(() => config,
+  const navigation = compact ? {
+    navigate: value => { const url = localUrl(value); if (url) location.assign(url); },
+    cancel: () => {},
+  } : attachNavigation(() => config,
     () => { ++serial; clear(); controls.hidden = false; report('data'); },
     next => { config = next; focus = true; start(); },
     () => { document.getElementById('cft-loading')?.classList.add('d-none'); report('network'); });
@@ -103,10 +108,11 @@ if (element) {
     }
   };
   cancel.addEventListener('click', () => { ++serial; navigation.cancel(); stop(); clear(); report('cancelled'); });
-  retry.addEventListener('click', () => navigation.navigate(location.href, {push: false}));
+  retry.addEventListener('click', () => compact ? start() : navigation.navigate(location.href, {push: false}));
   addEventListener('pagehide', () => { ++serial; stop(); clear(); navigation.cancel(); });
   addEventListener('pageshow', event => {
     if (event.persisted) {
+      if (compact) { start(); return; }
       document.getElementById('cft-options').replaceChildren();
       navigation.navigate(location.href, {push: false});
     }

@@ -59,7 +59,9 @@ export function attachViewport(chart, scene, width, height, labels) {
       if (['+', '='].includes(event.key)) zoom(1.25);
       else if (['-', '−'].includes(event.key)) zoom(0.8);
       else if (event.key === '0') fit();
-      else if (event.key.toLowerCase() === 'f') fullscreen();
+      else if (event.key.toLowerCase() === 'f') {
+        if (viewer.querySelector('[data-cft-view="fullscreen"]')) fullscreen();
+      }
       else {
         x += event.key === 'ArrowLeft' ? 40 : event.key === 'ArrowRight' ? -40 : 0;
         y += event.key === 'ArrowUp' ? 40 : event.key === 'ArrowDown' ? -40 : 0;
@@ -112,7 +114,7 @@ export function attachViewport(chart, scene, width, height, labels) {
   observer.observe(chart);
   document.addEventListener('fullscreenchange', () => {
     const button = viewer.querySelector('[data-cft-view="fullscreen"]');
-    button.setAttribute('aria-pressed', document.fullscreenElement === viewer ? 'true' : 'false');
+    button?.setAttribute('aria-pressed', document.fullscreenElement === viewer ? 'true' : 'false');
     requestAnimationFrame(fit);
   }, options);
   fit();

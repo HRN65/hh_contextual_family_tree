@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Add a compact, lazily loaded person tab with two ancestor generations, zoom/fit,
+  direct links to person pages and a full-chart link preserving the root family (#26).
+
 - Fit the print/PDF chart to the available page area instead of a fixed height,
   keeping smaller paper formats on one page. Verify vector PDF output with
   selectable text and embedded fonts in Edge and Chrome (#25).

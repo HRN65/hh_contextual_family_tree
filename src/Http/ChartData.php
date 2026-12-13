@@ -39,10 +39,13 @@ final readonly class ChartData implements RequestHandlerInterface
         $query = $request->getQueryParams();
         $xref = $request->getAttribute('xref');
         $family = $query['family'] ?? null;
+        $context = $query['context'] ?? 'chart';
         $settings = new ChartSettings($this->module);
         $generations = $query['generations'] ?? $settings->effective()['generations'];
         $pattern = '/^' . Gedcom::REGEX_XREF . '$/D';
-        if (!is_string($xref) || !preg_match($pattern, $xref) || isset($query['xref'])
+        if (!in_array($context, ['chart', 'tab'], true)
+            || ($context === 'tab' && !in_array($generations, [2, '2'], true))
+            || !is_string($xref) || !preg_match($pattern, $xref) || isset($query['xref'])
             || ($family !== null && (!is_string($family) || !preg_match($pattern, $family)))
             || (!is_string($generations) && !is_int($generations))
             || !preg_match('/^[1-6]$/D', (string) $generations)) {
@@ -54,12 +57,20 @@ final readonly class ChartData implements RequestHandlerInterface
                 throw new HttpNotFoundException();
             }
             $visibility = new VisibilityPolicy($tree, $this->module);
+            $visibility->assertScope($context === 'tab');
             $map = (new TreeReader($visibility))->read($xref, $family, (int) $generations);
+            $options = $settings->effective();
+            if ($context === 'tab') {
+                $options['show_title'] = false;
+                $options['show_footer'] = false;
+            }
+            $details = (new ChartDetails($visibility, $options))->read($map, $context === 'tab');
             $data = ['schema' => 'cft-chart-data/1',
-                'request' => ['xref' => $xref, 'family' => $map->selection->selected, 'generations' => (int) $generations],
+                'request' => ['xref' => $xref, 'family' => $map->selection->selected,
+                    'generations' => (int) $generations],
                 'renderer' => ['visible_generations' => (int) $generations + 1,
-                    'options' => $settings->effective(), 'palette' => $settings->colors()],
-                'people_map' => $map->jsonSerialize()] + (new ChartDetails($visibility, $settings->effective()))->read($map);
+                    'options' => $options, 'palette' => $settings->colors()],
+                'people_map' => $map->jsonSerialize()] + $details;
             $json = json_encode($data, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE);
             if (strlen($json) > self::MAX_BYTES) {
                 throw new LengthException();

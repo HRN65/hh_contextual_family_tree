@@ -15,8 +15,7 @@ use Hartenthaler\Webtrees\Module\ContextualFamilyTree\ContextualFamilyTreeModule
 use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Data\TreeReader;
 use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Data\RootSelection;
 use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Privacy\VisibilityPolicy;
-use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Runtime\RuntimeFiles;
-use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Presentation\RendererMessages;
+use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Presentation\ChartRuntimeConfig;
 use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Settings\ChartSettings;
 use Nyholm\Psr7\Response;
 use Psr\Http\Message\ResponseInterface;
@@ -104,26 +103,8 @@ final class ChartPage implements RequestHandlerInterface
             'partners' => $this->partners($selection),
             'script_url' => $this->module->assetUrl('js/cft.min.js'),
             'css_url' => $this->module->assetUrl('css/chart.css'),
-            'runtime_config' => $this->runtimeConfig($request, $selection, (int) $generations),
+            'runtime_config' => (new ChartRuntimeConfig($this->module))->make($tree, $xref, $selection, (int) $generations),
         ])->withHeader('Cache-Control', 'private, no-store');
-    }
-
-    /** @return array<string,mixed> */
-    private function runtimeConfig(ServerRequestInterface $request, RootSelection $selection, int $generations): array
-    {
-        $tree = Validator::attributes($request)->tree();
-        $runtime = new RuntimeFiles($this->module->resourcesFolder() . 'runtime');
-        // The last query value deliberately ends with '/': Pyodide appends fixed filenames.
-        // This supports both rewritten URLs and index.php?route=... without changing Pyodide.
-        $base = route(RuntimeAsset::class, ['v' => $runtime->version(), 'file' => 'CFT_FILENAME']);
-        return ['runtimeBase' => str_replace('CFT_FILENAME', '/', $base),
-            'rendererReady' => $runtime->rendererReady(), 'treeName' => $tree->title(),
-            'hasRoot' => $selection->selected !== null,
-            'dataUrl' => route(ChartData::class, ['tree' => $tree->name(), 'xref' => $request->getAttribute('xref'),
-                'family' => $selection->selected, 'generations' => $generations]),
-            'labels' => RendererMessages::labels() + RendererMessages::legend(),
-            'messages' => RendererMessages::interface(), 'tools' => RendererMessages::tools(),
-            'interaction' => RendererMessages::interaction()];
     }
 
     /** @return list<array{xref:string,label:string}> */

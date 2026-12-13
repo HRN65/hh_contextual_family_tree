@@ -2,6 +2,16 @@
 
 [English](help.md) · [README](../README.md)
 
+## Kompakte Ansicht auf der Personenseite
+
+Öffnen Sie auf der Personenseite den Tab **Kontext-Familienbaum**. Er lädt erst beim
+Öffnen und zeigt das Wurzelpaar und zwei Ahnengenerationen. Zoomen und Einpassen
+sind möglich; ein Klick auf eine Person öffnet direkt deren Personenseite.
+**Im Diagramm öffnen** übernimmt dieselbe Wurzelfamilie. Die kompakte Ansicht hat
+keine Personen-Popups, Exporte oder Einstellungen. Der Administrator konfiguriert
+den Tab über die normale webtrees-Tabverwaltung. Sowohl Tab- als auch Diagrammzugriff
+müssen freigegeben sein.
+
 ## Einstieg und Familienauswahl
 
 Öffnen Sie **Diagramme → Kontext-Familienbaum**, das Diagramm-Menü einer Person

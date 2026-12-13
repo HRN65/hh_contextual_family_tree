@@ -3,7 +3,7 @@ import {localUrl, showPerson} from './person-popover.js';
 const ns = 'http://www.w3.org/2000/svg';
 
 // Original SVG is untouched. This sibling SVG is a disposable UI overlay, never an export source.
-export function attachInteraction(scene, svg, regions, payload, labels, navigate) {
+export function attachInteraction(scene, svg, regions, payload, labels, navigate, compact = false) {
   const controller = new AbortController();
   const options = {signal: controller.signal};
   const overlay = document.createElementNS(ns, 'svg');
@@ -39,13 +39,14 @@ export function attachInteraction(scene, svg, regions, payload, labels, navigate
     rect.classList.add('cft-hit');
     rect.dataset.person = person.xref;
     rect.dataset.kind = region.kind;
-    rect.setAttribute('role', 'button');
+    rect.setAttribute('role', compact ? 'link' : 'button');
     rect.setAttribute('aria-label', person.name);
-    rect.setAttribute('aria-haspopup', 'dialog');
+    if (!compact) rect.setAttribute('aria-haspopup', 'dialog');
     rect.setAttribute('tabindex', seen.has(person.xref) ? '-1' : '0');
     seen.add(person.xref);
     const open = () => {
       close();
+      if (compact) { navigate(person.url); return; }
       trigger = rect;
       active = showPerson(rect, person, payload, labels, navigate);
     };
@@ -53,14 +54,14 @@ export function attachInteraction(scene, svg, regions, payload, labels, navigate
       event.stopPropagation();
       clearTimeout(timer);
       // Touch and keyboard do not need a double-click delay.
-      if (event.detail === 0 || event.pointerType === 'touch') open();
+      if (compact || event.detail === 0 || event.pointerType === 'touch') open();
       else if (event.detail === 1) timer = setTimeout(open, 250);
     }, options);
-    rect.addEventListener('dblclick', event => { event.stopPropagation(); root(person, open); }, options);
+    rect.addEventListener('dblclick', event => { event.stopPropagation(); if (!compact) root(person, open); }, options);
     rect.addEventListener('keydown', event => {
       if (event.key === 'Enter' || event.key === ' ') {
         event.preventDefault();
-        if (event.shiftKey && event.key === 'Enter') root(person, open); else open();
+        if (!compact && event.shiftKey && event.key === 'Enter') root(person, open); else open();
       }
     }, options);
     overlay.append(rect);

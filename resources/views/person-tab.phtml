@@ -1,0 +1,54 @@
+<?php
+
+declare(strict_types=1);
+
+use Fisharebest\Webtrees\I18N;
+use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Internationalization\MoreI18N;
+use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Data\RootSelection;
+
+/** @var string $title */
+/** @var string $individual_name */
+/** @var RootSelection $selection */
+/** @var string $chart_url */
+/** @var string $script_url */
+/** @var string $css_url */
+/** @var array<string,mixed> $runtime_config */
+?>
+<link rel="stylesheet" href="<?= e($css_url) ?>">
+<div class="cft-person-tab">
+    <?php if ($selection->focus !== null) : ?>
+        <p><?= e(I18N::translate('Root: family of origin of %s', $individual_name)) ?></p>
+    <?php endif ?>
+    <p id="cft-status" role="status" aria-live="polite"></p>
+    <div id="cft-load-controls" class="mb-2" hidden>
+        <button type="button" class="btn btn-outline-secondary" id="cft-cancel">
+            <?= MoreI18N::xlate('cancel') ?>
+        </button>
+        <button type="button" class="btn btn-outline-primary" id="cft-retry" hidden>
+            <?= I18N::translate('Try again') ?>
+        </button>
+    </div>
+    <section id="cft-viewer" <?= $selection->selected === null ? 'hidden' : '' ?>>
+        <div class="btn-toolbar gap-2 mb-2" role="toolbar" aria-label="<?= e(I18N::translate('Chart controls')) ?>">
+            <div class="btn-group" role="group" aria-label="<?= MoreI18N::xlate('Zoom') ?>">
+                <button type="button" class="btn btn-outline-secondary" disabled data-cft-view="out"
+                        aria-label="<?= MoreI18N::xlate('Zoom out') ?>">−</button>
+                <button type="button" class="btn btn-outline-secondary" disabled data-cft-view="in"
+                        aria-label="<?= MoreI18N::xlate('Zoom in') ?>">+</button>
+                <button type="button" class="btn btn-outline-secondary" disabled data-cft-view="fit">
+                    <?= I18N::translate('Fit to window') ?>
+                </button>
+            </div>
+            <a class="btn btn-primary" href="<?= e($chart_url) ?>"><?= I18N::translate('Open full chart') ?></a>
+        </div>
+        <p id="cft-instructions" class="small">
+            <?= I18N::translate('Click a person to open their individual page. Use +/− to zoom and 0 to fit.') ?>
+        </p>
+        <div id="cft-chart" tabindex="0" role="group" aria-describedby="cft-instructions"
+             aria-label="<?= e($title) ?>"></div>
+    </section>
+    <noscript><p><?= I18N::translate('JavaScript is required to display the diagram.') ?></p></noscript>
+</div>
+<script type="application/json" id="cft-config"><?= json_encode($runtime_config,
+    JSON_THROW_ON_ERROR | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?></script>
+<script src="<?= e($script_url) ?>"></script>

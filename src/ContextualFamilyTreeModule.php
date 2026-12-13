@@ -14,6 +14,9 @@ use Fisharebest\Webtrees\Module\ModuleConfigInterface;
 use Fisharebest\Webtrees\Module\ModuleConfigTrait;
 use Fisharebest\Webtrees\Module\ModuleCustomInterface;
 use Fisharebest\Webtrees\Module\ModuleCustomTrait;
+use Fisharebest\Webtrees\Module\ModuleTabInterface;
+use Fisharebest\Webtrees\Module\ModuleTabTrait;
+use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Presentation\PersonTab;
 use Fisharebest\Webtrees\Module\ModuleGlobalInterface;
 use Fisharebest\Webtrees\Module\ModuleGlobalTrait;
 use Fisharebest\Webtrees\Registry;
@@ -34,12 +37,40 @@ use ReflectionObject;
 
 /** Chart registration, contextual family entry and optional browser runtime. */
 final class ContextualFamilyTreeModule extends AbstractModule implements
-    ModuleCustomInterface, ModuleChartInterface, ModuleGlobalInterface, ModuleConfigInterface
+    ModuleCustomInterface, ModuleChartInterface, ModuleGlobalInterface,
+    ModuleConfigInterface, ModuleTabInterface
 {
     use ModuleCustomTrait;
     use ModuleChartTrait;
     use ModuleGlobalTrait;
     use ModuleConfigTrait;
+    use ModuleTabTrait { getTabAction as private coreTabAction; }
+
+    public function canLoadAjax(): bool
+    {
+        return true;
+    }
+
+    public function hasTabContent(Individual $individual): bool
+    {
+        return (new PersonTab($this))->available($individual);
+    }
+
+    public function isGrayedOut(Individual $individual): bool
+    {
+        return !$this->hasTabContent($individual);
+    }
+
+    public function getTabContent(Individual $individual): string
+    {
+        return (new PersonTab($this))->render($individual);
+    }
+
+    public function getTabAction(ServerRequestInterface $request): ResponseInterface
+    {
+        return $this->coreTabAction($request)->withHeader('Cache-Control', 'private, no-store');
+    }
+
 
     public function getAdminAction(ServerRequestInterface $request): ResponseInterface
     {

@@ -15,7 +15,7 @@ aktuellen nutzbaren Stand auf Deutsch und Englisch.
    Button-Schalter, persönliche Optionen mit Reset und vier Modulfarben.
    [Bedienung und gezielte Prüfungen](settings.md).
 4. **Bedienfunktionen #22 → #21 — abgeschlossen:** Fokuskind-Aktion und
-   konfigurierbare Ortsanzeige sind veröffentlicht. #26 (Personentab) wird separat geführt.
+   konfigurierbare Ortsanzeige sind veröffentlicht. #26 (Personentab) ist umgesetzt; [Bedienung und Prüfung](person-tab.md).
 5. **Exportabnahme #25 — abgeschlossen:** vorhandenen PNG-Export weiterverwenden;
    Druckeinpassung korrigiert und vier echte Edge-/Chrome-PDFs gezielt geprüft.
    [Nachweis und Grenzen](legend-export.md#drucken-und-pdf-25).
