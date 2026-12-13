@@ -40,3 +40,16 @@ Bilder und externe Verweise sind weiterhin ausgeschlossen.
 #33 behandelt große Bäume. Für einen Familienkontext im Core-Diagrammmenü ist
 [webtrees #5584](https://github.com/fisharebest/webtrees/issues/5584) offen.
 Gregs Antwort steht aus (#20); der funktionierende 2.2-Einstieg bleibt bestehen.
+
+## CustomModuleManager
+
+Die Aufnahme des Moduls in den Modulkatalog ist mit
+[Jefferson49/CustomModuleManager PR #92](https://github.com/Jefferson49/CustomModuleManager/pull/92)
+beantragt. Der Eintrag in `src/Configuration/custom_module_list.json` verwendet
+Release `v2.2.6.0`, Kategorie `charts`, den internen Namen
+`_hh_contextual_family_tree_` und den GitHub-Update-Service mit Tag-Präfix `v`.
+Er ergänzt nur dieses Modul; der PR ist offen und noch nicht zusammengeführt.
+
+Das wiederverwendbare Verfahren für neue Module ist im
+[Modul-Template](https://github.com/hartenthaler/hh-webtrees-module-template/blob/main/docs/MODULE-MANAGER.md)
+dokumentiert. Eine `composer.json` allein ersetzt die Aufnahme in diesen Katalog nicht.
