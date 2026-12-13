@@ -68,6 +68,19 @@ final readonly class PersonReader
         return $parts;
     }
 
+    /** Recorded age only; do not derive a birth date or consult hidden death facts. */
+    private function deathAge(Individual $person): string|null
+    {
+        $ages = [];
+        foreach ($this->visibility->facts($person, ['DEAT']) as $fact) {
+            $age = trim($fact->attribute('AGE'));
+            if ($age !== '' && strlen($age) <= 32) {
+                $ages[$age] = true;
+            }
+        }
+        return count($ages) === 1 ? (string) array_key_first($ages) : null;
+    }
+
     /** @return array<string,mixed> */
     public function read(Individual $person): array
     {
@@ -103,7 +116,7 @@ final readonly class PersonReader
             $sex = match ($fact->value()) { 'M' => 'M', 'F' => 'F', 'X' => 'O', default => 'U' };
             break;
         }
-        return ['id' => $person->xref(), 'name' => $name, 'name_parts' => $nameParts, 'sex' => $sex,
+        $data = ['id' => $person->xref(), 'name' => $name, 'name_parts' => $nameParts, 'sex' => $sex,
             'birth' => $birth['date'], 'death' => $death['date'], 'life_events' => $life,
             'alive' => $death['present'] ? 'N' : 'Y', 'father' => $parents['selected'][0],
             'mother' => $parents['selected'][1], 'biological_parent_pairs' => $parents['pairs'],
@@ -112,5 +125,7 @@ final readonly class PersonReader
             'birth_fallback' => $birth['tag'] !== null && $birth['tag'] !== 'BIRT' ? $birth['tag'] : null,
             'death_fallback' => $death['tag'] !== null && $death['tag'] !== 'DEAT' ? $death['tag'] : null,
             'recorded_birth' => $birth['date']?->original, 'recorded_death' => $death['date']?->original];
+        $age = $this->deathAge($person);
+        return $age === null ? $data : $data + ['death_age' => $age];
     }
 }

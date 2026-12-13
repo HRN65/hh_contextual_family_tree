@@ -197,3 +197,31 @@ Umsetzung von `SHOW_PRIVATE_RELATIONSHIPS` ist dort nicht vorhanden. #43 bleibt
 deshalb bei der Core-Baum-Option und `Fact::canShow()`; es wird weder eine
 Pflichtabhängigkeit noch eine konkurrierende Freigaberegel eingeführt. Der
 umfassende Zusammenspiel-Test bleibt als eigenes Arbeitspaket #27 offen.
+
+## Sterbealter ohne Geburtsdatum (#52)
+
+Der optionale PeopleMap-Wert `death_age` übernimmt ein vorhandenes `DEAT:AGE`
+ausschließlich aus sichtbaren DEAT-Fakten. Widersprüchliche Altersangaben aus
+mehreren sichtbaren Todesereignissen werden nicht zusammengeführt. Private
+Platzhalter besitzen dieses Feld nicht. Unverhältnismäßig lange Werte entfallen.
+
+Der Moduladapter berücksichtigt das Sterbealter für die Kinderglyphe, wenn
+kein Geburts-/Taufdatum verfügbar ist. Die unveränderten Originaldateien bleiben
+gepinnt. Nach `compute()` wird nur ein gewöhnlicher Kinderstatus angepasst,
+wenn die Altersangabe eindeutig in die gewählte Altersklasse fällt; Verbindungen
+als Vorfahr, mit Nachkommen oder mit Partner behalten Vorrang. Die Grenzen werden
+an `compute()` und die ergänzende Auswertung gemeinsam übergeben (derzeit 5/18).
+
+Beispiel: `DEAT`, `AGE 1d`, `DATE BET 1831 AND 1832`, kein `BIRT`:
+Das Kind bleibt enthalten und erhält `i` statt `n`. `birth` und `recorded_birth`
+bleiben `null`; Sterbezeitraum, Geburtsreihenfolge und gespeicherte GEDCOM-Daten
+werden nicht verändert. Es wird kein vermeintlich genaues Geburtsdatum erzeugt.
+
+Auch verstorbene Kinder ohne Geburts- **und** Altersangabe bleiben enthalten:
+Ein datierter Tod oder allein `DEAT Y` genügt. Die unbekannte Lebensdauer wird
+weiterhin durch den Originalcode `n` dargestellt, nicht durch Weglassen des Kindes.
+
+Numerische GEDCOM-Alter (Jahre/Monate/Tage und die vom Core unterstützten Wochen),
+eindeutige Grenzen sowie INFANT/STILLBORN werden ausgewertet. Fehlende, ungültige
+oder über Klassengrenzen unbestimmte Angaben bleiben ohne zusätzliche Einstufung.
+Vorhandene Geburts-/Taufdaten werden nicht durch ein widersprechendes AGE ersetzt.

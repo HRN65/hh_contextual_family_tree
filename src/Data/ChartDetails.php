@@ -107,8 +107,10 @@ final class ChartDetails
             if (++$this->events > self::MAX_EVENTS) {
                 throw new LengthException();
             }
+            $date = $fact->date();
             $events[] = ['tag' => $fact->tag(), 'label' => $this->text($fact->label()),
-                'date' => $this->text($fact->date()->display($this->visibility->tree)),
+                'date' => $this->text($date->display($this->visibility->tree)),
+                'sort_value' => $date->isOK() ? $date->minimumJulianDay() : null,
                 'date_original' => $this->bounded($fact->attribute('DATE')),
                 'place' => $this->place($fact)];
         }

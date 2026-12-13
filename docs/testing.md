@@ -346,3 +346,31 @@ Die ausführbaren Rollen-/Datenschutztests laufen in CI gegen beide gepinnten Co
 der reale Pyodide-Vertrag läuft im Frontend-Job. Die laufenden Core-Browsertests
 werden lokal zusätzlich ausgeführt. Eine neue vollständige Hardware-/Browser-
 Zertifizierung wird daraus nicht abgeleitet (#51).
+
+## Regression #52 — Sterbealter bei fehlender Geburt
+
+Die bereitgestellte Familie wurde ausschließlich lokal in einer In-Memory-
+Testdatenbank untersucht. Alle fünf Kinder sind enthalten; der beanstandete
+Datensatz besitzt kein BIRT, aber DEAT:AGE 1d und einen Sterbezeitraum. Vor der
+Korrektur ergibt sich Kindercode n, mit ausgewertetem Sterbealter i.
+Keine Namen, Adressen oder Originaldaten aus der bereitgestellten Datei werden
+als öffentliche Test-Fixture übernommen.
+
+`tests/core/UnnamedChildTest.php` und die vollständig erfundene Runtime-Fixture
+prüfen sechs Kinder: drei Varianten fehlender Namen mit bekannter Geburt,
+ein Kind mit ausschließlich Sterbealter/-zeitraum, eines mit ausschließlich
+Sterbedatum und eines mit DEAT Y ohne Geburt/Alter/Sterbedatum. Alle bleiben im
+Diagramm-Eingang enthalten; Geburt und Sterbezeitraum werden nicht umgeschrieben.
+Zusätzliche Fälle sichern versteckte, widersprüchliche und überlange AGE-Werte.
+
+Core-Matrix: 72 Tests / 1309 Assertions (2.2), 72 Tests / 1304 Assertions und ein
+Aura-spezifischer Skip (2.3); PHPStan Level 8 auf beiden Cores bestanden.
+Zwölf Python-Runtime-Tests bestehen einschließlich unveränderter Golden-Outputs,
+Altersgrenzen, ungültiger Angaben und des Vorrangs vorhandener Geburtsdaten sowie
+spezieller Beziehungs-Kindercodes. Paket-Prüfsummen und Kompression sind geprüft.
+
+Der SVG-Vertragstest ist um sechs entsprechende Kinderglyphen und den Vergleich
+mit/ohne AGE ergänzt. **Dieser abschließende Browserlauf ist noch ausstehend:**
+Die automatische Freigabeprüfung für den lokalen Edge-Prozess scheiterte am
+Kontingentlimit, nicht an einer Sicherheitsentscheidung. Die früheren Browserläufe
+mit bekannten Geburtsdaten ersetzen diese Prüfung des aktualisierten Adapters nicht.

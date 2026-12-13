@@ -117,3 +117,17 @@ zusätzlich neutrale `private:true`-Datensätze mit zufälligen Antwort-IDs enth
 Diese haben keine personenbezogenen Daten und erscheinen weder in `persons` noch
 in den Hit-Regionen. Bei ausgeschalteter Option fehlen sie vollständig.
 Originalfamilienereignisse bleiben unter den unveränderten Core-Faktenrechten.
+
+## Aufgezeichnetes Sterbealter (#52)
+
+PeopleMap-Personen können zusätzlich `death_age` mit einem kurzen sichtbaren
+GEDCOM-`DEAT:AGE` enthalten. Es dient der Kinderglyphen-Einstufung ohne BIRT und
+wird nicht als errechnetes Geburtsdatum oder neuer Genealogie-Fakt ausgegeben.
+Es ist optional; vorhandene Verbraucher ohne dieses Feld bleiben kompatibel.
+
+## Sortierwert der Popup-Ereignisse (#53)
+
+Jedes sichtbare Personen-/Familienereignis liefert zusätzlich `sort_value`
+(frühester julianischer Tag aus dem Core oder `null`). Der Browser verwendet ihn
+für die gemeinsame Chronologie; `date` und `date_original` bleiben unverändert.
+Es werden keine geschützten Fakten als Sortierhinweise hinzugezogen.

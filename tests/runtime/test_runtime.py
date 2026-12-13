@@ -136,6 +136,41 @@ class RuntimeTest(unittest.TestCase):
                 self.assertEqual(reference.to_json(rows), expected['rows'])
                 self.assertEqual(reference.to_json(others), expected['others'])
 
+    def test_visible_unnamed_one_day_infants_keep_their_glyph_status(self):
+        document = json.loads((ROOT / 'tests/runtime/fixtures/unnamed-infants.json').read_text(encoding='utf-8'))
+        rows, _ = adapter.prepare(document)
+        self.assertEqual(set(rows[0]['child_ids']), {'I52_SURNAME', 'I52_EMPTY', 'I52_ABSENT', 'I52_AGE', 'I52_DEATH_ONLY', 'I52_UNDATED'})
+        self.assertEqual(rows[0]['filhos'], 6)
+        self.assertEqual(rows[0]['status'], 'iiiinn')
+        self.assertEqual(set(rows[0]['genero']), {'M', 'F', 'U'})
+
+    def test_recorded_death_age_is_used_only_when_unambiguous(self):
+        cases = {'1d':'i', '0y 1m 2d':'i', '11m':'i', '4y':'i', '4y 11m':'i',
+                 '5y':'m', '17y':'m', '18y':'s', '80y':'s', '<1y':'i', '>20y':'s',
+                 'INFANT':'i', 'STILLBORN':'i', 'CHILD':None, '>1y':None,
+                 '<18y':None, '':None, 'unknown':None, '1':None, '-1d':None,
+                 '<':None, '1234y':None, None:None, 1:None}
+        for value, expected in cases.items():
+            with self.subTest(value=value):
+                self.assertEqual(adapter.recorded_age_status(value, 5, 18), expected)
+        self.assertEqual(adapter.recorded_age_status('1y', 1, 18), 'm')
+        self.assertEqual(adapter.recorded_age_status('12y', 5, 12), 's')
+
+    def test_death_age_preserves_recorded_birth_and_special_child_states(self):
+        document = json.loads((ROOT / 'tests/runtime/fixtures/unnamed-infants.json').read_text(encoding='utf-8'))
+        child = document['people']['I52_AGE']
+        child['birth'] = dict(year=1800, month=0, day=0, end_year=None, qualifier='exact', sort_value=0)
+        rows, _ = adapter.prepare(document)
+        self.assertEqual(rows[0]['status'][rows[0]['child_ids'].index(child['id'])], 's')
+        child['birth'] = None
+        child['has_biological_descendants'] = True
+        rows, _ = adapter.prepare(document)
+        self.assertEqual(rows[0]['status'][rows[0]['child_ids'].index(child['id'])], 'g')
+        child['has_biological_descendants'] = False
+        child.pop('death_age')
+        rows, _ = adapter.prepare(document)
+        self.assertEqual(rows[0]['status'][rows[0]['child_ids'].index(child['id'])], 'n')
+
     def test_anonymous_child_keeps_unknown_status_and_follows_dated_children(self):
         document = json.loads((ROOT / 'tests/reference/fixtures/sample-people.json').read_text(encoding='utf-8'))
         h, m = document['root']['h'], document['root']['m']

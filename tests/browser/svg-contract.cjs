@@ -224,6 +224,24 @@ async function securityAndIds(page) {
     const drawing=svg=>svg.replace(/c[0-9]+_/g,'generated');
     assert.equal(drawing(masked.svg),drawing(clickable.svg));
     rendered+=2;
+    activeCase='unnamed-one-day-infants';
+    const infants=JSON.parse(read('tests/runtime/fixtures/unnamed-infants.json'));
+    const unnamed=await request({payload:payload(infants,2),options:{}});
+    await inventory(unnamed,Object.keys(infants.people));
+    for(const id of ['I52_SURNAME','I52_EMPTY','I52_ABSENT','I52_AGE','I52_DEATH_ONLY','I52_UNDATED']) {
+      assert.ok(unnamed.regions.some(r=>r.person_id===id && r.kind==='child'));
+      infants.people[id].name='Given Example';
+      infants.people[id].name_parts=['Given','Example',[['','Example','']], ''];
+    }
+    const named=await request({payload:payload(infants,2),options:{}});
+    assert.equal(drawing(unnamed.svg),drawing(named.svg),'Child names do not affect the visible infant glyphs');
+    const withoutAge=structuredClone(infants);
+    delete withoutAge.people.I52_AGE.death_age;
+    const unclassified=await request({payload:payload(withoutAge,2),options:{}});
+    assert.notEqual(drawing(named.svg),drawing(unclassified.svg),'Recorded age changes the unknown glyph to early death');
+    assert.equal(unclassified.regions.filter(r=>r.kind==='child').length,6,
+      'Death-only and undated-death children are drawn even without birth or age');
+    rendered+=3;
     const familyRoles=[];
     for (const [hSex,mSex] of [['O','F'],['M','O'],['O','O'],['F','M']]) {
       activeCase=`family-roles/${hSex}/${mSex}`;

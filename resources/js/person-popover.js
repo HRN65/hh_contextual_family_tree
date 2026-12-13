@@ -21,10 +21,13 @@ function link(text, value) {
   return element;
 }
 
-function events(container, facts, labels) {
+function events(container, facts, labels, family = null) {
   for (const fact of facts || []) {
     const row = node('p', '', 'mb-1');
     row.append(node('strong', fact.label + ': '), document.createTextNode(fact.date || ''));
+    if (family) {
+      row.append(document.createTextNode(fact.date ? ' — ' : ''), link(family.label, family.url));
+    }
     if (fact.place) {
       row.append(document.createTextNode(' — '));
       const place = link(fact.place.label, fact.place.url);
@@ -38,12 +41,25 @@ function events(container, facts, labels) {
 
 export function personContent(person, payload, labels, navigate) {
   const content = node('div', '', 'cft-person-details');
-  events(content, person.events, labels);
+  const timeline = (person.events || []).map(fact => ({fact, family: null}));
+  const familiesWithoutEvents = [];
   const families = (person.families || []).map(id => payload.families?.[id]).filter(Boolean);
   for (const family of families) {
     const names = family.partners.filter(partner => partner.xref !== person.xref).map(partner => partner.name);
-    content.append(link(names.join(' + '), family.url));
-    events(content, family.events, labels);
+    const context = {label: names.join(' + ') || family.xref, url: family.url};
+    if (family.events?.length) {
+      timeline.push(...family.events.map(fact => ({fact, family: context})));
+    } else {
+      familiesWithoutEvents.push(context);
+    }
+  }
+  const sortValue = entry => Number.isFinite(entry.fact.sort_value) ? entry.fact.sort_value : Infinity;
+  timeline.sort((a, b) => sortValue(a) === sortValue(b) ? 0 : sortValue(a) - sortValue(b));
+  for (const entry of timeline) events(content, [entry.fact], labels, entry.family);
+  for (const family of familiesWithoutEvents) {
+    const row = node('p', '', 'mb-1');
+    row.append(link(family.label, family.url));
+    content.append(row);
   }
   const actions = node('div', '', 'd-flex flex-wrap gap-2 mt-2');
   let choice;

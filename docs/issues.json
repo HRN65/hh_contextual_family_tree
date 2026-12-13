@@ -713,7 +713,7 @@
     "issueNumber": 52,
     "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/52",
     "acceptance": "## Meldung\n\nIm Servertest fehlt in der Familie von Franziska Baumgärtner und Karl Schindler ein Kind ohne Vornamen, das im Alter von einem Tag verstorben ist. Erwartet wird eine Kinderglyphe für den frühen Tod, sofern Datensatz und Beziehung nach webtrees sichtbar sind. Es liegen hier noch keine anonymisierten GEDCOM-Zeilen oder XREFs vor; die genaue Ursache ist noch nicht bestätigt.\n\n## Untersuchung und Abnahme\n\n- [ ] Den Fall mit synthetischen Testdaten nachstellen: fehlender Vorname bei vorhandenem Nachnamen, vollständig fehlender NAME und Geburt/Tod an aufeinanderfolgenden Tagen; insbesondere keinen Namen als Voraussetzung für die Kinderglyphe verwenden.\n- [ ] Sichtbarkeits-/FAMC-/PEDI-Auswertung, Reader-Export, unverändertes compute()/child_status() und SVG-Ausgabe getrennt prüfen. Einen zulässigen privaten Platzhalter von einem sichtbaren namenlosen Kind unterscheiden.\n- [ ] Sichtbare Kinder ohne Vornamen mitzählen und als passende Säuglings-Glyphe darstellen; fehlende Namen dürfen keine geschützten Daten freigeben. Namen, falls nötig, über den Core-Fallback anzeigen.\n- [ ] Tests auf webtrees 2.2 und 2.3; bestätigten Befund dokumentieren. Eine eventuelle Original-Ursache erst nach Nachweis upstream melden.\n",
-    "status": "Offen: gemeldeter Fall; Umsetzung folgt gemäß Phase-2-Reihenfolge."
+    "status": "Umgesetzt: sichtbares DEAT:AGE ergänzt, ohne Geburtsdatum abzuleiten; verstorbene Kinder bleiben auch ohne Geburtsdatum und Altersangabe erhalten. Core- und Runtime-Tests bestanden."
   },
   {
     "planId": "CFT-54",
@@ -722,7 +722,7 @@
     "issueNumber": 53,
     "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/53",
     "acceptance": "## Wunsch\n\nDie Ereignisse im Personen-Popup sollen in chronologischer Reihenfolge erscheinen. Derzeit werden eigene Ereignisse und Familienereignisse in getrennten Blöcken ausgegeben; das kann zum Beispiel die Heirat erst nach dem Tod zeigen.\n\n## Zuständigkeit\n\nDas webtrees-Modul erzeugt dieses Popup selbst aus ChartDetails.php und person-popover.js. Es ist keine übernommene CFT-/Gramps-Popup-Komponente. Die Verbesserung gehört deshalb hierher und verändert weder Original-renderer noch compute()/paint(). Ein identischer Original-Befund ist bisher nicht nachgewiesen; daher kein vorsorgliches Original-Issue.\n\n## Abnahme\n\n- [ ] Alle sichtbaren eigenen und zugehörigen Familienereignisse in nachvollziehbarer chronologischer Reihenfolge ausgeben, Familien-/Partnerkontext dabei erhalten.\n- [ ] Für die Sortierung Core-Datumswerte nutzen, nicht lokalisierte Anzeigetexte; ungefähre Daten und Bereiche berücksichtigen, fehlende Daten nachrangig/stabil behandeln.\n- [ ] Geschützte Ereignisse/Daten weder ausgeben noch für die Sortierung heranziehen.\n- [ ] Mehrfache Partnerschaften, fehlende Daten und Datenschutz in 2.2/2.3 testen.\n- [ ] Mit dem separaten Issue zur Reihenfolge Heirat/Partner abstimmen.\n\nSiehe auch #54.\n",
-    "status": "Offen: gemeldeter Fall; Umsetzung folgt gemäß Phase-2-Reihenfolge."
+    "status": "Umgesetzt: gemeinsame chronologische Ereignisfolge mit Core-Sortierwert und erhaltenem Familienkontext. GitHub-Issue wurde gelöscht (HTTP 410); kann nicht mehr geschlossen werden."
   },
   {
     "planId": "CFT-55",
@@ -731,6 +731,6 @@
     "issueNumber": 54,
     "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/54",
     "acceptance": "## Wunsch\n\nIm Personen-Popup steht derzeit zuerst der Partnername und danach „Heirat: …“. Diese Reihenfolge ist unlogisch. Die Ereignisangabe (Ereignisart und Datum) soll zuerst stehen, der zugehörige Partner danach, mit dem Familienkontext erkennbar.\n\n## Zuständigkeit und Abnahme\n\nDas Popup ist eine eigene webtrees-Ansicht (ChartDetails.php/person-popover.js), keine portierte Original-Komponente. Daher hier umsetzen; der unveränderte CFT-Renderer bleibt erhalten. Kein Original-Issue erforderlich, solange dort kein eigener gleicher Befund nachgewiesen ist.\n\n- [ ] Ereignisart/Datum vor den dazugehörigen Partnernamen stellen; lokale Core-Begriffe und Links weiterverwenden.\n- [ ] Mehrfache Partnerschaften, Scheidung/Annullierung, fehlendes Datum und unbekannten Partner verständlich behandeln; keinen Status aus fehlenden Ereignissen ableiten.\n- [ ] Mit dem separaten Issue zur chronologischen Ereignisfolge gemeinsam gestalten, ohne dass Partnergruppen die Chronologie wieder aufbrechen.\n- [ ] Datenschutz und Tastaturbedienung beibehalten; Test auf 2.2 und 2.3.\n\nSiehe auch #53.\n",
-    "status": "Offen: gemeldeter Fall; Umsetzung folgt gemäß Phase-2-Reihenfolge."
+    "status": "Umgesetzt: Ereignisart/Datum vor Partner; Familienlink je Ereignis und Behandlung fehlender Daten erhalten. Lint, Build und kleine Popup-Prüfung bestanden."
   }
 ]

@@ -104,3 +104,26 @@ angeboten. Die ursprüngliche Personenkennung in der URL darf dabei erhalten
 bleiben; die gewünschte Familie muss über freigegebene reziproke Verbindungen
 erreichbar sein. Zurück/Vorwärts prüft diesen Pfad erneut. Das Fokuskind wird
 nur in seiner tatsächlichen biologischen Herkunftsfamilie hervorgehoben.
+
+## Familienereignisse im Personen-Popup (#54)
+
+Jede Ereigniszeile nennt zuerst Ereignisart und Datum, danach den zugehörigen
+Partner als Link zur Familie und anschließend den Ort. Ohne Datum folgt der
+Partner direkt auf die Ereignisbezeichnung; ohne Partnername steht die sichtbare
+Familienkennung. Familien ohne sichtbare Ereignisse behalten ihren Familienlink,
+ohne ein Heiratsereignis zu erfinden. Der Familienkontext bleibt so auch in der gemeinsamen chronologischen Folge
+(#53) an jeder Zeile erhalten.
+Keine neuen Übersetzungstexte; vorhandene Core-Bezeichnungen bleiben erhalten.
+
+## Chronologische Ereignisfolge (#53)
+
+Personen- und Familienereignisse werden zu einer gemeinsamen Folge zusammengeführt.
+Der Server liefert nur für bereits freigegebene Fakten `sort_value`: den frühesten
+julianischen Tag der Core-Datumsangabe, bei fehlenden/ungültigen Daten `null`.
+So werden partielle Daten, Datumsbereiche und Kalender über webtrees verarbeitet;
+lokalisierte Datumstexte werden nicht im Browser interpretiert oder verändert.
+
+Die Folge ist aufsteigend sortiert; Ereignisse ohne verwertbares Datum stehen
+am Ende. Gleiche Sortierwerte und undatierte Ereignisse behalten ihre ursprüngliche
+Reihenfolge. Der Familien-/Partnerlink bleibt je Ereignis erhalten (#54), auch bei
+mehreren Partnerschaften. Familien ohne sichtbare Ereignisse folgen als Links.

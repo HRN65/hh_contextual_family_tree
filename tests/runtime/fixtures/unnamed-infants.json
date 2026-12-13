@@ -1,0 +1,400 @@
+{
+  "schema": "cft-people-map/1",
+  "root": {
+    "h": "I52_H",
+    "m": "I52_W"
+  },
+  "generations": 4,
+  "reference_year": 2026,
+  "people": {
+    "I52_ABSENT": {
+      "id": "I52_ABSENT",
+      "name": "Private",
+      "name_parts": [
+        "Private",
+        "",
+        [],
+        ""
+      ],
+      "sex": "U",
+      "birth": {
+        "year": 1830,
+        "month": 1,
+        "day": 1,
+        "end_year": null,
+        "qualifier": "exact",
+        "sort_value": 2389454
+      },
+      "death": {
+        "year": 1830,
+        "month": 1,
+        "day": 2,
+        "end_year": null,
+        "qualifier": "exact",
+        "sort_value": 2389455
+      },
+      "life_events": [],
+      "alive": "N",
+      "father": "I52_H",
+      "mother": "I52_W",
+      "biological_parent_pairs": [
+        [
+          "I52_H",
+          "I52_W"
+        ]
+      ],
+      "has_biological_descendants": false,
+      "marriages": [],
+      "birth_fallback": null,
+      "death_fallback": null,
+      "recorded_birth": "1 JAN 1830",
+      "recorded_death": "2 JAN 1830"
+    },
+    "I52_AGE": {
+      "id": "I52_AGE",
+      "name": "Example",
+      "name_parts": [
+        "",
+        "Example",
+        [
+          [
+            "",
+            "Example",
+            ""
+          ]
+        ],
+        ""
+      ],
+      "sex": "M",
+      "birth": null,
+      "death": {
+        "year": 1831,
+        "month": 0,
+        "day": 0,
+        "end_year": 1832,
+        "qualifier": "range",
+        "sort_value": 2389819
+      },
+      "life_events": [],
+      "alive": "N",
+      "father": "I52_H",
+      "mother": "I52_W",
+      "biological_parent_pairs": [
+        [
+          "I52_H",
+          "I52_W"
+        ]
+      ],
+      "has_biological_descendants": false,
+      "marriages": [],
+      "birth_fallback": null,
+      "death_fallback": null,
+      "recorded_birth": null,
+      "recorded_death": "BET 1831 AND 1832",
+      "death_age": "1d"
+    },
+    "I52_DEATH_ONLY": {
+      "id": "I52_DEATH_ONLY",
+      "name": "Example",
+      "name_parts": [
+        "",
+        "Example",
+        [
+          [
+            "",
+            "Example",
+            ""
+          ]
+        ],
+        ""
+      ],
+      "sex": "U",
+      "birth": null,
+      "death": {
+        "year": 1833,
+        "month": 0,
+        "day": 0,
+        "end_year": null,
+        "qualifier": "exact",
+        "sort_value": 2390550
+      },
+      "life_events": [],
+      "alive": "N",
+      "father": "I52_H",
+      "mother": "I52_W",
+      "biological_parent_pairs": [
+        [
+          "I52_H",
+          "I52_W"
+        ]
+      ],
+      "has_biological_descendants": false,
+      "marriages": [],
+      "birth_fallback": null,
+      "death_fallback": null,
+      "recorded_birth": null,
+      "recorded_death": "1833"
+    },
+    "I52_EMPTY": {
+      "id": "I52_EMPTY",
+      "name": "",
+      "name_parts": [
+        "",
+        "",
+        [],
+        ""
+      ],
+      "sex": "F",
+      "birth": {
+        "year": 1830,
+        "month": 1,
+        "day": 1,
+        "end_year": null,
+        "qualifier": "exact",
+        "sort_value": 2389454
+      },
+      "death": {
+        "year": 1830,
+        "month": 1,
+        "day": 2,
+        "end_year": null,
+        "qualifier": "exact",
+        "sort_value": 2389455
+      },
+      "life_events": [],
+      "alive": "N",
+      "father": "I52_H",
+      "mother": "I52_W",
+      "biological_parent_pairs": [
+        [
+          "I52_H",
+          "I52_W"
+        ]
+      ],
+      "has_biological_descendants": false,
+      "marriages": [],
+      "birth_fallback": null,
+      "death_fallback": null,
+      "recorded_birth": "1 JAN 1830",
+      "recorded_death": "2 JAN 1830"
+    },
+    "I52_H": {
+      "id": "I52_H",
+      "name": "Parent Example",
+      "name_parts": [
+        "Parent",
+        "Example",
+        [
+          [
+            "",
+            "Example",
+            ""
+          ]
+        ],
+        ""
+      ],
+      "sex": "U",
+      "birth": {
+        "year": 1800,
+        "month": 0,
+        "day": 0,
+        "end_year": null,
+        "qualifier": "exact",
+        "sort_value": 2378497
+      },
+      "death": null,
+      "life_events": [
+        {
+          "year": 1825,
+          "month": 0,
+          "day": 0,
+          "end_year": null,
+          "qualifier": "exact",
+          "sort_value": 2387628
+        }
+      ],
+      "alive": "Y",
+      "father": "",
+      "mother": "",
+      "biological_parent_pairs": [],
+      "has_biological_descendants": true,
+      "marriages": [
+        {
+          "spouse": "I52_W",
+          "status": "M",
+          "date": {
+            "year": 1825,
+            "month": 0,
+            "day": 0,
+            "end_year": null,
+            "qualifier": "exact",
+            "sort_value": 2387628
+          },
+          "split": null
+        }
+      ],
+      "birth_fallback": null,
+      "death_fallback": null,
+      "recorded_birth": "1800",
+      "recorded_death": null
+    },
+    "I52_SURNAME": {
+      "id": "I52_SURNAME",
+      "name": "Example",
+      "name_parts": [
+        "",
+        "Example",
+        [
+          [
+            "",
+            "Example",
+            ""
+          ]
+        ],
+        ""
+      ],
+      "sex": "M",
+      "birth": {
+        "year": 1830,
+        "month": 1,
+        "day": 1,
+        "end_year": null,
+        "qualifier": "exact",
+        "sort_value": 2389454
+      },
+      "death": {
+        "year": 1830,
+        "month": 1,
+        "day": 2,
+        "end_year": null,
+        "qualifier": "exact",
+        "sort_value": 2389455
+      },
+      "life_events": [],
+      "alive": "N",
+      "father": "I52_H",
+      "mother": "I52_W",
+      "biological_parent_pairs": [
+        [
+          "I52_H",
+          "I52_W"
+        ]
+      ],
+      "has_biological_descendants": false,
+      "marriages": [],
+      "birth_fallback": null,
+      "death_fallback": null,
+      "recorded_birth": "1 JAN 1830",
+      "recorded_death": "2 JAN 1830"
+    },
+    "I52_UNDATED": {
+      "id": "I52_UNDATED",
+      "name": "Example",
+      "name_parts": [
+        "",
+        "Example",
+        [
+          [
+            "",
+            "Example",
+            ""
+          ]
+        ],
+        ""
+      ],
+      "sex": "U",
+      "birth": null,
+      "death": null,
+      "life_events": [],
+      "alive": "N",
+      "father": "I52_H",
+      "mother": "I52_W",
+      "biological_parent_pairs": [
+        [
+          "I52_H",
+          "I52_W"
+        ]
+      ],
+      "has_biological_descendants": false,
+      "marriages": [],
+      "birth_fallback": null,
+      "death_fallback": null,
+      "recorded_birth": null,
+      "recorded_death": null
+    },
+    "I52_W": {
+      "id": "I52_W",
+      "name": "Other Example",
+      "name_parts": [
+        "Other",
+        "Example",
+        [
+          [
+            "",
+            "Example",
+            ""
+          ]
+        ],
+        ""
+      ],
+      "sex": "U",
+      "birth": {
+        "year": 1802,
+        "month": 0,
+        "day": 0,
+        "end_year": null,
+        "qualifier": "exact",
+        "sort_value": 2379227
+      },
+      "death": null,
+      "life_events": [
+        {
+          "year": 1825,
+          "month": 0,
+          "day": 0,
+          "end_year": null,
+          "qualifier": "exact",
+          "sort_value": 2387628
+        }
+      ],
+      "alive": "Y",
+      "father": "",
+      "mother": "",
+      "biological_parent_pairs": [],
+      "has_biological_descendants": true,
+      "marriages": [
+        {
+          "spouse": "I52_H",
+          "status": "M",
+          "date": {
+            "year": 1825,
+            "month": 0,
+            "day": 0,
+            "end_year": null,
+            "qualifier": "exact",
+            "sort_value": 2387628
+          },
+          "split": null
+        }
+      ],
+      "birth_fallback": null,
+      "death_fallback": null,
+      "recorded_birth": "1802",
+      "recorded_death": null
+    }
+  },
+  "selection": {
+    "choices": [
+      {
+        "xref": "F52",
+        "h": "I52_H",
+        "m": "I52_W",
+        "label": "Parent Example + Other Example — 1825"
+      }
+    ],
+    "selected": "F52",
+    "focus": null,
+    "message": null
+  },
+  "warnings": []
+}

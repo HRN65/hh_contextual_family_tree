@@ -66,6 +66,8 @@ ancestors stop the corresponding ancestry branch.
 * One to six ancestor generations above the root couple; the root couple is additional.
 * A focus-child indication when the selected person's family of origin is the root.
 * Lifespan boxes, child glyphs, repeated ancestors and the original explanatory legend.
+* Recorded ages at death support child glyphs when birth dates are missing;
+  deceased children remain visible even without a known birth or age.
 * Recorded call names from `_RUFNAME` or webtrees' star notation; no stars in displayed names.
 * Male, female, other (`SEX X`) and unknown, using the core's localized labels.
 * Person popups with visible events, places, family context and links to ordinary webtrees pages.
