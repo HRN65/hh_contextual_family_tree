@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Document the shared webtrees privacy checks with Privacy Assistant and report
+  legend preferences and chart safeguards to the optional Legal Notice module (#27).
+
 - Show person and family events together in chronological order in person popups,
   using webtrees date values and placing undated events last (#53).
 

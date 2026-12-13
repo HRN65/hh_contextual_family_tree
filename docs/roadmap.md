@@ -6,8 +6,8 @@ Verbindlicher Arbeitsplan vom 13. Dezember 2026; ersetzt die historischen
 Reihenfolgen weiter unten. #46, #47 und #43 sind umgesetzt. #35 dokumentiert den
 aktuellen nutzbaren Stand auf Deutsch und Englisch.
 
-1. **Datenschutzabgleich #27:** #43 im Zusammenspiel mit den Core-Einstellungen
-   und dem Privacy Assistant prüfen, ohne eine Modulabhängigkeit einzuführen.
+1. **Datenschutzabgleich #27 — abgeschlossen:** Core-Rechte vor/nach RESN-Änderung
+   gezielt geprüft; optionale Datenschutzhinweise dokumentiert, keine Modulabhängigkeit.
 2. **Gemeldete Darstellungsfehler #52, #53, #54:** fehlendes früh verstorbenes Kind
    zunächst synthetisch reproduzieren; danach Popup-Ereignisse chronologisch und
    Ereignis/Datum vor dem Partner anzeigen. Diese Popups gehören zum webtrees-Modul.

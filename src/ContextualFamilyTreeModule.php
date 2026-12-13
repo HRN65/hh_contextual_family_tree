@@ -110,6 +110,36 @@ final class ContextualFamilyTreeModule extends AbstractModule implements
         return 'https://github.com/hartenthaler/hh_contextual_family_tree';
     }
 
+    /** Optional hh_legal_notice contract; no dependency on that module.
+     *  @return array<string,mixed>
+     */
+    public function privacyNotices(): array
+    {
+        return [
+            'third_party_services' => [],
+            'personal_data' => [[
+                'category_id' => 'display-preferences',
+                'name' => I18N::translate('Contextual family tree display preferences'),
+                'special_category' => false,
+                'description' => I18N::translate(
+                    'The browser remembers the legend visibility between visits. This preference contains no genealogy.'
+                ),
+                'data' => [I18N::translate('Legend visibility (open or closed)')],
+            ]],
+            'security_measures' => [
+                I18N::translate(
+                    'The server checks webtrees permissions before sending family tree data to the browser.'
+                ),
+                I18N::translate(
+                    'Charts are calculated in the browser with local resources, without external rendering services.'
+                ),
+                I18N::translate(
+                    'Genealogical chart data stays in memory; the module does not save it in browser storage.'
+                ),
+            ],
+        ];
+    }
+
     public function resourcesFolder(): string
     {
         return dirname(__DIR__) . '/resources/';

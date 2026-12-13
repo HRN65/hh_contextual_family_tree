@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Contextual Family Tree\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-13 14:48+0100\n"
+"POT-Creation-Date: 2026-12-13 16:09+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -77,6 +77,30 @@ msgstr ""
 
 #: src/ContextualFamilyTreeModule.php:90
 msgid "Contextual Family Tree chart for webtrees, based on the design by José Luís Borges."
+msgstr ""
+
+#: src/ContextualFamilyTreeModule.php:122
+msgid "Contextual family tree display preferences"
+msgstr ""
+
+#: src/ContextualFamilyTreeModule.php:125
+msgid "The browser remembers the legend visibility between visits. This preference contains no genealogy."
+msgstr ""
+
+#: src/ContextualFamilyTreeModule.php:127
+msgid "Legend visibility (open or closed)"
+msgstr ""
+
+#: src/ContextualFamilyTreeModule.php:131
+msgid "The server checks webtrees permissions before sending family tree data to the browser."
+msgstr ""
+
+#: src/ContextualFamilyTreeModule.php:134
+msgid "Charts are calculated in the browser with local resources, without external rendering services."
+msgstr ""
+
+#: src/ContextualFamilyTreeModule.php:137
+msgid "Genealogical chart data stays in memory; the module does not save it in browser storage."
 msgstr ""
 
 #: src/Data/FamilyReader.php:108

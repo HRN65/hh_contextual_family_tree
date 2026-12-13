@@ -398,7 +398,8 @@
       "backend"
     ],
     "issueNumber": 27,
-    "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/27"
+    "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/27",
+    "status": "Abgeschlossen: gemeinsame Core-Rechteprüfung dokumentiert; gezielte Prüfung von Taufersatz, Tod/AGE und Lebenszeichen vor/nach RESN-Änderung auf beiden Cores; optionale Meldung von Anzeigepräferenz und Schutzmaßnahmen an hh_legal_notice ohne Modulabhängigkeit."
   },
   {
     "planId": "CFT-29",

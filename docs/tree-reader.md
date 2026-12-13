@@ -60,8 +60,10 @@ besucht-/tiefenbegrenzt; Ahnenschwund und zyklische Eingaben führen nicht zu ei
 unbegrenzten Verfolgung. Bei mehr als 10.000 benötigten Personen bricht die
 Auswertung ab und liefert keinen scheinbar vollständigen Teilbestand.
 
-Die PeopleMap ist natürlich nach XREF sortiert, bleibt bei gleichen Daten stabil
-und enthält nur benötigte Paare, Ahnen und deren sichtbare biologische Kinder.
+Sichtbare Personen der PeopleMap sind natürlich nach XREF sortiert und bei
+gleichen Daten stabil. Enthalten sind benötigte Paare, Ahnen und deren sichtbare
+biologische Kinder; zulässige private Kinderglyphen besitzen zusätzlich pro
+Antwort neue Zufallskennungen (siehe #43).
 PEDI birth oder fehlendes PEDI gilt als biologisch; adopted, foster, sealing,
 Rada und unbekannte explizite Zuordnungen werden nicht biologisch ausgewertet.
 Bei mehreren vollständigen biologischen Paaren gilt das erste sichtbare Paar;
@@ -80,7 +82,9 @@ reihenfolgestabil. Weitere Ehen werden nicht automatisch rekursiv verfolgt.
 `Auth::checkComponentAccess` sowie den Aktivierungszustand des Moduls.
 Personen/Familien benötigen `canShow()`. Fakten werden über die normale
 zugriffsgefilterte `facts()`-API gelesen und einzeln geprüft; gelöschte ausstehende
-Fakten bleiben außen vor. Keine Daten werden über `AccessLevel::Hidden` gelesen.
+Fakten bleiben außen vor. Der Reader erweitert Faktenrechte nicht über eine eigene Hidden-Zugriffsstufe.
+Die eng begrenzte Existenzanzeige privater Kinder folgt der Core-Baum-Option
+und wird vor der Ausgabe vollständig anonymisiert (siehe #43 unten).
 
 Die Einstellung `SHOW_PRIVATE_RELATIONSHIPS` kann in den Core-Komfortmethoden
 die normalen Filter absichtlich erweitern. Deshalb verwendet dieser Reader
@@ -95,11 +99,13 @@ vollständig ausgelassen, auch wenn der Core ihre Namen separat freigibt.
 Klartexte sind weiterhin nicht vertrauenswürdige Nutzereingaben und müssen in
 künftigen HTML/SVG-Views als Text ausgegeben bzw. passend escaped werden.
 
-**Konservative Familienregel:** Wenn `Family::canShow()` die Details schützt
-(auch wegen eines geschützten Kindes), wird die ganze Familie ausgelassen.
-Es gibt keine anonymen Kinderglyphen, verräterische Zähler, Dummy-XREFs oder
-private Hilfsdaten nur für Geometrie. Dadurch kann der Reader weniger Struktur
-zeigen als Core-Diagramme mit ausdrücklich erlaubten privaten Beziehungen.
+**Getrennte Familienrechte:** Details und Ereignisse einer geschützten Familie
+bleiben geschützt. Sind lediglich einzelne Kinder privat, dürfen öffentliche
+Partnerverknüpfungen über die isolierte Strukturansicht geprüft werden. Bei
+`SHOW_PRIVATE_RELATIONSHIPS=1` erscheinen ausschließlich Core-autorisierte
+anonyme Kinderglyphen ohne Identität, Daten oder Aktionen; bei 0 entfallen sie.
+Geschützte Verknüpfungsfakten und private Vorfahren werden nicht umgangen.
+Die Cache-Trennung und der vollständige Vertrag sind im Abschnitt #43 erläutert.
 
 `PeopleMapRequest` ist die unabhängig geprüfte PSR-15-Anfragegrenze: Parameter,
 Baum-/Modulzugriff und Wurzel werden bei jedem Aufruf geprüft. Geschützte,
@@ -107,10 +113,10 @@ fehlende und unzulässige Eingaben liefern dieselbe allgemeine Antwort ohne
 Kennungen. JSON erhält `private, no-store` und `nosniff`. Es gibt keine
 nutzungsübergreifende Genealogie-Zwischenspeicherung.
 
-**Noch keine öffentliche API-Route:** Die Tests rufen den echten PSR-Handler mit
-ServerRequest-Objekten auf und prüfen Status, Header und serialisiertes JSON.
-Route/Middleware, Scene und laufende HTTP-Requests folgen in CFT-10/11;
-die PSR-Tests werden nicht als laufender Server-Test ausgegeben.
+Der zugriffsgeprüfte Datenendpunkt ist seit #10 registriert; er wird von der
+Diagrammseite verwendet. PSR-Tests prüfen die Handler unabhängig, frühere
+laufende Core-/Browserprüfungen sind separat in [testing.md](testing.md)
+dokumentiert. Ein Handler-Test allein ist kein Server-/Browsertest.
 
 ## Prüfungen
 
@@ -196,7 +202,8 @@ Prüfaufgaben. Eine öffentliche alternative Beziehungssichtbarkeits-API oder
 Umsetzung von `SHOW_PRIVATE_RELATIONSHIPS` ist dort nicht vorhanden. #43 bleibt
 deshalb bei der Core-Baum-Option und `Fact::canShow()`; es wird weder eine
 Pflichtabhängigkeit noch eine konkurrierende Freigaberegel eingeführt. Der
-umfassende Zusammenspiel-Test bleibt als eigenes Arbeitspaket #27 offen.
+gezielte Abgleich aus #27 ist in [privacy-integration.md](privacy-integration.md)
+dokumentiert; eine eigene Datenschutz-Schnittstelle wird nicht benötigt.
 
 ## Sterbealter ohne Geburtsdatum (#52)
 
@@ -225,3 +232,12 @@ Numerische GEDCOM-Alter (Jahre/Monate/Tage und die vom Core unterstützten Woche
 eindeutige Grenzen sowie INFANT/STILLBORN werden ausgewertet. Fehlende, ungültige
 oder über Klassengrenzen unbestimmte Angaben bleiben ohne zusätzliche Einstufung.
 Vorhandene Geburts-/Taufdaten werden nicht durch ein widersprechendes AGE ersetzt.
+
+## Abgleich mit hh_privacy_assistant (#27)
+
+Der Assistant setzt oder entfernt nach Administrator-Bestätigung ein gewöhnliches
+`RESN CONFIDENTIAL` an Fakten. CFT übernimmt die dadurch wirksamen Core-Rechte;
+es liest keine Freigabefristen des Assistants und verändert keine GEDCOM-Daten.
+Ein frisch angeforderter Datensatz wird erneut gefiltert, auch für Taufersatz,
+Lebenszeichen, Todesbeleg und Sterbealter. CFT läuft ohne installierten Assistant.
+[Prüfung und optionale Meldung an hh_legal_notice](privacy-integration.md).

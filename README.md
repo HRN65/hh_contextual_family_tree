@@ -58,6 +58,12 @@ private-child glyphs: enabled means neutral, non-interactive placeholders withou
 identifying information; disabled means those children are omitted. Protected
 ancestors stop the corresponding ancestry branch.
 
+The browser remembers only the legend's open/closed state in local storage;
+genealogical chart data stays in memory. Users can save exports themselves.
+Optional notices for `hh_legal_notice` describe this preference and the protection
+measures. CFT has no dependency on that module or `hh_privacy_assistant`.
+[Privacy integration and notice text](docs/privacy-integration.md).
+
 ## 💡 Main features
 
 * Entry from the Charts menu, an individual-box menu or a family-page button.
