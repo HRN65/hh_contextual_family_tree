@@ -120,7 +120,7 @@ Die verbindliche weitere Reihenfolge steht unten im Arbeitsplan vom 9. Dezember.
 | CFT-19 | [#19](https://github.com/hartenthaler/hh_contextual_family_tree/issues/19) | Familienseiten-Button: Variante B |
 | CFT-20 | [#20](https://github.com/hartenthaler/hh_contextual_family_tree/issues/20) | Upstream-Vorschlag für einen Familienseiten-Hook |
 | CFT-21 | [#21](https://github.com/hartenthaler/hh_contextual_family_tree/issues/21) | Konfigurierbare Ortsanzeige in Personen-Popups (umgesetzt) |
-| CFT-22 | [#22](https://github.com/hartenthaler/hh_contextual_family_tree/issues/22) | Fokuskind |
+| CFT-22 | [#22](https://github.com/hartenthaler/hh_contextual_family_tree/issues/22) | Fokuskind (umgesetzt) |
 | CFT-23 | [#23](https://github.com/hartenthaler/hh_contextual_family_tree/issues/23) | Durch #37/#38 ersetzt; Original-Routing bleibt erhalten |
 | CFT-24 | [#24](https://github.com/hartenthaler/hh_contextual_family_tree/issues/24) | Administrator- und Nutzereinstellungen |
 | CFT-25 | [#25](https://github.com/hartenthaler/hh_contextual_family_tree/issues/25) | PNG- und PDF-Export |

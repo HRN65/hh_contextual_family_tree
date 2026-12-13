@@ -223,11 +223,45 @@ final class ChartDataTest extends TestCase
         $data = $this->data($this->request('I_ROOT'));
         self::assertSame('I_ROOT', $data['people_map']['selection']['focus']);
         self::assertArrayHasKey('I_ROOT', $data['persons']);
+        self::assertNull($data['persons']['I_ROOT']['root_url']);
         $data = $this->data($this->request('I_ABT'));
         self::assertNull($data['request']['family']);
         self::assertSame([], $data['people_map']['people']);
         self::assertSame([], $data['persons']);
         self::assertNotEmpty($data['people_map']['selection']['message']);
+    }
+
+    public function testFocusOffersOnlyAnAccessibleOwnFamilyWithoutInferringMarriage(): void
+    {
+        $tree = $GLOBALS['cft_tree'];
+        foreach ([
+            "0 @I_FOCUS_CHILD@ INDI\n1 NAME Synthetic /Focus/\n1 SEX M\n1 BIRT\n2 DATE 1830"
+                . "\n1 FAMC @F_FOCUS_PARENTS@\n1 FAMS @F_FOCUS_OWN@",
+            "0 @I_FOCUS_FATHER@ INDI\n1 NAME Synthetic /Father/\n1 SEX M\n1 BIRT\n2 DATE 1800"
+                . "\n1 FAMS @F_FOCUS_PARENTS@",
+            "0 @I_FOCUS_MOTHER@ INDI\n1 NAME Synthetic /Mother/\n1 SEX F\n1 BIRT\n2 DATE 1800"
+                . "\n1 FAMS @F_FOCUS_PARENTS@",
+            "0 @I_FOCUS_PARTNER@ INDI\n1 NAME Synthetic /Partner/\n1 SEX F\n1 BIRT\n2 DATE 1830"
+                . "\n1 FAMS @F_FOCUS_OWN@",
+            "0 @F_FOCUS_PARENTS@ FAM\n1 HUSB @I_FOCUS_FATHER@\n1 WIFE @I_FOCUS_MOTHER@"
+                . "\n1 CHIL @I_FOCUS_CHILD@",
+            "0 @F_FOCUS_OWN@ FAM\n1 HUSB @I_FOCUS_CHILD@\n1 WIFE @I_FOCUS_PARTNER@\n1 RESN confidential",
+        ] as $record) {
+            $GLOBALS['cft_importer']->importRecord($record, $tree, false);
+        }
+        Registry::cache(new CacheFactory());
+        $data = $this->data($this->request('I_FOCUS_CHILD', ['family' => 'F_FOCUS_PARENTS']));
+        self::assertSame('I_FOCUS_CHILD', $data['people_map']['selection']['focus']);
+        self::assertNotNull($data['persons']['I_FOCUS_CHILD']['root_url']);
+        self::assertSame(['F_FOCUS_OWN'], $data['persons']['I_FOCUS_CHILD']['families']);
+        self::assertSame('O', $data['people_map']['people']['I_FOCUS_CHILD']['marriages'][0]['status']);
+        $own = $this->data($this->request('I_FOCUS_CHILD'));
+        self::assertSame('F_FOCUS_OWN', $own['request']['family']);
+        self::assertNull($own['people_map']['selection']['focus']);
+        $this->role('guest');
+        $hidden = $this->data($this->request('I_FOCUS_CHILD', ['family' => 'F_FOCUS_PARENTS']));
+        self::assertNull($hidden['persons']['I_FOCUS_CHILD']['root_url']);
+        self::assertSame([], $hidden['persons']['I_FOCUS_CHILD']['families']);
     }
 
     public function testVisibleDetailsRespectPlacePreferencesAndDoNotIncludePrivateFacts(): void

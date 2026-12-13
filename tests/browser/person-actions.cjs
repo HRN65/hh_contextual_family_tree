@@ -24,6 +24,20 @@ const assert = require('node:assert/strict');
       assert.deepEqual(result.labels, ['Person page']);
       assert.deepEqual(result.urls, ['http://cft.test/index.php?route=/tree/synthetic/individual/I1']);
     }
+    const focusResult = await page.evaluate(() => {
+      const labels = {root: 'Make root', ownFamilyRoot: 'Use family with partner as root'};
+      const person = {xref: 'I_FOCUS', root_url: '/chart/I_FOCUS', families: []};
+      const payload = {people_map: {selection: {focus: 'I_FOCUS'}}};
+      let target;
+      const content = CftPerson.personContent(person, payload, labels, url => { target = url; });
+      const button = content.querySelector('[data-cft-make-root]');
+      button.click();
+      const absent = CftPerson.personContent({...person, root_url: null}, payload, labels, () => {});
+      return {text: button.textContent, target, absent: absent.querySelector('[data-cft-make-root]') === null};
+    });
+    assert.equal(focusResult.text, 'Use family with partner as root');
+    assert.equal(focusResult.target, 'http://cft.test/chart/I_FOCUS');
+    assert.equal(focusResult.absent, true);
     console.log('Person-page action is unique, with no raw editor or invented editing permission');
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });

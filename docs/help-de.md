@@ -20,6 +20,12 @@ biologische Herkunftsfamilie verwendet werden. Die Person erscheint als Fokuskin
 **Generationen** zählt die Vorfahrengenerationen oberhalb des Wurzelpaares:
 Bei 2 erscheinen das Wurzelpaar und zwei Vorfahrengenerationen. Wählbar sind 1 bis 6.
 
+Wird die ausgewählte Person als Fokuskind unter dem Elternpaar dargestellt,
+kennzeichnen das vergrößerte Symbol und die Beschriftung diese Person. Im Popup
+steht **Familie mit Partner als Wurzel**, wenn eine eigene zugängliche Familie vorhanden
+ist. Bei mehreren eigenen Familien lässt sich zuvor der Partner auswählen.
+Andernfalls wird kein Button zum erneuten Öffnen derselben Herkunftsfamilie angeboten.
+
 ## Diagramm und Legende lesen
 
 Paare und Kinder sind nach Generationen angeordnet. Lebenszeitbalken und

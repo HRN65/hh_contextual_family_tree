@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Complete focus-child navigation with an explicit partner-family root action,
+  offered only when an accessible own family exists (#22).
+
 - Configure popup places using PLAC, historical and/or current shared-place
   hierarchies, with administrator defaults and personal overrides. Offer full,
   locality-only and country-name/ISO-code PLAC formats while preserving core

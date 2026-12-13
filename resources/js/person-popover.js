@@ -78,7 +78,8 @@ export function personContent(person, payload, labels, navigate) {
     content.append(label);
   }
   if (rootUrl) {
-    const button = node('button', labels.root, 'btn btn-sm btn-primary');
+    const isFocus = payload.people_map?.selection?.focus === person.xref;
+    const button = node('button', isFocus ? labels.ownFamilyRoot : labels.root, 'btn btn-sm btn-primary');
     button.type = 'button';
     button.dataset.cftMakeRoot = '';
     button.addEventListener('click', () => {

@@ -19,6 +19,12 @@ can be used and that person is marked as the focus child.
 **Generations** counts ancestor generations above the root couple: selecting 2
 shows the root plus two ancestor generations. One to six can be selected.
 
+When the selected person is shown as the focus child below the root parents,
+the enlarged glyph and caption identify that person. The popup offers **Use family
+with partner as root** only when an accessible own family exists. With several own
+families, choose the partner before switching. Without such a family, there is
+no redundant action to reopen the same parental root.
+
 ## Read the chart and legend
 
 Couples and their children are arranged by generation. Horizontal lifespan boxes

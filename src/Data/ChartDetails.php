@@ -63,7 +63,7 @@ final class ChartDetails
                 }
             }
             $canRoot = $own !== [];
-            if (!$canRoot) {
+            if (!$canRoot && $map->selection->focus !== $person->xref()) {
                 $parents = $reader->parents($person);
                 $canRoot = $parents['selected'][0] !== '' && $parents['selected'][1] !== '';
             }
