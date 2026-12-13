@@ -1,6 +1,6 @@
 # 🌳 **webtrees** module for Contextual Family Tree (hh_contextual_family_tree)
 
-![Version](https://img.shields.io/badge/version-2.2.6.0-blue)
+[![Version](https://img.shields.io/github/v/release/hartenthaler/hh_contextual_family_tree?label=version)](https://github.com/hartenthaler/hh_contextual_family_tree/releases/latest)
 ![Downloads](https://img.shields.io/github/downloads/hartenthaler/hh_contextual_family_tree/total?label=downloads)
 [![License: GPL v3](https://img.shields.io/badge/License-GPL%20v3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0.html)
 
@@ -117,7 +117,7 @@ The runtime, original sources and GPL-approved Cairo/Pango stand-ins are bundled
 locally. There is no CDN requirement and no runtime Composer installation.
 Genealogy remains in memory, without persistent browser storage.
 
-The package is about **18.4 MB**, or **25.9 MB** installed, including gzip/Brotli
+The package is about **18.5 MB**, or **26.2 MB** installed, including gzip/Brotli
 alternatives. A first local runtime transfer was about **5.51 MB**; a warm cache
 avoids downloading the runtime again. Timing depends on the device and data.
 [Runtime details and measurements](docs/runtime-integration.md) ·

@@ -1,6 +1,6 @@
 # Change log
 
-## Unreleased
+## 2.2.6.0 — 2026-12-13
 
 - Add a compact, lazily loaded person tab with two ancestor generations, zoom/fit,
   direct links to person pages and a full-chart link preserving the root family (#26).
@@ -33,8 +33,6 @@
 - Use visible recorded ages at death for child glyphs when birth dates are missing,
   including one-day-old children with only a death-date range. Keep deceased children
   without birth or age information visible and preserve the original recorded dates (#52).
-
-## 2.2.6.0 — 2026-12-13
 
 - Show anonymous, non-interactive private-child glyphs only when permitted by
   the webtrees tree preference; preserve protection of records and facts (#43).
