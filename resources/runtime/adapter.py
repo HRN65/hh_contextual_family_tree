@@ -32,7 +32,7 @@ def prepare(document):
 
 
 def draw(payload, labels):
-    # Replacement modules are installed only by the isolated test harness until approved upstream.
+    # Uses the packaged, pinned GPL Cairo/Pango stand-ins.
     import cairo
     from gi.repository import Pango, PangoCairo
     import cft_cairo_renderer as renderer

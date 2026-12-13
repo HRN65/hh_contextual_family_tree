@@ -13,14 +13,20 @@
 - `adapter.py` and `cft-worker.js`: © 2026 Hermann Hartenthaler, GPL-3.0-or-later.
   Their editable sources live in `resources/python/` and `resources/js/`.
 
-No Gramps-Connect Cairo/Pango replacement modules are distributed in this
-directory. The GPL-3.0-or-later license for `scripts/pyodide-stubs/` was
-published at Gramps Connect commit `8a6d010a46b314e69bd339dc548243e654f37462`
-and verified on 12 December 2026. `renderer_ready` remains false until the
-packaging/activation (#49) and runtime/security acceptance (#50) are completed.
-Real weak-device measurements are tracked in #51.
+- Cairo/Pango stand-ins: © 2026 Doug Blank, GPL-3.0-or-later.
+  Source: <https://github.com/dsblank/gramps-connect/tree/8a6d010a46b314e69bd339dc548243e654f37462/scripts/pyodide-stubs>.
+  Only the unchanged `cairo/__init__.py`, `gi/repository/Pango.py` and
+  `gi/repository/PangoCairo.py` are included. Their exact checksums and provenance
+  are pinned in `manifest.json` and `scripts/runtime-bindings.json`.
+  The original LICENSE and README and our provenance notice are in
+  `licenses/gramps-connect/`. The remaining AGPL application is not included.
+  Empty `gi` package initializers are created by the worker in memory.
 
-Regenerate files with `python scripts/package-runtime.py`. It checks the npm
-SHA-512 integrity and original CFT SHA-256 values, and creates gzip/Brotli
-variants without a runtime Composer dependency. Only the listed base runtime
-is bundled; no optional Pyodide wheels are downloaded by this integration.
+`renderer_ready` is true after local runtime/security acceptance (#50).
+The regular package uses a module worker and the locally bundled `pyodide.mjs`.
+No classic-worker fallback or external runtime/CDN is used.
+
+Regenerate with `python scripts/package-runtime.py` (or `--offline` with a full
+verified download cache). The builder checks source/license hashes and generates
+gzip/Brotli variants. `python scripts/package-module.py` rejects unreviewed sources,
+provenance and test-activation manifests; no runtime Composer install is needed.

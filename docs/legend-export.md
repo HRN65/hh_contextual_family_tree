@@ -4,7 +4,7 @@ Stand: 8. Dezember 2026. Implementiert und auf beiden gepinnten webtrees-
 Cores geprüft. Die GPL-Lizenz ist inzwischen geprüft; Paketierung/Aktivierung
 (#49) und Runtime-Abnahme (#50) bleiben offen. Alle
 vollständigen Browserprüfungen verwenden die markierten lokalen Installationen
-mit erfundenen Daten und separaten Test-Ersatzmodulen. Diese Ersatzmodule sind
+mit erfundenen Daten und den paketierten GPL-Bindings mit isolierter Testaktivierung. Diese Ersatzmodule sind
 weder Bestandteil des Produkts noch des Entwicklungs-ZIP.
 
 ## Legende
@@ -83,3 +83,9 @@ in #17 vorgezogen; ein eigener PDF-Konverter ist nicht eingebaut.
 Die lokal erzeugten SVG-/PNG-Artefakte wurden zusätzlich visuell geprüft.
 Browser-Renderer-Prüfungen laufen weiterhin lokal und nicht automatisch mit
 den Test-Ersatzmodulen in der CI. Die CI prüft die übrigen genannten Grundlagen.
+
+Aktualisierung vom 13. Dezember 2026: Die Paketierung und Runtime-Abnahme aus
+#49/#50 sind lokal abgeschlossen; das reguläre ZIP enthält den aktivierten
+Renderer mit Modul-Worker. Frühere Hinweise auf fehlende Bindings bzw. eine
+noch ausstehende Aktivierung beschreiben den damaligen Stand. Hardware-Messung
+auf einem echten schwachen Gerät bleibt #51. [Aktueller Einbindungsstand](runtime-integration.md).

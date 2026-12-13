@@ -1,4 +1,4 @@
-"""Prepare test-only, hash-pinned renderer bindings and options. Never alters product files.
+"""Prepare isolated copies of the packaged GPL bindings for renderer contract tests.
 
 python tests/prepare-svg-contract.py [--bindings /existing/test-bindings]
 """
@@ -25,8 +25,8 @@ for name, checksum in contract['binding_files'].items():
     target = output / 'bindings' / name
     if args.bindings:
         raw = (args.bindings / name).read_bytes()
-    elif target.exists():
-        raw = target.read_bytes()
+    elif (root / 'resources/runtime' / name).is_file():
+        raw = (root / 'resources/runtime' / name).read_bytes()
     else:
         url = ('https://raw.githubusercontent.com/' + contract['binding_repository'] + '/'
                + contract['binding_commit'] + '/scripts/pyodide-stubs/' + name)

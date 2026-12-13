@@ -1,17 +1,24 @@
 # Projektplan und GitHub-Issues
 
-## Aktueller Runtime-Stand (12. Dezember 2026)
+## Aktueller Runtime-Stand (13. Dezember 2026)
+
+#49 und #50 sind lokal umgesetzt und technisch abgenommen: GPL-Stand-ins im
+regulären ZIP, expliziter Modul-Worker, unveränderte CSP und geklärter lokaler
+HTTP-500-Befund (fehlendes fileinfo). Der Renderer ist im Paket aktiviert.
+#51 und #36 bleiben für die Hardware-Abnahme offen.
+Die nachfolgende Aufteilung dokumentiert den Auftrag vom 12. Dezember.
 
 #37 ist als umgesetzte Runtime-Grundlage abgeschlossen. Dougs GPL-Freigabe ist
-veröffentlicht und geprüft. Die noch offenen Arbeiten haben eigene Issues:
+veröffentlicht und geprüft. Die übertragenen Aufgaben haben eigene Issues:
 
-| Issue | Verbleibender Umfang |
+| Issue | Umfang und Status |
 |---|---|
-| [#49](https://github.com/hartenthaler/hh_contextual_family_tree/issues/49) | GPL-Bindings mit Herkunft/Lizenzen paketieren, Prüfsummen aktualisieren, Renderer nach Abnahme aktivieren |
-| [#50](https://github.com/hartenthaler/hh_contextual_family_tree/issues/50) | Runtime-/Sicherheitsabnahme, explizite Worker-/CSP-Lösung und intermittierender Asset-HTTP-500 |
+| [#49](https://github.com/hartenthaler/hh_contextual_family_tree/issues/49) | GPL-Bindings mit Herkunft/Lizenzen paketieren, Prüfsummen aktualisieren, Renderer aktiviert und im regulären ZIP geprüft; umgesetzt |
+| [#50](https://github.com/hartenthaler/hh_contextual_family_tree/issues/50) | Runtime-/Sicherheitsabnahme, explizite Worker-/CSP-Lösung und geklärter lokaler Asset-HTTP-500 (fileinfo); umgesetzt |
 | [#51](https://github.com/hartenthaler/hh_contextual_family_tree/issues/51) | Wiederholte Performance-/Speichermessungen auf echter älterer/schwacher Hardware |
 
-Das reguläre Paket zeichnet weiterhin nicht (`renderer_ready: false`). #36 bleibt
+Die GPL-Bindings aus #49 sind paketiert und nach #50 im regulären ZIP aktiviert
+(`renderer_ready: true`). #36 bleibt
 offen. Frühere datierte Umsetzungsabschnitte unten dokumentieren ihren damaligen
 Stand; ihre Verweise auf die Lizenzblockade sind durch diese Aufteilung abgelöst.
 
@@ -96,7 +103,7 @@ Die verbindliche weitere Reihenfolge steht unten im Arbeitsplan vom 9. Dezember.
 | CFT-36 | [#35](https://github.com/hartenthaler/hh_contextual_family_tree/issues/35) | Nutzer- und Entwicklerdokumentation |
 
 Modulbasis, Reader, Datenschutz, ChartPage, CI und Referenztests sind umgesetzt.
-Die Runtime und Renderer-Anbindung sind vorbereitet; reguläres Zeichnen wartet auf #49/#50. Hardware-Abnahme: #51.
+Die Runtime und Renderer-Anbindung sind umgesetzt; reguläres Zeichnen ist nach #49/#50 aktiviert. Hardware-Abnahme: #51.
 Die maschinenlesbare Übernahme mit Kriterien steht in [issues.json](issues.json).
 
 Stand #37/#18 vom 8. Dezember: Runtime, Kompression, Worker-Anbindung und

@@ -1,0 +1,253 @@
+{
+  "date": "2026-12-12",
+  "issue": 49,
+  "status": "Initial packaging verification before activation; subsequent acceptance recorded in runtime-acceptance-2026-12-13.json",
+  "bindings": {
+    "repository": "dsblank/gramps-connect",
+    "commit": "8a6d010a46b314e69bd339dc548243e654f37462",
+    "source_directory": "scripts/pyodide-stubs",
+    "license": "GPL-3.0-or-later",
+    "files": {
+      "cairo/__init__.py": "8d3075f9e2addb3ad9f085a3b7d0a2603ec813b9abcd8282b00eb772a7ecc11b",
+      "gi/repository/Pango.py": "5f00e069bdf6b705d6b924cc956ed75cac96b3821b035216e1607c8fa94d37a8",
+      "gi/repository/PangoCairo.py": "c176084419986959e5ae3669d9665023da963e9323c8cc786c31da01a9e7bd62"
+    },
+    "notices": {
+      "LICENSE": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "README.md": "1d4b0695eb0f95fded2d7d0b22219b8f19635cbeec25a7563ac608eaba3316fc"
+    }
+  },
+  "renderer_ready": false,
+  "runtime_version": "b12987c91d71020b9090",
+  "package": {
+    "zip_bytes": 18385547,
+    "installed_bytes": 25926014,
+    "files": 92
+  },
+  "representations": {
+    "identity": 13714129,
+    "gzip": 6381199,
+    "br": 5509588
+  },
+  "core_tests": [
+    {
+      "version": "2.2.6",
+      "tests": 62,
+      "assertions": 962,
+      "phpstan_level": 8
+    },
+    {
+      "version": "2.3.0-dev",
+      "tests": 62,
+      "assertions": 957,
+      "skipped_aura_only": 1,
+      "phpstan_level": 8
+    }
+  ],
+  "runtime_tests": 8,
+  "worker_tests": 3,
+  "svg_contract": {
+    "schema": "cft-svg-contract/1",
+    "cft_commit": "c1772e83b9c87a153642bf16578404f9af9fcf07",
+    "binding_commit": "8a6d010a46b314e69bd339dc548243e654f37462",
+    "browser": "158.0.4370.61",
+    "rendered_pairs": 248,
+    "option_profiles": 60,
+    "family_roles": [
+      {
+        "hSex": "O",
+        "mSex": "F",
+        "childSex": "O",
+        "left": "I1",
+        "right": "I2"
+      },
+      {
+        "hSex": "M",
+        "mSex": "O",
+        "childSex": "O",
+        "left": "I1",
+        "right": "I2"
+      },
+      {
+        "hSex": "O",
+        "mSex": "O",
+        "childSex": "O",
+        "left": "I1",
+        "right": "I2"
+      },
+      {
+        "hSex": "F",
+        "mSex": "M",
+        "childSex": "O",
+        "left": "I1",
+        "right": "I2"
+      }
+    ],
+    "direct_probes": [
+      "fill-rule",
+      "clip-rule",
+      "text-decoration",
+      "escaped-text",
+      "quoted-font",
+      "vertical-clip",
+      "horizontal-clip"
+    ],
+    "guards": {
+      "rejected": 25,
+      "scoped_svgs": 4,
+      "export_ids": 2
+    },
+    "rendered_tags": [
+      "clipPath",
+      "g",
+      "path",
+      "rect",
+      "svg",
+      "text",
+      "tspan"
+    ],
+    "rendered_attributes": [
+      "clip-path",
+      "d",
+      "data-gramplet-drawing",
+      "fill",
+      "fill-opacity",
+      "font-family",
+      "font-size",
+      "height",
+      "id",
+      "stroke",
+      "stroke-dasharray",
+      "stroke-linecap",
+      "stroke-linejoin",
+      "stroke-miterlimit",
+      "stroke-width",
+      "style",
+      "transform",
+      "viewBox",
+      "width",
+      "x",
+      "xml:space",
+      "xmlns",
+      "y"
+    ],
+    "external_requests": [],
+    "unexpected_requests": []
+  },
+  "live_render": [
+    {
+      "port": 18832,
+      "language": "en-US",
+      "page_ms": 5624.642199999999,
+      "worker_ms": 4141.5,
+      "transfer_bytes": 5511761,
+      "encoded_bytes": 5508461
+    },
+    {
+      "port": 18832,
+      "language": "de",
+      "page_ms": 2602.629500000001,
+      "worker_ms": 1736.9000000357628,
+      "transfer_bytes": 0,
+      "encoded_bytes": 5508461
+    },
+    {
+      "port": 18833,
+      "language": "en-US",
+      "page_ms": 6587.627900000003,
+      "worker_ms": 4911.800000011921,
+      "transfer_bytes": 5511761,
+      "encoded_bytes": 5508461
+    },
+    {
+      "port": 18833,
+      "language": "de",
+      "page_ms": 3369.478699999996,
+      "worker_ms": 2084.399999976158,
+      "transfer_bytes": 0,
+      "encoded_bytes": 5508461
+    }
+  ],
+  "legend_export": [
+    {
+      "port": 18832,
+      "legendPersistence": true,
+      "zoomIndependentSvg": true,
+      "safeSvg": true,
+      "printDocument": true,
+      "printDialog": "intercepted; no PDF certification",
+      "dimensions": {
+        "error": false,
+        "width": 1932,
+        "height": 1029.5,
+        "plot": 1,
+        "legend": 1,
+        "unsafe": 0
+      },
+      "pngs": [
+        {
+          "factor": 1,
+          "width": 1932,
+          "height": 1030,
+          "bytes": 180812
+        },
+        {
+          "factor": 2,
+          "width": 3864,
+          "height": 2059,
+          "bytes": 550850
+        },
+        {
+          "factor": 4,
+          "width": 7728,
+          "height": 4118,
+          "bytes": 1554656
+        }
+      ]
+    },
+    {
+      "port": 18833,
+      "legendPersistence": true,
+      "zoomIndependentSvg": true,
+      "safeSvg": true,
+      "printDocument": true,
+      "printDialog": "intercepted; no PDF certification",
+      "dimensions": {
+        "error": false,
+        "width": 1932,
+        "height": 1029.5,
+        "plot": 1,
+        "legend": 1,
+        "unsafe": 0
+      },
+      "pngs": [
+        {
+          "factor": 1,
+          "width": 1932,
+          "height": 1030,
+          "bytes": 180773
+        },
+        {
+          "factor": 2,
+          "width": 3864,
+          "height": 2059,
+          "bytes": 550973
+        },
+        {
+          "factor": 4,
+          "width": 7728,
+          "height": 4118,
+          "bytes": 1553335
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "Production renderer disabled until #50 acceptance.",
+    "No claim that CSP dependency or intermittent HTTP 500 is resolved.",
+    "No weak-device measurement; #51 remains open.",
+    "Live tests unpacked the ZIP in marked local sites, changed only explicit test activation, and used synthetic data.",
+    "Both PHP servers stopped and prior test module folders restored."
+  ],
+  "offline_regeneration": "Passed with identical runtime version b12987c91d71020b9090"
+}

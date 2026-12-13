@@ -7,11 +7,11 @@
     "cft_cairo_renderer.py": "7781ce70e6dd3400a8b72c16da3a22d7229d69b4f3d71e130334691b8efe93a6"
   },
   "binding_repository": "dsblank/gramps-connect",
-  "binding_commit": "d78435630b0d255d2c4e299cfd26dbd2a900b479",
+  "binding_commit": "8a6d010a46b314e69bd339dc548243e654f37462",
   "binding_files": {
-    "cairo/__init__.py": "4a5d2cc788e3a4205e54f338b18deaabc538f6a09857a8b02752d2d6d34120c1",
-    "gi/repository/Pango.py": "9182724b133e056d006e92a3b33af27e38aae2c9ac32e60ca5070dbc4151d880",
-    "gi/repository/PangoCairo.py": "cb232ca59e48d82132f18efeb35ae14338c2857befa2497269f8f0bac92a4ae5"
+    "cairo/__init__.py": "8d3075f9e2addb3ad9f085a3b7d0a2603ec813b9abcd8282b00eb772a7ecc11b",
+    "gi/repository/Pango.py": "5f00e069bdf6b705d6b924cc956ed75cac96b3821b035216e1607c8fa94d37a8",
+    "gi/repository/PangoCairo.py": "c176084419986959e5ae3669d9665023da963e9323c8cc786c31da01a9e7bd62"
   },
   "options": [
     "annotation",

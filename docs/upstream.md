@@ -16,7 +16,8 @@ Die Referenztests binden den gepinnten Python-Stand ein. Spätere Änderungen am
 Original werden bewusst übernommen und im Changelog mit Commit dokumentiert.
 Die beiden gepinnten Originaldateien sind jetzt unverändert unter
 `resources/runtime/` paketiert; ihre Prüfsummen und Lizenzen werden geprüft.
-Die Gramps-Connect-Ersatzmodule gehören weiterhin nicht zum Produkt.
+Die drei GPL-freigegebenen Gramps-Connect-Stand-ins sind inzwischen unverändert
+paketiert (#49); ihre Aktivierung wartet auf #50.
 
 Der Harness prüft die exakten Bytes der Python-Referenz. Unter Windows muss
 `cft_preprocessing.py` deshalb mit den LF-Zeilenenden des Git-Blobs vorliegen.
@@ -32,10 +33,10 @@ Lizenztexten unter `resources/runtime/licenses/` dokumentiert. Die GPL-3.0-or-la
 Freigabe der benötigten Gramps-Connect-Ersatzmodule ist seit Commit
 `8a6d010a46b314e69bd339dc548243e654f37462` veröffentlicht und am 12. Dezember
 geprüft (PR #176; der Rest des Projekts bleibt AGPL). Die drei Dateien sind bis
-auf die Lizenzkopfzeilen unverändert. Produkt-Paketierung/Aktivierung folgt in
-#49, Runtime-/Sicherheitsabnahme in #50 und schwache Hardware in #51. Der
+auf die Lizenzkopfzeilen unverändert. Die Paketierung aus #49 ist umgesetzt;
+Aktivierung folgt nach Runtime-/Sicherheitsabnahme in #50. Schwache Hardware: #51. Der
 [Einbindungsbericht](runtime-integration.md) trennt diese Aufgaben vom weiterhin
-nicht aktivierten Produkt und dem bisherigen Test-Pin.
+nicht aktivierten Produkt; Testvertrag und Produkt verwenden jetzt denselben GPL-Pin.
 
 ## Übernahme von CFT 0.9.3 (#45)
 
@@ -64,3 +65,9 @@ Die unveränderte Prüfsummenkontrolle bleibt verpflichtend.
 [Render-/Messnachweis](reports/upstream-093-2026-12-11.json) ·
 [Native Referenz](images/cft-093-native.png) ·
 [Pyodide-Ausgabe](images/cft-093-pyodide.png).
+
+Aktualisierung vom 13. Dezember 2026: Die Paketierung und Runtime-Abnahme aus
+#49/#50 sind lokal abgeschlossen; das reguläre ZIP enthält den aktivierten
+Renderer mit Modul-Worker. Frühere Hinweise auf fehlende Bindings bzw. eine
+noch ausstehende Aktivierung beschreiben den damaligen Stand. Hardware-Messung
+auf einem echten schwachen Gerät bleibt #51. [Aktueller Einbindungsstand](runtime-integration.md).

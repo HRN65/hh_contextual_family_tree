@@ -151,7 +151,7 @@ gzip/Brotli-Dateien und beide Adapter-Referenzen. Die drei Browser-Skripte
 `runtime.cjs`, `runtime-fixtures.cjs`, `runtime-errors.cjs` prüfen DE/EN, native
 Geometrie, 2/6 Generationen, einen dichten Baum, HTTP-Caching sowie Abbruch,
 Wiederholung, reale Worker-CSP und Deadline. Die GPL-Freigabe ist inzwischen
-veröffentlicht und geprüft. Paketierung/Aktivierung liegt in #49, die explizite
+veröffentlicht und geprüft. Paketierung ist in #49 umgesetzt; die Aktivierung wartet auf #50, die explizite
 Worker-/CSP- und Runtime-/Sicherheitsabnahme in #50, echte schwache Hardware in #51.
 Die offene HTTP-500-Beobachtung für adapter.py wird ebenfalls in #50 untersucht.
 
@@ -268,3 +268,53 @@ bewusste Vertragsaktualisierung und den vollständigen Lauf vor Übernahme in #4
 Die Optionsmatrix nutzt ausschließlich festes Test-Python neben dem unveränderten
 Produkt-Worker; sie erweitert nicht die produktive Nachrichten-Schnittstelle.
 [Details, Escaping und ID-Prüfungen](svg-contract-analysis.md#umsetzung-vom-12-dezember-2026).
+
+## Lokale Runtime-Abnahme und PHP-Voraussetzungen (#50)
+
+Die markierten SQLite-Testserver benötigen dieselben PHP-Erweiterungen wie die
+getesteten Core-Funktionen. Insbesondere muss `fileinfo` aktiv sein: Andernfalls
+scheitert die zufällige webtrees-Hintergrundbereinigung (`DoHousekeeping`, etwa
+jede 250. GET-Anfrage) mit `Class finfo not found`. Der Fehler kann deshalb auf
+einer beliebigen Asset-Anfrage erscheinen, obwohl deren Handler korrekt arbeitet.
+Der erzwungene Kontrollversuch auf 2.3 ergab ohne fileinfo HTTP 500, mit fileinfo
+HTTP 200 und exakt dieselben geprüften Asset-Bytes. Der Core wurde nicht geändert.
+
+Vor Start der lokalen Windows-Testserver prüfen und mit denselben Optionen starten:
+
+```powershell
+& 'C:/Program Files/PHP/php.exe' -d extension=php_pdo_sqlite.dll -d extension=php_fileinfo.dll tests/server-preflight.php
+& 'C:/Program Files/PHP/php.exe' -d extension=php_pdo_sqlite.dll -d extension=php_fileinfo.dll -S 127.0.0.1:18832 -t build/issue11-sites/core22
+& 'C:/Program Files/PHP/php.exe' -d extension=php_pdo_sqlite.dll -d extension=php_fileinfo.dll -S 127.0.0.1:18833 -t build/issue11-sites/core23
+```
+
+Jeden Server in einem eigenen Terminal starten. Die Anleitung gilt nur für die
+markierten lokalen Testinstallationen mit synthetischen Daten. CI installiert
+fileinfo ausdrücklich und prüft die Voraussetzungen vor den Core-Tests.
+
+Der Produkt-Worker ist ein ES-Modul (`type: module`) und importiert den lokalen
+`pyodide.mjs`-Loader aus dem unveränderten, integritätsgeprüften npm-Paket.
+Der Worker-Lebenszyklus-Test verwendet deshalb den ESM-Hook von Node:
+
+```sh
+node --experimental-vm-modules --test tests/runtime-worker.cjs
+python tests/prepare-svg-contract.py
+node tests/browser/svg-contract.cjs
+node tests/browser/runtime-assets.cjs
+node tests/browser/runtime.cjs rendered
+node tests/browser/worker-reuse.cjs
+node tests/browser/runtime-errors.cjs
+node tests/browser/legend-export.cjs
+```
+
+Der eigenständige SVG-Vertragstest setzt absichtlich **keine CSP**: Er weist
+nach, dass die Worker-Erkennung keine blockierte `importScripts(data:...)`-Probe
+mehr benötigt. Die echten Core-Server testen dagegen die tatsächlichen CSP-Header.
+`runtime-assets.cjs` verifiziert 18 Requests je Core mit identity/gzip/Brotli und
+Prüfsummen; der Fehlerpfad legt nur lokale synthetische Diagnoseantworten in
+`build/issue50/` ab. Die Datenschutz-/Sichtbarkeitstests bleiben in der Core-Suite.
+
+Aktualisierung vom 13. Dezember 2026: Die Paketierung und Runtime-Abnahme aus
+#49/#50 sind lokal abgeschlossen; das reguläre ZIP enthält den aktivierten
+Renderer mit Modul-Worker. Frühere Hinweise auf fehlende Bindings bzw. eine
+noch ausstehende Aktivierung beschreiben den damaligen Stand. Hardware-Messung
+auf einem echten schwachen Gerät bleibt #51. [Aktueller Einbindungsstand](runtime-integration.md).

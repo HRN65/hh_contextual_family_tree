@@ -1,33 +1,29 @@
 # Lokale Pyodide-Einbindung (#37) und Übersetzungen (#18)
 
-Stand: 12. Dezember 2026. **#37 ist als Runtime-Grundlage abgeschlossen; offene
-Produkt- und Abnahmeaufgaben wurden nach #49, #50 und #51 übertragen.**
-Die reguläre Auslieferung enthält Pyodide, die gepinnten Originalquellen,
-Worker-Adapter und Oberfläche. Sie enthält **keine** Cairo/Pango-Ersatzmodule
-aus Gramps Connect. Deshalb bleibt `renderer_ready` im Produkt `false`.
+Stand: 13. Dezember 2026. **#49/#50 sind lokal umgesetzt und geprüft; das reguläre
+Paket aktiviert den Renderer.** #37 ist als Runtime-Grundlage abgeschlossen.
+Die Messung auf echter älterer/schwacher Hardware bleibt in #51 offen.
+Frühere datierte Prüfabschnitte unten beschreiben den damaligen Stand.
 
 ## Was lässt sich auf einem eigenen Testserver prüfen?
 
-- Eintrag im Diagramm-Menü, Personen-/Partnerauswahl, Herkunftsfamilien-Hinweis
-  und Generationenauswahl; der Wert zählt Vorfahrengenerationen **oberhalb der
-  Wurzelfamilie**, die zusätzlich angezeigt wird.
-- Deutsche/englische Oberfläche und der getrennte zugriffsgeprüfte Datenendpunkt.
-- Lokale Runtime-Auslieferung mit gzip/Brotli, MIME-Typen und Cache-Headern.
-- Die verständliche Meldung, dass das Diagramm in dieser Modulversion noch nicht
-  verfügbar ist. In diesem Zustand werden keine Genealogiedaten in einen Worker
-  geladen und die Laufzeit wird nicht unnötig heruntergeladen.
+Das vollständige Modul-ZIP enthält jetzt Pyodide, die gepinnten CFT-Quellen,
+Worker-Adapter und die drei freigegebenen GPL-Cairo/Pango-Stand-ins samt
+Lizenz-/Herkunftstexten. Keine Testdateien nachinstallieren und keine Manifeste
+manuell verändern. `renderer_ready` ist im regulären Paket `true`.
 
-Ein Diagramm wird damit auf dem regulären Testserver **noch nicht** dargestellt.
-Die Vergleichsbilder stammen aus isolierten lokalen Installationen mit
-synthetischen Daten und separat hinzugefügten Test-Ersatzmodulen.
+- Diagramm-Menü, Personen-/Partnerauswahl, Herkunftsfamilien-Hinweis und
+  Generationen; die Wurzelfamilie wird zusätzlich zu den Vorfahrengenerationen angezeigt.
+- Deutsche/englische Oberfläche, Details, Navigation, Legende, SVG-/PNG-Export und Druckansicht.
+- Lokale Runtime mit gzip/Brotli, MIME-Typen und Cache; Wurzelwechsel verwenden denselben Worker.
+- Verständliche Fehlerzustände bei blockiertem Worker/Wasm, Abbruch, Timeout und Wiederholung.
 
 Den **vollständigen Modulordner** nach `modules_v4/hh_contextual_family_tree/`
 übertragen: `src/`, `resources/` einschließlich `runtime/`, `module.php`,
 `autoload.php`, `latest-version.txt`, `LICENSE`, `composer.json` und `README.md`.
-Entwicklungsmaterial wie `build/`, `tests/`, `node_modules/` und `tests/tools/`
-gehört nicht auf den Server. `python scripts/package-module.py` erstellt ein
-vollständiges Entwicklungs-ZIP mit richtigem oberstem Verzeichnis.
-Dies ist kein veröffentlichtes Release.
+`build/`, `tests/`, `node_modules/` und Entwicklungspakete gehören nicht auf den Server.
+`python scripts/package-module.py` erstellt das vollständige Entwicklungs-ZIP;
+es wurde noch kein Release veröffentlicht.
 
 ## Paket und Auslieferung
 
@@ -40,11 +36,11 @@ zur Auslieferung und werden von dieser Integration nicht geladen.
 
 | Umfang | Lokaler Stand, gerundet |
 |---|---:|
-| Runtime-Dateien unkomprimiert | 13,67 MB |
-| Auslieferbare gzip-Varianten | 6,37 MB |
-| Auslieferbare Brotli-Varianten | 5,50 MB |
-| Ganzes Entwicklungs-ZIP | 18,3 MB |
-| Entpacktes Modul mit allen Varianten | 25,8 MB |
+| Runtime-Dateien unkomprimiert | 13,71 MB |
+| Auslieferbare gzip-Varianten | 6,38 MB |
+| Auslieferbare Brotli-Varianten | 5,51 MB |
+| Ganzes Entwicklungs-ZIP | 18,4 MB |
+| Entpacktes Modul mit allen Varianten | 25,9 MB |
 
 Die ZIP-Größe ist größer als der Browser-Transfer, weil unkomprimierte Dateien
 und beide vorkomprimierten Varianten zusammen geliefert werden (E-8).
@@ -96,10 +92,12 @@ Die drei benötigten Dateien unterscheiden sich vom bisherigen Test-Pin `d784356
 ausschließlich durch zwei Copyright-/Lizenzkopfzeilen. Die Textmessung über
 OffscreenCanvas liegt im Cairo-Ersatzmodul; sie benötigt keine AGPL-Oberfläche.
 
-Die Lizenzblockade ist damit beseitigt. Die tatsächliche Übernahme mit neuen
-Prüfsummen, LICENSE/README/Herkunft, Paketprüfungen und Aktivierung wird in #49
-umgesetzt. Bis dahin bleiben der bisherige Test-Pin und `renderer_ready: false`
-im Produkt unverändert; die Dokumentationsänderung ist keine Aktivierung.
+Die Lizenzblockade ist damit beseitigt. #49 paketiert jetzt diese drei Dateien
+mit neuen Prüfsummen, komprimierten Varianten und LICENSE/README/Herkunft.
+`scripts/runtime-bindings.json` und der SVG-Vertrag pinnen denselben GPL-Stand;
+der Paketbauer prüft die erlaubten Quellen und lehnt zusätzliche Python-Module
+oder Test-Manifeste ab. Nach der Runtime-Abnahme aus #50 ist
+`renderer_ready` im regulären Paket aktiviert (13. Dezember).
 
 Upstream `738af1a0b924edf196b4bd87ea477e1e4b666efc` schützt Gramps Connects
 Gramplet-Ausgabe mit DOMPurify und begrenzten Bildquellen. Die drei Ersatzdateien
@@ -256,3 +254,96 @@ Start im heutigen klassischen Worker: Sein Loader prüft `importScripts(data:…
 Dies ist ein separater Runtime-/CSP-Befund aus #37, jetzt in #50; #42 verändert weder
 Worker-Typ noch Loader. Eine explizite Lösung muss bei der Runtime-Abnahme geprüft
 werden, statt den SVG-Vertragstest als CSP-unabhängigen Laufzeitnachweis zu lesen.
+
+## Paketnachtest #49 (12. Dezember 2026)
+
+Das ZIP enthält ausschließlich die drei freigegebenen Stand-ins und die
+zugehörigen Lizenz-/Herkunftstexte; keine GLib-, orjson-, Gramplet- oder sonstigen
+AGPL-Anwendungsdateien. Der Worker erzeugt die leeren `gi`-Paketinitialisierer
+selbst. Der Offline-Build verwendet dieselben geprüften Downloads.
+
+Auf beiden markierten lokalen Core-Installationen wurde das ZIP entpackt und
+nur dessen Manifest für den isolierten Test aktiviert. Das Installationsskript
+kopiert keine Ersatzdateien mehr nach: Es prüft die bereits paketierten GPL-Bytes.
+Die anschließenden Render-/Kompressions-/Cache-Tests in DE/EN bestanden auf 2.2
+und 2.3. Kalt: je 5.511.761 Runtime-Transferbytes; warm: 0. Das sind lokale
+Stichproben, keine Abnahme von CSP-Unabhängigkeit oder schwacher Hardware.
+
+Die Core-Suiten bestehen mit 62 Tests und 962/957 Assertions (2.3: ein Aura-Skip),
+PHPStan Level 8 auf beiden Cores sowie acht Runtime-/Pakettests. Der echte
+Pyodide-Vertrag besteht mit 248 Paaren, 60 Profilen und 25 negativen SVG-Proben.
+Der [Bericht](reports/gpl-bindings-2026-12-12.json) hält Paket- und Testgrenzen fest.
+#49 bleibt für die endgültige Aktivierung und deren Produktnachtest von #50 abhängig.
+
+Beim späteren Oberflächen-Nachtest zu #48 trat auf der lokalen 2.3-Installation
+auch für `pyodide.asm.wasm` einmal HTTP 500 auf. Die gesonderte DE/EN-Prüfung der
+Core-Begriffe bestand; der Runtime-/HTTP-Befund bleibt ausdrücklich Teil von #50.
+Der normale Browser-Test zeichnet bei weiteren 5xx-Antworten die Fehlerantwort
+im ignorierten Diagnoseverzeichnis auf. Keine Aussage über die Ursache.
+
+## Runtime-/Sicherheitsabnahme #50 (13. Dezember 2026)
+
+### Modul-Worker und CSP
+
+Die bisherige klassische Worker-Einbindung wurde durch `new Worker(...,
+{type: 'module'})` und den lokalen ES-Modul-Loader `pyodide.mjs` aus demselben
+integritätsgeprüften npm-Archiv ersetzt. Das entspricht der
+[Pyodide-314.0.8-Dokumentation](https://pyodide.org/en/314.0.8/usage/webworker.html).
+Der klassische Loader wird nicht mehr ausgeliefert. Die Anwendung nimmt weiterhin
+nur die freigegebene PeopleMap und feste Optionen entgegen, keinen Python-Quelltext.
+
+Vor dem Python-Start kompiliert der Worker ein festes leeres Wasm-Modul. Bei
+fehlendem oder von der CSP gesperrtem Wasm meldet er sofort den bestehenden
+Runtime-Fehler, statt in Pyodides Initialisierung bis zum Timeout zu hängen.
+Wiederholen erstellt einen neuen Worker; es gibt keinen weniger geschützten Rückfall.
+
+Die Richtlinie des Worker-Endpunkts bleibt unverändert:
+`default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; worker-src 'none'`.
+Beide echten Cores liefern sie. Das Dokument behält seine Core-CSP; weder eine
+pauschale Freigabe von eval/data: noch ein CDN wird benötigt. Der vollständige
+SVG-Vertragstest läuft zusätzlich ohne CSP und besteht mit 248 Paaren, 60 Profilen
+und 31 negativen Proben. Damit hängt das Modul nicht mehr von der blockierten
+`importScripts(data:...)`-Erkennungsprobe ab.
+
+### Upstream-Sicherheitsprüfung
+
+Commit `738af1a0b924edf196b4bd87ea477e1e4b666efc` ändert die Gramps-Connect-
+Gramplet-Oberfläche, Chart-Ausgabe, Worker-Kommunikation und Typdefinitionen,
+keine der drei freigegebenen Stand-in-Dateien. Die dortige DOMPurify-Lösung
+und Token-Kommunikation werden nicht in dieses Modul übernommen. Hier gelangen
+Diagramm und Legende durch die eigene SVG-Allow-List; Details verwenden
+Textknoten, feste Kennungen und geprüfte lokale URLs. Der Worker erhält keine
+Popover-/Orts-Zusatzdaten, Tokens oder beliebigen Quelltext. Namen und Annotationen
+werden im Vertragstest als Text inklusive Sonderzeichen und RTL-Schrift geprüft.
+
+Bilder, Links, href/xlink:href, Scripts, fremde Namensräume und Ressourcen bleiben
+vollständig gesperrt. Die negativen Tests umfassen externe, Same-origin- und
+data:-Bilder sowie XLink-Varianten; diese werden auch für das gebaute Paket geprüft.
+Nur der Legendenzustand wird lokal gespeichert, keine Genealogie. Die vorhandenen
+Core-Datenschutzprüfungen bleiben unverändert und werden erneut ausgeführt.
+
+### Ursache des intermittierenden HTTP 500
+
+Der Fehler wurde auf dem markierten 2.3-Testserver mit erzwungener Core-
+Hintergrundbereinigung reproduziert: Ohne PHP-fileinfo liefert die Runtime-Route
+HTTP 500 (`Class finfo not found` in der Dateisystem-Erzeugung von DoHousekeeping).
+Die Core-Middleware startet normalerweise zufällig bei etwa jeder 250. GET-Anfrage;
+daher traf es unterschiedliche Assets. Mit aktivierter Erweiterung liefert
+identische erzwungene Bereinigung HTTP 200 und exakt die gepinnten Asset-Bytes.
+Der Test-Eingriff liegt nur unter build/; der Core und der Asset-Handler bleiben
+unverändert. `tests/server-preflight.php` verhindert den Startnachweis mit fehlenden
+Erweiterungen, CI benennt fileinfo ausdrücklich. Eine Startserie verifiziert
+zusätzlich 18 Asset-Anfragen je Core mit identity/gzip/Brotli und SHA-256.
+
+### Abnahmeumfang und Grenzen
+
+Echte lokale webtrees-2.2.6-/2.3-dev-Installationen unter PHP 8.4.21 und Edge
+158.0.4370.61: kalter/warmer Start, DE/EN, zehn Wurzelwechsel, Verlauf, veraltete
+Antwort, Seitenwechsel, Abbruch, Netzwerkfehler, gesperrter Worker, gesperrtes Wasm,
+Timeout und Wiederholung. Legende, SVG-/PNG-Export 1×/2×/4× und Druckansicht wurden
+mit unverändertem Originalrenderer geprüft. Die abschließende Produktprüfung
+entpackt das reguläre ZIP ohne Testaktivierung. #51 bleibt offen; diese lokale
+Abnahme ersetzt keine Messung auf schwacher Hardware und keine Zertifizierung
+aller Browser oder Serverkonfigurationen.
+
+[Prüfbericht](reports/runtime-acceptance-2026-12-13.json).

@@ -4,7 +4,7 @@ const assert = require('node:assert/strict');
 const vm = require('node:vm');
 const fs = require('node:fs');
 const source = fs.readFileSync('resources/js/cft-worker.js', 'utf8');
-function fixture({failInitialization = false, failDraw = false} = {}) {
+function fixture({failInitialization = false, failDraw = false, failWasm = false} = {}) {
   const messages = [], globals = new Map(), stats = {loads: 0, imports: 0, fetched: 0, active: 0, peak: 0};
   const py = {FS: {mkdirTree() {}, writeFile() {}}, globals,
     _module: {HEAP8: {buffer: new ArrayBuffer(16)}},
@@ -17,8 +17,11 @@ function fixture({failInitialization = false, failDraw = false} = {}) {
         return JSON.stringify({svg: globals.get('_cft_payload'), regions: []});
       } finally { stats.active--; }
     }};
-  const context = vm.createContext({URL, JSON, Number, performance: {now: () => 1, getEntriesByType: () => []},
-    importScripts() { stats.imports++; },
+  const context = vm.createContext({URL, JSON, Number, WebAssembly: {async compile(bytes) {
+    assert.deepEqual([...bytes], [0,97,115,109,1,0,0,0]);
+    if (failWasm) { failWasm = false; throw Error('CSP blocks Wasm'); }
+    return {};
+  }}, performance: {now: () => 1, getEntriesByType: () => []},
     async loadPyodide() {
       stats.loads++;
       if (failInitialization) { failInitialization = false; throw Error('private trace'); }
@@ -26,7 +29,16 @@ function fixture({failInitialization = false, failDraw = false} = {}) {
     },
     async fetch() { stats.fetched++; return {ok: true, text: async () => ''}; },
     self: {location: {origin: 'http://localhost'}, postMessage: value => messages.push(value)}});
-  vm.runInContext(source, context);
+  vm.runInContext(source, context, {importModuleDynamically: async specifier => {
+    assert.equal(specifier, 'http://localhost/runtime/pyodide.mjs');
+    stats.imports++;
+    const module = new vm.SyntheticModule(['loadPyodide'], function () {
+      this.setExport('loadPyodide', context.loadPyodide);
+    }, {context});
+    await module.link(() => {});
+    await module.evaluate();
+    return module;
+  }});
   const send = id => context.self.onmessage({data: {id, base: 'http://localhost/runtime/',
     labels: {}, payload: {schema: 'cft-chart-data/1', value: id}}});
   return {send, stats, messages, globals, settle: () => vm.runInContext('queue', context)};
@@ -52,4 +64,14 @@ test('drawing errors remove request globals and do not break queue', async () =>
   f.send(1); f.send(2); await f.settle();
   assert.equal(f.stats.loads, 1); assert.equal(f.globals.size, 0);
   assert.deepEqual(f.messages.filter(m => ['error','result'].includes(m.type)).map(m => m.type), ['error','result']);
+});
+
+test('blocked Wasm fails before loading Python and permits retry', async () => {
+  const f = fixture({failWasm:true});
+  f.send(1); await f.settle();
+  assert.equal(f.stats.imports,0); assert.equal(f.stats.loads,0);
+  assert.deepEqual(f.messages.filter(m=>m.type==='error').map(m=>m.id),[1]);
+  f.send(2); await f.settle();
+  assert.equal(f.stats.loads,1);
+  assert.deepEqual(f.messages.filter(m=>m.type==='result').map(m=>m.id),[2]);
 });

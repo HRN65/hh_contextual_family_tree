@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Hartenthaler\Webtrees\Module\ContextualFamilyTree\Presentation;
 
 use Fisharebest\Webtrees\I18N;
+use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Internationalization\MoreI18N;
 
 /** Literal gettext calls remain visible to Poedit; the fixed Python hook uses these keys. */
 final class RendererMessages
@@ -45,10 +46,10 @@ final class RendererMessages
         return [
             'root' => I18N::translate('Make root'),
             'person' => I18N::translate('View individual'),
-            'edit' => I18N::translate('Edit'),
-            'close' => I18N::translate('Close'),
-            'partner' => I18N::translate('Partner'),
-            'place' => I18N::translate('Place'),
+            'edit' => MoreI18N::xlate('Edit'),
+            'close' => MoreI18N::xlate('close'),
+            'partner' => MoreI18N::xlate('Spouse'),
+            'place' => MoreI18N::xlate('Place'),
             'noRoot' => I18N::translate('No accessible couple is available for this contextual family tree.'),
             'fullscreenError' => I18N::translate('Full screen is not available in this browser.'),
         ];
@@ -60,7 +61,7 @@ final class RendererMessages
         return CoreSexLabels::labels() + [
             'Contextual Family Trees — Legend' => I18N::translate('Contextual Family Trees — Legend'),
             'Known biological parent(s)' => I18N::translate('Known biological parent(s)'),
-            'Husband' => I18N::translate('Husband'), 'Wife' => I18N::translate('Wife'),
+            'Husband' => MoreI18N::xlate('Husband'), 'Wife' => MoreI18N::xlate('Wife'),
             'Marriage recorded' => I18N::translate('Marriage recorded'),
             'Marriage date known' => I18N::translate('Marriage date known'),
             'Divorce recorded' => I18N::translate('Divorce recorded'),
@@ -68,7 +69,7 @@ final class RendererMessages
             'Missing dates' => I18N::translate('Missing dates'),
             'Previous marriage' => I18N::translate('Previous marriage'),
             'Subsequent marriage' => I18N::translate('Subsequent marriage'),
-            'Children' => I18N::translate('Children'),
+            'Children' => MoreI18N::xlate('Children'),
             'Without further news' => I18N::translate('Without further news'),
             'Died in infancy (under 5 years)' => I18N::translate('Died in infancy (under 5 years)'),
             'Died as a minor (5–17 years)' => I18N::translate('Died as a minor (5–17 years)'),

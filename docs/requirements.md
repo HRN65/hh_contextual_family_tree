@@ -115,9 +115,9 @@ Ein generelles `canShow()` allein ersetzt diese Prüfung nicht.
 
 Die Architekturentscheidung ist verbindlich. Die GPL-3.0-or-later-Freigabe der
 Ersatzmodule ist veröffentlicht und am 12. Dezember 2026 geprüft. #37 wird als
-Runtime-Grundlage geschlossen; Produkt-Paketierung/Aktivierung (#49),
-Runtime-/Sicherheitsabnahme mit Worker/CSP (#50) und Messungen auf einem echten
-schwachen Gerät (#51) bleiben ausdrücklich offen. #36 bleibt offen; E-7 wird
+Runtime-Grundlage geschlossen; Produkt-Paketierung/Aktivierung (#49) und Runtime-/Sicherheitsabnahme mit
+Modul-Worker/CSP (#50) sind am 13. Dezember lokal umgesetzt und geprüft.
+Messungen auf einem echten schwachen Gerät (#51) bleiben ausdrücklich offen. #36 bleibt offen; E-7 wird
 dadurch nicht erneut zur Entscheidung gestellt. Siehe [Einbindungsstand](runtime-integration.md).
 
 ## Offene Punkte und Phasen

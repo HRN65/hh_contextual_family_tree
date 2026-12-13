@@ -1,6 +1,5 @@
-// Test-only wrapper; the product Worker still accepts no options or executable source.
+// Appended to the exact product module worker for isolated contract tests only.
 /* global initialize, queue, render */
-importScripts('/runtime/cft-worker.js');
 let contractReady = false;
 self.onmessage = ({data}) => {
   queue = queue.then(async () => {
@@ -29,4 +28,9 @@ self.onmessage = ({data}) => {
       self.postMessage({id: data.id, type: 'contract-error', message: String(error)});
     }
   });
+};
+
+self.contractGlobalsClean = async () => {
+  const py = await initialize(new URL(location.origin + '/runtime/'));
+  return py.runPythonAsync("'_cft_payload' not in globals() and '_cft_labels' not in globals()");
 };

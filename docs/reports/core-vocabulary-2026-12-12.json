@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-12",
+  "issue": 48,
+  "status": "Implemented and verified; subsequent regular-package acceptance recorded in runtime-acceptance-2026-12-13.json",
+  "migration": {
+    "Individual": "Individual",
+    "Loading…": "Loading…",
+    "Zoom": "Zoom",
+    "Zoom out": "Zoom out",
+    "Zoom in": "Zoom in",
+    "Export": "Export",
+    "Edit": "Edit",
+    "Place": "Place",
+    "Husband": "Husband",
+    "Wife": "Wife",
+    "Children": "Children",
+    "Private": "Private",
+    "Partner": "Spouse",
+    "Show": "show",
+    "Cancel": "cancel",
+    "Close": "close",
+    "Settings": "Preferences",
+    "Full screen": "Enter fullscreen"
+  },
+  "module_messages_remaining": 64,
+  "catalogs": [
+    "default.pot",
+    "de.po",
+    "de.mo"
+  ],
+  "core_tests": [
+    {
+      "version": "2.2.6",
+      "tests": 63,
+      "assertions": 1080,
+      "phpstan_level": 8
+    },
+    {
+      "version": "2.3.0-dev",
+      "tests": 63,
+      "assertions": 1075,
+      "skipped_aura_only": 1,
+      "phpstan_level": 8
+    }
+  ],
+  "verification": [
+    "96 literal calls checked, including MoreI18N callers; forwarding implementation exempted.",
+    "All 18 old and canonical keys absent from POT/PO/MO.",
+    "Core dictionary merge preserves standard terms.",
+    "Core-supplied legend and interaction dictionary values verified in DE/EN.",
+    "gettext format checks, changed PHP lint, JavaScript syntax and git diff --check passed.",
+    "Live Edge vocabulary-only test passed on both marked webtrees servers in DE/EN, using the regular disabled-renderer ZIP.",
+    "All servers stopped and prior test module folders restored."
+  ],
+  "limits": [
+    "The broader runtime asset probe encountered HTTP 500 for pyodide.asm.wasm on core 2.3; this is tracked under #50, not resolved by the translation change.",
+    "Vocabulary-only browser mode omits runtime asset compression/cache probes; the normal mode retains them unchanged.",
+    "No claim that production renderer activation or weak-device acceptance is complete."
+  ]
+}

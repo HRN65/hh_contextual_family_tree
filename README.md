@@ -10,15 +10,12 @@
 A webtrees module based on the Contextual Family Tree (CFT) design
 by **José Luís Cabral de Moura Borges**, author of the Gramps CFT gramplet.
 
-**Status: project foundation, version 0.1.0 (unreleased).** The module currently registers
-in the webtrees module system and supplies metadata and German/English texts.
-The server-side date and family reader now supplies a privacy-checked PeopleMap.
-The chart menu and options page are available. A separate data endpoint supplies
-privacy-checked PeopleMap, person/family details and places. The local Pyodide/worker integration is prepared, but the distributable module
-still cannot draw the diagram: the GPL-approved bindings have not yet been packaged and enabled (#49).
-Person details, view controls, the original legend and SVG/PNG export are
-implemented against the original SVG; runtime acceptance remains tracked in #50
-and weak-device measurements in #51.
+**Status: in development, version 0.1.0 (unreleased).** The regular module package
+now renders the original CFT diagram through locally bundled Pyodide and
+GPL-approved Cairo/Pango stand-ins. It provides privacy-checked family data,
+person details, view controls, the original legend and SVG/PNG export with printing.
+The chart menu, individual-box menus and family-page entry support webtrees 2.2
+and 2.3. Measurements on a real older or low-powered device remain in #51.
 
 ## Purpose
 
@@ -48,14 +45,16 @@ the selected family. An individual-page tab is planned for a later phase.
 
 For development, copy this directory to `webtrees/modules_v4/hh_contextual_family_tree`.
 The foundation supports webtrees 2.2 and 2.3 and PHP 8.2 or later, subject to the
-requirements of the installed webtrees version. The options page is available; the diagram is not yet enabled in the regular package.
+requirements of the installed webtrees version. Rendering requires WebAssembly
+and module workers in the browser. The diagram is enabled in the regular package.
 No additional Composer installation is needed inside the module.
 
 Phase 0 supplies the [synthetic test tree](tests/fixtures/README.md), real-core
 integration checks, PHPStan level 8, PHPUnit and the pinned Python reference
 harness. See the [testing guide](docs/testing.md) for commands, verified versions
 and the Gramps import compatibility note. The runtime foundation (#37) is complete;
-its remaining acceptance tasks are tracked separately in #49–#51.
+packaging and runtime acceptance (#49/#50) are locally verified. Weak-device
+measurements remain tracked separately in #51.
 
 Run `php tests/module.php /path/to/webtrees-with-vendor` against each supported
 webtrees version. Regenerate translations with
@@ -64,20 +63,21 @@ webtrees version. Regenerate translations with
 ## Runtime packaging and test installation
 
 The module bundles Pyodide 314.0.8 and the pinned original CFT sources, locally,
-with gzip/Brotli alternatives (E-8). The current development ZIP is about **18.3 MB**,
-or **25.8 MB** installed. Runtime representations total 13.67 MB uncompressed,
-6.37 MB gzip or 5.50 MB Brotli. A complete isolated render test transferred about
-5.54 MB cold (including test-only bindings), and 0 runtime bytes with a warm cache.
+with gzip/Brotli alternatives (E-8) and the approved GPL Cairo/Pango stand-ins.
+The development ZIP is about **18.4 MB**, or **25.9 MB** installed. Runtime
+representations total 13.71 MB uncompressed, 6.38 MB gzip or 5.51 MB Brotli.
+An isolated render test using the ZIP transferred about 5.51 MB cold and
+0 runtime bytes with a warm cache.
 See the [measurements and limitations](docs/runtime-integration.md).
 
-**The regular package does not display a diagram yet.** The Gramps-Connect
-Cairo/Pango replacements now have a published GPL-3.0-or-later license, verified
-from [Doug Blank’s PR #176](https://github.com/dsblank/gramps-connect/pull/176).
-Their inclusion and activation remain in [#49](https://github.com/hartenthaler/hh_contextual_family_tree/issues/49),
-worker/CSP and startup acceptance in [#50](https://github.com/hartenthaler/hh_contextual_family_tree/issues/50),
-and real weak-device measurements in [#51](https://github.com/hartenthaler/hh_contextual_family_tree/issues/51).
-Full rendering has only been tested in isolated
-local installations with fictional data and separate test-only bindings.
+The regular ZIP includes the unchanged GPL bindings, their LICENSE, README and
+provenance from commit `8a6d010a46b314e69bd339dc548243e654f37462`.
+Thanks to **Doug Blank** for publishing the stand-ins under GPL-3.0-or-later
+in [PR #176](https://github.com/dsblank/gramps-connect/pull/176).
+Worker startup, CSP restrictions, retry, root changes, legend and export were
+checked on both local webtrees test installations with fictional data (#50).
+The runtime uses local assets without a CDN; genealogy is kept in memory.
+Real weak-device measurements remain open in [#51](https://github.com/hartenthaler/hh_contextual_family_tree/issues/51).
 
 Upload the complete `hh_contextual_family_tree` folder to `modules_v4/`, including
 `src/`, `resources/` (with `runtime/`), `module.php`, `autoload.php`,

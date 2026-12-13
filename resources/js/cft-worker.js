@@ -1,4 +1,3 @@
-/* global loadPyodide */
 // Only fixed pinned local Python modules run here. Messages never supply executable source.
 let initialization;
 let runtimeBase;
@@ -9,7 +8,10 @@ const initialize = base => {
   if (!initialization) {
     runtimeBase = base.href;
     initialization = (async () => {
-      importScripts(base.href + 'pyodide.js');
+      // Fail promptly when Wasm is unavailable or forbidden by the worker CSP.
+      // The fixed empty module contains no data or executable payload from a request.
+      await WebAssembly.compile(new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0]));
+      const {loadPyodide} = await import(base.href + 'pyodide.mjs');
       const py = await loadPyodide({indexURL: base.href, packageBaseUrl: base.href,
         stdout: () => {}, stderr: () => {}});
       py.FS.mkdirTree('/cft/gi/repository');

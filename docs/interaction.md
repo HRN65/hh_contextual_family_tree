@@ -2,9 +2,9 @@
 
 Stand: 11. Dezember 2026. Die Implementierung setzt auf dem unveränderten
 Original-SVG und dessen validierten Hit-Regionen auf. Die GPL-Lizenz ist inzwischen
-geprüft; Paketierung/Aktivierung (#49) und Runtime-Abnahme (#50) stehen noch aus;
+geprüft; Paketierung (#49, umgesetzt) und ausstehende Aktivierung und Runtime-Abnahme (#50) stehen noch aus;
 die vollständigen Browserprüfungen verwenden ausschließlich die markierten
-lokalen Testinstallationen mit erfundenen Daten und separaten Test-Ersatzmodulen.
+lokalen Testinstallationen mit erfundenen Daten und den paketierten GPL-Bindings mit isolierter Testaktivierung.
 
 ## Bedienung
 
@@ -89,3 +89,9 @@ Alle Browserprüfungen laufen lokal in Edge auf beiden gepinnten webtrees-Cores.
 Touch ist Browser-Emulation, kein Test auf einem physischen Mobilgerät. Die
 CI führt Core-/PHPStan-, Übersetzungs-, Bundle- und Runtime-Tests aus; sie führt
 diese Browserprüfungen mit den Test-Ersatzmodulen noch nicht automatisch aus.
+
+Aktualisierung vom 13. Dezember 2026: Die Paketierung und Runtime-Abnahme aus
+#49/#50 sind lokal abgeschlossen; das reguläre ZIP enthält den aktivierten
+Renderer mit Modul-Worker. Frühere Hinweise auf fehlende Bindings bzw. eine
+noch ausstehende Aktivierung beschreiben den damaligen Stand. Hardware-Messung
+auf einem echten schwachen Gerät bleibt #51. [Aktueller Einbindungsstand](runtime-integration.md).

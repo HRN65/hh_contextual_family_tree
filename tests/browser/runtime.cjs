@@ -1,12 +1,12 @@
 // NODE_PATH=<Playwright modules> node tests/browser/runtime.cjs pending|rendered
-// Rendered mode requires test-only replacements installed in the disposable sites.
+// Rendered mode requires explicit test activation of the packaged GPL bindings in disposable sites.
 const {chromium} = require('playwright');
 const fs = require('node:fs');
 const esbuild = require('esbuild');
 const http = require('node:http');
 const zlib = require('node:zlib');
 const assert = require('node:assert/strict');
-const mode = process.argv[2] || 'pending';
+const mode = process.argv[2] || 'rendered';
 const results = [];
 
 const raw = (url, headers) => new Promise((resolve, reject) => {
@@ -32,7 +32,12 @@ const raw = (url, headers) => new Promise((resolve, reject) => {
         svg.replace('<text>', '<text onclick="alert(1)">'),
         svg.replace('<text>', '<text style="fill:url(https://example.invalid/x)">'),
         svg.replace('<text>', '<foreignObject>'),
-        '<!DOCTYPE svg [<!ENTITY x SYSTEM "file:///etc/passwd">]>' + svg];
+        '<!DOCTYPE svg [<!ENTITY x SYSTEM "file:///etc/passwd">]>' + svg,
+        svg.replace('<text>', '<image href="https://example.invalid/a"/><text>'),
+        svg.replace('<text>', '<image href="/same-origin.png"/><text>'),
+        svg.replace('<text>', '<image href="data:image/png;base64,AAAA"/><text>'),
+        svg.replace('<text>', '<image xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/same-origin.png"/><text>'),
+        svg.replace('<text>', '<path href="/same-origin"/><text>')];
       let blocked = 0;
       for (const input of attacks) {
         try { CftValidation.validateSvg({svg: input, regions: []}, new Set()); } catch { blocked++; }
@@ -42,7 +47,7 @@ const raw = (url, headers) => new Promise((resolve, reject) => {
       return {accepted, blocked};
     });
     assert.equal(checked.accepted, 'Safe & text');
-    assert.equal(checked.blocked, 6);
+    assert.equal(checked.blocked, 11);
     await guard.close();
     for (const port of [18832, 18833]) {
       const context = await browser.newContext({viewport: {width: 1440, height: 1000}});
@@ -76,6 +81,10 @@ const raw = (url, headers) => new Promise((resolve, reject) => {
         const config = await page.locator('#cft-config').textContent().then(JSON.parse);
         assert.equal(config.hasRoot, true, `${port}/${lang}: accessible synthetic root required; sign-in may have failed`);
         assert.equal(config.rendererReady, mode === 'rendered');
+        assert.equal(await page.locator('#cft-export-toggle').textContent(), 'Export');
+        assert.equal(await page.locator('[data-cft-view="in"]').getAttribute('title'),
+          lang === 'de' ? 'Hineinzoomen' : 'Zoom in');
+        assert.equal(await page.locator('#cft-cancel').textContent(), lang === 'de' ? 'Abbrechen' : 'cancel');
         assert.equal(await page.locator('label[for=cft-generations]').textContent(), lang === 'de'
           ? 'Vorfahrengenerationen oberhalb der Wurzelfamilie' : 'Ancestor generations above the root family');
         assert.equal(new URL(config.runtimeBase).origin, `http://127.0.0.1:${port}`);
@@ -100,23 +109,35 @@ const raw = (url, headers) => new Promise((resolve, reject) => {
           fs.mkdirSync('build/issue37/screenshots', {recursive: true});
           await page.screenshot({path: `build/issue37/screenshots/${port}-${lang}.png`, fullPage: true});
         }
-        // A raw HTTP client verifies the actual content codings, not auto-decoded bodies.
-        let etag;
-        for (const [encoding, header] of [['identity', 'gzip;q=0,br;q=0'], ['gzip', 'gzip'], ['br', 'br']]) {
-          const response = await fetchRaw(config.runtimeBase + 'pyodide.asm.wasm', {'Accept-Encoding': header});
-          assert.equal(response.status, 200);
-          assert.equal(response.headers['content-type'], 'application/wasm');
-          assert.equal(response.headers['content-encoding'] || 'identity', encoding);
-          const decoded = encoding === 'br' ? zlib.brotliDecompressSync(response.body)
-            : encoding === 'gzip' ? zlib.gunzipSync(response.body) : response.body;
-          assert.equal(decoded.length, 9597892);
-          etag = response.headers.etag;
+        if (!process.env.CFT_TEST_VOCABULARY_ONLY) {
+          // A raw HTTP client verifies the actual content codings, not auto-decoded bodies.
+          let etag;
+          for (const [encoding, header] of [['identity', 'gzip;q=0,br;q=0'], ['gzip', 'gzip'], ['br', 'br']]) {
+            const response = await fetchRaw(config.runtimeBase + 'pyodide.asm.wasm', {'Accept-Encoding': header});
+            if (response.status >= 500) {
+              fs.mkdirSync('build/runtime-diagnostics', {recursive: true});
+              fs.writeFileSync(`build/runtime-diagnostics/${port}-${lang}-${encoding}.html`, response.body);
+            }
+            assert.equal(response.status, 200);
+            assert.equal(response.headers['content-type'], 'application/wasm');
+            assert.equal(response.headers['content-encoding'] || 'identity', encoding);
+            const decoded = encoding === 'br' ? zlib.brotliDecompressSync(response.body)
+              : encoding === 'gzip' ? zlib.gunzipSync(response.body) : response.body;
+            assert.equal(decoded.length, 9597892);
+            etag = response.headers.etag;
+          }
+          assert.equal((await fetchRaw(config.runtimeBase + 'pyodide.asm.wasm', {'Accept-Encoding': 'br', 'If-None-Match': etag})).status, 304);
+          assert.equal((await fetchRaw(config.runtimeBase + 'pyodide.mjs', {'Accept-Encoding': '*;q=0'})).status, 406);
         }
-        assert.equal((await fetchRaw(config.runtimeBase + 'pyodide.asm.wasm', {'Accept-Encoding': 'br', 'If-None-Match': etag})).status, 304);
-        assert.equal((await fetchRaw(config.runtimeBase + 'pyodide.js', {'Accept-Encoding': '*;q=0'})).status, 406);
+        if (mode === 'pending') {
+          await page.goto(`http://127.0.0.1:${port}/index.php?route=/tree/cft-test/cft/I_MULTI&generations=2`);
+          assert.equal(await page.locator('label[for="cft-partner"]').textContent(),
+            lang === 'de' ? 'Partner/in' : 'Spouse');
+        }
       }
       assert.deepEqual(errors, []);
-      console.log(port, mode, 'UI languages, runtime MIME/compression, cache and SVG validation passed');
+      console.log(port, mode, process.env.CFT_TEST_VOCABULARY_ONLY ? 'UI vocabulary in DE/EN passed'
+        : 'UI languages, runtime MIME/compression, cache and SVG validation passed');
       await context.close();
     }
     if (mode === 'rendered') fs.writeFileSync('build/issue37/live-results.json', JSON.stringify(results, null, 2));

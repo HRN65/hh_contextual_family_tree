@@ -44,6 +44,24 @@ final class RuntimeAssetTest extends TestCase
             ->getHeaderLine('Content-Type'));
     }
 
+    public function testApprovedBindingsAreServedWithCompressionButLicenseFilesAreNotPublicAssets(): void
+    {
+        $handler = new RuntimeAsset($this->files());
+        foreach (['cairo/__init__.py', 'gi/repository/Pango.py', 'gi/repository/PangoCairo.py'] as $name) {
+            foreach (['identity', 'gzip', 'br'] as $encoding) {
+                $response = $handler->handle($this->request($name, $encoding));
+                self::assertSame(200, $response->getStatusCode());
+                self::assertSame('text/plain; charset=utf-8', $response->getHeaderLine('Content-Type'));
+                $body = (string) $response->getBody();
+                if ($encoding === 'identity') {
+                    self::assertStringContainsString('SPDX-License-Identifier: GPL-3.0-or-later', $body);
+                }
+                self::assertSame((int) $response->getHeaderLine('Content-Length'), strlen($body));
+            }
+        }
+        self::assertSame(404, $handler->handle($this->request('licenses/gramps-connect/LICENSE'))->getStatusCode());
+    }
+
     public function testQualityValuesAndExplicitExclusionsAreRespected(): void
     {
         $available = ['identity', 'br', 'gzip'];
@@ -53,24 +71,24 @@ final class RuntimeAssetTest extends TestCase
             '*;q=0' => null, 'br;q=0, gzip;q=0,identity;q=0' => null] as $header => $expected) {
             self::assertSame($expected, RuntimeAsset::encoding($header, $available), $header);
         }
-        $response = (new RuntimeAsset($this->files()))->handle($this->request('pyodide.js', '*;q=0'));
+        $response = (new RuntimeAsset($this->files()))->handle($this->request('pyodide.mjs', '*;q=0'));
         self::assertSame(406, $response->getStatusCode());
     }
 
     public function testOnlyPinnedNamesVersionsAndReadMethodsAreAccepted(): void
     {
         $handler = new RuntimeAsset($this->files());
-        foreach (['../manifest.json', 'licenses/Python-3.14.2.txt', 'pyodide.js.gz', 'cairo/__init__.py',
-            '%2e%2e/config.ini.php', 'pyodide.js/../../autoload.php'] as $name) {
+        foreach (['../manifest.json', 'licenses/Python-3.14.2.txt', 'pyodide.mjs.gz', 'gi/repository/GLib.py',
+            '%2e%2e/config.ini.php', 'pyodide.mjs/../../autoload.php'] as $name) {
             self::assertSame(404, $handler->handle($this->request($name))->getStatusCode());
         }
-        self::assertSame(404, $handler->handle($this->request('pyodide.js')->withQueryParams([
-            'file' => '/pyodide.js', 'v' => 'old-version']))->getStatusCode());
-        self::assertSame(405, $handler->handle($this->request('pyodide.js', '', 'POST'))->getStatusCode());
+        self::assertSame(404, $handler->handle($this->request('pyodide.mjs')->withQueryParams([
+            'file' => '/pyodide.mjs', 'v' => 'old-version']))->getStatusCode());
+        self::assertSame(405, $handler->handle($this->request('pyodide.mjs', '', 'POST'))->getStatusCode());
         $head = $handler->handle($this->request('pyodide.asm.wasm', '', 'HEAD'));
         self::assertSame(200, $head->getStatusCode());
         self::assertSame('', (string) $head->getBody());
-        self::assertFalse($this->files()->rendererReady());
+        self::assertTrue($this->files()->rendererReady());
         self::assertStringContainsString("wasm-unsafe-eval", $handler->handle($this->request('cft-worker.js'))
             ->getHeaderLine('Content-Security-Policy'));
     }

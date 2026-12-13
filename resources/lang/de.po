@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Contextual Family Tree\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 00:20+0100\n"
+"POT-Creation-Date: 2026-12-12 23:40+0100\n"
 "PO-Revision-Date: 2026-12-08 00:00+0100\n"
 "Last-Translator: Hermann Hartenthaler\n"
 "Language-Team: German\n"
@@ -12,101 +12,57 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: resources/views/chart-page.phtml:32
-msgid "Individual"
-msgstr "Person"
-
-#: resources/views/chart-page.phtml:44
+#: resources/views/chart-page.phtml:45
 msgid "Ancestor generations above the root family"
 msgstr "Vorfahrengenerationen oberhalb der Wurzelfamilie"
 
-#: resources/views/chart-page.phtml:51
+#: resources/views/chart-page.phtml:52
 msgid "The root family is shown in addition."
 msgstr "Die Wurzelfamilie wird zusätzlich angezeigt."
 
-#: resources/views/chart-page.phtml:57 resources/views/chart-page.phtml:83
-msgid "Show"
-msgstr "Anzeigen"
-
-#: resources/views/chart-page.phtml:65
-msgid "Loading…"
-msgstr "Wird geladen…"
-
-#: resources/views/chart-page.phtml:69
+#: resources/views/chart-page.phtml:70
 #, php-format
 msgid "Root: family of origin of %s"
 msgstr "Wurzel: Herkunftsfamilie von %s"
 
-#: resources/views/chart-page.phtml:74 src/Presentation/RendererMessages.php:50
-msgid "Partner"
-msgstr "Partner"
-
-#: resources/views/chart-page.phtml:93 src/Presentation/RendererMessages.php:47
+#: resources/views/chart-page.phtml:94 src/Presentation/RendererMessages.php:48
 msgid "View individual"
 msgstr "Person ansehen"
 
-#: resources/views/chart-page.phtml:97
+#: resources/views/chart-page.phtml:98
 msgid "Chart controls"
 msgstr "Diagrammsteuerung"
 
-#: resources/views/chart-page.phtml:98
-msgid "Zoom"
-msgstr "Zoom"
-
-#: resources/views/chart-page.phtml:99
-msgid "Zoom out"
-msgstr "Verkleinern"
-
-#: resources/views/chart-page.phtml:100
-msgid "Zoom in"
-msgstr "Vergrößern"
-
-#: resources/views/chart-page.phtml:101
+#: resources/views/chart-page.phtml:102
 msgid "Fit to window"
 msgstr "Einpassen"
 
-#: resources/views/chart-page.phtml:103
-msgid "Full screen"
-msgstr "Vollbild"
-
-#: resources/views/chart-page.phtml:104 resources/views/chart-page.phtml:132
+#: resources/views/chart-page.phtml:105 resources/views/chart-page.phtml:133
 msgid "Legend"
 msgstr "Legende"
 
-#: resources/views/chart-page.phtml:107
-msgid "Export"
-msgstr "Exportieren"
-
-#: resources/views/chart-page.phtml:111
+#: resources/views/chart-page.phtml:112
 msgid "Include legend"
 msgstr "Legende einschließen"
 
-#: resources/views/chart-page.phtml:117
+#: resources/views/chart-page.phtml:118
 msgid "Print"
 msgstr "Drucken"
 
-#: resources/views/chart-page.phtml:121
-msgid "Settings"
-msgstr "Einstellungen"
-
-#: resources/views/chart-page.phtml:126
-msgid "Cancel"
-msgstr "Abbrechen"
-
-#: resources/views/chart-page.phtml:127
+#: resources/views/chart-page.phtml:128
 msgid "Try again"
 msgstr "Erneut versuchen"
 
-#: resources/views/chart-page.phtml:129
+#: resources/views/chart-page.phtml:130
 msgid "Click a person for details; double-click to change the root. Use +/− to zoom, arrow keys to move, 0 to fit, and F for full screen."
 msgstr "Klicken Sie auf eine Person für Details; ein Doppelklick wechselt die Wurzel. Mit +/− zoomen, mit Pfeiltasten verschieben, mit 0 einpassen und mit F das Vollbild öffnen."
 
-#: resources/views/chart-page.phtml:131 src/ContextualFamilyTreeModule.php:85
-#: src/Presentation/RendererMessages.php:90
+#: resources/views/chart-page.phtml:132 src/ContextualFamilyTreeModule.php:85
+#: src/Presentation/RendererMessages.php:91
 msgid "Contextual family tree"
 msgstr "Kontext-Familienbaum"
 
-#: resources/views/chart-page.phtml:140
+#: resources/views/chart-page.phtml:141
 msgid "JavaScript is required to display the diagram."
 msgstr "Zur Anzeige des Diagramms wird JavaScript benötigt."
 
@@ -126,7 +82,7 @@ msgstr "Es sind mehrere sichtbare biologische Elternpaare erfasst; das erste wir
 msgid "Repeated visible unions of the same couple have been combined."
 msgstr "Mehrfach erfasste sichtbare Verbindungen desselben Paares wurden zusammengeführt."
 
-#: src/Data/TreeReader.php:86 src/Presentation/RendererMessages.php:52
+#: src/Data/TreeReader.php:86 src/Presentation/RendererMessages.php:53
 msgid "No accessible couple is available for this contextual family tree."
 msgstr "Für diesen Kontext-Familienbaum steht kein zugängliches Paar zur Verfügung."
 
@@ -144,7 +100,7 @@ msgid "Invalid contextual family tree parameters."
 msgstr "Ungültige Parameter für den Kontext-Familienbaum."
 
 #: src/Http/ChartData.php:66 src/Http/PeopleMapRequest.php:42
-#: src/Privacy/VisibilityPolicy.php:49
+#: src/Privacy/VisibilityPolicy.php:50
 msgid "The requested family tree data is not available."
 msgstr "Die angeforderten Stammbaumdaten sind nicht verfügbar."
 
@@ -152,195 +108,167 @@ msgstr "Die angeforderten Stammbaumdaten sind nicht verfügbar."
 msgid "The requested chart data exceeds the processing limit."
 msgstr "Die angeforderten Diagrammdaten überschreiten die Verarbeitungsgrenze."
 
-#: src/Presentation/RendererMessages.php:16
+#: src/Presentation/RendererMessages.php:17
 msgid "b."
 msgstr "geb."
 
-#: src/Presentation/RendererMessages.php:16
+#: src/Presentation/RendererMessages.php:17
 msgid "d."
 msgstr "gest."
 
 #. TRANSLATORS: Keep the Python placeholders {person}, {husband}, {wife} and {date} unchanged.
-#: src/Presentation/RendererMessages.php:18
+#: src/Presentation/RendererMessages.php:19
 msgid "CFT for {person}"
 msgstr "Kontext-Familienbaum für {person}"
 
-#: src/Presentation/RendererMessages.php:19
+#: src/Presentation/RendererMessages.php:20
 msgid "CFT for {husband} and {wife}"
 msgstr "Kontext-Familienbaum für {husband} und {wife}"
 
-#: src/Presentation/RendererMessages.php:20
+#: src/Presentation/RendererMessages.php:21
 msgid "(root without partner)"
 msgstr "(Proband ohne Partner)"
 
-#: src/Presentation/RendererMessages.php:21
+#: src/Presentation/RendererMessages.php:22
 msgid "Generated on {date}"
 msgstr "Erstellt am {date}"
 
-#: src/Presentation/RendererMessages.php:29
+#: src/Presentation/RendererMessages.php:30
 msgid "The diagram is not yet available in this module version."
 msgstr "Das Diagramm ist in dieser Modulversion noch nicht verfügbar."
 
-#: src/Presentation/RendererMessages.php:30
+#: src/Presentation/RendererMessages.php:31
 msgid "Loading family data…"
 msgstr "Familiendaten werden geladen…"
 
-#: src/Presentation/RendererMessages.php:31
+#: src/Presentation/RendererMessages.php:32
 msgid "Starting the diagram…"
 msgstr "Das Diagramm wird gestartet…"
 
-#: src/Presentation/RendererMessages.php:32
+#: src/Presentation/RendererMessages.php:33
 msgid "Drawing the contextual family tree…"
 msgstr "Der Kontext-Familienbaum wird gezeichnet…"
 
-#: src/Presentation/RendererMessages.php:33
+#: src/Presentation/RendererMessages.php:34
 msgid "The diagram is ready."
 msgstr "Das Diagramm ist bereit."
 
-#: src/Presentation/RendererMessages.php:34
+#: src/Presentation/RendererMessages.php:35
 msgid "Diagram loading was cancelled."
 msgstr "Das Laden des Diagramms wurde abgebrochen."
 
-#: src/Presentation/RendererMessages.php:35
+#: src/Presentation/RendererMessages.php:36
 msgid "The family data could not be loaded. Please try again."
 msgstr "Die Familiendaten konnten nicht geladen werden. Bitte versuchen Sie es erneut."
 
-#: src/Presentation/RendererMessages.php:36
+#: src/Presentation/RendererMessages.php:37
 msgid "The diagram took too long to start. Please try again."
 msgstr "Der Start des Diagramms hat zu lange gedauert. Bitte versuchen Sie es erneut."
 
-#: src/Presentation/RendererMessages.php:37
+#: src/Presentation/RendererMessages.php:38
 msgid "Your browser could not start the diagram. Please try again or contact the site administrator."
 msgstr "Ihr Browser konnte das Diagramm nicht starten. Bitte versuchen Sie es erneut oder wenden Sie sich an die Administration."
 
-#: src/Presentation/RendererMessages.php:38
+#: src/Presentation/RendererMessages.php:39
 msgid "The diagram could not be displayed. Please contact the site administrator."
 msgstr "Das Diagramm konnte nicht angezeigt werden. Bitte wenden Sie sich an die Administration."
 
-#: src/Presentation/RendererMessages.php:46
+#: src/Presentation/RendererMessages.php:47
 msgid "Make root"
 msgstr "Als Wurzel"
 
-#: src/Presentation/RendererMessages.php:48
-msgid "Edit"
-msgstr "Bearbeiten"
-
-#: src/Presentation/RendererMessages.php:49
-msgid "Close"
-msgstr "Schließen"
-
-#: src/Presentation/RendererMessages.php:51
-msgid "Place"
-msgstr "Ort"
-
-#: src/Presentation/RendererMessages.php:53
+#: src/Presentation/RendererMessages.php:54
 msgid "Full screen is not available in this browser."
 msgstr "Vollbild ist in diesem Browser nicht verfügbar."
 
-#: src/Presentation/RendererMessages.php:61
+#: src/Presentation/RendererMessages.php:62
 msgid "Contextual Family Trees — Legend"
 msgstr "Kontext-Familienbaum — Legende"
 
-#: src/Presentation/RendererMessages.php:62
+#: src/Presentation/RendererMessages.php:63
 msgid "Known biological parent(s)"
 msgstr "Bekannte biologische Eltern"
 
-#: src/Presentation/RendererMessages.php:63
-msgid "Husband"
-msgstr "Ehemann"
-
-#: src/Presentation/RendererMessages.php:63
-msgid "Wife"
-msgstr "Ehefrau"
-
-#: src/Presentation/RendererMessages.php:64
+#: src/Presentation/RendererMessages.php:65
 msgid "Marriage recorded"
 msgstr "Heirat erfasst"
 
-#: src/Presentation/RendererMessages.php:65
+#: src/Presentation/RendererMessages.php:66
 msgid "Marriage date known"
 msgstr "Heiratsdatum bekannt"
 
-#: src/Presentation/RendererMessages.php:66
+#: src/Presentation/RendererMessages.php:67
 msgid "Divorce recorded"
 msgstr "Scheidung erfasst"
 
-#: src/Presentation/RendererMessages.php:67
+#: src/Presentation/RendererMessages.php:68
 msgid "Divorce date known"
 msgstr "Scheidungsdatum bekannt"
 
-#: src/Presentation/RendererMessages.php:68
+#: src/Presentation/RendererMessages.php:69
 msgid "Missing dates"
 msgstr "Fehlende Datumsangaben"
 
-#: src/Presentation/RendererMessages.php:69
+#: src/Presentation/RendererMessages.php:70
 msgid "Previous marriage"
 msgstr "Vorherige Ehe"
 
-#: src/Presentation/RendererMessages.php:70
+#: src/Presentation/RendererMessages.php:71
 msgid "Subsequent marriage"
 msgstr "Spätere Ehe"
 
-#: src/Presentation/RendererMessages.php:71
-msgid "Children"
-msgstr "Kinder"
-
-#: src/Presentation/RendererMessages.php:72
+#: src/Presentation/RendererMessages.php:73
 msgid "Without further news"
 msgstr "Keine weiteren Angaben"
 
-#: src/Presentation/RendererMessages.php:73
+#: src/Presentation/RendererMessages.php:74
 msgid "Died in infancy (under 5 years)"
 msgstr "Als Kleinkind gestorben (unter 5 Jahren)"
 
-#: src/Presentation/RendererMessages.php:74
+#: src/Presentation/RendererMessages.php:75
 msgid "Died as a minor (5–17 years)"
 msgstr "Minderjährig gestorben (5–17 Jahre)"
 
-#: src/Presentation/RendererMessages.php:75
+#: src/Presentation/RendererMessages.php:76
 msgid "Alive or died with no recorded descendants"
 msgstr "Lebend oder verstorben, ohne erfasste Nachkommen"
 
-#: src/Presentation/RendererMessages.php:76
+#: src/Presentation/RendererMessages.php:77
 msgid "With partner but no recorded descendants"
 msgstr "Mit Partner, ohne erfasste Nachkommen"
 
-#: src/Presentation/RendererMessages.php:77
+#: src/Presentation/RendererMessages.php:78
 msgid "With recorded descendants"
 msgstr "Mit erfassten Nachkommen"
 
-#: src/Presentation/RendererMessages.php:78
+#: src/Presentation/RendererMessages.php:79
 msgid "Direct ancestor (connecting arrow)"
 msgstr "Direkter Vorfahr (Verbindungspfeil)"
 
-#: src/Presentation/RendererMessages.php:80
+#: src/Presentation/RendererMessages.php:81
 msgid "Date prefixes: ~ estimated, < before, > after, ? unknown."
 msgstr "Datumspräfixe: ~ geschätzt, < vor, > nach, ? unbekannt."
 
-#: src/Presentation/RendererMessages.php:82
+#: src/Presentation/RendererMessages.php:83
 msgid "Dashed empty box: insufficient dates; one edge tick per other marriage."
 msgstr "Leeres gestricheltes Feld: zu wenige Datumsangaben; je ein Randstrich pro weitere Ehe."
 
-#: src/Presentation/RendererMessages.php:91
+#: src/Presentation/RendererMessages.php:92
 msgid "Box height represents lifespan. Dotted edges mark missing dates; ~ marks an estimate."
 msgstr "Die Höhe der Felder zeigt die Lebensspanne. Punktreihen kennzeichnen fehlende Datumsangaben; ~ steht für eine Schätzung."
 
-#: src/Presentation/RendererMessages.php:92
+#: src/Presentation/RendererMessages.php:93
 msgid "These are drawing conventions, not additional recorded facts. Crossed rings also represent annulment."
 msgstr "Dies sind Darstellungskonventionen, keine zusätzlichen erfassten Fakten. Gekreuzte Ringe stehen auch für Annullierung."
 
-#: src/Presentation/RendererMessages.php:93
+#: src/Presentation/RendererMessages.php:94
 msgid "Prints the whole diagram on one page. Choose landscape orientation; browser headers and footers can be disabled."
 msgstr "Druckt das gesamte Diagramm auf eine Seite. Wählen Sie Querformat; Kopf- und Fußzeilen des Browsers können ausgeschaltet werden."
 
-#: src/Presentation/RendererMessages.php:94
+#: src/Presentation/RendererMessages.php:95
 msgid "The diagram could not be exported. Try a lower PNG resolution or use SVG."
 msgstr "Das Diagramm konnte nicht exportiert werden. Versuchen Sie eine niedrigere PNG-Auflösung oder verwenden Sie SVG."
 
-#: src/Presentation/RendererMessages.php:95
+#: src/Presentation/RendererMessages.php:96
 msgid "Preparing the export…"
 msgstr "Der Export wird vorbereitet…"
-
-#: src/Privacy/VisibilityPolicy.php:92
-msgid "Private"
-msgstr "Vertraulich"

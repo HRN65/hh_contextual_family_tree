@@ -8,12 +8,12 @@ namespace Hartenthaler\Webtrees\Module\ContextualFamilyTree\Runtime;
 final readonly class RuntimeFiles
 {
     public const TYPES = [
-        'pyodide.js' => 'application/javascript', 'pyodide.asm.mjs' => 'application/javascript',
+        'pyodide.mjs' => 'application/javascript', 'pyodide.asm.mjs' => 'application/javascript',
         'pyodide.asm.wasm' => 'application/wasm', 'python_stdlib.zip' => 'application/zip',
         'pyodide-lock.json' => 'application/json', 'cft-worker.js' => 'application/javascript',
         'cft_preprocessing.py' => 'text/plain; charset=utf-8',
         'cft_cairo_renderer.py' => 'text/plain; charset=utf-8', 'adapter.py' => 'text/plain; charset=utf-8',
-        // Reserved integration names; absent from the product until upstream approval.
+        // Reviewed, pinned GPL-3.0-or-later Cairo/Pango stand-ins.
         'cairo/__init__.py' => 'text/plain; charset=utf-8',
         'gi/repository/Pango.py' => 'text/plain; charset=utf-8',
         'gi/repository/PangoCairo.py' => 'text/plain; charset=utf-8',

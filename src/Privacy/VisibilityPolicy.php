@@ -11,6 +11,7 @@ use Fisharebest\Webtrees\GedcomRecord;
 use Fisharebest\Webtrees\Http\Exceptions\HttpNotFoundException;
 use Fisharebest\Webtrees\Http\Exceptions\HttpException;
 use Fisharebest\Webtrees\I18N;
+use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Internationalization\MoreI18N;
 use Fisharebest\Webtrees\Individual;
 use Fisharebest\Webtrees\Module\ModuleChartInterface;
 use Fisharebest\Webtrees\Module\ModuleInterface;
@@ -89,6 +90,6 @@ final readonly class VisibilityPolicy
                 return trim(preg_replace('/\s+/u', ' ', str_replace('/', ' ', $fact->value())) ?? '');
             }
         }
-        return I18N::translate('Private');
+        return MoreI18N::xlate('Private');
     }
 }

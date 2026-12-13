@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- Enable the original diagram in the regular package using local module workers;
+  detect blocked WebAssembly promptly and verify startup/retry under webtrees CSP (#49/#50).
+
+- Reuse webtrees standard vocabulary without overriding core translations;
+  remove duplicate module catalog entries (#48).
+
+- Bundle Doug Blank’s GPL-approved Cairo/Pango stand-ins with verified source
+  pins and license notices (#49).
+
 - Distinguish GEDCOM SEX X (Other) from Unknown in partner and child glyphs,
   preserving recorded family roles and using each webtrees version's own sex
   labels in the legend (#44).
@@ -26,17 +35,15 @@
   codes, drawing conventions and the Borges citation; remember only its open state (#16).
 - Export the complete chart as SVG or PNG (1×/2×/4×), optionally including the
   legend, with source/date/citation and a dedicated landscape print view (#17).
-  Zoom, interaction overlays and popovers are excluded. Renderer prerequisites remain open.
+  Zoom, interaction overlays and popovers are excluded.
 - Add accessible person/child details on the original diagram, with permitted
   events, links and partner selection for root changes (#38).
 - Add pointer/keyboard zoom and pan, touch pinch, fit and full screen, plus
   in-page navigation and browser history with renewed access checks (#15).
-  These features still require the pending renderer prerequisites in #37.
 - Explicitly allow chart GET requests with webtrees 2.2 router defaults left by
   other modules; use “Kontext-Familienbaum” consistently in German.
 - Package the pinned local Pyodide runtime and original CFT sources with gzip/Brotli
-  delivery, streamed assets and prepared worker integration; regular diagram output
-  remains unavailable pending the upstream renderer-binding prerequisites (#37).
+  delivery, streamed assets and worker integration (#37).
 - Add translated loading, cancellation, retry and error states, validate SVG/hit
   output, and clarify that ancestor generations are counted above the root family.
 - Complete German/English UI and renderer messages, preserve Python placeholders,
@@ -54,9 +61,8 @@
 
 - Add the contextual-family-tree entry in the charts and person-box menus,
   with individual search, generation and partner selection, and bookmarkable URLs.
-- Prepare chart controls while showing an explicit notice until a renderer is available.
-- Document the isolated Pyodide feasibility measurements and the pending upstream
-  licensing/security review; no Python runtime is included in the module.
+- Add chart controls and explicit loading/unavailable states.
+- Document isolated Pyodide feasibility measurements and upstream coordination.
 - Add calendar-normalized dates, accessible root-family selection and a bounded
   biological-family reader producing the CFT PeopleMap reference format.
 - Respect webtrees tree, component, record, name, fact and relationship privacy

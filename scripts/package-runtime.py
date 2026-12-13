@@ -1,4 +1,4 @@
-"""Package the pinned local runtime. Never imports Gramps-Connect replacement modules.
+"""Package the pinned local runtime and reviewed GPL Cairo/Pango stand-ins.
 
 python scripts/package-runtime.py [--offline]
 Downloads are cached under build/runtime-downloads and verified before use.
@@ -15,12 +15,14 @@ import subprocess
 import tarfile
 import urllib.request
 
+from runtime_bindings import CONFIG, NOTICE_DIRECTORY, checked, provenance_notice, verify
+
 ROOT = Path(__file__).resolve().parent.parent
 PIN = 'c1772e83b9c87a153642bf16578404f9af9fcf07'
 VERSION = '314.0.8'
 INTEGRITY = '74Wq1kXOC+CCEzAfxuRAO701nAcCMLjf8NrwvWpu8S41dVMXwXmLQ05dYB+F4e46AdnGo0oq7YHSVUpHsoarLQ=='
 FILES = {
-    'pyodide.js': 'application/javascript',
+    'pyodide.mjs': 'application/javascript',
     'pyodide.asm.mjs': 'application/javascript',
     'pyodide.asm.wasm': 'application/wasm',
     'python_stdlib.zip': 'application/zip',
@@ -54,6 +56,7 @@ assets = {}
 
 def asset(name, raw, mime):
     path = destination / name
+    path.parent.mkdir(parents=True, exist_ok=True)
     path.write_bytes(raw)
     row = {'file': name, 'mime': mime, 'bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest()}
     # Keep both encodings deterministic for a fixed Node/zlib toolchain.
@@ -82,6 +85,12 @@ for name, expected in {
     raw = download(f'{PIN}-{name}', f'https://raw.githubusercontent.com/jlmborges/ContextualFamilyTrees/{PIN}/source/CFTGramplet/{name}')
     assert hashlib.sha256(raw).hexdigest() == expected, 'Original CFT checksum mismatch'
     asset(name, raw, 'text/plain; charset=utf-8')
+# Copy the reviewed upstream files byte-for-byte, with compressed alternatives.
+for name, checksum in CONFIG['files'].items():
+    url = ('https://raw.githubusercontent.com/' + CONFIG['repository'] + '/' + CONFIG['commit']
+           + '/' + CONFIG['source_directory'] + '/' + name)
+    raw = download(CONFIG['commit'] + '-' + name.replace('/', '-'), url)
+    asset(name, checked(raw, checksum, name), 'text/plain; charset=utf-8')
 asset('adapter.py', (ROOT / 'resources/python/adapter.py').read_text(encoding='utf-8').encode(), 'text/plain; charset=utf-8')
 asset('cft-worker.js', (ROOT / 'resources/js/cft-worker.js').read_text(encoding='utf-8').encode(), 'application/javascript')
 notices = destination / 'licenses'
@@ -94,12 +103,21 @@ for name, url in {
     (notices / name).write_bytes(download(name, url))
 (notices / 'pyodide-package.json').write_bytes(tar.extractfile('package/package.json').read())
 (notices / 'pyodide-README.md').write_bytes(tar.extractfile('package/README.md').read())
+binding_notices = destination / NOTICE_DIRECTORY
+binding_notices.mkdir(parents=True, exist_ok=True)
+for name, checksum in CONFIG['notices'].items():
+    url = ('https://raw.githubusercontent.com/' + CONFIG['repository'] + '/' + CONFIG['commit']
+           + '/' + CONFIG['source_directory'] + '/' + name)
+    raw = download(CONFIG['commit'] + '-' + name, url)
+    (binding_notices / name).write_bytes(checked(raw, checksum, name))
+(binding_notices / 'NOTICE.md').write_text(provenance_notice(), encoding='utf-8', newline='\n')
 fingerprint = hashlib.sha256(json.dumps(assets, sort_keys=True).encode()).hexdigest()[:20]
 manifest = {'schema': 'cft-runtime/1', 'version': fingerprint, 'pyodide': VERSION,
             'npm_integrity': 'sha512-' + INTEGRITY, 'cft_commit': PIN,
-            'renderer_ready': False, 'files': assets}
+            'renderer_ready': True, 'renderer_bindings': CONFIG, 'files': assets}
+verify(destination, manifest)
 (destination / 'manifest.json').write_text(json.dumps(manifest, indent=2) + '\n', encoding='utf-8', newline='\n')
 print(json.dumps({'version': fingerprint, 'raw_bytes': sum(a['bytes'] for a in assets.values()),
                   'gzip_bytes': sum(a.get('gzip', a)['bytes'] for a in assets.values()),
                   'brotli_bytes': sum(a.get('br', a)['bytes'] for a in assets.values()),
-                  'renderer_ready': False}))
+                  'renderer_ready': True}))

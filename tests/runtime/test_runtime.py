@@ -9,12 +9,16 @@ from pathlib import Path
 import subprocess
 import sys
 import unittest
+import shutil
+import tempfile
+import zipfile
 
 ROOT = Path(__file__).resolve().parents[2]
 RUNTIME = ROOT / 'resources/runtime'
-sys.path[:0] = [str(ROOT / 'resources/python'), str(RUNTIME), str(ROOT / 'tests/reference')]
+sys.path[:0] = [str(ROOT / 'scripts'), str(ROOT / 'resources/python'), str(RUNTIME), str(ROOT / 'tests/reference')]
 adapter = importlib.import_module('adapter')
 reference = importlib.import_module('compare')
+bindings = importlib.import_module('runtime_bindings')
 
 
 class RuntimeTest(unittest.TestCase):
@@ -32,6 +36,7 @@ class RuntimeTest(unittest.TestCase):
         literal = set(re.findall(r"I18N::translate\('([^']*)'\)", source))
         literal.update(re.findall(r"I18N::translateContext\('[^']*',\s*'([^']*)'\)", source))
         self.assertTrue(required)
+        literal.update(re.findall(r"MoreI18N::xlate\('([^']*)'\)", source))
         # These four labels deliberately come from the version-specific core API, not the POT.
         self.assertEqual(required - literal, {'Male', 'Female', 'Other', 'Unknown'})
 
@@ -39,9 +44,11 @@ class RuntimeTest(unittest.TestCase):
         manifest = json.loads((RUNTIME / 'manifest.json').read_text(encoding='utf-8'))
         self.assertEqual(manifest['pyodide'], '314.0.8')
         self.assertEqual(manifest['cft_commit'], reference.PINNED_COMMIT)
-        self.assertFalse(manifest['renderer_ready'])
-        self.assertFalse((RUNTIME / 'cairo').exists())
-        self.assertFalse((RUNTIME / 'gi').exists())
+        self.assertTrue(manifest['renderer_ready'])
+        bindings.verify(RUNTIME, manifest)
+        contract = json.loads((ROOT / 'tests/runtime/svg-contract.json').read_text(encoding='utf-8'))
+        self.assertEqual(contract['binding_commit'], bindings.CONFIG['commit'])
+        self.assertEqual(contract['binding_files'], bindings.CONFIG['files'])
         self.assertEqual((RUNTIME / 'adapter.py').read_bytes(),
                          (ROOT / 'resources/python/adapter.py').read_text(encoding='utf-8').encode())
         self.assertEqual((RUNTIME / 'cft-worker.js').read_bytes(),
@@ -64,6 +71,58 @@ class RuntimeTest(unittest.TestCase):
             "if(c.createHash('sha256').update(z.brotliDecompressSync(b)).digest('hex')!==r.sha256)throw Error(n);}"
             "process.stdout.write('Brotli verified');", str(RUNTIME)])
         self.assertEqual(result.decode(), 'Brotli verified')
+
+    def test_packaging_rejects_unreviewed_provenance(self):
+        manifest = json.loads((RUNTIME / 'manifest.json').read_text(encoding='utf-8'))
+        for field in ['commit', 'license']:
+            with self.subTest(field=field):
+                changed = json.loads(json.dumps(manifest))
+                changed['renderer_bindings'][field] = 'unreviewed'
+                with self.assertRaisesRegex(ValueError, 'reviewed GPL'):
+                    bindings.verify(RUNTIME, changed)
+        manifest['test_only_replacements'] = 'old unapproved provenance'
+        with self.assertRaisesRegex(ValueError, 'reviewed GPL'):
+            bindings.verify(RUNTIME, manifest)
+        with self.assertRaisesRegex(ValueError, 'checksum mismatch'):
+            bindings.checked(b'changed source', next(iter(bindings.CONFIG['files'].values())), 'cairo')
+
+    def test_binding_guard_rejects_extra_sources_and_changed_licenses(self):
+        manifest = json.loads((RUNTIME / 'manifest.json').read_text(encoding='utf-8'))
+        with tempfile.TemporaryDirectory() as directory:
+            runtime = Path(directory)
+            names = list(bindings.CONFIG['files']) + ['adapter.py', 'cft_preprocessing.py', 'cft_cairo_renderer.py']
+            for name in names:
+                for suffix in ['', '.gz', '.br']:
+                    source = RUNTIME / (name + suffix)
+                    if source.exists():
+                        target = runtime / (name + suffix)
+                        target.parent.mkdir(parents=True, exist_ok=True)
+                        shutil.copyfile(source, target)
+            shutil.copytree(RUNTIME / bindings.NOTICE_DIRECTORY, runtime / bindings.NOTICE_DIRECTORY)
+            bindings.verify(runtime, manifest)
+            extra = runtime / 'gi/repository/GLib.py'
+            extra.write_text('# unreviewed module')
+            with self.assertRaisesRegex(ValueError, 'Unexpected or missing'):
+                bindings.verify(runtime, manifest)
+            extra.unlink()
+            (runtime / bindings.NOTICE_DIRECTORY / 'LICENSE').write_text('wrong license')
+            with self.assertRaisesRegex(ValueError, 'checksum mismatch'):
+                bindings.verify(runtime, manifest)
+
+    def test_development_zip_contains_exact_approved_sources_and_notices(self):
+        subprocess.run([sys.executable, str(ROOT / 'scripts/package-module.py')], check=True,
+                       stdout=subprocess.DEVNULL)
+        with zipfile.ZipFile(ROOT / 'build/hh_contextual_family_tree-test.zip') as archive:
+            prefix = 'hh_contextual_family_tree/resources/runtime/'
+            manifest = json.loads(archive.read(prefix + 'manifest.json'))
+            self.assertTrue(manifest['renderer_ready'])
+            self.assertNotIn('test_activation', manifest)
+            for name, checksum in bindings.CONFIG['files'].items():
+                self.assertEqual(hashlib.sha256(archive.read(prefix + name)).hexdigest(), checksum)
+            for name, checksum in bindings.CONFIG['notices'].items():
+                raw = archive.read(prefix + bindings.NOTICE_DIRECTORY + '/' + name)
+                self.assertEqual(hashlib.sha256(raw).hexdigest(), checksum)
+            self.assertFalse(any('__pycache__' in name or name.endswith('.pyc') for name in archive.namelist()))
 
     def test_adapter_preserves_both_golden_outputs(self):
         for name in ['sample', 'cft-test']:

@@ -33,7 +33,8 @@ function assets() {
   for (const [url, file, type] of [
     ['/contract-worker.js', 'tests/browser/svg-contract-worker.js', 'application/javascript'],
     ['/contract-python.py', 'tests/runtime/svg-contract-python.py', 'text/plain; charset=utf-8'],
-  ]) map.set(url, {bytes: read(file), type});
+  ]) map.set(url, {bytes: url === '/contract-worker.js'
+    ? Buffer.concat([read('resources/js/cft-worker.js'), Buffer.from('\n'), read(file)]) : read(file), type});
   const bundle = esbuild.buildSync({stdin: {contents: [
     "export * from './resources/js/svg-validation.js';",
     "export * from './resources/js/svg-ids.js';",
@@ -67,6 +68,10 @@ async function securityAndIds(page) {
     const accepted = parse(good);
     const invalid = [wrap('<a href="javascript:alert(1)"><path/></a>'), wrap('<title>Title</title>'),
       wrap('<script>alert(1)</script>'), wrap('<foreignObject/>'), wrap('<image href="//example.invalid/a"/>'),
+      wrap('<image href="https://example.invalid/a"/>'), wrap('<image href="/same-origin.png"/>'),
+      wrap('<image href="data:image/png;base64,AAAA"/>'),
+      wrap('<image xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/same-origin.png"/>'),
+      wrap('<a href="/same-origin"><path/></a>'), wrap('<path href="/same-origin"/>'),
       wrap('<text onclick="alert(1)">Test</text>'), wrap('<text unknown="value">Test</text>'),
       good.replace('fill-rule="nonzero"', 'fill-rule="inherit"'),
       good.replace('clip-rule="evenodd"', 'clip-rule="url(#c1)"'),
@@ -116,8 +121,8 @@ async function securityAndIds(page) {
 (async () => {
   const map = assets(), unexpected = [], external = [], errors = [];
   const server = http.createServer((request, response) => {
-    // Match webtrees' same-origin script/Worker policy, including Wasm execution.
-    response.setHeader('Content-Security-Policy', "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:");
+    // Deliberately no CSP in this isolated fixture: module loading must not rely
+    // on a CSP-blocked importScripts probe. Real-core tests check the production CSP.
     const pathname = new URL(request.url, 'http://localhost').pathname;
     if (pathname === '/') { response.setHeader('Content-Type','text/html'); response.end('<!doctype html><body><script src="/contract.js"></script></body>'); return; }
     if (pathname === '/favicon.ico') { response.writeHead(204); response.end(); return; }
@@ -140,7 +145,7 @@ async function securityAndIds(page) {
     await page.goto(origin);
     const guard = await securityAndIds(page);
     const workerEvent = page.waitForEvent('worker');
-    await page.evaluate(() => { window.worker = new Worker('/contract-worker.js'); });
+    await page.evaluate(() => { window.worker = new Worker('/contract-worker.js', {type: 'module'}); });
     const worker = await workerEvent;
     let serial = 0;
     const request = data => page.evaluate(({data,id,base}) => new Promise((resolve,reject) => {
@@ -234,13 +239,10 @@ async function securityAndIds(page) {
     const link=await request({probe:'link'});assert.equal(link.type,'result');
     const rejectedLink=await page.evaluate(svg=>{try{CftContract.validateSvg({svg,regions:[]},new Set());return false;}catch{return true;}},link.svg);
     assert.equal(rejectedLink,true);
-    await worker.evaluate(async()=>{
-      const py=await initialize(new URL(location.origin+'/runtime/'));
-      return await py.runPythonAsync("'_cft_payload' not in globals() and '_cft_labels' not in globals()");
-    }).then(clean=>assert.equal(clean,true));
+    await worker.evaluate(() => self.contractGlobalsClean()).then(clean => assert.equal(clean, true));
     await page.evaluate(()=>window.worker.terminate());
     assert.deepEqual(external,[]);assert.deepEqual(unexpected,[]);assert.deepEqual(errors,[]);
-    const report={schema:contract.schema,cft_commit:contract.cft_commit,binding_commit:contract.binding_commit,
+    const report={worker_type:'module',csp:'none (explicit loader regression)',schema:contract.schema,cft_commit:contract.cft_commit,binding_commit:contract.binding_commit,
       browser:browser.version(),rendered_pairs:rendered,option_profiles:profiles.length,family_roles:familyRoles,direct_probes:direct,
       guards:guard,rendered_tags:contract.rendered_tags,rendered_attributes:contract.rendered_attributes,
       external_requests:external,unexpected_requests:unexpected};

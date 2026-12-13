@@ -34,7 +34,7 @@ const assert = require('node:assert/strict');
               renderer: {visible_generations: g + 1}, people_map: {...document, generations: g + 2},
               tree_name: 'Synthetic runtime reference'};
             const result = await page.evaluate(({config, payload}) => new Promise((resolve, reject) => {
-              const worker = new Worker(config.runtimeBase + 'cft-worker.js');
+              const worker = new Worker(config.runtimeBase + 'cft-worker.js', {type: 'module'});
               const timeout = setTimeout(() => {worker.terminate(); reject(Error('worker timeout'));}, 30000);
               worker.onerror = event => {clearTimeout(timeout);worker.terminate();reject(Error(event.message));};
               worker.onmessage = ({data}) => {

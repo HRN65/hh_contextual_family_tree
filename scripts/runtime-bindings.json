@@ -1,0 +1,15 @@
+{
+  "repository": "dsblank/gramps-connect",
+  "commit": "8a6d010a46b314e69bd339dc548243e654f37462",
+  "source_directory": "scripts/pyodide-stubs",
+  "license": "GPL-3.0-or-later",
+  "files": {
+    "cairo/__init__.py": "8d3075f9e2addb3ad9f085a3b7d0a2603ec813b9abcd8282b00eb772a7ecc11b",
+    "gi/repository/Pango.py": "5f00e069bdf6b705d6b924cc956ed75cac96b3821b035216e1607c8fa94d37a8",
+    "gi/repository/PangoCairo.py": "c176084419986959e5ae3669d9665023da963e9323c8cc786c31da01a9e7bd62"
+  },
+  "notices": {
+    "LICENSE": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+    "README.md": "1d4b0695eb0f95fded2d7d0b22219b8f19635cbeec25a7563ac608eaba3316fc"
+  }
+}

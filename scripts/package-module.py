@@ -7,10 +7,13 @@ import json
 from pathlib import Path
 import zipfile
 
+from runtime_bindings import verify
+
 root = Path(__file__).resolve().parent.parent
 manifest = json.loads((root / 'resources/runtime/manifest.json').read_text(encoding='utf-8'))
-if manifest['renderer_ready'] or (root / 'resources/runtime/cairo').exists() or (root / 'resources/runtime/gi').exists():
-    raise SystemExit('Product package must not include unapproved replacement modules')
+verify(root / 'resources/runtime', manifest)
+if manifest.get('renderer_ready') is not True:
+    raise SystemExit('Regular development package requires the accepted renderer')
 files = [root / name for name in ['module.php', 'autoload.php', 'latest-version.txt', 'LICENSE', 'composer.json', 'README.md']]
 for directory in ['src', 'resources']:
     files.extend(p for p in (root / directory).rglob('*')
@@ -26,4 +29,4 @@ with zipfile.ZipFile(target, 'w', compression=zipfile.ZIP_DEFLATED, compressleve
         archive.writestr(info, path.read_bytes(), compresslevel=9)
 print(json.dumps({'zip': str(target), 'zip_bytes': target.stat().st_size,
                   'installed_bytes': sum(p.stat().st_size for p in files), 'files': len(files),
-                  'renderer_ready': False}))
+                  'renderer_ready': manifest['renderer_ready']}))

@@ -1,0 +1,459 @@
+{
+  "schema": "cft-runtime-acceptance/1",
+  "date": "2026-12-13",
+  "issues": [
+    48,
+    49,
+    50
+  ],
+  "status": "Passed local acceptance of regular package; no test activation or additional files.",
+  "package": {
+    "file": "hh_contextual_family_tree-test.zip",
+    "sha256": "745a5ad0ccf8e4d9a7a92748fba3dffae2abc154e794c2b02386d875b648e5c3",
+    "bytes": 18384897,
+    "installed_bytes": 25922199,
+    "files": 93,
+    "renderer_ready": true,
+    "runtime_version": "075efd0bfdcf22e2a7cb"
+  },
+  "sources": {
+    "cft_commit": "c1772e83b9c87a153642bf16578404f9af9fcf07",
+    "pyodide": "314.0.8",
+    "bindings": {
+      "repository": "dsblank/gramps-connect",
+      "commit": "8a6d010a46b314e69bd339dc548243e654f37462",
+      "source_directory": "scripts/pyodide-stubs",
+      "license": "GPL-3.0-or-later",
+      "files": {
+        "cairo/__init__.py": "8d3075f9e2addb3ad9f085a3b7d0a2603ec813b9abcd8282b00eb772a7ecc11b",
+        "gi/repository/Pango.py": "5f00e069bdf6b705d6b924cc956ed75cac96b3821b035216e1607c8fa94d37a8",
+        "gi/repository/PangoCairo.py": "c176084419986959e5ae3669d9665023da963e9323c8cc786c31da01a9e7bd62"
+      },
+      "notices": {
+        "LICENSE": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+        "README.md": "1d4b0695eb0f95fded2d7d0b22219b8f19635cbeec25a7563ac608eaba3316fc"
+      }
+    },
+    "security_review_commit": "738af1a0b924edf196b4bd87ea477e1e4b666efc",
+    "security_review_files": [
+      "app/src/pyodidePoc/ChartOutput.tsx",
+      "app/src/pyodidePoc/GrampletResultView.tsx",
+      "app/src/pyodidePoc/pyodideWorker.ts",
+      "app/src/pyodidePoc/types.ts"
+    ],
+    "security_review_scope": "No overlap with three GPL stand-ins. No AGPL application, HTML execution or token bridge imported. Product SVG guard remains stricter."
+  },
+  "environment": {
+    "php": "8.4.21",
+    "browser": "Edge 158.0.4370.61",
+    "cores": [
+      "webtrees 2.2.6",
+      "webtrees 2.3.0-dev"
+    ],
+    "fileinfo": true,
+    "data": "synthetic only"
+  },
+  "core_suites": [
+    {
+      "core": "2.2.6",
+      "tests": 63,
+      "assertions": 1080,
+      "phpstan_level": 8
+    },
+    {
+      "core": "2.3.0-dev",
+      "tests": 63,
+      "assertions": 1075,
+      "skipped_aura_only": 1,
+      "phpstan_level": 8
+    }
+  ],
+  "checks": {
+    "runtime_and_packaging_tests": 8,
+    "worker_tests": 4,
+    "literal_translation_calls": 96,
+    "gettext": "passed",
+    "eslint": "passed",
+    "diff_check": "passed"
+  },
+  "svg_contract": {
+    "worker_type": "module",
+    "csp": "none (explicit loader regression)",
+    "schema": "cft-svg-contract/1",
+    "cft_commit": "c1772e83b9c87a153642bf16578404f9af9fcf07",
+    "binding_commit": "8a6d010a46b314e69bd339dc548243e654f37462",
+    "browser": "158.0.4370.61",
+    "rendered_pairs": 248,
+    "option_profiles": 60,
+    "family_roles": [
+      {
+        "hSex": "O",
+        "mSex": "F",
+        "childSex": "O",
+        "left": "I1",
+        "right": "I2"
+      },
+      {
+        "hSex": "M",
+        "mSex": "O",
+        "childSex": "O",
+        "left": "I1",
+        "right": "I2"
+      },
+      {
+        "hSex": "O",
+        "mSex": "O",
+        "childSex": "O",
+        "left": "I1",
+        "right": "I2"
+      },
+      {
+        "hSex": "F",
+        "mSex": "M",
+        "childSex": "O",
+        "left": "I1",
+        "right": "I2"
+      }
+    ],
+    "direct_probes": [
+      "fill-rule",
+      "clip-rule",
+      "text-decoration",
+      "escaped-text",
+      "quoted-font",
+      "vertical-clip",
+      "horizontal-clip"
+    ],
+    "guards": {
+      "rejected": 31,
+      "scoped_svgs": 4,
+      "export_ids": 2
+    },
+    "rendered_tags": [
+      "clipPath",
+      "g",
+      "path",
+      "rect",
+      "svg",
+      "text",
+      "tspan"
+    ],
+    "rendered_attributes": [
+      "clip-path",
+      "d",
+      "data-gramplet-drawing",
+      "fill",
+      "fill-opacity",
+      "font-family",
+      "font-size",
+      "height",
+      "id",
+      "stroke",
+      "stroke-dasharray",
+      "stroke-linecap",
+      "stroke-linejoin",
+      "stroke-miterlimit",
+      "stroke-width",
+      "style",
+      "transform",
+      "viewBox",
+      "width",
+      "x",
+      "xml:space",
+      "xmlns",
+      "y"
+    ],
+    "external_requests": [],
+    "unexpected_requests": []
+  },
+  "worker_headers": [
+    {
+      "port": 18832,
+      "worker_csp": "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; worker-src 'none'",
+      "worker_type": "module",
+      "status": 200
+    },
+    {
+      "port": 18833,
+      "worker_csp": "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; worker-src 'none'",
+      "worker_type": "module",
+      "status": 200
+    }
+  ],
+  "housekeeping_control": {
+    "without_fileinfo": 500,
+    "message": "Class finfo not found",
+    "middleware": "DoHousekeeping",
+    "probability": 250,
+    "with_fileinfo": 200,
+    "exact_asset_bytes": true
+  },
+  "asset_series": [
+    {
+      "port": 18832,
+      "asset_requests": 18,
+      "errors": 0
+    },
+    {
+      "port": 18833,
+      "asset_requests": 18,
+      "errors": 0
+    }
+  ],
+  "error_and_csp_cases": [
+    {
+      "port": 18832,
+      "networkRetry": true,
+      "cancellation": true,
+      "workerCspBlock": true,
+      "wasmCspBlock": true,
+      "retryAfterCspBlock": true,
+      "timeout": true,
+      "blockedWasmWorkers": 1
+    },
+    {
+      "port": 18833,
+      "networkRetry": true,
+      "cancellation": true,
+      "workerCspBlock": true,
+      "wasmCspBlock": true,
+      "retryAfterCspBlock": true,
+      "timeout": true,
+      "blockedWasmWorkers": 1
+    }
+  ],
+  "live_render": [
+    {
+      "port": 18832,
+      "language": "en-US",
+      "page_ms": 6650.424999999999,
+      "worker_ms": 4971.5,
+      "transfer_bytes": 5511459,
+      "encoded_bytes": 5508159,
+      "wasm_heap": 31457280
+    },
+    {
+      "port": 18832,
+      "language": "de",
+      "page_ms": 3083.010699999999,
+      "worker_ms": 1979,
+      "transfer_bytes": 0,
+      "encoded_bytes": 5508159,
+      "wasm_heap": 31457280
+    },
+    {
+      "port": 18833,
+      "language": "en-US",
+      "page_ms": 6568.130000000005,
+      "worker_ms": 4799.5,
+      "transfer_bytes": 5511459,
+      "encoded_bytes": 5508159,
+      "wasm_heap": 31457280
+    },
+    {
+      "port": 18833,
+      "language": "de",
+      "page_ms": 2844.309300000001,
+      "worker_ms": 1759.5,
+      "transfer_bytes": 0,
+      "encoded_bytes": 5508159,
+      "wasm_heap": 31457280
+    }
+  ],
+  "worker_reuse": [
+    {
+      "port": 18832,
+      "browser": "158.0.4370.61",
+      "cpu": "Intel(R) Core(TM) Ultra 7 155H",
+      "workers": {
+        "created": 1,
+        "terminated": 0
+      },
+      "checked": "10 root switches, back/forward, stale result, pagehide and initialization retry passed",
+      "render_samples": [
+        {
+          "elapsed_ms": 4361.800000011921,
+          "wasm_heap": 31457280
+        },
+        {
+          "elapsed_ms": 43.30000001192093,
+          "wasm_heap": 31457280
+        },
+        {
+          "elapsed_ms": 46.19999998807907,
+          "wasm_heap": 31457280
+        },
+        {
+          "elapsed_ms": 22,
+          "wasm_heap": 31457280
+        },
+        {
+          "elapsed_ms": 18.900000035762787,
+          "wasm_heap": 31457280
+        },
+        {
+          "elapsed_ms": 16.69999998807907,
+          "wasm_heap": 31457280
+        },
+        {
+          "elapsed_ms": 15.199999988079071,
+          "wasm_heap": 31457280
+        },
+        {
+          "elapsed_ms": 18.399999976158142,
+          "wasm_heap": 31457280
+        },
+        {
+          "elapsed_ms": 20,
+          "wasm_heap": 31457280
+        },
+        {
+          "elapsed_ms": 21.80000001192093,
+          "wasm_heap": 31457280
+        },
+        {
+          "elapsed_ms": 16.5,
+          "wasm_heap": 31457280
+        }
+      ]
+    },
+    {
+      "port": 18833,
+      "browser": "158.0.4370.61",
+      "cpu": "Intel(R) Core(TM) Ultra 7 155H",
+      "workers": {
+        "created": 1,
+        "terminated": 0
+      },
+      "checked": "10 root switches, back/forward, stale result, pagehide and initialization retry passed",
+      "render_samples": [
+        {
+          "elapsed_ms": 4777,
+          "wasm_heap": 31457280
+        },
+        {
+          "elapsed_ms": 24.100000023841858,
+          "wasm_heap": 31457280
+        },
+        {
+          "elapsed_ms": 14.300000011920929,
+          "wasm_heap": 31457280
+        },
+        {
+          "elapsed_ms": 12.399999976158142,
+          "wasm_heap": 31457280
+        },
+        {
+          "elapsed_ms": 17.599999964237213,
+          "wasm_heap": 31457280
+        },
+        {
+          "elapsed_ms": 14.900000035762787,
+          "wasm_heap": 31457280
+        },
+        {
+          "elapsed_ms": 13.100000023841858,
+          "wasm_heap": 31457280
+        },
+        {
+          "elapsed_ms": 15.300000011920929,
+          "wasm_heap": 31457280
+        },
+        {
+          "elapsed_ms": 12.699999988079071,
+          "wasm_heap": 31457280
+        },
+        {
+          "elapsed_ms": 12.199999988079071,
+          "wasm_heap": 31457280
+        },
+        {
+          "elapsed_ms": 16.900000035762787,
+          "wasm_heap": 31457280
+        }
+      ]
+    }
+  ],
+  "legend_and_exports": [
+    {
+      "port": 18832,
+      "legendPersistence": true,
+      "zoomIndependentSvg": true,
+      "safeSvg": true,
+      "printDocument": true,
+      "printDialog": "intercepted; no PDF certification",
+      "dimensions": {
+        "error": false,
+        "width": 1932,
+        "height": 1029.5,
+        "plot": 1,
+        "legend": 1,
+        "unsafe": 0,
+        "text": "Kontext-FamilienbaumSynthetic CFT fixture | 2026-12-13 | Borges, J. (2019). A contextual family tree visualization design. Information Visualization 18(4), 439–454. https://doi.org/10.1177/1473871619845095Kontext-Familienbaum — Synthetic CFT fixture2026-12-13Rosa Focus(Proband ohne Partner)FelixCousingeb. 1950(76)MiraCousingeb. 1952(74)AntonSharedgeb. 1920gest. ?ClaraOthergeb. 1921gest. ?DavidOthergeb. 1918gest. ?BertaSharedgeb. 1922gest. ?EmilAnce.geb. 1890gest. ?FriedaAnce.geb. 1892gest. ?Kontext-Familienbaum für Rosa FocusSynthetic CFT fixture  |  Erstellt am 2026-12-13Kontext-Familienbaum — LegendeBekannte biologische ElternEhemannEhefraugeb. 1900gest. ?geb. 1910gest. 1970(60)19001910?1970Heirat erfasstHeiratsdatum bekanntScheidungsdatum bekanntScheidung erfasstFehlende DatumsangabenVorherige EheSpätere EhemännlichweiblichAndereunbekanntKindern: Keine weiteren Angabeni: Als Kleinkind gestorben (unter 5 Jahren)m: Minderjährig gestorben (5–17 Jahre)s: Lebend oder verstorben, ohne erfasste Nachkommenc: Mit Partner, ohne erfasste Nachkommeng: Mit erfassten Nachkommena: Direkter Vorfahr (Verbindungspfeil)Datumspräfixe: ~ geschätzt, < vor, > nach, ? unbekannt.Leeres gestricheltes Feld: zu wenige Datumsangaben; je ein Randstrich pro weitere Ehe.Die Höhe der Felder zeigt die Lebensspanne. Punktreihen kennzeichnen fehlendeDatumsangaben; ~ steht für eine Schätzung.Dies sind Darstellungskonventionen, keine zusätzlichen erfassten Fakten.Gekreuzte Ringe stehen auch für Annullierung.Borges, J. (2019). A contextual family tree visualization design. Information Visualization 18(4), 439–454.https://doi.org/10.1177/1473871619845095"
+      },
+      "pngs": [
+        {
+          "factor": 1,
+          "width": 1932,
+          "height": 1030,
+          "bytes": 180893
+        },
+        {
+          "factor": 2,
+          "width": 3864,
+          "height": 2059,
+          "bytes": 551134
+        },
+        {
+          "factor": 4,
+          "width": 7728,
+          "height": 4118,
+          "bytes": 1556279
+        }
+      ]
+    },
+    {
+      "port": 18833,
+      "legendPersistence": true,
+      "zoomIndependentSvg": true,
+      "safeSvg": true,
+      "printDocument": true,
+      "printDialog": "intercepted; no PDF certification",
+      "dimensions": {
+        "error": false,
+        "width": 1932,
+        "height": 1029.5,
+        "plot": 1,
+        "legend": 1,
+        "unsafe": 0,
+        "text": "Kontext-FamilienbaumSynthetic CFT fixture | 2026-12-13 | Borges, J. (2019). A contextual family tree visualization design. Information Visualization 18(4), 439–454. https://doi.org/10.1177/1473871619845095Kontext-Familienbaum — Synthetic CFT fixture2026-12-13Rosa Focus(Proband ohne Partner)FelixCousingeb. 1950(76)MiraCousingeb. 1952(74)AntonSharedgeb. 1920gest. ?ClaraOthergeb. 1921gest. ?DavidOthergeb. 1918gest. ?BertaSharedgeb. 1922gest. ?EmilAnce.geb. 1890gest. ?FriedaAnce.geb. 1892gest. ?Kontext-Familienbaum für Rosa FocusSynthetic CFT fixture  |  Erstellt am 2026-12-13Kontext-Familienbaum — LegendeBekannte biologische ElternEhemannEhefraugeb. 1900gest. ?geb. 1910gest. 1970(60)19001910?1970Heirat erfasstHeiratsdatum bekanntScheidungsdatum bekanntScheidung erfasstFehlende DatumsangabenVorherige EheSpätere EhemännlichweiblichDiversUnbekanntKindern: Keine weiteren Angabeni: Als Kleinkind gestorben (unter 5 Jahren)m: Minderjährig gestorben (5–17 Jahre)s: Lebend oder verstorben, ohne erfasste Nachkommenc: Mit Partner, ohne erfasste Nachkommeng: Mit erfassten Nachkommena: Direkter Vorfahr (Verbindungspfeil)Datumspräfixe: ~ geschätzt, < vor, > nach, ? unbekannt.Leeres gestricheltes Feld: zu wenige Datumsangaben; je ein Randstrich pro weitere Ehe.Die Höhe der Felder zeigt die Lebensspanne. Punktreihen kennzeichnen fehlendeDatumsangaben; ~ steht für eine Schätzung.Dies sind Darstellungskonventionen, keine zusätzlichen erfassten Fakten.Gekreuzte Ringe stehen auch für Annullierung.Borges, J. (2019). A contextual family tree visualization design. Information Visualization 18(4), 439–454.https://doi.org/10.1177/1473871619845095"
+      },
+      "pngs": [
+        {
+          "factor": 1,
+          "width": 1932,
+          "height": 1030,
+          "bytes": 180888
+        },
+        {
+          "factor": 2,
+          "width": 3864,
+          "height": 2059,
+          "bytes": 551189
+        },
+        {
+          "factor": 4,
+          "width": 7728,
+          "height": 4118,
+          "bytes": 1554764
+        }
+      ]
+    }
+  ],
+  "cleanup": "Both PHP test servers stopped; prior marked-site module folders restored.",
+  "limits": [
+    "No real weak-device measurement: #51 remains open; #36 is not closed.",
+    "No claim to cover every browser or deployment policy.",
+    "Print invocation intercepted; no PDF certification or new release."
+  ]
+}

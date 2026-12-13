@@ -8,6 +8,7 @@ use Fisharebest\Webtrees\Webtrees;
 use Fisharebest\Webtrees\Elements\SexXValue;
 use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Presentation\CoreSexLabels;
 use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Presentation\RendererMessages;
+use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Internationalization\MoreI18N;
 use PHPUnit\Framework\TestCase;
 
 final class TranslationTest extends TestCase
@@ -81,4 +82,77 @@ final class TranslationTest extends TestCase
         }
     }
 
+
+    public function testStandardVocabularyStaysCoreOwnedAndOutOfEveryCatalog(): void
+    {
+        $root = dirname(__DIR__, 2);
+        $mapping = [
+            'Individual' => 'Individual',
+            'Loading…' => 'Loading…',
+            'Zoom' => 'Zoom',
+            'Zoom out' => 'Zoom out',
+            'Zoom in' => 'Zoom in',
+            'Export' => 'Export',
+            'Edit' => 'Edit',
+            'Place' => 'Place',
+            'Husband' => 'Husband',
+            'Wife' => 'Wife',
+            'Children' => 'Children',
+            'Private' => 'Private',
+            'Partner' => 'Spouse',
+            'Show' => 'show',
+            'Cancel' => 'cancel',
+            'Close' => 'close',
+            'Settings' => 'Preferences',
+            'Full screen' => 'Enter fullscreen'
+        ];
+        $module = $GLOBALS['cft_module'];
+        $catalogs = array_merge(glob($root . '/resources/lang/*.po'), [$root . '/resources/lang/default.pot']);
+        foreach ($catalogs as $file) {
+            $source = (string) file_get_contents($file);
+            foreach (array_unique(array_merge(array_keys($mapping), array_values($mapping))) as $word) {
+                self::assertStringNotContainsString('msgid ' . json_encode($word, JSON_UNESCAPED_UNICODE) . "\n", $source);
+            }
+        }
+        foreach (glob($root . '/resources/lang/*.po') as $file) {
+            $catalog = $module->customTranslations(basename($file, '.po'));
+            foreach (array_merge(array_keys($mapping), array_values($mapping)) as $word) {
+                self::assertArrayNotHasKey($word, $catalog);
+            }
+        }
+        try {
+            foreach (['en-US', 'de'] as $language) {
+                I18N::init($language);
+                foreach ($mapping as $coreWord) {
+                    self::assertSame(I18N::translate($coreWord), MoreI18N::xlate($coreWord));
+                }
+                $legend = RendererMessages::legend();
+                foreach (['Husband', 'Wife', 'Children'] as $word) {
+                    self::assertSame(I18N::translate($word), $legend[$word]);
+                }
+                $interaction = RendererMessages::interaction();
+                self::assertSame(I18N::translate('Spouse'), $interaction['partner']);
+                self::assertSame(I18N::translate('close'), $interaction['close']);
+                if ($language === 'de') {
+                    // These deliberately differ from the former module overrides.
+                    self::assertSame('Partner/in', $interaction['partner']);
+                    self::assertSame('Export', MoreI18N::xlate('Export'));
+                    self::assertSame('Hineinzoomen', MoreI18N::xlate('Zoom in'));
+                    self::assertSame('Abbrechen', MoreI18N::xlate('cancel'));
+                    self::assertSame(I18N::translateContext('SEX', 'Other'), MoreI18N::xlateContext('SEX', 'Other'));
+                    $directory = Webtrees::ROOT_DIR . 'resources/lang/de/';
+                    $file = $directory . 'messages.php';
+                    self::assertFileExists($file);
+                    $core = require $file;
+                    $merged = array_replace($core, $module->customTranslations('de'));
+                    foreach ($mapping as $word) {
+                        self::assertArrayHasKey($word, $core, 'Missing core vocabulary: ' . $word);
+                        self::assertSame($core[$word], $merged[$word]);
+                    }
+                }
+            }
+        } finally {
+            I18N::init('en-US');
+        }
+    }
 }

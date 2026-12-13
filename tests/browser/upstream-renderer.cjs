@@ -27,7 +27,7 @@ esbuild.buildSync({entryPoints: ['resources/js/svg-validation.js'], bundle: true
       assert.equal(config.rendererReady, true);
       await page.addScriptTag({path: output + '/validation-test.js'});
       const workerEvent = page.waitForEvent('worker');
-      await page.evaluate(base => { window.testWorker = new Worker(base + 'cft-worker.js'); }, config.runtimeBase);
+      await page.evaluate(base => { window.testWorker = new Worker(base + 'cft-worker.js', {type: 'module'}); }, config.runtimeBase);
       const worker = await workerEvent;
       let id = 0;
       const draw = payload => page.evaluate(({payload, labels, base, id}) => new Promise((resolve, reject) => {

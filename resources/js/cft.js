@@ -68,7 +68,7 @@ if (element) {
       // A new runtime version/base requires a new worker; normal navigation does not.
       if (worker && workerBase !== base.href) { worker.terminate(); worker = null; }
       if (!worker) {
-        worker = new Worker(base.href + 'cft-worker.js');
+        worker = new Worker(base.href + 'cft-worker.js', {type: 'module'});
         workerBase = base.href;
         const current = worker;
         worker.onerror = event => {

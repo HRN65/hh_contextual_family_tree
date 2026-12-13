@@ -3,7 +3,7 @@
 Stand: 8. Dezember 2026. Umgesetzt und in webtrees 2.2.6 sowie dem
 gepinnten 2.3-dev-Core geprüft. Der Button funktioniert unabhängig vom
 vorgeschlagenen Core-Hook aus #20 und benötigt keine Core-Dateiänderungen.
-Die reguläre Diagrammausgabe wartet auf Paketierung/Aktivierung (#49) und Runtime-Abnahme (#50).
+Die reguläre Diagrammausgabe wartet auf Paketierung (#49, umgesetzt) und ausstehende Aktivierung und Runtime-Abnahme (#50).
 
 ## Bedienung und Familienkontext
 
@@ -87,3 +87,9 @@ Die eigentliche Hook-Integration bleibt #20.
 Ergebnisse: `tests/reports/family-entry-2026-12-08.json`. Die Core-/PHPStan-/
 gettext-/ESLint-Prüfungen laufen in der bestehenden CI; die vollständigen
 Browserprüfungen bleiben lokal.
+
+Aktualisierung vom 13. Dezember 2026: Die Paketierung und Runtime-Abnahme aus
+#49/#50 sind lokal abgeschlossen; das reguläre ZIP enthält den aktivierten
+Renderer mit Modul-Worker. Frühere Hinweise auf fehlende Bindings bzw. eine
+noch ausstehende Aktivierung beschreiben den damaligen Stand. Hardware-Messung
+auf einem echten schwachen Gerät bleibt #51. [Aktueller Einbindungsstand](runtime-integration.md).

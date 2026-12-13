@@ -53,11 +53,12 @@ jobs:
       - uses: shivammathur/setup-php@v2
         with:
           php-version: ${{ matrix.php }}
-          extensions: curl, gd, intl, mbstring, pdo_sqlite, sqlite3, zip
+          extensions: curl, fileinfo, gd, intl, mbstring, pdo_sqlite, sqlite3, zip
           coverage: none
           tools: composer:v2
       - run: composer install --working-dir=build/webtrees --no-dev --no-interaction --prefer-dist
       - run: python3 tests/install-module.py build/webtrees
+      - run: php tests/server-preflight.php
       - run: php tests/module.php build/webtrees
       - run: php tests/integration.php build/webtrees
       - run: composer install --working-dir=tests/tools --no-interaction --prefer-dist
@@ -112,7 +113,7 @@ jobs:
         if: steps.renderer.outputs.scripts == 'true'
       - run: npm run lint
         if: steps.renderer.outputs.scripts == 'true'
-      - run: node --test tests/runtime-worker.cjs
+      - run: node --experimental-vm-modules --test tests/runtime-worker.cjs
         if: steps.renderer.outputs.scripts == 'true'
       - run: npm run build
         if: steps.renderer.outputs.present == 'true'

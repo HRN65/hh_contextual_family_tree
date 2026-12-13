@@ -1,4 +1,4 @@
-// Both marked disposable cores must have the test-only renderer installed.
+// Both marked disposable cores use the packaged renderer.
 const {chromium} = require('playwright');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -16,7 +16,9 @@ const fs = require('node:fs');
         window.cftWorkers = {created: 0, terminated: 0};
         const NativeWorker = window.Worker;
         window.Worker = class extends NativeWorker {
-          constructor(...args) { super(...args); window.cftWorkers.created++; window.cftLastWorker = this; }
+          constructor(...args) {
+            if (args[1]?.type !== 'module') throw new Error('CFT requires a module worker');
+            super(...args); window.cftWorkers.created++; window.cftLastWorker = this; }
           terminate() { window.cftWorkers.terminated++; super.terminate(); }
         };
         document.addEventListener('cft:rendered', event => {
@@ -53,7 +55,7 @@ const fs = require('node:fs');
       const snapshot = await page.evaluate(() => ({renders: window.cftRenders, workers: window.cftWorkers}));
       assert.deepEqual(snapshot.workers, {created: 1, terminated: 0});
       const firstResources = snapshot.renders[0].metrics.resources;
-      for (const name of ['pyodide.js', 'cft_preprocessing.py', 'cft_cairo_renderer.py', 'adapter.py',
+      for (const name of ['pyodide.mjs', 'cft_preprocessing.py', 'cft_cairo_renderer.py', 'adapter.py',
         'cairo/__init__.py', 'gi/repository/Pango.py', 'gi/repository/PangoCairo.py']) {
         assert.equal(firstResources.filter(r => r.name.endsWith(name)).length, 1, name);
       }

@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use Fisharebest\Webtrees\I18N;
+use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Internationalization\MoreI18N;
 use Fisharebest\Webtrees\Individual;
 use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Data\RootSelection;
 
@@ -29,7 +30,7 @@ use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Data\RootSelection;
 <div id="cft-options">
 <form method="post" action="<?= e($form_action) ?>" class="wt-page-options d-print-none" data-cft-options>
     <div class="row mb-3">
-        <label class="col-sm-3 col-form-label" for="cft-xref"><?= I18N::translate('Individual') ?></label>
+        <label class="col-sm-3 col-form-label" for="cft-xref"><?= MoreI18N::xlate('Individual') ?></label>
         <div class="col-sm-9">
             <select id="cft-xref" name="xref" class="form-select tom-select" required autocomplete="off"
                     data-wt-url="<?= e($person_search_url) ?>">
@@ -54,7 +55,7 @@ use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Data\RootSelection;
     <div class="row mb-3">
         <div class="offset-sm-3 col-sm-9">
             <input type="hidden" name="family" value="<?= e($selection->selected ?? '') ?>">
-            <button type="submit" class="btn btn-primary"><?= I18N::translate('Show') ?></button>
+            <button type="submit" class="btn btn-primary"><?= MoreI18N::xlate('show') ?></button>
         </div>
     </div>
     <?= csrf_field() ?>
@@ -62,7 +63,7 @@ use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Data\RootSelection;
 
 <p class="d-none" id="cft-loading" role="status" aria-live="polite">
     <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
-    <?= I18N::translate('Loading…') ?>
+    <?= MoreI18N::xlate('Loading…') ?>
 </p>
 
 <?php if ($selection->focus !== null) : ?>
@@ -71,7 +72,7 @@ use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Data\RootSelection;
 
 <?php if (count($partners) > 1 && $selection->focus === null) : ?>
     <form method="post" action="<?= e($form_action) ?>" class="mb-3 d-print-none" data-cft-options>
-        <label for="cft-partner" class="form-label"><?= I18N::translate('Partner') ?></label>
+        <label for="cft-partner" class="form-label"><?= MoreI18N::xlate('Spouse') ?></label>
         <div class="input-group">
             <select id="cft-partner" name="family" class="form-select" data-cft-partner>
                 <?php foreach ($partners as $partner) : ?>
@@ -80,7 +81,7 @@ use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Data\RootSelection;
                     </option>
                 <?php endforeach ?>
             </select>
-            <button type="submit" class="btn btn-outline-secondary"><?= I18N::translate('Show') ?></button>
+            <button type="submit" class="btn btn-outline-secondary"><?= MoreI18N::xlate('show') ?></button>
         </div>
         <input type="hidden" name="xref" value="<?= e($individual->xref()) ?>">
         <input type="hidden" name="generations" value="<?= $generations ?>">
@@ -95,16 +96,16 @@ use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Data\RootSelection;
 </div>
 <section id="cft-viewer" <?= $selection->message !== null ? 'hidden' : '' ?>>
     <div class="btn-toolbar gap-2 mb-3 d-print-none" role="toolbar" aria-label="<?= I18N::translate('Chart controls') ?>">
-        <div class="btn-group" role="group" aria-label="<?= I18N::translate('Zoom') ?>">
-            <button type="button" class="btn btn-outline-secondary" disabled data-cft-view="out" title="<?= I18N::translate('Zoom out') ?>" aria-label="<?= I18N::translate('Zoom out') ?>">−</button>
-            <button type="button" class="btn btn-outline-secondary" disabled data-cft-view="in" title="<?= I18N::translate('Zoom in') ?>" aria-label="<?= I18N::translate('Zoom in') ?>">+</button>
+        <div class="btn-group" role="group" aria-label="<?= MoreI18N::xlate('Zoom') ?>">
+            <button type="button" class="btn btn-outline-secondary" disabled data-cft-view="out" title="<?= MoreI18N::xlate('Zoom out') ?>" aria-label="<?= MoreI18N::xlate('Zoom out') ?>">−</button>
+            <button type="button" class="btn btn-outline-secondary" disabled data-cft-view="in" title="<?= MoreI18N::xlate('Zoom in') ?>" aria-label="<?= MoreI18N::xlate('Zoom in') ?>">+</button>
             <button type="button" class="btn btn-outline-secondary" disabled data-cft-view="fit"><?= I18N::translate('Fit to window') ?></button>
         </div>
-        <button type="button" class="btn btn-outline-secondary" disabled data-cft-view="fullscreen"><?= I18N::translate('Full screen') ?></button>
+        <button type="button" class="btn btn-outline-secondary" disabled data-cft-view="fullscreen"><?= MoreI18N::xlate('Enter fullscreen') ?></button>
         <button type="button" class="btn btn-outline-secondary" id="cft-legend-toggle" disabled aria-expanded="false" aria-controls="cft-legend"><?= I18N::translate('Legend') ?></button>
         <div class="dropdown">
             <button type="button" class="btn btn-outline-secondary dropdown-toggle" id="cft-export-toggle" disabled
-                    data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false"><?= I18N::translate('Export') ?></button>
+                    data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false"><?= MoreI18N::xlate('Export') ?></button>
             <div class="dropdown-menu p-3 cft-export-menu">
                 <label class="form-check mb-2">
                     <input type="checkbox" class="form-check-input" id="cft-export-legend">
@@ -118,12 +119,12 @@ use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Data\RootSelection;
                 <p class="small mt-2 mb-0"><?= e($runtime_config['tools']['printHint']) ?></p>
             </div>
         </div>
-        <button type="button" class="btn btn-outline-secondary" disabled title="<?= I18N::translate('Settings') ?>" aria-label="<?= I18N::translate('Settings') ?>">⚙</button>
+        <button type="button" class="btn btn-outline-secondary" disabled title="<?= MoreI18N::xlate('Preferences') ?>" aria-label="<?= MoreI18N::xlate('Preferences') ?>">⚙</button>
     </div>
     <div class="wt-page-content wt-chart wt-chart-contextual-family-tree">
         <p class="alert alert-info" role="status" id="cft-status" aria-live="polite"><?= e($runtime_config['messages']['unavailable']) ?></p>
         <div class="mb-3 d-print-none" id="cft-load-controls" hidden>
-            <button type="button" class="btn btn-outline-secondary" id="cft-cancel"><?= I18N::translate('Cancel') ?></button>
+            <button type="button" class="btn btn-outline-secondary" id="cft-cancel"><?= MoreI18N::xlate('cancel') ?></button>
             <button type="button" class="btn btn-outline-primary" id="cft-retry" hidden><?= I18N::translate('Try again') ?></button>
         </div>
         <p class="small d-print-none" id="cft-instructions"><?= I18N::translate('Click a person for details; double-click to change the root. Use +/− to zoom, arrow keys to move, 0 to fit, and F for full screen.') ?></p>
