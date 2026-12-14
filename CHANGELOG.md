@@ -1,6 +1,6 @@
 # Change log
 
-## Unreleased
+## 2.2.6.1 — 2026-12-14
 
 - Restore the chart-menu icon and label alignment using the standard webtrees theme icon.
 

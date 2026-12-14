@@ -118,11 +118,10 @@ final class ChartDataTest extends TestCase
         self::assertSame('GET', $response->getHeaderLine('Allow'));
     }
 
-    public function testChildCanUseItsAccessibleFamilyOfOriginAsRoot(): void
+    public function testChildWithoutPartnerFamilyHasNoOwnFamilyRootAction(): void
     {
         $data = $this->data($this->request('I_ROOT'));
-        self::assertNotNull($data['persons']['I_ROOT']['root_url']);
-        self::assertStringContainsString('I_ROOT', $data['persons']['I_ROOT']['root_url']);
+        self::assertNull($data['persons']['I_ROOT']['root_url']);
         self::assertTrue($data['persons']['I_ROOT']['interactive']);
     }
 
