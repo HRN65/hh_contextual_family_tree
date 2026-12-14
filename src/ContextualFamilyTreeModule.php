@@ -118,7 +118,8 @@ final class ContextualFamilyTreeModule extends AbstractModule implements
 
     public function chartMenuClass(): string
     {
-        return 'menu-chart-contextual-family-tree';
+        // Reuse the theme's standard chart icon on every page.
+        return 'menu-chart-contextual-family-tree menu-chart-pedigree';
     }
 
     public function chartBoxMenu(Individual $individual): Menu|null
