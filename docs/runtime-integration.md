@@ -366,8 +366,10 @@ als `resources/runtime/cft-worker.js` mit seinen Manifest-Repräsentationen pake
 
 `scripts/package_contents.py` bestimmt das Produktinventar aus dem Moduleinstieg,
 den referenzierten lokalen PHP-Klassen, Views und literalen Asset-Verweisen sowie
-dem Runtime-Manifest. Nicht geladene JS-Buildquellen und der nicht registrierte
-alte PeopleMap-Request-Handler bleiben im Repository, gelangen aber nicht ins ZIP.
+dem Runtime-Manifest. Nicht geladene JS-Buildquellen bleiben im Repository, gelangen aber nicht ins ZIP.
+Der frühere `PeopleMapRequest` wurde aus `src/` entfernt; seine Transportlogik
+liegt ausschließlich in `tests/support/ReaderRequest.php`. Diese Test-Hilfe hat
+keine Übersetzungsaufrufe und wird weder paketiert noch als Route registriert.
 Die Erkennung ist auf die vorhandenen literalen Verweise zugeschnitten; neue
 reflektive oder dynamisch zusammengesetzte Abhängigkeiten müssen ausdrücklich
 berücksichtigt werden. Sie ersetzt keine allgemeine PHP-Datenflussanalyse.

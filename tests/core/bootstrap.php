@@ -6,6 +6,7 @@ require dirname(__DIR__, 2) . '/autoload.php';
 $core = getenv('CFT_CORE') ?: throw new RuntimeException('Set CFT_CORE to a disposable core checkout.');
 $argv = [__FILE__, $core];
 require dirname(__DIR__) . '/integration.php';
+require_once dirname(__DIR__) . '/support/ReaderRequest.php';
 $GLOBALS['cft_tree'] = $tree;
 $GLOBALS['cft_module'] = $module;
 $GLOBALS['cft_importer'] = $importer;

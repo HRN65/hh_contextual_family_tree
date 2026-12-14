@@ -8,7 +8,7 @@ use Fisharebest\Webtrees\Module\ModuleChartInterface;
 use Fisharebest\Webtrees\Registry;
 use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Data\FamilyReader;
 use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Data\TreeReader;
-use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Http\PeopleMapRequest;
+use CftTests\Support\ReaderRequest;
 use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Privacy\VisibilityPolicy;
 use Nyholm\Psr7\ServerRequest;
 use PHPUnit\Framework\TestCase;
@@ -31,7 +31,7 @@ final class ScopeTest extends TestCase
 
     private function request(string $role): Psr\Http\Message\ResponseInterface
     {
-        return (new PeopleMapRequest(new TreeReader($this->policy($role))))->handle(
+        return (new ReaderRequest(new TreeReader($this->policy($role))))->handle(
             (new ServerRequest('GET', '/test-reader'))->withQueryParams(['xref' => 'I_MULTI']),
         );
     }
@@ -103,7 +103,7 @@ final class ScopeTest extends TestCase
             $person = Registry::individualFactory()->make('I_PRIVATE', $tree);
             self::assertTrue($person->canShowName());
             self::assertFalse($policy->person($person));
-            $request = new PeopleMapRequest(new TreeReader($policy));
+            $request = new ReaderRequest(new TreeReader($policy));
             self::assertSame(404, $request->handle((new ServerRequest('GET', '/test-reader'))
                 ->withQueryParams(['xref' => 'I_PRIVATE']))->getStatusCode());
         } finally {
@@ -113,7 +113,7 @@ final class ScopeTest extends TestCase
 
     public function testAReusedHandlerDoesNotCacheAUsersPrivateSnapshot(): void
     {
-        $handler = new PeopleMapRequest(new TreeReader($this->policy('guest')));
+        $handler = new ReaderRequest(new TreeReader($this->policy('guest')));
         $request = (new ServerRequest('GET', '/test-reader'))->withQueryParams(['xref' => 'I_CONF']);
         self::assertSame(404, $handler->handle($request)->getStatusCode());
         $this->policy('admin');

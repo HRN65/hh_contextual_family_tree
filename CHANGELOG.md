@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Move the obsolete reader-request adapter out of production code into test support
+  and remove its obsolete translation source references.
+
 - Confirm saved or reset administrator settings with the standard webtrees
   success message.
 

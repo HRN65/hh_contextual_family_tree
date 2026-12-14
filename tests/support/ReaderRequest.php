@@ -2,10 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Hartenthaler\Webtrees\Module\ContextualFamilyTree\Http;
+namespace CftTests\Support;
 
 use Fisharebest\Webtrees\Http\Exceptions\HttpNotFoundException;
-use Fisharebest\Webtrees\I18N;
 use Fisharebest\Webtrees\Gedcom;
 use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Data\TreeReader;
 use Nyholm\Psr7\Response;
@@ -16,8 +15,8 @@ use Psr\Http\Server\RequestHandlerInterface;
 // Copyright (C) 2026 Hermann Hartenthaler
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-/** Independently checked request boundary; chart/scene route registration follows in CFT-10/11. */
-final readonly class PeopleMapRequest implements RequestHandlerInterface
+/** Test-only transport for reader/scope assertions; never registered as an application route. */
+final readonly class ReaderRequest implements RequestHandlerInterface
 {
     public function __construct(private TreeReader $reader)
     {
@@ -34,12 +33,12 @@ final readonly class PeopleMapRequest implements RequestHandlerInterface
             || ($family !== null && (!is_string($family) || !preg_match($pattern, $family)))
             || (!is_string($generations) && !is_int($generations))
             || !preg_match('/^[1-6]$/D', (string) $generations)) {
-            return $this->response(['error' => I18N::translate('Invalid contextual family tree parameters.')], 400);
+            return $this->response(['error' => 'invalid-test-reader-parameters'], 400);
         }
         try {
             return $this->response($this->reader->read($xref, $family, (int) $generations)->jsonSerialize(), 200);
         } catch (HttpNotFoundException) {
-            return $this->response(['error' => I18N::translate('The requested family tree data is not available.')], 404);
+            return $this->response(['error' => 'test-reader-data-unavailable'], 404);
         }
     }
 

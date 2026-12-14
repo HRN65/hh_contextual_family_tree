@@ -7,7 +7,7 @@ use Fisharebest\Webtrees\Registry;
 use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Data\FamilyReader;
 use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Data\PersonReader;
 use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Data\TreeReader;
-use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Http\PeopleMapRequest;
+use CftTests\Support\ReaderRequest;
 use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Privacy\VisibilityPolicy;
 use Nyholm\Psr7\ServerRequest;
 use PHPUnit\Framework\TestCase;
@@ -398,7 +398,7 @@ final class TreeReaderTest extends TestCase
 
     public function testDirectJsonRequestsRecheckRootsParametersAndModuleAccess(): void
     {
-        $handler = new PeopleMapRequest(new TreeReader($this->role('guest')));
+        $handler = new ReaderRequest(new TreeReader($this->role('guest')));
         $query = fn (array $q) => $handler->handle((new ServerRequest('GET', '/test-reader'))->withQueryParams($q));
         self::assertSame(200, $query(['xref' => 'I_MULTI'])->getStatusCode());
         foreach ([['xref' => 'I_CONF'], ['xref' => 'I_ABSENT'],
