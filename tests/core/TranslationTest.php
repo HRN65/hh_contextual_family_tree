@@ -13,26 +13,29 @@ use PHPUnit\Framework\TestCase;
 
 final class TranslationTest extends TestCase
 {
-    public function testGermanCatalogAndAliasesCoverAllInterfaceMessagesAndPythonPlaceholders(): void
+    public function testCatalogsAndAliasesCoverAllInterfaceMessagesAndPythonPlaceholders(): void
     {
         $module = $GLOBALS['cft_module'];
         $german = $module->customTranslations('de');
         $template = (string) file_get_contents(dirname(__DIR__, 2) . '/resources/lang/default.pot');
-        foreach (preg_split('/\n\s*\n/', $template) as $entry) {
-            if (!preg_match('/^msgid "(.+)"$/m', $entry, $message)) {
-                continue;
+        foreach (['de', 'nl'] as $language) {
+            $catalog = $module->customTranslations($language);
+            foreach (preg_split('/\n\s*\n/', $template) as $entry) {
+                if (!preg_match('/^msgid "(.+)"$/m', $entry, $message)) {
+                    continue;
+                }
+                $source = json_decode('"' . $message[1] . '"', true, 512, JSON_THROW_ON_ERROR);
+                $context = preg_match('/^msgctxt "(.*)"$/m', $entry, $match)
+                    ? json_decode('"' . $match[1] . '"', true, 512, JSON_THROW_ON_ERROR) : '';
+                $key = $context === '' ? $source : $context . "\x04" . $source;
+                self::assertArrayHasKey($key, $catalog);
+                self::assertNotSame('', $catalog[$key]);
+                preg_match_all('/\{[a-z_]+\}/', $source, $expected);
+                preg_match_all('/\{[a-z_]+\}/', $catalog[$key], $actual);
+                sort($expected[0]);
+                sort($actual[0]);
+                self::assertSame($expected[0], $actual[0]);
             }
-            $source = json_decode('"' . $message[1] . '"', true, 512, JSON_THROW_ON_ERROR);
-            $context = preg_match('/^msgctxt "(.*)"$/m', $entry, $match)
-                ? json_decode('"' . $match[1] . '"', true, 512, JSON_THROW_ON_ERROR) : '';
-            $key = $context === '' ? $source : $context . "\x04" . $source;
-            self::assertArrayHasKey($key, $german);
-            self::assertNotSame('', $german[$key]);
-            preg_match_all('/\{[a-z_]+\}/', $source, $expected);
-            preg_match_all('/\{[a-z_]+\}/', $german[$key], $actual);
-            sort($expected[0]);
-            sort($actual[0]);
-            self::assertSame($expected[0], $actual[0]);
         }
         self::assertSame('geb.', $german['b.']);
         self::assertSame('gest.', $german['d.']);
@@ -47,6 +50,19 @@ final class TranslationTest extends TestCase
         }
         self::assertSame([], $module->customTranslations('en-US'));
         self::assertSame([], $module->customTranslations('unknown'));
+        $dutch = $module->customTranslations('nl');
+        foreach (['nl-NL', 'nl_BE'] as $alias) {
+            self::assertSame($dutch, $module->customTranslations($alias));
+        }
+        self::assertSame([], $module->customTranslations('../nl'));
+        try {
+            I18N::init('nl');
+            self::assertSame('Contextuele stamboom', $module->title());
+            self::assertSame($dutch['Use family with partner as root'],
+                RendererMessages::interaction()['ownFamilyRoot']);
+        } finally {
+            I18N::init('en-US');
+        }
     }
 
     public function testSexLegendUsesTheCoreVocabularyInEachLanguage(): void

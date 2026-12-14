@@ -1,8 +1,11 @@
-# Übersetzungen: Deutsch, Englisch und Original-Renderer (#18)
+# Übersetzungen: Deutsch, Niederländisch, Englisch und Original-Renderer (#18)
 
-Englisch ist die Quellsprache und der normale Rückfall. Deutsch wird als
-PO/POT/MO gepflegt; die Locale-Aliasse `de-DE`, `de-AT`, `de-CH` und entsprechende
-Unterstrichformen verwenden denselben geprüften deutschen Katalog.
+Englisch ist die Quellsprache und der normale Rückfall. Deutsch und Niederländisch werden als
+PO/MO gepflegt, mit einem gemeinsamen POT. Die Locale-Aliasse `de-DE`, `de-AT`,
+`de-CH` sowie `nl-NL` und `nl-BE` (auch mit Unterstrich) verwenden den jeweiligen
+Sprachkatalog. Niederländisch stammt von [TheDutchJewel](https://github.com/TheDutchJewel),
+übernommen aus PR #56. Der Loader prüft Sprachcodes und lädt nur vorhandene MO-Dateien.
+Neue Kataloge müssen auch im expliziten Paketinventar berücksichtigt werden.
 
 Alle endlichen Modultexte stehen als literale `I18N::translate()`-Aufrufe in PHP
 oder PHTML. `tests/extractable-translations.php` und die CI prüfen diese Regel.
@@ -16,7 +19,7 @@ php scripts/update-translations.php /path/to/gettext/bin
 Das Skript prüft Literalaufrufe, extrahiert PHP/PHTML, führt PO ohne unsichere
 automatische Fuzzy-Zuordnung zusammen und kompiliert MO **ohne `--use-fuzzy`**.
 Fehlende Übersetzungen und Python-Platzhalter werden zusätzlich in der
-Core-Suite geprüft. Neue Oberflächentexte müssen in beiden Sprachen geprüft
+Core-Suite geprüft. Neue Oberflächentexte müssen in allen gepflegten Sprachen geprüft
 werden, auch bei Ladefehlern, Abbruch und deaktiviertem Renderer.
 
 Für das Original liefert `RendererMessages::labels()` die feste `_`-Tabelle:

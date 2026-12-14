@@ -203,10 +203,10 @@ final class ContextualFamilyTreeModule extends AbstractModule implements
     public function customTranslations(string $language): array
     {
         $language = strtolower(explode('-', str_replace('_', '-', $language))[0]);
-        if ($language !== 'de') {
+        if (!preg_match('/^[a-z]{2,3}$/D', $language)) {
             return [];
         }
-        $file = $this->resourcesFolder() . 'lang/de.mo';
+        $file = $this->resourcesFolder() . 'lang/' . $language . '.mo';
         try {
             if (!is_file($file)) {
                 return [];

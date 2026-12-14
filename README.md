@@ -161,7 +161,7 @@ upgrade; runtime assets use versioned URLs. Genealogical records are not changed
 
 ## 🌐 Translation
 
-English is the source language; German is included. Standard webtrees terms are
+English is the source language; German and Dutch translations are included. Standard webtrees terms are
 reused through the local `MoreI18N` adapter and must not be added to this module's
 POT/PO/MO files. The original renderer receives the translated strings through its
 existing translation hook. [Translation workflow](docs/translations.md).
@@ -179,6 +179,7 @@ existing translation hook. [Translation workflow](docs/translations.md).
   [License contribution, PR #176](https://github.com/dsblank/gramps-connect/pull/176).
 * **Brian McCullough**, acknowledged by the original CFT project for Gramps
   integration, packaging, internationalization and documentation.
+* **[TheDutchJewel](https://github.com/TheDutchJewel)** for the Dutch translation.
 * The webtrees, Pyodide and Python contributors for the underlying platforms.
 
 Maintained for webtrees by Hermann Hartenthaler. The

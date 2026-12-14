@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Add the complete Dutch translation by TheDutchJewel, including chart settings
+  and the compact person tab (#56).
+
 - Move the obsolete reader-request adapter out of production code into test support
   and remove its obsolete translation source references.
 

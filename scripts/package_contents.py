@@ -13,6 +13,7 @@ import zipfile
 SUPPORT = {
     'autoload.php', 'latest-version.txt', 'LICENSE', 'composer.json', 'README.md', 'CHANGELOG.md',
     'resources/lang/default.pot', 'resources/lang/de.po', 'resources/lang/de.mo',
+    'resources/lang/nl.po', 'resources/lang/nl.mo',
     'resources/data/LICENSE-world-countries.txt', 'resources/data/README.md',
 }
 RUNTIME_SUPPORT = {

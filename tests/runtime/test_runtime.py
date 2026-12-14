@@ -127,6 +127,8 @@ class RuntimeTest(unittest.TestCase):
             self.assertNotIn('hh_contextual_family_tree/resources/js/cft-worker.js', files)
             self.assertIn('hh_contextual_family_tree/resources/js/family-page.js', files)
             self.assertIn('hh_contextual_family_tree/resources/js/cft.min.js', files)
+            self.assertIn('hh_contextual_family_tree/resources/lang/nl.po', files)
+            self.assertIn('hh_contextual_family_tree/resources/lang/nl.mo', files)
             self.assertEqual({name for name in files if '/resources/js/' in name}, {
                 'hh_contextual_family_tree/resources/js/cft.min.js',
                 'hh_contextual_family_tree/resources/js/family-page.js',
