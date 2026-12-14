@@ -2,8 +2,8 @@
 
 ## Unreleased
 
-- Show loading-phase, elapsed-time and HTTP diagnostics in the status bar; measure
-  server-side data reading and popup preparation to investigate slow chart loads (#57).
+- Fix slow or timed-out chart loading with shared places by reusing isolated,
+  request-local place data while preserving historical names and privacy checks (#57).
 
 ## 2.2.6.1 — 2026-12-14
 

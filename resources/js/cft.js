@@ -1,6 +1,5 @@
 import './chart-page.js';
 import './settings.js';
-import {loadDiagnostics} from './load-diagnostics.js';
 import {validateSvg} from './svg-validation.js';
 import {mountViewer} from './viewer.js';
 import {attachNavigation} from './navigation.js';
@@ -20,14 +19,13 @@ if (element) {
   let abort;
   let timer;
   let viewer;
-  const diagnostics = loadDiagnostics(status, () => config);
   let focus = false;
   const stop = () => {
     worker?.terminate(); worker = null; workerBase = null;
-    abort?.abort(); clearTimeout(timer); diagnostics.freeze();
+    abort?.abort(); clearTimeout(timer);
   };
   const clear = () => {
-    abort?.abort(); clearTimeout(timer); diagnostics.freeze();
+    abort?.abort(); clearTimeout(timer);
     if (worker) worker.onmessage = null;
     viewer?.dispose(); viewer = null;
     document.getElementById('cft-chart').replaceChildren();
@@ -36,7 +34,6 @@ if (element) {
   const report = code => {
     status.textContent = config.messages[code] || config.interaction?.[code] || config.messages.runtimeError;
     status.dataset.state = code;
-    diagnostics.report(code);
     retry.hidden = !['cancelled', 'network', 'timeout', 'runtimeError', 'invalid'].includes(code);
     cancel.hidden = ['ready', 'unavailable', 'noRoot'].includes(code) || !retry.hidden;
     controls.hidden = cancel.hidden && retry.hidden;
@@ -46,7 +43,7 @@ if (element) {
     navigate: value => { const url = localUrl(value); if (url) location.assign(url); },
     cancel: () => {},
   } : attachNavigation(() => config,
-    () => { ++serial; clear(); diagnostics.start('page'); controls.hidden = false; report('data'); },
+    () => { ++serial; clear(); controls.hidden = false; report('data'); },
     next => { config = next; focus = true; start(); },
     () => { document.getElementById('cft-loading')?.classList.add('d-none'); report('network'); });
   const start = async () => {
@@ -55,7 +52,6 @@ if (element) {
     document.getElementById('cft-viewer').hidden = !config.hasRoot;
     document.getElementById('cft-chart').hidden = !config.rendererReady;
     document.getElementById('cft-instructions').hidden = !config.rendererReady;
-    diagnostics.start();
     if (!config.hasRoot) { report('noRoot'); return; }
     report(config.rendererReady ? 'data' : 'unavailable');
     if (!config.rendererReady) return;
@@ -68,18 +64,13 @@ if (element) {
       const base = new URL(config.runtimeBase, location.href);
       if (url.origin !== location.origin || base.origin !== location.origin) throw new Error('invalid');
       const response = await fetch(url, {signal: abort.signal, credentials: 'same-origin', cache: 'no-store'});
-      if (id !== serial) return;
-      diagnostics.response(response);
       if (!response.ok) throw new Error('network');
-      const text = await response.text();
+      const payload = await response.json();
       if (id !== serial) return;
-      const payload = JSON.parse(text);
-      diagnostics.payload(payload, new TextEncoder().encode(text).length);
       if (payload.schema !== 'cft-chart-data/1' || payload.people_map?.schema !== 'cft-people-map/1'
           || !payload.people_map.people || !payload.request?.family) throw new Error('invalid');
       report('runtime');
       failure = 'runtimeError';
-      diagnostics.worker(Boolean(worker && workerBase === base.href));
       // A new runtime version/base requires a new worker; normal navigation does not.
       if (worker && workerBase !== base.href) { worker.terminate(); worker = null; }
       if (!worker) {
@@ -105,7 +96,6 @@ if (element) {
             detail: {regions: result.regions, payload, elapsed: data.elapsed, metrics: data.metrics},
           }));
           clearTimeout(timer);
-          diagnostics.freeze();
           report('ready');
         } catch { stop(); report('invalid'); }
       };

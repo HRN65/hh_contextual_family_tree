@@ -435,12 +435,13 @@ Python worker or new renderer matrix is started. See
 [scope and evidence](themes-accessibility.md) for the explicit limits.
 
 
-### Targeted loading diagnostics (#57)
+### Shared-place performance regression (#57)
 
-`node tests/browser/load-diagnostics.cjs` runs three small simulated requests with
-an accelerated browser clock: no HTTP response, HTTP 503 and a drawing timeout.
-It checks phase retention, elapsed time, numeric server timings, counts and exclusion
-of arbitrary header text or record values. No live site or Pyodide is used.
-`testResponseProvidesOnlyNumericServerTimingDiagnostics` in `ChartDataTest` checks
-the fixed numeric header and no-store behavior on both local core versions.
-See [the investigation and field guide](performance-57.md).
+Run `PlaceDisplayTest` with `CFT_CORE` pointing to either local core checkout.
+The two added regression cases verify that repeated historical/current place
+resolutions do not issue additional SQL after their first load, and that changing
+from administrator to guest on the same resolver cannot reuse the administrator's
+visibility decisions. Existing tests also verify original cache/factory restoration,
+protected places/facts/links, date ranges and cycle handling.
+See [the investigation and successful server test](performance-57.md).
+Temporary loading diagnostics, server timings and opt-in logging have been removed.

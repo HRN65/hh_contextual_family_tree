@@ -1,96 +1,67 @@
-# Ladeabbruch bei gut gefülltem Stammbaum (#57)
+# Shared-place performance fix (#57)
 
-## Befund am 14. Dezember 2026
+## Observed failure and measured cause
 
-Der ergänzte Testbericht korrigiert die erste Beobachtung: In Edge funktionieren
-zwei Generationen; ab drei Generationen folgt auf „Familiendaten werden geladen…“
-die Timeout-Meldung. Der Nutzer schätzt den Abstand auf etwa 20 Sekunden.
-Der aktuelle ausgelieferte JS-Code setzt eine gemeinsame Grenze von 30 Sekunden
-für Datenabruf, Python-Start und Zeichnen. Eine genaue Zeitmessung und der Stand
-der auf dem Server geladenen Dateien fehlen noch.
+On the affected server, a well-populated family tree loaded with two ancestor
+generations but timed out at three. The browser's existing loading deadline is
+30 seconds. Temporary diagnostics narrowed the delay to server-side shared-place
+(`_LOC`) preparation, before Python startup or drawing.
 
-Bleibt die Anzeige bis zum Timeout in der Datenphase, ist der Ablauf noch nicht
-bis zum Start des Workers gelangt. Auf dieser Grundlage ist ein Pyodide- oder
-Zeichenproblem noch nicht belegt. Datenaufbereitung, Antwortübertragung und
-JSON-Verarbeitung müssen zuerst getrennt gemessen werden. Eine konkrete langsame
-SQL-Abfrage oder Funktion ist bisher nicht nachgewiesen. Ein HTTP-Fehler, etwa ein
-serverseitiges Zeitlimit, ist von einem noch laufenden Request zu unterscheiden.
+The affected two-generation request took 27927.4 ms in the data endpoint, including
+26619.9 ms for shared-place resolution (about 95 percent). One shared-place call
+took 6959.7 ms. Ordinary PLAC formatting and links were not the main bottleneck.
 
-## Rückmeldung mit Diagnosezeile
+The resolver previously created and discarded an isolated core CacheFactory for
+every hierarchy node. This repeatedly discarded record, privacy and pending-change
+caches. Core CacheFactory destruction can also trigger filesystem cache pruning;
+that pruning is a possible contributor to individual outliers, not a separately
+measured cause on the server.
 
-Der erste Servertest mit der Diagnose-Erweiterung ergab:
+## Final implementation
 
-```text
-CFT 2.2.6.0 | g=3 | phase=data | t=30.0s | limit=30s | request=data | HTTP=pending
-```
+- Keep an isolated, request-local array cache and already authorized location
+  facts for repeated hierarchy nodes. Negative lookups are cached too.
+- The small `Privacy/RequestCache` adapter does not create its own filesystem
+  adapter or trigger its cleanup; the file-cache interface delegates to the
+  existing core cache.
+- Continue selecting names and parents for each event date. Historical/current
+  views are not collapsed into a date-independent result.
+- Use core location objects for record and link checks, including targets visited
+  inside fact privacy checks. Restore the original Registry cache and location
+  factory in `finally`.
+- Discard this private cache if the user or relevant access context changes.
+  Nothing is retained across requests or stored as a genealogy snapshot.
 
-Damit ist bestätigt, dass nach 30 Sekunden noch keine Antwortheader des
-Datenendpunkts beim Browser eingetroffen sind. Worker, Python-Start und Zeichnen
-wurden nicht erreicht. Ob PHP noch arbeitet, vor PHP gewartet wird oder Server bzw.
-Netzwerk die Antwort zurückhalten, ist damit noch nicht entschieden. Serverzeiten
-können erst mit der HTTP-Antwort gelesen werden.
+The original renderer, calculation rules, generation counts and loading deadline
+are unchanged. Temporary status counters, Server-Timing instrumentation and the
+administrator log trace were removed after the successful server test.
 
-Die Versionsangabe stammt aus `latest-version.txt` auf dem Server. Sie meldet hier
-noch 2.2.6.0, obwohl die Diagnose-Erweiterung schon geladen ist. Vor der abschließenden
-Bewertung den vollständigen aktuellen Modulstand einschließlich Versionsdatei
-hochladen. Anschließend den Datenrequest im Netzwerkfenster und gegebenenfalls
-die Serverlogs gezielt auswerten. #57 bleibt bis zum Abschluss der Tests offen.
+## Validation and final server result
 
-## Auffälligkeiten im Code (Hypothesen)
+Small tests on webtrees 2.2 and 2.3.0-dev confirm unchanged place formatting,
+historical hierarchy selection, privacy with an installed permissive location
+factory, restoration of Registry state and administrator-to-guest invalidation.
+A SQL counter confirms that repeated already-loaded historical/current hierarchy
+views issue no further SQL queries. PHPStan and the package inventory also pass.
 
-- `TreeReader` arbeitet intern mit `generations + 2` als Sammeltiefe
-  für die Übergabe. In einem gut gefüllten Baum wächst die Personenmenge daher
-  stark; Geschwister und weitere Verbindungen erhöhen sie zusätzlich.
-- `FamilyReader.children()` prüft für jedes Kind dessen biologische Familien;
-  `biologicalFamilies()` durchläuft deren Kindverweise erneut. Bei großen Familien
-  entsteht wiederholte Arbeit. Dieselben Familien werden für beide Partner und
-  später nochmals für Personen- und Popup-Daten gelesen.
-- Geschützte Familienstrukturen werden für Beziehungsprüfungen in einem isolierten
-  Core-Cache ausgewertet. Das ist zum Datenschutz notwendig, kann bei Wiederholung
-  aber teuer sein. Keine Optimierung darf Original- und Projektionscache vermischen.
-- `ChartDetails` bereitet Ereignisse und Ortsangaben für alle übergebenen Personen
-  schon vor dem Zeichnen auf, auch wenn noch kein Popup geöffnet wurde.
+The maintainer then tested the originally affected couple on the actual server:
+**six ancestor generations loaded successfully in 7.4 seconds**, with 6.18 seconds
+in the data endpoint. The payload contained 415 persons and 254 popup families;
+326 different identifiable persons occurred in the chart's hit regions. Shared-place
+preparation took 2018.7 ms, with a longest individual call of 72.5 ms.
 
-Die Messwerte sollen bestimmen, wo eine anschließende Optimierung ansetzt.
-Weder Datenschutzprüfungen noch die Verarbeitungsgrenzen werden hier geändert.
+This confirms the reported failure is resolved in the tested case. It is not a
+same-size benchmark: the earlier slow request used two generations, the successful
+request used six, and the latter reused a warm browser worker. Broader scalability
+and weak-hardware measurements remain tracked separately in #33 and #51.
 
-## Diagnosezeile im blauen Infobalken
+## Why the data counters exceeded the visible chart
 
-Die technische Zeile wird während des Ladens sekündlich aktualisiert und bleibt
-bei Abschluss oder Fehler stehen. Stabile Feldnamen erleichtern das Weitergeben:
-
-| Feld | Bedeutung |
-| --- | --- |
-| `CFT`, `g` | Version des PHP-Moduls und gewählte Generationenzahl |
-| `phase=data` | Daten werden angefordert, übertragen oder als JSON gelesen |
-| `phase=runtime` | Browser startet die lokale Python-Laufzeit |
-| `phase=drawing` | Python berechnet und zeichnet das Diagramm |
-| `t`, `limit` | Vergangene Zeit und aktuelle feste Grenze, jeweils in Sekunden |
-| `request=data/page` | JSON-Datenanfrage oder vorgeschaltete Seitennavigation |
-| `HTTP=pending` | Noch keine HTTP-Antwortheader empfangen |
-| `HTTP=200/…`, `headers` | Antwortstatus und Zeit bis zu den Headern |
-| `data`, `KiB` | Zeit bis zum vollständig gelesenen/verarbeiteten JSON und seine UTF-8-Größe |
-| `people`, `families` | Anzahl der bereits an diesen Browser freigegebenen Elemente |
-| `server-read` | PHP-Zeit für Eingabe-/Zugriffsprüfung und PeopleMap-Aufbereitung |
-| `server-details` | PHP-Zeit für Einstellungen und Popup-/Ortsdaten |
-| `server-json`, `server-total` | JSON-Aufbereitung und gesamte gemessene Endpunktzeit |
-| `worker=cold/warm` | Neue oder bereits vorhandene Browser-Laufzeit |
-
-Serverwerte stehen im `Server-Timing`-Header und werden nur übernommen, wenn der
-Header feste numerische Felder enthält. Fehlt vor dem Abbruch jede HTTP-Antwort,
-sind noch keine Serverzeiten verfügbar. Browserdaten können allein dann nicht
-zeigen, in welcher PHP-Funktion der Server wartet. Auch Warteschlangen vor PHP,
-Netzwerk und Serverpuffer können zur Wartezeit beitragen.
-
-Es werden keine Namen, XREFs, GEDCOM-Texte, Antworttexte, internen URLs, SQL-Abfragen
-oder Fehlerspuren ausgegeben oder gespeichert. Die Diagnostik verändert keine
-Original-Renderer-Dateien und benötigt keine neue Runtime oder Übersetzungen.
-
-## Nächster gezielter Test auf dem betroffenen Server
-
-`src/` und das neu gebaute `resources/js/cft.min.js` gemeinsam hochladen; anschließend
-den Browsercache für die Seite neu laden. Einmal mit zwei und einmal mit drei
-Generationen testen und die vollständige Diagnosezeile nach dem Abschluss/Abbruch
-kopieren. Wenn `HTTP=pending` bis 30 Sekunden stehenbleibt, sind ergänzend der
-zugehörige Request im Netzwerkfenster und gegebenenfalls die Serverlogs nötig.
-Keine Lasttests und keine weiteren Personenbestände erforderlich.
+The temporary counters described the whole PeopleMap and prepared popup families,
+not just the visible boxes. Reader/preprocessing use one additional helper
+generation for layout anchors (`generations + 2` versus `generations + 1` visible
+levels including the root couple), with children and associated families.
+Repeated depictions of one person are also distinct from a unique-person count;
+anonymous protected-child glyphs had no identifiable hit region. There is no
+fixed factor of two. This explains the different counts without changing the
+original layout or privacy rules.

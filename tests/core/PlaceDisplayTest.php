@@ -125,6 +125,69 @@ final class PlaceDisplayTest extends TestCase
         self::assertSame([], $this->places("1 DEAT\n2 DATE BET 1899 AND 1902\n2 _LOC @L_CFT@", $options));
     }
 
+    public function testRepeatedSharedPlacesReuseQueriesButKeepHistoricalDates(): void
+    {
+        $this->importLocations();
+        $resolver = new \Hartenthaler\Webtrees\Module\ContextualFamilyTree\Data\Places\SharedPlaceResolver(
+            new VisibilityPolicy($GLOBALS['cft_tree'], $GLOBALS['cft_module']));
+        $connection = \Fisharebest\Webtrees\DB::connection();
+        if (method_exists($connection, 'setStatementLogger')) {
+            $previous = $connection->statementLogger();
+            $logger = new class implements \Fisharebest\Database\StatementLoggerInterface {
+                public int $count = 0;
+                public function log(string $sql, array $bindings, float $duration,
+                    \Fisharebest\Database\Exceptions\QueryException|null $error): void
+                {
+                    ++$this->count;
+                }
+            };
+            $connection->setStatementLogger($logger);
+            $count = fn (): int => $logger->count;
+            $restore = fn () => $connection->setStatementLogger($previous);
+        } else {
+            $previous = $connection->logging();
+            $connection->enableQueryLog();
+            $before = count($connection->getQueryLog());
+            $count = fn (): int => count($connection->getQueryLog()) - $before;
+            $restore = function () use ($connection, $previous): void {
+                if (!$previous) {
+                    $connection->disableQueryLog();
+                    $connection->flushQueryLog();
+                }
+            };
+        }
+        $cache = Registry::cache();
+        try {
+            self::assertSame('Oldtown, Old Country', $resolver->resolve('L_CFT', '1850')['label']);
+            self::assertSame('Newtown, New Country', $resolver->resolve('L_CFT', '2020')['label']);
+            $initial = $count();
+            self::assertGreaterThan(0, $initial);
+            for ($i = 0; $i < 3; ++$i) {
+                self::assertSame('Oldtown, Old Country', $resolver->resolve('L_CFT', '1850')['label']);
+                self::assertSame('Newtown, New Country', $resolver->resolve('L_CFT', '2020')['label']);
+            }
+            self::assertSame($initial, $count(), 'Repeated place/date resolution must not repeat SQL queries.');
+            self::assertSame($cache, Registry::cache());
+        } finally {
+            $restore();
+        }
+    }
+
+    public function testSharedPlaceCacheCannotReuseAdministratorVisibilityForGuest(): void
+    {
+        $this->importLocations();
+        $resolver = new \Hartenthaler\Webtrees\Module\ContextualFamilyTree\Data\Places\SharedPlaceResolver(
+            new VisibilityPolicy($GLOBALS['cft_tree'], $GLOBALS['cft_module']));
+        self::assertSame('Hidden Root', $resolver->resolve('L_PRIVATE', '1850')['label']);
+        self::assertSame('Public Prefix, Hidden Root', $resolver->resolve('L_PARENT', '1850')['label']);
+        $_SESSION = [];
+        Registry::cache(new CacheFactory());
+        $guestCache = Registry::cache();
+        self::assertNull($resolver->resolve('L_PRIVATE', '1850'));
+        self::assertSame('Public Prefix', $resolver->resolve('L_PARENT', '1850')['label']);
+        self::assertSame($guestCache, Registry::cache());
+    }
+
     public function testLocationPrivacyAndCacheIsolation(): void
     {
         $this->importLocations();
@@ -144,8 +207,10 @@ final class PlaceDisplayTest extends TestCase
         });
         try {
             $options = ['place_plac' => false, 'place_loc_current' => true];
+            $installed = Registry::locationFactory();
             foreach (['L_PRIVATE', 'L_NAME', 'L_CYCLE'] as $xref) {
                 self::assertSame([], $this->places("1 BIRT\n2 _LOC @$xref@", $options));
+                self::assertSame($installed, Registry::locationFactory());
             }
             self::assertSame('Public Prefix', $this->places("1 BIRT\n2 _LOC @L_PARENT@", $options)[0]['label']);
             self::assertSame('Public Link', $this->places("1 BIRT\n2 _LOC @L_LINK@", $options)[0]['label']);

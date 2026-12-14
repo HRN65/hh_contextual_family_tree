@@ -5,22 +5,40 @@ declare(strict_types=1);
 namespace Hartenthaler\Webtrees\Module\ContextualFamilyTree\Data\Places;
 
 use Fisharebest\Webtrees\Date;
+use Fisharebest\Webtrees\Auth;
 use Fisharebest\Webtrees\Fact;
-use Fisharebest\Webtrees\Factories\CacheFactory;
 use Fisharebest\Webtrees\Factories\LocationFactory;
 use Fisharebest\Webtrees\Registry;
 use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Data\ChartDetails;
 use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Privacy\VisibilityPolicy;
+use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Privacy\RequestCache;
 use LengthException;
 
 // Copyright (C) 2026 Hermann Hartenthaler
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 /** Reads GEDCOM-L directly; no Shared Places module or external lookup required. */
-final readonly class SharedPlaceResolver
+final class SharedPlaceResolver
 {
-    public function __construct(private VisibilityPolicy $visibility)
+    private RequestCache|null $coreCache = null;
+    /** @var array<string,array{name:list<Fact>,parents:list<Fact>}|null> */
+    private array $locations = [];
+    private string|null $context = null;
+
+    public function __construct(private readonly VisibilityPolicy $visibility)
     {
+    }
+
+    private function prepareContext(): void
+    {
+        // Request-local only. Also prevent stale permissions if a caller changes roles mid-request.
+        $context = json_encode([Auth::id(), Auth::accessLevel($this->visibility->tree),
+            Auth::isEditor($this->visibility->tree)], JSON_THROW_ON_ERROR);
+        if ($context !== $this->context) {
+            $this->context = $context;
+            $this->coreCache = new RequestCache(Registry::cache());
+            $this->locations = [];
+        }
     }
 
     public function reference(Fact $event): string|null
@@ -92,27 +110,48 @@ final readonly class SharedPlaceResolver
      */
     private function node(string $xref, array $period): array|null
     {
+        $this->prepareContext();
         $cache = Registry::cache();
+        $factory = Registry::locationFactory();
         try {
-            // Some location extensions override canShow(). Use core objects and isolate their caches
-            // so an extension's more permissive cached object cannot bypass core record/fact checks.
-            Registry::cache(new CacheFactory());
-            $record = (new LocationFactory())->make($xref, $this->visibility->tree);
-            if ($record === null || !$this->visibility->record($record) || $record->isPendingDeletion()) {
+            // Only our core LocationFactory runs in this private, reusable request cache.
+            // Never import extension objects or publish core decisions into the ordinary cache.
+            Registry::cache($this->coreCache ?? throw new \LogicException('Uninitialized location cache.'));
+            // Fact::canShow() follows _LOC targets through Registry as well. Keep those core-only too.
+            Registry::locationFactory(new LocationFactory());
+            if (!array_key_exists($xref, $this->locations)) {
+                $this->locations[$xref] = $this->loadLocation($xref);
+            }
+            $location = $this->locations[$xref];
+            if ($location === null) {
                 return null;
             }
-            $name = $this->choose($this->visibility->facts($record, ['NAME']), $period);
+            $name = $this->choose($location['name'], $period);
             if ($name === null || trim($name->value()) === '') {
                 return null;
             }
-            $parent = $this->choose($this->visibility->facts($record, ['_LOC']), $period);
+            $parent = $this->choose($location['parents'], $period);
             $parentId = $parent !== null && preg_match('/^@([^@\s]+)@$/D', $parent->value(), $match)
                 ? $match[1] : '';
             $text = html_entity_decode(strip_tags($name->value()), ENT_QUOTES | ENT_HTML5, 'UTF-8');
             return ['name' => trim($text), 'parent' => $parentId];
         } finally {
+            Registry::locationFactory($factory);
             Registry::cache($cache);
         }
+    }
+
+    /** Read once inside our isolated Core cache; retain only authorized facts.
+     *  @return array{name:list<Fact>,parents:list<Fact>}|null
+     */
+    private function loadLocation(string $xref): array|null
+    {
+        $record = (new LocationFactory())->make($xref, $this->visibility->tree);
+        if ($record === null || !$this->visibility->record($record) || $record->isPendingDeletion()) {
+            return null;
+        }
+        return ['name' => $this->visibility->facts($record, ['NAME']),
+            'parents' => $this->visibility->facts($record, ['_LOC'])];
     }
 
     /** Prefer applicable dated facts over undated fallbacks.
