@@ -16,3 +16,6 @@
 *.css text eol=lf
 # Pinned runtime bytes and their compressed representations must never be normalized.
 resources/runtime/** -text -whitespace
+
+# Preserve the supplied #29 fixture byte-for-byte, including its original CRLF endings.
+tests/fixtures/komplex.ged -text whitespace=cr-at-eol

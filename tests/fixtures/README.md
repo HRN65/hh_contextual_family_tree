@@ -87,3 +87,64 @@ Ein isoliertes öffentliches Elternpaar mit privatem Kind testet die Baum-Option
 für private Beziehungen, ohne die bestehende Referenz-Wurzel zu verändern.
 Die Fixture enthält jetzt 45 Personen und 20 Familien. Die frühere Aussage zu
 unveränderten Anzahlen bezieht sich ausschließlich auf die Rufnamenänderung #46.
+
+
+## Komplexe Familien für #29 (`komplex.ged`)
+
+Autor: **Hermann Hartenthaler**. Quelle laut übergebener Herkunftsangabe:
+[Hartenthaler/gedcom-testdatei auf gitlab.genealogy.net](https://gitlab.genealogy.net/Hartenthaler/gedcom-testdatei),
+Discourse „Ungewöhnliche Stammbäume visualisieren“, Beitrag 80.
+Übernommen am 14. Dezember 2026 aus Abschnitt C der Übergabenotiz zu
+[Issue #29](https://github.com/hartenthaler/hh_contextual_family_tree/issues/29).
+Der vollständige Inhalt des dortigen GEDCOM-Codeblocks wurde unverändert übernommen,
+einschließlich Zeilenenden, Kopf, Datensatzreihenfolge und Einsenderangabe.
+
+Die Datei enthält unter anderem Volladoption, zwei vollständige Elternpaare,
+Adoption innerhalb der Verwandtschaft, ein gleichgeschlechtliches Elternpaar mit
+HUSB/WIFE-Rollen, Patchwork, Verwandtenehe und `SEX X`. Die geplanten Fälle und
+noch fehlenden Ergänzungen sind in #29 beschrieben. Zusätzliche Fälle kommen in
+eine eigene Fixture; `komplex.ged` bleibt unverändert. Automatisierte Tests dafür
+entstehen erst bei der Umsetzung von #29; die Datei wird jetzt nicht in die
+bestehenden Import-/Referenzläufe eingebunden.
+
+SHA-256 des übernommenen Codeblocks: `badcd647964853e749b969b688d1934af02e9650f789b3acd6810bd0cd516af6`.
+
+
+## Erweiterte komplexe Familien (`komplex-erweitert.ged`)
+
+Eigenständig importierbare Erweiterung der obigen Ausgangsdatei, erstellt am
+14. Dezember 2026 für #29 und #61. Sie enthält **47 Personen, 18 Familien und
+einen Einsender**: alle ursprünglichen Datensätze plus zusätzliche synthetische
+Fälle. In der Kopie ist `HEAD:FILE` angepasst; die zusätzlichen Datensätze stehen
+vor `TRLR`. `komplex.ged` selbst bleibt bytegetreu erhalten. Der kopierte
+webtrees-Quellkopf ist Herkunft der Basis, kein neuer webtrees-Export.
+
+Die folgenden IDs gehören ausschließlich zur Erweiterung:
+
+| Fall | Kind / Familie | Zu klärende Auswertung |
+| --- | --- | --- |
+| Stiefvateradoption | `X204`, Herkunft `X205`, neue Familie `X206` | `PEDI adopted` mit `ADOP HUSB`; die Mutter bleibt leibliche Mutter |
+| Stiefmutteradoption | `X214`, Herkunft `X215`, neue Familie `X216` | `PEDI adopted` mit `ADOP WIFE`; der Vater bleibt leiblicher Vater |
+| Pflegekind neben leiblichem Kind | `X224` / `X229`, Familie `X226`; Herkunft `X225` | `foster` und `birth` in derselben Familie auseinanderhalten |
+| Rada | `X233`, Familie `X234` | `PEDI rada` als eigene Verknüpfungsart erhalten |
+| Sealing | `X243`, Familie `X244` | `PEDI sealing` als eigene Verknüpfungsart erhalten |
+| Elternspezifische Importangaben | `X253` / `X255`, Familie `X254` | `_FREL Adopted` / `_MREL Birth` bzw. `_FREL Birth` / `_MREL Foster`; keine pauschale Zuordnung beider Eltern |
+| Geschütztes Adoptionsereignis | `X273`, adoptiv `X274`, leiblich `X275` | Öffentlich darstellbare, verstorbene Person; nur `ADOP` hat `RESN confidential`, die FAMC-Verknüpfungen bleiben sichtbar |
+| Widerlegte Abstammung (#61) | `X303`, Familie `X305` | `STAT disproven` nicht als biologische Verbindung behandeln |
+| Angefochtene Abstammung (#61) | `X304`, Familie `X305` | `STAT challenged` mit entsprechendem Hinweis unterscheiden |
+| Bestätigte Abstammung (#61) | `X306`, Familie `X305` | `STAT proven` |
+| Geschützte Verknüpfung (#61) | `X307`, Familie `X305` | `STAT disproven` steht unter einem insgesamt mit `RESN confidential` geschützten FAMC-Link |
+
+**Abgrenzung des letzten Falls:** Er schützt den vollständigen FAMC-Fakt, nicht
+isoliert dessen STAT-Unterzeile. Die Umsetzung von #61 stellt klar: Der Core
+prüft die Sichtbarkeit am FAMC-Fakt; STAT ist keine eigenständig geschützte
+Standard-Unterangabe. Die Fixture behauptet keine solche Unterfakt-Sichtbarkeit.
+Ebenso sind Kennzeichnung und Auswahl sozialer/rechtlicher Elternpaare Vorschläge
+für die Abstimmung mit José, keine bereits implementierte CFT-Ausgabe.
+
+Nur eine kurze Strukturprüfung wurde durchgeführt: eindeutige Kennungen,
+existierende Verweisziele und beidseitige Personen-/Familienverknüpfungen.
+Diese beiden Dateien wurden noch nicht in Gramps/webtrees importiert und sind
+nicht in automatische Renderer-/Erwartungstests eingebunden; das folgt mit #29.
+Die gezielten Tests für #61 verwenden separate synthetische Datensätze in
+`tests/core/ChildLinkageStatusTest.php`.

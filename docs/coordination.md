@@ -63,3 +63,29 @@ werden zuerst abgestimmt; es gibt noch keine pauschale Umsetzungszusage.
 #55 wartet weiterhin auf José. Performance ist als `performance` in #33 und #51
 markiert; der konkrete Ladefehler ab vier Generationen steht getrennt in #57.
 #28 betrifft die unabhängige webtrees-Theme-/Bedienintegration.
+
+## Initiative zur Darstellung sozialer und rechtlicher Familien – 14. Dezember 2026
+
+Hermann kündigt eine Nachricht an José Luís Borges an, um die Darstellung
+sozialer und rechtlicher Familien in CFT grundsätzlich abzustimmen. Grundlage
+ist der neu gefasste Vorschlag in #29: Adoptiv-, Pflege- und Radafamilien,
+elternspezifische Verknüpfungen sowie die Abgrenzung von Sealing und
+biologischer Abstammung.
+
+Bevorzugt wird eine native, abwärtskompatible Erweiterung im Original-CFT,
+die das webtrees-Modul anschließend unverändert über den Upstream-Pin übernimmt.
+Die Vorschläge zur Kinderreihe und zur umschaltbaren Abstammungsansicht sind
+Gesprächsgrundlage; Darstellung, Semantik und Schnittstelle sind noch nicht
+mit José vereinbart. Den Kontakt zu José übernimmt Hermann selbst.
+
+Für die Abstimmung liegen zwei vollständige GEDCOM-Dateien im Repository bereit:
+
+- `tests/fixtures/komplex.ged`: unveränderte Ausgangsdatei von Hermann Hartenthaler.
+- `tests/fixtures/komplex-erweitert.ged`: Ausgangsdatensätze plus einseitige Adoption,
+  Pflege/Birth in derselben Familie, Rada, Sealing, `_FREL`/`_MREL`, ein geschütztes
+  Adoptionsereignis sowie Statusfälle für #61; insgesamt 47 Personen und 18 Familien.
+
+Herkunft, Fallzuordnung und Einschränkungen stehen in `tests/fixtures/README.md`.
+Die Dateien sind vorbereitet; Versand der Nachricht und Antwort von José sind
+noch nicht bestätigt. Nach Rückmeldung werden der vereinbarte Umfang und die
+Entscheidung E-10 in #29 und der lokalen Anforderungsdokumentation festgehalten.
