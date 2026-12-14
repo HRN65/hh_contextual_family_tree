@@ -36,6 +36,7 @@ final readonly class ChartData implements RequestHandlerInterface
         if ($request->getMethod() !== 'GET') {
             return $this->response(['error' => I18N::translate('Method not allowed.')], 405)->withHeader('Allow', 'GET');
         }
+        $began = hrtime(true);
         $query = $request->getQueryParams();
         $xref = $request->getAttribute('xref');
         $family = $query['family'] ?? null;
@@ -59,12 +60,14 @@ final readonly class ChartData implements RequestHandlerInterface
             $visibility = new VisibilityPolicy($tree, $this->module);
             $visibility->assertScope($context === 'tab');
             $map = (new TreeReader($visibility))->read($xref, $family, (int) $generations);
+            $readDone = hrtime(true);
             $options = $settings->effective();
             if ($context === 'tab') {
                 $options['show_title'] = false;
                 $options['show_footer'] = false;
             }
             $details = (new ChartDetails($visibility, $options))->read($map, $context === 'tab');
+            $detailsDone = hrtime(true);
             $data = ['schema' => 'cft-chart-data/1',
                 'request' => ['xref' => $xref, 'family' => $map->selection->selected,
                     'generations' => (int) $generations],
@@ -75,7 +78,12 @@ final readonly class ChartData implements RequestHandlerInterface
             if (strlen($json) > self::MAX_BYTES) {
                 throw new LengthException();
             }
-            return $this->json($json, 200);
+            $finished = hrtime(true);
+            // Fixed numeric timings only; no record identifiers, names, queries or traces.
+            return $this->json($json, 200)->withHeader('Server-Timing', sprintf(
+                'read;dur=%.1F, details;dur=%.1F, json;dur=%.1F, total;dur=%.1F',
+                ($readDone - $began) / 1e6, ($detailsDone - $readDone) / 1e6,
+                ($finished - $detailsDone) / 1e6, ($finished - $began) / 1e6));
         } catch (HttpNotFoundException) {
             return $this->response(['error' => I18N::translate('The requested family tree data is not available.')], 404);
         } catch (LengthException) {

@@ -5,7 +5,7 @@
 [![License: GPL v3](https://img.shields.io/badge/License-GPL%20v3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0.html)
 
 ![webtrees major version](https://img.shields.io/badge/webtrees-v2.2.x-green)
-![webtrees major version](https://img.shields.io/badge/webtrees-v2.3.x-green)
+![webtrees major version](https://img.shields.io/badge/webtrees-v2.3.0--dev-green)
 ![PHP version](https://img.shields.io/badge/PHP-%E2%89%A58.2-blue)
 
 This [webtrees](https://www.webtrees.net/) custom module adds an interactive
@@ -131,14 +131,15 @@ Example using entirely fictional genealogy and the original CFT 0.9.3 renderer:
 
 ## ✅ Requirements
 
-* webtrees 2.2.x or 2.3.x and the PHP version required by that webtrees release.
+* webtrees 2.2.x or 2.3.0-dev and the PHP version required by that webtrees release.
   The module's own syntax supports PHP 8.2 or later.
-* A browser supporting WebAssembly and module workers.
+* A browser supporting WebAssembly and module workers, such as a current version
+  of Google Chrome, Microsoft Edge, Mozilla Firefox or Safari.
 * A site policy allowing same-origin scripts/workers and WebAssembly compilation.
 
 The module applies the webtrees security policy without enabling arbitrary
 scripts or loading third-party images. Blocked runtime startup produces a
-retryable message. No Gramps installation is required on the server or client.
+retryable message.
 
 ## 📦 Installation
 
@@ -219,9 +220,6 @@ Pyodide is MPL-2.0; Python and its bundled components retain their own licenses.
 [Bundled-source and license inventory](resources/runtime/NOTICE.md).
 
 ## 🧭 Planned extensions
-
-Phase 2 completes the remaining webtrees integration and accessibility; [the ordered plan](docs/roadmap.md#phase-2-completion-order)
-also lists the current popup and child-display follow-ups.
 
 The agreed **Phase 3 discussion topics** with the CFT author are optional views
 for adoptive/foster families, an optional time axis and annotations. Large-tree

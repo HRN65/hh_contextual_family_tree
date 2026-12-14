@@ -118,6 +118,16 @@ final class ChartDataTest extends TestCase
         self::assertSame('GET', $response->getHeaderLine('Allow'));
     }
 
+    public function testResponseProvidesOnlyNumericServerTimingDiagnostics(): void
+    {
+        $response = $this->request();
+        self::assertSame(200, $response->getStatusCode());
+        self::assertMatchesRegularExpression(
+            '/^read;dur=\d+\.\d, details;dur=\d+\.\d, json;dur=\d+\.\d, total;dur=\d+\.\d$/D',
+            $response->getHeaderLine('Server-Timing'));
+        self::assertSame('private, no-store', $response->getHeaderLine('Cache-Control'));
+    }
+
     public function testChildWithoutPartnerFamilyHasNoOwnFamilyRootAction(): void
     {
         $data = $this->data($this->request('I_ROOT'));

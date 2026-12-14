@@ -1,5 +1,10 @@
 # Change log
 
+## Unreleased
+
+- Show loading-phase, elapsed-time and HTTP diagnostics in the status bar; measure
+  server-side data reading and popup preparation to investigate slow chart loads (#57).
+
 ## 2.2.6.1 — 2026-12-14
 
 - Restore the chart-menu icon and label alignment using the standard webtrees theme icon.

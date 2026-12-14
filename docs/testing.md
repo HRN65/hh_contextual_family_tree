@@ -433,3 +433,14 @@ themes in light/dark mode at 360px plus focused keyboard, dialog, RTL and emulat
 touch cases. Reduced-motion mode stabilizes color measurements. No live server,
 Python worker or new renderer matrix is started. See
 [scope and evidence](themes-accessibility.md) for the explicit limits.
+
+
+### Targeted loading diagnostics (#57)
+
+`node tests/browser/load-diagnostics.cjs` runs three small simulated requests with
+an accelerated browser clock: no HTTP response, HTTP 503 and a drawing timeout.
+It checks phase retention, elapsed time, numeric server timings, counts and exclusion
+of arbitrary header text or record values. No live site or Pyodide is used.
+`testResponseProvidesOnlyNumericServerTimingDiagnostics` in `ChartDataTest` checks
+the fixed numeric header and no-store behavior on both local core versions.
+See [the investigation and field guide](performance-57.md).
