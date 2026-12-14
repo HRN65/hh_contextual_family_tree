@@ -41,6 +41,9 @@ function events(container, facts, labels, family = null) {
 
 export function personContent(person, payload, labels, navigate) {
   const content = node('div', '', 'cft-person-details');
+  for (const notice of person.notices || []) {
+    content.append(node('p', notice, 'alert alert-warning py-1 mb-2'));
+  }
   const timeline = (person.events || []).map(fact => ({fact, family: null}));
   const familiesWithoutEvents = [];
   const families = (person.families || []).map(id => payload.families?.[id]).filter(Boolean);

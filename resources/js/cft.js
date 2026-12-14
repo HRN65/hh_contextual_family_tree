@@ -97,6 +97,12 @@ if (element) {
           }));
           clearTimeout(timer);
           report('ready');
+          for (const warning of new Set(payload.people_map.warnings || [])) {
+            const line = document.createElement('span');
+            line.className = 'd-block';
+            line.textContent = warning;
+            status.append(line);
+          }
         } catch { stop(); report('invalid'); }
       };
       worker.postMessage({id, base: base.href, labels: config.labels, payload: {

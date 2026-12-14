@@ -82,7 +82,7 @@ final class ChartDetails
                 'root_url' => !$canRoot ? null : route(ChartPage::class,
                     ['tree' => $this->visibility->tree->name(), 'xref' => $person->xref(), 'generations' => $map->generations]),
                 'events' => $this->facts($person, ['BIRT', 'CHR', 'BAPM', 'DEAT', 'BURI', 'CREM']),
-                'families' => $own,
+                'families' => $own, 'notices' => $reader->parentNotices($person),
             ];
         }
         return ['persons' => (object) $persons, 'families' => (object) $families];

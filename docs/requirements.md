@@ -166,3 +166,31 @@ wirksam. Es gibt derzeit keine zusätzliche moduleigene Admin-Option dazu.
 
 Der Maintainer schließt #36 ab. Messungen auf echter schwacher Hardware liegen
 allein in #51 und sind keine Voraussetzung für Phase 2 oder weitere Freigaben.
+
+
+## Ergänzung: Status von Eltern-Kind-Verknüpfungen (#61, 15. Dezember 2026)
+
+Sichtbare FAMC-Verknüpfungen mit `PEDI birth` oder ohne PEDI werden auf `STAT`
+geprüft. `disproven` schließt die Zuordnung aus biologischer Elternauswahl,
+Kinderreihe und den daraus abgeleiteten Abstammungspfaden aus. `challenged`
+bleibt enthalten und erhält einen Hinweis mit Familienkennung im Personen-Popup.
+`proven`, fehlender oder unbekannter Status ändern die bisherige Zuordnung nicht.
+Eine ausdrücklich widerlegte Zuordnung wird nicht durch einen doppelten FAMC-Link
+zur selben Familie ohne Status wieder zugelassen. Eine andere, nicht widerlegte
+Elternfamilie kann weiterhin ausgewählt werden. Bestehende PEDI-Regeln bleiben
+wirksam; etwa `adopted` wird durch `STAT proven` nicht biologisch.
+
+Nach Ausschluss aller verfügbaren biologischen Elternfamilien erscheint eine
+Warnung, auch wenn dadurch keine Wurzelfamilie mehr gewählt werden kann. Hinweise
+und Warnungen beruhen ausschließlich auf sichtbaren, wechselseitig bestätigten
+FAMC-/CHIL-Verknüpfungen und freigegebenen Familien. Sie enthalten keine Angaben
+zu geschützten Verknüpfungen oder deren Status.
+
+Präzisierung zur Formulierung „nicht sichtbarer STAT“: In webtrees 2.2 und
+2.3.0-dev ist STAT eine Unterangabe des FAMC-Fakts, kein selbstständiger Fakt mit
+eigener Standard-RESN. Der Core prüft die Sichtbarkeit des FAMC-Fakts. Ist er
+sichtbar und enthält keinen Status, gilt die Geburtkonvention. Ist er insgesamt
+geschützt, wird die gesamte Verknüpfung ausgelassen; sie darf nicht aus dem rohen
+GEDCOM als biologische Verbindung rekonstruiert werden. Es wird keine neue
+moduleigene Sichtbarkeit für STAT-Unterzeilen erfunden. Die Fälle der Adoption
+und alternativer sozialer/rechtlicher Ansichten in #29 sind davon unabhängig.

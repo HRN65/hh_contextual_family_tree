@@ -25,6 +25,9 @@ final class FamilyReader
     /** @var array<string,array{selected:array{string,string},pairs:list<array{string,string}>,family:Family|null}> */
     private array $parents = [];
 
+    /** @var array<string,list<array{family:Family,status:string}>> */
+    private array $birthLinks = [];
+
     public function __construct(private readonly VisibilityPolicy $visibility)
     {
     }
@@ -60,10 +63,15 @@ final class FamilyReader
         return array_values($families);
     }
 
-    /** @return list<Family> */
-    public function biologicalFamilies(Individual $person): array
+    /** Only authorized FAMC facts supply PEDI/STAT; hidden links are never inferred.
+     *  @return list<array{family:Family,status:string}>
+     */
+    private function birthLinks(Individual $person): array
     {
-        $families = [];
+        if (isset($this->birthLinks[$person->xref()])) {
+            return $this->birthLinks[$person->xref()];
+        }
+        $links = [];
         foreach ($this->visibility->facts($person, ['FAMC']) as $fact) {
             if (!in_array(strtolower(trim($fact->attribute('PEDI'))), ['', 'birth'], true)) {
                 continue;
@@ -73,12 +81,59 @@ final class FamilyReader
                 continue;
             }
             foreach ($this->visibility->familyLinkFacts($family, ['CHIL']) as $childLink) {
-                if ($childLink->target()?->xref() === $person->xref()) {
-                    $families[$family->xref()] = $family;
+                if ($childLink->target()?->xref() !== $person->xref()) {
+                    continue;
+                }
+                $status = strtolower(trim($fact->attribute('STAT')));
+                $status = in_array($status, ['disproven', 'challenged', 'proven'], true) ? $status : '';
+                $id = $family->xref();
+                // An explicit rejection must not be undone by a duplicate FAMC entry.
+                $priority = ['' => 0, 'proven' => 1, 'challenged' => 2, 'disproven' => 3];
+                if (!isset($links[$id]) || $priority[$status] > $priority[$links[$id]['status']]) {
+                    $links[$id] = ['family' => $family, 'status' => $status];
                 }
             }
         }
-        return array_values($families);
+        return $this->birthLinks[$person->xref()] = array_values($links);
+    }
+
+    /** @return list<Family> */
+    public function biologicalFamilies(Individual $person): array
+    {
+        $families = [];
+        foreach ($this->birthLinks($person) as $link) {
+            if ($link['status'] !== 'disproven') {
+                $families[] = $link['family'];
+            }
+        }
+        if (($warning = $this->missingParentsWarning($person)) !== null) {
+            $this->warnings[] = $warning;
+        }
+        return $families;
+    }
+
+    public function missingParentsWarning(Individual $person): string|null
+    {
+        $links = $this->birthLinks($person);
+        if ($links === [] || array_filter($links, static fn (array $link): bool => $link['status'] !== 'disproven')) {
+            return null;
+        }
+        return I18N::translate('A disproven parent–child link was excluded. No biological parent family remains.');
+    }
+
+    /** @return list<string> */
+    public function parentNotices(Individual $person): array
+    {
+        $notices = [];
+        foreach ($this->birthLinks($person) as $link) {
+            if ($link['status'] === 'challenged') {
+                $notices[] = I18N::translate('The parent–child link to family %s is challenged.', $link['family']->xref());
+            }
+        }
+        if (($warning = $this->missingParentsWarning($person)) !== null) {
+            $notices[] = $warning;
+        }
+        return $notices;
     }
 
     /** @return array{selected:array{string,string},pairs:list<array{string,string}>,family:Family|null} */

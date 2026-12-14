@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Exclude disproven parent–child links from biological ancestry and child rows;
+  flag challenged links in person popups and warn when exclusions leave no
+  biological parent family. Respect link-fact privacy (#61).
+
 - Fix slow or timed-out chart loading with shared places by reusing isolated,
   request-local place data while preserving historical names and privacy checks (#57).
 

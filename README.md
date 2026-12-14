@@ -71,6 +71,8 @@ measures. CFT has no dependency on that module or `hh_privacy_assistant`.
 * Person search and selection of the root family, including unions of both partners.
 * Chronological family choices with both partner names and the marriage year when visible.
 * One to six ancestor generations above the root couple; the root couple is additional.
+* Disproven parent–child links are excluded from biological ancestry; challenged
+  links remain included with a notice in the person popup.
 * A focus-child indication when the selected person's family of origin is the root.
 * Lifespan boxes, child glyphs, repeated ancestors and the original explanatory legend.
 * Recorded ages at death support child glyphs when birth dates are missing;

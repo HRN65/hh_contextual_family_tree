@@ -150,7 +150,8 @@ final readonly class TreeReader
         }
         if ($selected === null) {
             return new RootSelection([], null, null,
-                I18N::translate('No accessible couple is available for this contextual family tree.'));
+                $reader->missingParentsWarning($person)
+                    ?? I18N::translate('No accessible couple is available for this contextual family tree.'));
         }
         $isOwn = in_array($selected->xref(), array_map(static fn (Family $f): string => $f->xref(), $own), true);
         $isOrigin = in_array($selected->xref(), array_map(static fn (Family $f): string => $f->xref(), $origins), true);

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Contextual Family Tree\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-13 23:21+0100\n"
+"POT-Creation-Date: 2026-12-15 00:37+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -67,7 +67,7 @@ msgstr ""
 msgid "Click a person for details; double-click to change the root. Use +/− to zoom, arrow keys to move, 0 to fit, and F for full screen."
 msgstr ""
 
-#: resources/views/chart-page.phtml:140 src/ContextualFamilyTreeModule.php:138
+#: resources/views/chart-page.phtml:140 src/ContextualFamilyTreeModule.php:139
 #: src/Presentation/RendererMessages.php:92
 msgid "Contextual family tree"
 msgstr ""
@@ -124,51 +124,60 @@ msgstr ""
 msgid "Restore administrator defaults"
 msgstr ""
 
-#: src/ContextualFamilyTreeModule.php:143
+#: src/ContextualFamilyTreeModule.php:144
 msgid "Contextual Family Tree chart for webtrees, based on the design by José Luís Borges."
 msgstr ""
 
-#: src/ContextualFamilyTreeModule.php:175
+#: src/ContextualFamilyTreeModule.php:176
 msgid "Contextual family tree display preferences"
 msgstr ""
 
-#: src/ContextualFamilyTreeModule.php:178
+#: src/ContextualFamilyTreeModule.php:179
 msgid "The legend preference is saved in browser storage. Personal chart settings are saved in the user profile."
 msgstr ""
 
-#: src/ContextualFamilyTreeModule.php:180
+#: src/ContextualFamilyTreeModule.php:181
 msgid "Legend visibility (open or closed)"
 msgstr ""
 
-#: src/ContextualFamilyTreeModule.php:181
+#: src/ContextualFamilyTreeModule.php:182
 msgid "Personal chart display settings"
 msgstr ""
 
-#: src/ContextualFamilyTreeModule.php:185
+#: src/ContextualFamilyTreeModule.php:186
 msgid "The server checks webtrees permissions before sending family tree data to the browser."
 msgstr ""
 
-#: src/ContextualFamilyTreeModule.php:188
+#: src/ContextualFamilyTreeModule.php:189
 msgid "Charts are calculated in the browser with local resources, without external rendering services."
 msgstr ""
 
-#: src/ContextualFamilyTreeModule.php:191
+#: src/ContextualFamilyTreeModule.php:192
 msgid "Genealogical chart data stays in memory; the module does not save it in browser storage."
 msgstr ""
 
-#: src/Data/FamilyReader.php:109
+#: src/Data/FamilyReader.php:121
+msgid "A disproven parent–child link was excluded. No biological parent family remains."
+msgstr ""
+
+#: src/Data/FamilyReader.php:130
+#, php-format
+msgid "The parent–child link to family %s is challenged."
+msgstr ""
+
+#: src/Data/FamilyReader.php:164
 msgid "More than one visible biological parent couple is recorded; the first is used."
 msgstr ""
 
-#: src/Data/FamilyReader.php:186
+#: src/Data/FamilyReader.php:241
 msgid "Repeated visible unions of the same couple have been combined."
 msgstr ""
 
-#: src/Data/TreeReader.php:153 src/Presentation/RendererMessages.php:54
+#: src/Data/TreeReader.php:154 src/Presentation/RendererMessages.php:54
 msgid "No accessible couple is available for this contextual family tree."
 msgstr ""
 
-#: src/Data/TreeReader.php:230 src/Data/TreeReader.php:245
+#: src/Data/TreeReader.php:231 src/Data/TreeReader.php:246
 msgid "This family tree contains too many records for one request."
 msgstr ""
 

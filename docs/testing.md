@@ -445,3 +445,16 @@ visibility decisions. Existing tests also verify original cache/factory restorat
 protected places/facts/links, date ranges and cycle handling.
 See [the investigation and successful server test](performance-57.md).
 Temporary loading diagnostics, server timings and opt-in logging have been removed.
+
+
+### Child-linkage status (#61)
+
+`ChildLinkageStatusTest` uses a small separate synthetic family, without importing
+or altering the complex/adoption fixtures. Its three methods cover disproven,
+challenged, proven and absent status; unchanged adopted PEDI exclusion; an
+alternative eligible parent family; root selection, PeopleMap, popup notices and
+a confidential FAMC fact on an otherwise public person. Run this class with
+`CFT_CORE` pointing to either the 2.2 or 2.3.0-dev disposable checkout.
+The existing `tests/browser/place-details.cjs` also checks notice text escaping.
+No new Pyodide/renderer matrix is needed: the original input edges are filtered
+before they reach the unchanged calculation and renderer.
