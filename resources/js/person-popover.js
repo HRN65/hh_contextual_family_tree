@@ -116,7 +116,8 @@ export function showPerson(anchor, person, payload, labels, navigate) {
     if (disposed) return;
     disposed = true;
     popover.dispose();
-    anchor.removeAttribute('aria-expanded');
+    anchor.setAttribute('aria-expanded', 'false');
+    anchor.removeAttribute('aria-controls');
   };
   close.addEventListener('click', () => { dispose(); anchor.focus(); });
   content.append(close);
@@ -124,7 +125,9 @@ export function showPerson(anchor, person, payload, labels, navigate) {
   anchor.setAttribute('aria-expanded', 'true');
   const popup = document.getElementById(anchor.getAttribute('aria-describedby'));
   if (popup) {
+    anchor.setAttribute('aria-controls', popup.id);
     popup.setAttribute('role', 'dialog');
+    popup.setAttribute('aria-modal', 'false');
     popup.setAttribute('aria-label', person.name);
     popup.querySelector('a,button')?.focus();
   }

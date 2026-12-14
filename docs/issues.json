@@ -414,10 +414,12 @@
     "requirements": "N-04, N-07",
     "labels": [
       "frontend",
-      "test"
+      "test",
+      "accessibility"
     ],
     "issueNumber": 28,
-    "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/28"
+    "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/28",
+    "status": "Umgesetzt: weiße Diagrammfläche, Theme-Kontrast, zoomfester Fokus und sichtbare Tastaturziele, RTL-Isolierung, responsive Legende/Exporttexte und Touch-Bedienung. Sechs Themes auf beiden Core-CSS-Ständen in Hell/Dunkel sowie kleine Bedienfälle ohne Pyodide-Servermatrix geprüft; keine umfassende WCAG-/Screenreader-Zertifizierung."
   },
   {
     "planId": "CFT-30",
@@ -479,7 +481,8 @@
     "labels": [
       "test",
       "backend",
-      "frontend"
+      "frontend",
+      "performance"
     ],
     "issueNumber": 33,
     "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/33"
@@ -697,7 +700,9 @@
     "title": "[Performance] Runtime auf echtem älteren oder schwachen Gerät messen",
     "acceptance": "Übernimmt den noch offenen Hardware-/Performance-Messauftrag aus #37 und #36; ergänzt die spätere Skalierungsarbeit aus #33.\n\n\n\n- [ ] Der Maintainer testet auf einem echten älteren/schwachen Gerät; Hardware, RAM, Betriebssystem, Browser, Core-/Modulstand und Netzwerkbedingungen dokumentieren. CPU-Drosselung ist nur ergänzend.\n\n- [ ] Das reguläre Paket mit freigegebenen Bindings nach dessen technischer Abnahme (#49/#50) verwenden; keine separat nachinstallierten Testdateien als Produktnachweis.\n\n- [ ] Beide Referenzeingaben sowie einen dichten Sechs-Generationen-Fall messen: kalter/warmer Start, transferierte Bytes und Kompression, Runtime-Initialisierung, compute/paint, Zeit bis zur bedienbaren Anzeige, Neuzeichnen/Wurzelwechsel mit wiederverwendetem Worker und Speicherbedarf/-entwicklung.\n\n- [ ] Messungen wiederholen und Streuung sowie Messgrenzen angeben; keine Leistungszusagen aus einzelnen lokalen Desktop-Stichproben ableiten.\n\n- [ ] Responsivität, Ladeanzeige, Abbruch, Timeout und Retry auf dem schwachen Gerät prüfen; eventuelle Grenzwerte/Verbesserungen als konkrete Folgemaßnahmen festhalten.\n\n- [ ] Messbericht und README-/Runtime-Hinweise anhand der tatsächlichen Ergebnisse aktualisieren.\n\n\n\nBisherige lokale Transfer-/Zeitmessungen bleiben als historische Stichproben erhalten, ersetzen diese Abnahme aber nicht. #37 wird geschlossen, ohne diesen Nachweis als erledigt auszugeben. #36 ist mit Verweis auf dieses eigenständige Issue abgeschlossen. Nach Maintainer-Entscheidung ist diese Messung keine Voraussetzung für Phase 2 oder weitere Freigaben.\n\n",
     "requirements": "N-02, N-03, N-06, D-01 bis D-05",
-    "labels": [],
+    "labels": [
+      "performance"
+    ],
     "issueNumber": 51,
     "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/51",
     "status": "Offen: eigenständige Hardware-Messung, ausdrücklich keine Voraussetzung für Phase 2 oder Freigaben."

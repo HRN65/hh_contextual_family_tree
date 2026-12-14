@@ -14,6 +14,7 @@ export function attachViewport(chart, scene, width, height, labels) {
   const draw = () => {
     scene.style.transform = `translate(${x}px, ${y}px) scale(${scale})`;
     scene.dataset.scale = scale;
+    scene.style.setProperty('--cft-scale', scale);
     scene.dataset.x = x;
     scene.dataset.y = y;
     changed();
@@ -68,6 +69,24 @@ export function attachViewport(chart, scene, width, height, labels) {
         fitted = false;
         draw();
       }
+    }
+  }, options);
+  chart.addEventListener('focusin', event => {
+    const target = event.target.closest('.cft-hit');
+    if (!target) return;
+    const box = target.getBBox();
+    const reveal = (offset, start, extent, available) => {
+      const lower = offset + start * scale;
+      const upper = lower + extent * scale;
+      if (extent * scale > available - 24) return (available - extent * scale) / 2 - start * scale;
+      if (lower < 12) return offset + 12 - lower;
+      if (upper > available - 12) return offset + available - 12 - upper;
+      return offset;
+    };
+    const nextX = reveal(x, box.x, box.width, chart.clientWidth);
+    const nextY = reveal(y, box.y, box.height, chart.clientHeight);
+    if (nextX !== x || nextY !== y) {
+      x = nextX; y = nextY; fitted = false; draw();
     }
   }, options);
   const position = event => {

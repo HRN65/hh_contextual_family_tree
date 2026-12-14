@@ -53,3 +53,13 @@ Er ergänzt nur dieses Modul; der PR ist offen und noch nicht zusammengeführt.
 Das wiederverwendbare Verfahren für neue Module ist im
 [Modul-Template](https://github.com/hartenthaler/hh-webtrees-module-template/blob/main/docs/MODULE-MANAGER.md)
 dokumentiert. Eine `composer.json` allein ersetzt die Aufnahme in diesen Katalog nicht.
+
+## Beginn der konzeptionellen Phase 3
+
+Mit dem ersten öffentlichen Release beginnen ab 14. Dezember 2026 die offenen
+konzeptionellen Diskussionen mit José und Doug: Adoptiv-/Pflegeansichten (#29/#30),
+Zeitachse (#31) und Annotationen (#32). Bedeutung, Darstellung und Schnittstellen
+werden zuerst abgestimmt; es gibt noch keine pauschale Umsetzungszusage.
+#55 wartet weiterhin auf José. Performance ist als `performance` in #33 und #51
+markiert; der konkrete Ladefehler ab vier Generationen steht getrennt in #57.
+#28 betrifft die unabhängige webtrees-Theme-/Bedienintegration.

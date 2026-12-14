@@ -2,32 +2,51 @@
 #cft-chart {
   position: relative; max-width: 100%; overflow: hidden; height: clamp(320px, 65vh, 900px);
   border: 1px solid var(--bs-border-color, #aaa); touch-action: none; cursor: grab;
+  background: #fff; color: #303030; color-scheme: light;
 }
 #cft-chart.cft-dragging { cursor: grabbing; }
 .cft-scene { position: absolute; inset: 0 auto auto 0; transform-origin: 0 0; }
-#cft-chart svg { display: block; width: 100%; height: auto; background: white; }
+#cft-chart svg { display: block; width: 100%; height: auto; background: white; direction: ltr; }
 #cft-chart .cft-hit-overlay {
   position: absolute; inset: 0; width: 100%; height: 100%; background: transparent; pointer-events: none;
 }
-.cft-hit { fill: transparent; stroke: transparent; cursor: pointer; pointer-events: all; }
-.cft-hit:hover, .cft-hit:focus { fill: #0d6efd20; stroke: #0d6efd; stroke-width: 2; outline: none; }
-.cft-popover { max-width: min(440px, calc(100vw - 24px)); }
+.cft-hit {
+  fill: transparent; stroke: transparent; cursor: pointer; pointer-events: all;
+  vector-effect: non-scaling-stroke;
+}
+.cft-hit:hover, .cft-hit:focus {
+  fill: #005a9c20; stroke: #005a9c;
+  stroke-width: calc(3px / var(--cft-scale, 1)); outline: none;
+}
+.cft-popover { max-width: min(440px, calc(100vw - 24px)); overflow-wrap: anywhere; }
 .cft-popover .popover-body { max-height: 55vh; overflow-y: auto; }
-#cft-stage.cft-with-legend { display: grid; grid-template-columns: minmax(0, 1fr) minmax(500px, 660px); gap: 1rem; }
+#cft-stage.cft-with-legend { display: flex; flex-wrap: wrap; gap: 1rem; }
+#cft-stage.cft-with-legend > #cft-chart { flex: 1 1 400px; min-width: 0; }
+#cft-stage.cft-with-legend > #cft-legend { flex: 0 1 660px; max-width: 100%; }
 #cft-legend { min-width: 0; border: 1px solid var(--bs-border-color, #aaa); padding: .5rem; }
-#cft-legend-image svg { display: block; width: 100%; height: auto; background: white; }
-.cft-export-menu { min-width: 280px; max-width: 350px; }
+#cft-legend-image svg { display: block; width: 100%; height: auto; background: white; direction: ltr; }
+#cft-viewer .btn-outline-secondary, #cft-options .btn-outline-secondary {
+  --bs-btn-color: var(--bs-body-color, #212529);
+  --bs-btn-border-color: var(--bs-body-color, #212529);
+  --bs-btn-hover-color: var(--bs-body-bg, #fff);
+  --bs-btn-hover-bg: var(--bs-body-color, #212529);
+  --bs-btn-hover-border-color: var(--bs-body-color, #212529);
+  --bs-btn-active-color: var(--bs-body-bg, #fff);
+  --bs-btn-active-bg: var(--bs-body-color, #212529);
+  --bs-btn-active-border-color: var(--bs-body-color, #212529);
+}
+.cft-export-menu { width: 350px; min-width: 0; max-width: calc(100vw - 24px); }
+.cft-export-menu .dropdown-item { white-space: normal; overflow-wrap: anywhere; }
+#cft-viewer .btn:focus-visible, .cft-popover a:focus-visible, #cft-chart:focus-visible {
+  outline: 3px solid var(--bs-emphasis-color, currentColor); outline-offset: 2px;
+}
 .cft-print-frame { position: fixed; left: -10000px; width: 1px; height: 1px; border: 0; }
 #cft-export-status:empty { display: none; }
 #cft-viewer:fullscreen { padding: 1rem; overflow: auto; }
 #cft-viewer:fullscreen #cft-chart { height: calc(100vh - 200px); }
 #cft-status:empty { display: none; }
 @media (pointer: coarse) {
-  .cft-hit { stroke-width: 16; vector-effect: non-scaling-stroke; }
-}
-@media (max-width: 1200px) {
-  #cft-stage.cft-with-legend { display: block; }
-  #cft-legend { margin-top: 1rem; max-width: 660px; }
+  #cft-viewer .btn, #cft-options .btn { min-width: 44px; min-height: 44px; }
 }
 @media print {
     #cft-status, #cft-load-controls { display: none; }

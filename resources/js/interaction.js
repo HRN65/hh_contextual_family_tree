@@ -41,7 +41,10 @@ export function attachInteraction(scene, svg, regions, payload, labels, navigate
     rect.dataset.kind = region.kind;
     rect.setAttribute('role', compact ? 'link' : 'button');
     rect.setAttribute('aria-label', person.name);
-    if (!compact) rect.setAttribute('aria-haspopup', 'dialog');
+    if (!compact) {
+      rect.setAttribute('aria-haspopup', 'dialog');
+      rect.setAttribute('aria-expanded', 'false');
+    }
     rect.setAttribute('tabindex', seen.has(person.xref) ? '-1' : '0');
     seen.add(person.xref);
     const open = () => {

@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Improve theme-aware control contrast, zoom-independent visible focus, keyboard
+  navigation to off-screen people, responsive legend/export/popover layout and
+  touch controls. Keep the chart white and isolate SVG geometry on RTL pages (#28).
+
 - Add the complete Dutch translation by TheDutchJewel, including chart settings
   and the compact person tab (#56).
 

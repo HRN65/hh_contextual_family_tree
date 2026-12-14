@@ -269,3 +269,11 @@ Die vier Legendenbegriffe kommen direkt aus dem Core (2.3 Enum, 2.2 SexXValue),
 ohne eigene Geschlechtsübersetzungen. Tests auf beiden Cores und im
 Original-Pyodide-Renderer sind ergänzt.
 Die vierte Admin-Farbe bleibt Teil von #24. Als Nächstes #46, danach #47.
+
+## Stand Phase 3: 14. Dezember 2026
+
+Die offenen Konzeptgespräche aus #34 beginnen jetzt (#29/#30, #31, #32).
+#28 ist umgesetzt und mit kleinen Theme-/Bedienprüfungen dokumentiert;
+[Umfang und Grenzen](themes-accessibility.md). #33 und #51 tragen zusätzlich
+`performance`; #57 verfolgt den gemeldeten konkreten Ladeabbruch ab vier Generationen.
+Die Untersuchung dieses Fehlers und die Entscheidung in #55 bleiben separat.

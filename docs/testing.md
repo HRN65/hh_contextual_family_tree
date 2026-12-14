@@ -424,3 +424,12 @@ The normal `tests/runtime` CI job covers package presence, absence of duplicate
 adapter/worker sources, dependency reachability and rejection of extra ZIP entries.
 The focused local check uses the two package tests plus existing pin/representation
 and golden-output tests; no Pyodide/browser matrix is needed for this cleanup.
+
+### Targeted themes/accessibility checks (#28)
+
+`node tests/browser/themes-accessibility.cjs` uses local core 2.2/2.3 theme CSS and
+Bootstrap with the production viewer and synthetic SVG. It covers the six standard
+themes in light/dark mode at 360px plus focused keyboard, dialog, RTL and emulated
+touch cases. Reduced-motion mode stabilizes color measurements. No live server,
+Python worker or new renderer matrix is started. See
+[scope and evidence](themes-accessibility.md) for the explicit limits.
