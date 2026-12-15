@@ -128,6 +128,16 @@ export function showPerson(anchor, person, payload, labels, navigate) {
   anchor.setAttribute('aria-expanded', 'true');
   const popup = document.getElementById(anchor.getAttribute('aria-describedby'));
   if (popup) {
+    // Extension palettes may style body directly while leaving Bootstrap variables light.
+    // Sample the actual page, not the intentionally white chart underneath the anchor.
+    const bodyStyle = getComputedStyle(document.body);
+    let background = null;
+    for (let element = document.body; element; element = element.parentElement) {
+      const color = getComputedStyle(element).backgroundColor;
+      if (color !== 'transparent' && color !== 'rgba(0, 0, 0, 0)') { background = color; break; }
+    }
+    popup.style.setProperty('--cft-popover-color', bodyStyle.color);
+    if (background) popup.style.setProperty('--cft-popover-bg', background);
     anchor.setAttribute('aria-controls', popup.id);
     popup.setAttribute('role', 'dialog');
     popup.setAttribute('aria-modal', 'false');

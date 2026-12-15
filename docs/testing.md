@@ -458,3 +458,13 @@ a confidential FAMC fact on an otherwise public person. Run this class with
 The existing `tests/browser/place-details.cjs` also checks notice text escaping.
 No new Pyodide/renderer matrix is needed: the original input edges are filtered
 before they reach the unchanged calculation and renderer.
+
+
+### Extension-theme popup contrast (#63)
+
+`node tests/browser/popover-themes.cjs` runs six tiny DOM checks with real
+JustLight/JustBlack 2.4.0 palettes and local core 2.2/2.3 Bootstrap, including two
+controlled palette-mismatch cases. It checks the production popup's foreground,
+background, header, links and close control. Preparation and scope are documented
+in [themes/accessibility](themes-accessibility.md#extension-theme-popup-colors-63-15-december-2026).
+No live webtrees server or Pyodide worker is started.

@@ -1,0 +1,181 @@
+{
+  "date": "2026-12-15",
+  "themeRepository": "JustCarmen/webtrees-theme-justlight",
+  "themeRelease": "2.4.0",
+  "themeCommit": "dbf58f1a3d73948e6fd8b18fe49f5387bddad177",
+  "themeCssSha256": {
+    "justlight": "6992f9f24b7e5d725f98d68e677d84f3a1e8559c56b33d47764334fc1cf25d2e",
+    "justblack": "12d39034f5748c0f12947368de24e24b8f0e3c77aa5b2f5d546514e197e0f512"
+  },
+  "scope": "Six small DOM cases; actual theme CSS plus local core 2.2/2.3 Bootstrap and production showPerson. Legacy cases deliberately simulate mismatched body and Bootstrap colors. No live server or Pyodide.",
+  "cases": [
+    {
+      "core": "core22",
+      "theme": "justlight",
+      "before": {
+        "bg": "rgb(255, 255, 255)",
+        "pageBg": "rgb(255, 255, 255)",
+        "text": "rgb(33, 37, 41)",
+        "textRatio": 15.426285095510265,
+        "headerRatio": 13.008991881190315,
+        "titleRatio": 3.8428701851223623,
+        "linkRatio": 4.556941198990868,
+        "closeRatio": 6.484186114084169,
+        "arrowBg": "#fff",
+        "chartBg": "rgb(255, 255, 255)"
+      },
+      "after": {
+        "bg": "rgb(255, 255, 255)",
+        "pageBg": "rgb(255, 255, 255)",
+        "text": "rgb(33, 37, 41)",
+        "textRatio": 15.426285095510265,
+        "headerRatio": 15.426285095510265,
+        "titleRatio": 4.556941198990868,
+        "linkRatio": 4.556941198990868,
+        "closeRatio": 6.484186114084169,
+        "arrowBg": "rgb(255, 255, 255)",
+        "chartBg": "rgb(255, 255, 255)"
+      }
+    },
+    {
+      "core": "core22",
+      "theme": "justblack",
+      "before": {
+        "bg": "rgb(46, 46, 46)",
+        "pageBg": "rgb(46, 46, 46)",
+        "text": "rgb(222, 226, 230)",
+        "textRatio": 10.428679407151257,
+        "headerRatio": 1.0981089166039797,
+        "titleRatio": 1.1249445925569972,
+        "linkRatio": 12.88266955968393,
+        "closeRatio": 6.544946092229607,
+        "arrowBg": "#2e2e2e",
+        "chartBg": "rgb(255, 255, 255)"
+      },
+      "after": {
+        "bg": "rgb(46, 46, 46)",
+        "pageBg": "rgb(46, 46, 46)",
+        "text": "rgb(222, 226, 230)",
+        "textRatio": 10.428679407151257,
+        "headerRatio": 10.428679407151257,
+        "titleRatio": 12.88266955968393,
+        "linkRatio": 12.88266955968393,
+        "closeRatio": 6.544946092229607,
+        "arrowBg": "rgb(46, 46, 46)",
+        "chartBg": "rgb(255, 255, 255)"
+      }
+    },
+    {
+      "core": "core22",
+      "theme": "justblack-legacy",
+      "before": {
+        "bg": "rgb(255, 255, 255)",
+        "pageBg": "rgb(46, 46, 46)",
+        "text": "rgb(221, 221, 221)",
+        "textRatio": 1.3582472461753565,
+        "headerRatio": 1.145410401061945,
+        "titleRatio": 1.1249445925569972,
+        "linkRatio": 1.0541115652738484,
+        "closeRatio": 2.074848407168177,
+        "arrowBg": "#fff",
+        "chartBg": "rgb(255, 255, 255)"
+      },
+      "after": {
+        "bg": "rgb(46, 46, 46)",
+        "pageBg": "rgb(46, 46, 46)",
+        "text": "rgb(221, 221, 221)",
+        "textRatio": 9.998011048947838,
+        "headerRatio": 9.998011048947838,
+        "titleRatio": 12.88266955968393,
+        "linkRatio": 12.88266955968393,
+        "closeRatio": 6.544946092229607,
+        "arrowBg": "rgb(46, 46, 46)",
+        "chartBg": "rgb(255, 255, 255)"
+      }
+    },
+    {
+      "core": "core23",
+      "theme": "justlight",
+      "before": {
+        "bg": "rgb(255, 255, 255)",
+        "pageBg": "rgb(255, 255, 255)",
+        "text": "rgb(33, 37, 41)",
+        "textRatio": 15.426285095510265,
+        "headerRatio": 13.008991881190315,
+        "titleRatio": 3.8428701851223623,
+        "linkRatio": 4.556941198990868,
+        "closeRatio": 6.484186114084169,
+        "arrowBg": "#fff",
+        "chartBg": "rgb(255, 255, 255)"
+      },
+      "after": {
+        "bg": "rgb(255, 255, 255)",
+        "pageBg": "rgb(255, 255, 255)",
+        "text": "rgb(33, 37, 41)",
+        "textRatio": 15.426285095510265,
+        "headerRatio": 15.426285095510265,
+        "titleRatio": 4.556941198990868,
+        "linkRatio": 4.556941198990868,
+        "closeRatio": 6.484186114084169,
+        "arrowBg": "rgb(255, 255, 255)",
+        "chartBg": "rgb(255, 255, 255)"
+      }
+    },
+    {
+      "core": "core23",
+      "theme": "justblack",
+      "before": {
+        "bg": "rgb(46, 46, 46)",
+        "pageBg": "rgb(46, 46, 46)",
+        "text": "rgb(222, 226, 230)",
+        "textRatio": 10.428679407151257,
+        "headerRatio": 1.0981089166039797,
+        "titleRatio": 1.1249445925569972,
+        "linkRatio": 12.88266955968393,
+        "closeRatio": 6.544946092229607,
+        "arrowBg": "#2e2e2e",
+        "chartBg": "rgb(255, 255, 255)"
+      },
+      "after": {
+        "bg": "rgb(46, 46, 46)",
+        "pageBg": "rgb(46, 46, 46)",
+        "text": "rgb(222, 226, 230)",
+        "textRatio": 10.428679407151257,
+        "headerRatio": 10.428679407151257,
+        "titleRatio": 12.88266955968393,
+        "linkRatio": 12.88266955968393,
+        "closeRatio": 6.544946092229607,
+        "arrowBg": "rgb(46, 46, 46)",
+        "chartBg": "rgb(255, 255, 255)"
+      }
+    },
+    {
+      "core": "core23",
+      "theme": "justblack-legacy",
+      "before": {
+        "bg": "rgb(255, 255, 255)",
+        "pageBg": "rgb(46, 46, 46)",
+        "text": "rgb(221, 221, 221)",
+        "textRatio": 1.3582472461753565,
+        "headerRatio": 1.145410401061945,
+        "titleRatio": 1.1249445925569972,
+        "linkRatio": 1.0541115652738484,
+        "closeRatio": 2.074848407168177,
+        "arrowBg": "#fff",
+        "chartBg": "rgb(255, 255, 255)"
+      },
+      "after": {
+        "bg": "rgb(46, 46, 46)",
+        "pageBg": "rgb(46, 46, 46)",
+        "text": "rgb(221, 221, 221)",
+        "textRatio": 9.998011048947838,
+        "headerRatio": 9.998011048947838,
+        "titleRatio": 12.88266955968393,
+        "linkRatio": 12.88266955968393,
+        "closeRatio": 6.544946092229607,
+        "arrowBg": "rgb(46, 46, 46)",
+        "chartBg": "rgb(255, 255, 255)"
+      }
+    }
+  ]
+}

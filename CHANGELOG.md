@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Keep person-detail popups readable in JustLight/JustBlack and extension dark
+  palettes by matching their text, header, background and arrow to the page (#63).
+
 - Exclude disproven parent–child links from biological ancestry and child rows;
   flag challenged links in person popups and warn when exclusions leave no
   biological parent family. Respect link-fact privacy (#61).

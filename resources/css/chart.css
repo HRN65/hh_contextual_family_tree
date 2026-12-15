@@ -18,7 +18,16 @@
   fill: #005a9c20; stroke: #005a9c;
   stroke-width: calc(3px / var(--cft-scale, 1)); outline: none;
 }
-.cft-popover { max-width: min(440px, calc(100vw - 24px)); overflow-wrap: anywhere; }
+.cft-popover {
+  max-width: min(440px, calc(100vw - 24px)); overflow-wrap: anywhere;
+  /* Some extension themes provide body colors without matching Bootstrap popover colors. */
+  --bs-popover-bg: var(--cft-popover-bg, var(--bs-body-bg, #fff));
+  --bs-popover-body-color: var(--cft-popover-color, var(--bs-body-color, #212529));
+  --bs-popover-header-bg: var(--cft-popover-bg, var(--bs-body-bg, #fff));
+  --bs-popover-header-color: var(--cft-popover-color, var(--bs-body-color, #212529));
+  --bs-popover-border-color: var(--bs-border-color, #aaa);
+  color: var(--cft-popover-color, var(--bs-body-color, #212529));
+}
 .cft-popover .popover-body { max-height: 55vh; overflow-y: auto; }
 #cft-stage.cft-with-legend { display: flex; flex-wrap: wrap; gap: 1rem; }
 #cft-stage.cft-with-legend > #cft-chart { flex: 1 1 400px; min-width: 0; }
