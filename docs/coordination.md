@@ -1,6 +1,6 @@
 # Abstimmung mit José Luís Borges und Doug Blank
 
-Stand: 13. Dezember 2026.
+Stand: 16. Dezember 2026.
 
 José unterstützt die webtrees-Portierung und den weiteren Austausch. Adoption und
 Pflege sind als Erweiterungsthemen für Phase 3 abgestimmt, noch nicht als konkrete
@@ -43,12 +43,7 @@ Gregs Antwort steht aus (#20); der funktionierende 2.2-Einstieg bleibt bestehen.
 
 ## CustomModuleManager
 
-Die Aufnahme des Moduls in den Modulkatalog ist mit
-[Jefferson49/CustomModuleManager PR #92](https://github.com/Jefferson49/CustomModuleManager/pull/92)
-beantragt. Der Eintrag in `src/Configuration/custom_module_list.json` verwendet
-Release `v2.2.6.0`, Kategorie `charts`, den internen Namen
-`_hh_contextual_family_tree_` und den GitHub-Update-Service mit Tag-Präfix `v`.
-Er ergänzt nur dieses Modul; der PR ist offen und noch nicht zusammengeführt.
+Die Aufnahme wurde mit [Jefferson49/CustomModuleManager PR #92](https://github.com/Jefferson49/CustomModuleManager/pull/92) angestoßen; dieser PR ist inzwischen geschlossen, nicht gemergt. Laut Maintainer ist die CMM-Korrektur erledigt. Unser Metadatenschlüssel lautet seit `872122c` `tag_prefix` mit dem Wert `v`. Es gibt dazu keine weitere offene Aufgabe.
 
 Das wiederverwendbare Verfahren für neue Module ist im
 [Modul-Template](https://github.com/hartenthaler/hh-webtrees-module-template/blob/main/docs/MODULE-MANAGER.md)
@@ -60,7 +55,7 @@ Mit dem ersten öffentlichen Release beginnen ab 14. Dezember 2026 die offenen
 konzeptionellen Diskussionen mit José und Doug: Adoptiv-/Pflegeansichten (#29/#30),
 Zeitachse (#31) und Annotationen (#32). Bedeutung, Darstellung und Schnittstellen
 werden zuerst abgestimmt; es gibt noch keine pauschale Umsetzungszusage.
-#55 wartet weiterhin auf José. Performance ist als `performance` in #33 und #51
+#55 wartet nach Josés Zustimmung auf das nächste stabile CFT-Release. Performance ist als `performance` in #33 und #51
 markiert; der konkrete Ladefehler ab vier Generationen steht getrennt in #57.
 #28 betrifft die unabhängige webtrees-Theme-/Bedienintegration.
 
@@ -89,3 +84,13 @@ Herkunft, Fallzuordnung und Einschränkungen stehen in `tests/fixtures/README.md
 Die Dateien sind vorbereitet; Versand der Nachricht und Antwort von José sind
 noch nicht bestätigt. Nach Rückmeldung werden der vereinbarte Umfang und die
 Entscheidung E-10 in #29 und der lokalen Anforderungsdokumentation festgehalten.
+
+## Reihenfolge, Namenslängen und Zuständigkeit – 16. Dezember 2026
+
+José bestätigt im [Original-Issue #1](https://github.com/jlmborges/ContextualFamilyTrees/issues/1), dass die gespeicherte Partnerschaftsreihenfolge bereits in der Entwicklungsversion erhalten bleibt. Dieselbe Regel soll für Kinder gelten. Laut Rückmeldung des Maintainers kommt dies mit dem nächsten stabilen Release. #55 wartet damit auf die Veröffentlichung, nicht auf eine grundsätzliche Entscheidung. Datenübergabe und gepinnter CFT-Code bleiben bis dahin unverändert. Danach veröffentlichte Schnittstelle prüfen, Pin/Referenzen aktualisieren, CHIL-/FAMS-Reihenfolgen und Familienauswahl abgleichen; nur wenige gezielte Regressionstests. Popup-Ereignisse bleiben chronologisch.
+
+Zu #64 möchte José die Diskussion später führen. Der Issue bleibt offen; Standard und Renderer werden vorerst nicht geändert. Die persönliche Einstellung „Maximum name length in chart boxes“ = 20 hilft dem meldenden Nutzer bereits. Claudes inzwischen bereitgestellte Übergabe ist als [Entwurf zu Automatik und Schnelleinstellung](64-name-length.md) dokumentiert. Die Startwerte 30/12/9 und der neue Standard sind Vorschläge, keine Festlegung; visuelle Vergleiche und Abstimmung stehen aus.
+
+Künftige Themen werden nach Schwerpunkt im Original-CFT-Repository oder im webtrees-Modul behandelt: gemeinsames Design und Renderer im Original, webtrees-Datenübergabe, Datenschutz und Bedienintegration hier. Übergreifende Aufgaben werden gegenseitig verlinkt; kein paralleler Renderer-Fork.
+
+#58 ist als bereits unterstützter Legendenexport geschlossen. Der Nutzer ro-la und der Maintainer bestätigen die Behebung von #62 nach dem Update; dieser Issue ist ebenfalls geschlossen.

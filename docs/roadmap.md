@@ -22,7 +22,7 @@ aktuellen nutzbaren Stand auf Deutsch und Englisch.
 
 **Maintainer-Entscheidung:** #20 (Core-Hook, wartet auf Greg) und #28 (Themes,
 Dunkelmodus und Barrierearmut) sind in Phase 3 verschoben. Sie blockieren den
-Phase-2-Exportabschluss nicht. #55 wartet auf Josés Entscheidung zur Quellreihenfolge;
+Phase-2-Exportabschluss nicht. #55 wartet nach Josés Zustimmung auf das nächste stabile CFT-Release;
 #51 bleibt eine unabhängige Hardware-Messung.
 
 Neue Rückmeldungen:
@@ -277,3 +277,11 @@ Die offenen Konzeptgespräche aus #34 beginnen jetzt (#29/#30, #31, #32).
 [Umfang und Grenzen](themes-accessibility.md). #33 und #51 tragen zusätzlich
 `performance`; #57 verfolgt den gemeldeten konkreten Ladeabbruch ab vier Generationen.
 Die Untersuchung dieses Fehlers und die Entscheidung in #55 bleiben separat.
+
+## Aktualisierte Planung – 16. Dezember 2026
+
+- #55: Josés Zustimmung liegt vor; nächstes stabiles CFT-Release abwarten. Dann veröffentlichte Schnittstelle prüfen, Pin/Referenzen aktualisieren und unsere Datenübergabe sowie Familienauswahl auf die gespeicherten Kinder-/Partnerschaftsreihenfolgen abstimmen. Bis dahin keine Anpassung. Popup-Ereignisse bleiben chronologisch; Datenschutz bleibt Voraussetzung.
+- #64: Namenslängen später mit José diskutieren; offen, keine vorgezogene Änderung am Standard oder Renderer. Die Einstellung 20 hilft dem meldenden Nutzer. [Claudes Entwurf](64-name-length.md) beschreibt Automatik (0 → vorläufig 30/12/9 nach Generationenzahl), Schnelleinstellung ohne Datenneuladen, Erhalt gespeicherter Werte sowie noch ausstehende visuelle Vergleiche. Werte und Standard sind noch nicht beschlossen.
+- CFT-Grundkonzept/Renderer im Original, webtrees-Integration in unserem Repository behandeln; übergreifende Themen verlinken.
+- CMM-Korrektur laut Maintainer erledigt; keine weitere CMM-Aufgabe. #58 (Legendenexport bereits unterstützt) und #62 (Startkorrektur erfolgreich bestätigt) abgeschlossen.
+- #57 ist behoben; allgemeine Performance-Arbeiten bleiben #33 und #51. Die übrigen Phase-3-Themen und #60 (Ortshierarchien) sind davon unabhängig.

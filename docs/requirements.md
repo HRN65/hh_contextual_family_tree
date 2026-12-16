@@ -194,3 +194,9 @@ geschützt, wird die gesamte Verknüpfung ausgelassen; sie darf nicht aus dem ro
 GEDCOM als biologische Verbindung rekonstruiert werden. Es wird keine neue
 moduleigene Sichtbarkeit für STAT-Unterzeilen erfunden. Die Fälle der Adoption
 und alternativer sozialer/rechtlicher Ansichten in #29 sind davon unabhängig.
+
+## Abstimmungsstand Reihenfolge und Namenslängen – 16. Dezember 2026
+
+José hat die gespeicherte Kinder-/Partnerschaftsreihenfolge im Original-Issue #1 befürwortet. #55 wartet auf das nächste stabile CFT-Release und die veröffentlichte Schnittstelle; bis dahin bleiben Datenübergabe und Pin unverändert. Die chronologische Ereignisliste im Popup bleibt bestehen.
+
+#64 bleibt auf Josés Wunsch für eine spätere Diskussion offen. Es gibt noch keine Entscheidung zu einem anderen Standard für Namenslängen oder zu flexiblen Boxbreiten. [Claudes Entwurf](64-name-length.md) schlägt eine im Modul aufgelöste Automatik und eine Schnelleinstellung vor; 30/12/9 sind zu prüfende Startwerte. Gespeicherte explizite Einstellungen sollen erhalten bleiben. CFT-Design und Renderer werden im Original-Repository, webtrees-spezifische Integration hier abgestimmt; gemeinsame Themen werden verlinkt.
