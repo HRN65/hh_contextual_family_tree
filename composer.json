@@ -33,7 +33,7 @@
             "title": "Contextual Family Tree",
             "description": "Contextual Family Tree chart for webtrees, based on the CFT design by José Luís Borges.",
             "github-repo": "https://github.com/hartenthaler/hh_contextual_family_tree",
-            "tag-prefix": "v",
+            "tag_prefix": "v",
             "category": "frontend_chart"
         }
     }
