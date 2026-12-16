@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use Fisharebest\Webtrees\I18N;
+use Fisharebest\Webtrees\View;
 use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Internationalization\MoreI18N;
 use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Settings\ChartSettings;
 
@@ -10,6 +11,7 @@ use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Settings\ChartSettings;
 /** @var array<string,bool|int|float> $options */
 /** @var array<string,string> $colors */
 /** @var string $title */
+/** @var string $runtime_base */
 ?>
 <h2><?= e($title) ?></h2>
 <p><?= I18N::translate('These defaults apply to guests. Signed-in users can save their own chart preferences.') ?></p>
@@ -39,3 +41,35 @@ use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Settings\ChartSettings;
         </button>
     </div>
 </form>
+
+<section class="mt-4" aria-labelledby="cft-runtime-check-title">
+    <h3 id="cft-runtime-check-title"><?= I18N::translate('Runtime self-test') ?></h3>
+    <p><?= I18N::translate('This check downloads the local runtime and starts Python without using family data.') ?></p>
+    <button class="btn btn-outline-secondary" type="button" id="cft-runtime-check">
+        <?= I18N::translate('Check runtime') ?>
+    </button>
+    <p class="mt-2" id="cft-runtime-check-status" role="status" aria-live="polite"></p>
+    <div class="table-responsive">
+        <table class="table table-sm" aria-labelledby="cft-runtime-check-title">
+            <thead><tr>
+                <th scope="col"><?= MoreI18N::xlate('File') ?></th>
+                <th scope="col"><?= MoreI18N::xlate('Status') ?></th>
+                <th scope="col">Content-Type</th>
+                <th scope="col">Content-Encoding</th>
+                <th scope="col"><?= I18N::translate('Size (bytes)') ?></th>
+            </tr></thead>
+            <tbody id="cft-runtime-check-rows"></tbody>
+        </table>
+    </div>
+</section>
+<script type="application/json" id="cft-runtime-check-config"><?= json_encode([
+    'base' => $runtime_base,
+    'messages' => [
+        'running' => I18N::translate('Checking runtime…'),
+        'ready' => I18N::translate('The runtime started successfully. No family data was used.'),
+        'failed' => I18N::translate('The runtime check failed.'),
+    ],
+], JSON_THROW_ON_ERROR | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?></script>
+<?php View::push('javascript') ?>
+<script type="module" src="<?= e($module->assetUrl('js/runtime-check.min.js')) ?>"></script>
+<?php View::endpush() ?>

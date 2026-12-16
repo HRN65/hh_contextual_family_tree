@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Contextual Family Tree\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 00:37+0100\n"
+"POT-Creation-Date: 2026-12-15 19:53+0100\n"
 "PO-Revision-Date: 2026-12-14 07:50+0100\n"
 "Last-Translator: TheDutchJewel <thedutchjewel@gmail.com>\n"
 "Language-Team: \n"
@@ -84,21 +84,49 @@ msgstr "Volledig diagram openen"
 msgid "Click a person to open their individual page. Use +/− to zoom and 0 to fit."
 msgstr "Klik op een persoon om diens persoonspagina te openen. Gebruik +/− om te zoomen en 0 om het diagram aan te passen."
 
-#: resources/views/settings-admin.phtml:15
+#: resources/views/settings-admin.phtml:17
 msgid "These defaults apply to guests. Signed-in users can save their own chart preferences."
 msgstr "Deze standaardinstellingen gelden voor gasten. Aangemelde gebruikers kunnen hun eigen diagramvoorkeuren opslaan."
 
-#: resources/views/settings-admin.phtml:22
+#: resources/views/settings-admin.phtml:24
 msgid "Show the chart button on family pages"
 msgstr "Diagramknop op gezinspagina's weergeven"
 
-#: resources/views/settings-admin.phtml:34
+#: resources/views/settings-admin.phtml:36
 msgid "The chart background stays white in both palettes, including exports."
 msgstr "De diagramachtergrond blijft in beide kleurenschema's wit, ook bij exporten."
 
-#: resources/views/settings-admin.phtml:38
+#: resources/views/settings-admin.phtml:40
 msgid "Restore original chart defaults"
 msgstr "Oorspronkelijke diagraminstellingen herstellen"
+
+#: resources/views/settings-admin.phtml:46
+msgid "Runtime self-test"
+msgstr "Runtime-zelftest"
+
+#: resources/views/settings-admin.phtml:47
+msgid "This check downloads the local runtime and starts Python without using family data."
+msgstr "Deze test downloadt de lokale runtime en start Python zonder familiegegevens te gebruiken."
+
+#: resources/views/settings-admin.phtml:49
+msgid "Check runtime"
+msgstr "Runtime controleren"
+
+#: resources/views/settings-admin.phtml:59
+msgid "Size (bytes)"
+msgstr "Grootte (bytes)"
+
+#: resources/views/settings-admin.phtml:68
+msgid "Checking runtime…"
+msgstr "Runtime wordt gecontroleerd…"
+
+#: resources/views/settings-admin.phtml:69
+msgid "The runtime started successfully. No family data was used."
+msgstr "De runtime is gestart. Er zijn geen familiegegevens gebruikt."
+
+#: resources/views/settings-admin.phtml:70
+msgid "The runtime check failed."
+msgstr "De runtimecontrole is mislukt."
 
 #: resources/views/settings-fields.phtml:19
 msgid "CFT paper palette"

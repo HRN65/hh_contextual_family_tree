@@ -468,3 +468,21 @@ controlled palette-mismatch cases. It checks the production popup's foreground,
 background, header, links and close control. Preparation and scope are documented
 in [themes/accessibility](themes-accessibility.md#extension-theme-popup-colors-63-15-december-2026).
 No live webtrees server or Pyodide worker is started.
+
+
+### Runtime startup diagnostics and identity headers (#62)
+
+`RuntimeAssetTest::testRequestWithoutAcceptEncodingHasNoContentEncodingHeader`
+checks absent Content-Encoding on GET/HEAD/304 for the four main assets, on both
+cores. The existing admin/translation cases cover the self-test UI and catalog.
+`node tests/browser/runtime-diagnostics.cjs` deliberately fails each fixed startup
+phase and checks a real Python error with a synthetic name for information leaks.
+`node tests/browser/runtime-self-test.cjs` checks the real admin pages on the
+marked local sites with Chrome and Firefox, initializes Python without chart data,
+and stops its local servers afterward. See [scope and reproduction](runtime-diagnostics.md).
+
+The recorded run on 16 December 2026 passed five RuntimeAsset methods per core,
+six focused settings/translation methods per core, eight deliberately failed
+startup cases, four real admin/browser combinations, the runtime pin/compression
+check and closed package inventory. No broad render/options matrix was run.
+The reporter's own proxy/browser check remains pending after a release.

@@ -21,14 +21,20 @@ final readonly class ChartRuntimeConfig
     {
     }
 
+    public function baseUrl(): string
+    {
+        $runtime = new RuntimeFiles($this->module->resourcesFolder() . 'runtime');
+        $base = route(RuntimeAsset::class, ['v' => $runtime->version(), 'file' => 'CFT_FILENAME']);
+        return str_replace('CFT_FILENAME', '/', $base);
+    }
+
     /** @return array<string,mixed> */
     public function make(Tree $tree, string $xref, RootSelection $selection, int $generations,
         bool $compact = false): array
     {
         $runtime = new RuntimeFiles($this->module->resourcesFolder() . 'runtime');
         // Pyodide appends fixed filenames to the trailing slash, including with index.php?route= URLs.
-        $base = route(RuntimeAsset::class, ['v' => $runtime->version(), 'file' => 'CFT_FILENAME']);
-        return ['runtimeBase' => str_replace('CFT_FILENAME', '/', $base),
+        return ['runtimeBase' => $this->baseUrl(),
             'rendererReady' => $runtime->rendererReady(), 'treeName' => $tree->title(),
             'compact' => $compact, 'hasRoot' => $selection->selected !== null,
             'dataUrl' => route(ChartData::class, ['tree' => $tree->name(), 'xref' => $xref,

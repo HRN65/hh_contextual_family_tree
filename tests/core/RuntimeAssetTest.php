@@ -30,6 +30,7 @@ final class RuntimeAssetTest extends TestCase
             self::assertSame('application/wasm', $response->getHeaderLine('Content-Type'));
             self::assertSame('Accept-Encoding', $response->getHeaderLine('Vary'));
             self::assertSame($encoding === 'identity' ? '' : $encoding, $response->getHeaderLine('Content-Encoding'));
+            self::assertSame($encoding !== 'identity', $response->hasHeader('Content-Encoding'));
             self::assertTrue($response->getBody()->isSeekable());
             self::assertSame(0, $response->getBody()->tell());
             self::assertSame((int) $response->getHeaderLine('Content-Length'), $response->getBody()->getSize());
@@ -42,6 +43,22 @@ final class RuntimeAssetTest extends TestCase
         self::assertCount(3, array_unique($etags));
         self::assertSame('application/javascript', $handler->handle($this->request('pyodide.asm.mjs'))
             ->getHeaderLine('Content-Type'));
+    }
+
+    public function testRequestWithoutAcceptEncodingHasNoContentEncodingHeader(): void
+    {
+        $handler = new RuntimeAsset($this->files());
+        foreach (['cft-worker.js', 'pyodide.mjs', 'pyodide.asm.wasm', 'python_stdlib.zip'] as $name) {
+            foreach (['GET', 'HEAD'] as $method) {
+                $request = $this->request($name, '', $method)->withoutHeader('Accept-Encoding');
+                $response = $handler->handle($request);
+                self::assertSame(200, $response->getStatusCode());
+                self::assertFalse($response->hasHeader('Content-Encoding'), $name . '/' . $method);
+                $cached = $handler->handle($request->withHeader('If-None-Match', $response->getHeaderLine('ETag')));
+                self::assertSame(304, $cached->getStatusCode());
+                self::assertFalse($cached->hasHeader('Content-Encoding'));
+            }
+        }
     }
 
     public function testApprovedBindingsAreServedWithCompressionButLicenseFilesAreNotPublicAssets(): void

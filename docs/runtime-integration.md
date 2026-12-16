@@ -62,9 +62,10 @@ Dateinamen auch hinter `index.php?route=…` korrekt anhängen kann.
 Die Route unterstützt GET/HEAD, passende `.wasm`-/`.mjs`-MIME-Typen, gzip/Brotli-
 Qualitätswerte und Ausschlüsse, `Vary: Accept-Encoding`, repräsentationsabhängige
 ETags/304 und unveränderliche Versions-URLs. Seekbare Dateistreams werden vom
-Core in 64-KiB-Blöcken ausgegeben. Ein leerer Content-Encoding-Header bei Identity
-verhindert eine erneute Kompression durch die vorhandene Core-Middleware;
-auch `gzip;q=0` wurde über echtes HTTP geprüft.
+Core in 64-KiB-Blöcken ausgegeben. Bei Identity wird seit der Korrektur zu #62
+kein Content-Encoding-Header gesetzt; br/gzip benennen die tatsächlich
+ausgelieferte Kodierung. Der frühere leere Header konnte die Verarbeitung
+hinter komprimierenden Proxys stören. Siehe [Laufzeitdiagnose](runtime-diagnostics.md).
 
 ## Worker und SVG
 

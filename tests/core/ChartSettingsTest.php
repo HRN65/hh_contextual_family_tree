@@ -90,6 +90,13 @@ final class ChartSettingsTest extends TestCase
         $module = $GLOBALS['cft_module'];
         $request = Registry::container()->get(ServerRequestInterface::class);
         self::assertSame(200, $module->getAdminAction($request)->getStatusCode());
+        $html = (string) $module->getAdminAction($request)->getBody();
+        self::assertStringContainsString('id="cft-runtime-check"', $html);
+        self::assertMatchesRegularExpression('/<script type="application\/json" id="cft-runtime-check-config">(.*?)<\/script>/s', $html);
+        preg_match('/id="cft-runtime-check-config">(.*?)<\/script>/s', $html, $match);
+        $check = json_decode($match[1], true, 512, JSON_THROW_ON_ERROR);
+        self::assertSame(['base', 'messages'], array_keys($check));
+        self::assertStringContainsString('cft-runtime', $check['base']);
         self::assertSame(303, $module->postAdminAction($request->withParsedBody([
             'show_family_page_button' => '0', 'options' => ['show_dates' => '0'],
             'colors' => ['other_color' => '#123456'],

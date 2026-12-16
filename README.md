@@ -31,6 +31,7 @@ webtrees data, permissions and privacy rules. [English user guide](docs/help.md)
 * [Translation](#-translation)
 * [Credits](#-credits)
 * [Support](#-support)
+* [Troubleshooting](#-troubleshooting)
 * [License](#-license)
 * [Planned extensions](#-planned-extensions)
 
@@ -196,6 +197,32 @@ Include webtrees/module/browser versions and an anonymized example where possibl
 General webtrees help is available in the [webtrees forum](https://www.webtrees.net/index.php/forum).
 User documentation: [English](docs/help.md) · [Deutsch](docs/help-de.md).
 [Technical documentation and tests](docs/testing.md) · [Project plan](docs/roadmap.md).
+
+## 🛠️ Troubleshooting
+
+If the chart cannot start, read the code in square brackets after the message,
+for example **[pyodide-load]**, and include it in your bug report.
+
+Administrators can open the module settings and click **Check runtime** in the
+same browser. The check lists HTTP status, Content-Type, Content-Encoding and
+decoded size for the main runtime files, then starts Python without family data.
+An absent encoding header is shown as `—`; an explicitly empty header as `""`.
+
+| Code | Area to check |
+| --- | --- |
+| `worker` | Worker script availability, JavaScript MIME type and worker CSP |
+| `wasm` | Browser WebAssembly support and the worker's WebAssembly CSP permission |
+| `pyodide-import` | `pyodide.mjs` availability and JavaScript MIME type |
+| `pyodide-load` | WebAssembly/standard-library downloads and their response headers |
+| `sources` | The named local Python file and its HTTP status |
+| `python-init` / `python-draw` | Python initialization or chart computation; report the exception type |
+
+Hosting proxies can cause failures through incorrect MIME types, an empty
+Content-Encoding header, or compression that does not match that header. For
+uncompressed responses the module omits Content-Encoding; gzip/Brotli responses
+declare their actual encoding. The browser console records one `[CFT]` diagnostic
+per reported runtime failure. Python exception messages and tracebacks are omitted
+because they may contain genealogy. [Diagnostic details](docs/runtime-diagnostics.md).
 
 ## 📄 License
 

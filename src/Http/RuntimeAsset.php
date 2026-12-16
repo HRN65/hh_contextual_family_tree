@@ -57,8 +57,10 @@ final readonly class RuntimeAsset implements RequestHandlerInterface
         $headers['Cache-Control'] = 'public, max-age=31536000, immutable, no-transform';
         $headers['Content-Type'] = RuntimeFiles::TYPES[$name];
         $headers['ETag'] = $etag;
-        // Empty encoding denotes identity and prevents core middleware from recompressing this stream.
-        $headers['Content-Encoding'] = $encoding === 'identity' ? '' : $encoding;
+        // Identity is represented by the absence of this header, never by an empty value.
+        if ($encoding !== 'identity') {
+            $headers['Content-Encoding'] = $encoding;
+        }
         if ($name === 'cft-worker.js') {
             $headers['Content-Security-Policy'] = "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; "
                 . "connect-src 'self'; worker-src 'none'";

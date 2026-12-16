@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Contextual Family Tree\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 00:37+0100\n"
+"POT-Creation-Date: 2026-12-15 19:53+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -88,20 +88,48 @@ msgstr ""
 msgid "Click a person to open their individual page. Use +/− to zoom and 0 to fit."
 msgstr ""
 
-#: resources/views/settings-admin.phtml:15
+#: resources/views/settings-admin.phtml:17
 msgid "These defaults apply to guests. Signed-in users can save their own chart preferences."
 msgstr ""
 
-#: resources/views/settings-admin.phtml:22
+#: resources/views/settings-admin.phtml:24
 msgid "Show the chart button on family pages"
 msgstr ""
 
-#: resources/views/settings-admin.phtml:34
+#: resources/views/settings-admin.phtml:36
 msgid "The chart background stays white in both palettes, including exports."
 msgstr ""
 
-#: resources/views/settings-admin.phtml:38
+#: resources/views/settings-admin.phtml:40
 msgid "Restore original chart defaults"
+msgstr ""
+
+#: resources/views/settings-admin.phtml:46
+msgid "Runtime self-test"
+msgstr ""
+
+#: resources/views/settings-admin.phtml:47
+msgid "This check downloads the local runtime and starts Python without using family data."
+msgstr ""
+
+#: resources/views/settings-admin.phtml:49
+msgid "Check runtime"
+msgstr ""
+
+#: resources/views/settings-admin.phtml:59
+msgid "Size (bytes)"
+msgstr ""
+
+#: resources/views/settings-admin.phtml:68
+msgid "Checking runtime…"
+msgstr ""
+
+#: resources/views/settings-admin.phtml:69
+msgid "The runtime started successfully. No family data was used."
+msgstr ""
+
+#: resources/views/settings-admin.phtml:70
+msgid "The runtime check failed."
 msgstr ""
 
 #: resources/views/settings-fields.phtml:19

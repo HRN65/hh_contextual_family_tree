@@ -4,6 +4,7 @@ import {validateSvg} from './svg-validation.js';
 import {mountViewer} from './viewer.js';
 import {attachNavigation} from './navigation.js';
 import {localUrl} from './person-popover.js';
+import {runtimePhases, logRuntimeFailure, workerFailure} from './runtime-errors.js';
 
 const element = document.getElementById('cft-config');
 if (element) {
@@ -16,6 +17,7 @@ if (element) {
   let serial = 0;
   let worker;
   let workerBase;
+  let runtimePhase = 'worker';
   let abort;
   let timer;
   let viewer;
@@ -31,8 +33,9 @@ if (element) {
     document.getElementById('cft-chart').replaceChildren();
     for (const button of document.querySelectorAll('[data-cft-view]')) button.disabled = true;
   };
-  const report = code => {
+  const report = (code, phase) => {
     status.textContent = config.messages[code] || config.interaction?.[code] || config.messages.runtimeError;
+    if (runtimePhases.has(phase)) status.append(document.createTextNode(` [${phase}]`));
     status.dataset.state = code;
     retry.hidden = !['cancelled', 'network', 'timeout', 'runtimeError', 'invalid'].includes(code);
     cancel.hidden = ['ready', 'unavailable', 'noRoot'].includes(code) || !retry.hidden;
@@ -57,8 +60,17 @@ if (element) {
     if (!config.rendererReady) return;
     controls.hidden = false;
     abort = new AbortController();
-    timer = setTimeout(() => { if (serial === id) { ++serial; stop(); report('timeout'); } }, 30000);
     let failure = 'network';
+    timer = setTimeout(() => {
+      if (serial !== id) return;
+      const error = failure === 'runtimeError'
+        ? logRuntimeFailure({phase: runtimePhase, name: 'TimeoutError', detail: 'Runtime startup timed out'}) : null;
+      ++serial; stop(); report('timeout', error?.phase);
+    }, 30000);
+    const failed = value => {
+      const error = logRuntimeFailure(value);
+      ++serial; stop(); report('runtimeError', error.phase);
+    };
     try {
       const url = new URL(config.dataUrl, location.href);
       const base = new URL(config.runtimeBase, location.href);
@@ -74,18 +86,22 @@ if (element) {
       // A new runtime version/base requires a new worker; normal navigation does not.
       if (worker && workerBase !== base.href) { worker.terminate(); worker = null; }
       if (!worker) {
+        runtimePhase = 'worker';
         worker = new Worker(base.href + 'cft-worker.js', {type: 'module'});
         workerBase = base.href;
         const current = worker;
         worker.onerror = event => {
           event.preventDefault();
-          if (worker === current) { ++serial; stop(); report('runtimeError'); }
+          if (worker === current) failed(workerFailure(event, runtimePhase));
         };
       }
       worker.onmessage = ({data}) => {
         if (id !== serial || data.id !== id) return;
-        if (data.type === 'progress') { report(data.phase); return; }
-        if (data.type === 'error') { stop(); report('runtimeError'); return; }
+        if (data.type === 'progress') {
+          if (runtimePhases.has(data.stage)) runtimePhase = data.stage;
+          report(data.phase); return;
+        }
+        if (data.type === 'error') { failed(data); return; }
         if (data.type !== 'result') return;
         try {
           const result = validateSvg(data, new Set(Object.keys(payload.people_map.people)));
@@ -110,7 +126,11 @@ if (element) {
         tree_name: config.treeName,
       }});
     } catch (error) {
-      if (id === serial) { stop(); report(error.message === 'invalid' ? 'invalid' : failure); }
+      if (id === serial) {
+        if (failure === 'runtimeError') {
+          failed({phase: runtimePhase, name: error.name, detail: error.message});
+        } else { stop(); report(error.message === 'invalid' ? 'invalid' : failure); }
+      }
     }
   };
   cancel.addEventListener('click', () => { ++serial; navigation.cancel(); stop(); clear(); report('cancelled'); });

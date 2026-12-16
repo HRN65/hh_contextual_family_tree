@@ -1,0 +1,175 @@
+{
+  "date": "2026-12-16",
+  "runtimeVersion": "9ac53db84b5a78739e37",
+  "headerTests": {
+    "cores": [
+      "2.2.6",
+      "2.3.0-dev"
+    ],
+    "methodsPerCore": 5,
+    "assertionsPerCore": 117,
+    "result": "passed"
+  },
+  "settingsAndTranslations": {
+    "methodsPerCore": 6,
+    "assertionsPerCore": 1042,
+    "result": "passed"
+  },
+  "failurePhases": [
+    "worker",
+    "wasm",
+    "pyodide-import",
+    "pyodide-load",
+    "sources",
+    "python-init",
+    "python-draw"
+  ],
+  "realPythonNameException": "ValueError with synthetic name; no name or traceback in error data/visible output/console",
+  "adminChecks": [
+    {
+      "core": "core22",
+      "browser": "chrome",
+      "browserVersion": "158.0.8127.108",
+      "rows": [
+        [
+          "cft-worker.js",
+          "200",
+          "application/javascript",
+          "br",
+          "4348"
+        ],
+        [
+          "pyodide.mjs",
+          "200",
+          "application/javascript",
+          "br",
+          "17758"
+        ],
+        [
+          "pyodide.asm.wasm",
+          "200",
+          "application/wasm",
+          "br",
+          "9597892"
+        ],
+        [
+          "python_stdlib.zip",
+          "200",
+          "application/zip",
+          "br",
+          "2545550"
+        ]
+      ],
+      "noGenealogy": true
+    },
+    {
+      "core": "core23",
+      "browser": "chrome",
+      "browserVersion": "158.0.8127.108",
+      "rows": [
+        [
+          "cft-worker.js",
+          "200",
+          "application/javascript",
+          "br",
+          "4348"
+        ],
+        [
+          "pyodide.mjs",
+          "200",
+          "application/javascript",
+          "br",
+          "17758"
+        ],
+        [
+          "pyodide.asm.wasm",
+          "200",
+          "application/wasm",
+          "br",
+          "9597892"
+        ],
+        [
+          "python_stdlib.zip",
+          "200",
+          "application/zip",
+          "br",
+          "2545550"
+        ]
+      ],
+      "noGenealogy": true
+    },
+    {
+      "core": "core22",
+      "browser": "firefox",
+      "browserVersion": "153.0",
+      "rows": [
+        [
+          "cft-worker.js",
+          "200",
+          "application/javascript",
+          "br",
+          "4348"
+        ],
+        [
+          "pyodide.mjs",
+          "200",
+          "application/javascript",
+          "br",
+          "17758"
+        ],
+        [
+          "pyodide.asm.wasm",
+          "200",
+          "application/wasm",
+          "br",
+          "9597892"
+        ],
+        [
+          "python_stdlib.zip",
+          "200",
+          "application/zip",
+          "br",
+          "2545550"
+        ]
+      ],
+      "noGenealogy": true
+    },
+    {
+      "core": "core23",
+      "browser": "firefox",
+      "browserVersion": "153.0",
+      "rows": [
+        [
+          "cft-worker.js",
+          "200",
+          "application/javascript",
+          "br",
+          "4348"
+        ],
+        [
+          "pyodide.mjs",
+          "200",
+          "application/javascript",
+          "br",
+          "17758"
+        ],
+        [
+          "pyodide.asm.wasm",
+          "200",
+          "application/wasm",
+          "br",
+          "9597892"
+        ],
+        [
+          "python_stdlib.zip",
+          "200",
+          "application/zip",
+          "br",
+          "2545550"
+        ]
+      ],
+      "noGenealogy": true
+    }
+  ],
+  "reporterEdgeChromeAfterRelease": "pending"
+}

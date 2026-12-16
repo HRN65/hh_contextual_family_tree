@@ -10,6 +10,7 @@ use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Internationalization\MoreI
 use Fisharebest\Webtrees\Http\ViewResponseTrait;
 use Hartenthaler\Webtrees\Module\ContextualFamilyTree\ContextualFamilyTreeModule;
 use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Settings\ChartSettings;
+use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Presentation\ChartRuntimeConfig;
 use Nyholm\Psr7\Response;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
@@ -35,6 +36,7 @@ final class SettingsPage
         return $this->viewResponse($this->module->name() . '::settings-admin', [
             'title' => $this->module->title(), 'module' => $this->module,
             'options' => $settings->defaults(), 'colors' => $settings->colors(),
+            'runtime_base' => (new ChartRuntimeConfig($this->module))->baseUrl(),
         ])->withHeader('Cache-Control', 'private, no-store');
     }
 

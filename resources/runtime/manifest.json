@@ -1,6 +1,6 @@
 {
   "schema": "cft-runtime/1",
-  "version": "b7039daba1937157364a",
+  "version": "9ac53db84b5a78739e37",
   "pyodide": "314.0.8",
   "npm_integrity": "sha512-74Wq1kXOC+CCEzAfxuRAO701nAcCMLjf8NrwvWpu8S41dVMXwXmLQ05dYB+F4e46AdnGo0oq7YHSVUpHsoarLQ==",
   "cft_commit": "c1772e83b9c87a153642bf16578404f9af9fcf07",
@@ -200,17 +200,17 @@
     "cft-worker.js": {
       "file": "cft-worker.js",
       "mime": "application/javascript",
-      "bytes": 3281,
-      "sha256": "c50ba75f64b26ad07a6f74ae6d3f64c3211eb3a4549c1a558d38a23ba93ed055",
+      "bytes": 4348,
+      "sha256": "5a2417894e97eeeb0e5fc5c34bc5434226e73a12e0412c3311ee7b7807d4e76a",
       "gzip": {
         "file": "cft-worker.js.gz",
-        "bytes": 1409,
-        "sha256": "12642c6b5e56a4a5d8dd4a80db2639a0fc8d2da31e0accd5b6e044fcf4a71788"
+        "bytes": 1732,
+        "sha256": "4a3563920793089bd046a01c791e223b7801a31c5f9a9eb308c05f8b64be52cc"
       },
       "br": {
         "file": "cft-worker.js.br",
-        "bytes": 1206,
-        "sha256": "dce6464c08ad08569245f92d57723d998c78282a38f0447ce35063fee1ce2511"
+        "bytes": 1511,
+        "sha256": "9d1d89305561a84c73f0b30502e800764daa2911716adb1712681f9be5a94a78"
       }
     }
   }

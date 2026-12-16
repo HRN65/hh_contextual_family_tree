@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Contextual Family Tree\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 00:37+0100\n"
+"POT-Creation-Date: 2026-12-15 19:53+0100\n"
 "PO-Revision-Date: 2026-12-08 00:00+0100\n"
 "Last-Translator: Hermann Hartenthaler\n"
 "Language-Team: German\n"
@@ -83,21 +83,49 @@ msgstr "Im Diagramm öffnen"
 msgid "Click a person to open their individual page. Use +/− to zoom and 0 to fit."
 msgstr "Ein Klick auf eine Person öffnet deren Personenseite. Mit +/− zoomen und mit 0 einpassen."
 
-#: resources/views/settings-admin.phtml:15
+#: resources/views/settings-admin.phtml:17
 msgid "These defaults apply to guests. Signed-in users can save their own chart preferences."
 msgstr "Diese Vorgaben gelten für Gäste. Angemeldete Nutzer können eigene Diagrammeinstellungen speichern."
 
-#: resources/views/settings-admin.phtml:22
+#: resources/views/settings-admin.phtml:24
 msgid "Show the chart button on family pages"
 msgstr "Diagramm-Button auf Familienseiten anzeigen"
 
-#: resources/views/settings-admin.phtml:34
+#: resources/views/settings-admin.phtml:36
 msgid "The chart background stays white in both palettes, including exports."
 msgstr "Der Diagrammhintergrund bleibt bei beiden Paletten weiß, auch beim Export."
 
-#: resources/views/settings-admin.phtml:38
+#: resources/views/settings-admin.phtml:40
 msgid "Restore original chart defaults"
 msgstr "Ursprüngliche Diagrammvorgaben wiederherstellen"
+
+#: resources/views/settings-admin.phtml:46
+msgid "Runtime self-test"
+msgstr "Laufzeit-Selbsttest"
+
+#: resources/views/settings-admin.phtml:47
+msgid "This check downloads the local runtime and starts Python without using family data."
+msgstr "Dieser Test lädt die lokale Laufzeit und startet Python, ohne Familiendaten zu verwenden."
+
+#: resources/views/settings-admin.phtml:49
+msgid "Check runtime"
+msgstr "Laufzeit prüfen"
+
+#: resources/views/settings-admin.phtml:59
+msgid "Size (bytes)"
+msgstr "Größe (Bytes)"
+
+#: resources/views/settings-admin.phtml:68
+msgid "Checking runtime…"
+msgstr "Laufzeit wird geprüft…"
+
+#: resources/views/settings-admin.phtml:69
+msgid "The runtime started successfully. No family data was used."
+msgstr "Die Laufzeit wurde erfolgreich gestartet. Es wurden keine Familiendaten verwendet."
+
+#: resources/views/settings-admin.phtml:70
+msgid "The runtime check failed."
+msgstr "Die Laufzeitprüfung ist fehlgeschlagen."
 
 #: resources/views/settings-fields.phtml:19
 msgid "CFT paper palette"

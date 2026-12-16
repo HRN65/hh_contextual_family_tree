@@ -1,6 +1,10 @@
 # Change log
 
-## Unreleased
+## 2.2.6.2 — 2026-12-16
+
+- Fix chart start in Chromium behind proxies that compress responses (#62).
+- Identify runtime startup failures by phase and add an administrator runtime
+  self-test with file/header checks and Python startup without family data (#62).
 
 - Keep person-detail popups readable in JustLight/JustBlack and extension dark
   palettes by matching their text, header, background and arrow to the page (#63).
