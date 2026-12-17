@@ -5,6 +5,16 @@ CFT 0.9.3 @ `c1772e8`.
 
 ## Status
 
+**Aktualisierung zur Übernahme von CFT 1.0.0:** Der unten dokumentierte Vorschlag
+für `0 = automatisch` entfällt. Das Modul übernimmt den Upstream-Standard 25
+für ungesetzte Wortlängen und `box_width_factor` (0,5–3,0; Standard 1,0).
+Explizit gespeicherte Werte bleiben erhalten. Eine mögliche Schnelleinstellung
+für beide Optionen ist nach der Integration neu zu bewerten, noch nicht beschlossen.
+#64 bleibt für die grundsätzliche, von José vertagte Kürzungsfrage offen.
+[Umsetzung und Abnahme](upstream-100.md).
+
+## Historischer Entwurf zu CFT 0.9.3
+
 Claudes Übergabe, vom Maintainer am 16. Dezember 2026 bereitgestellt.
 Dies ist ein Vorschlag, keine beschlossene Änderung. José möchte das Thema
 später diskutieren; #64 bleibt offen. Standard, gespeicherte Einstellungen,

@@ -7,10 +7,10 @@ namespace Hartenthaler\Webtrees\Module\ContextualFamilyTree\Data;
 use Fisharebest\Webtrees\Individual;
 use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Privacy\VisibilityPolicy;
 
-// Adapter semantics derived from CFT 0.9.3 cft_gramps_adapter.py,
-// upstream c1772e83b9c87a153642bf16578404f9af9fcf07.
-// Compute/render reference: c1772e83b9c87a153642bf16578404f9af9fcf07.
-// SEX X and the fourth call-name component follow the pinned 0.9.3 adapter.
+// Adapter semantics derived from CFT 1.0.0 cft_gramps_adapter.py,
+// upstream 874dbbf513e51b382c01f23f9340b36065e62b79.
+// Compute/render reference: 874dbbf513e51b382c01f23f9340b36065e62b79.
+// SEX X and the fourth call-name component follow the pinned 1.0.0 adapter.
 // Copyright (C) 2019-2026 José Luís Cabral de Moura Borges (original, GPL-2.0-or-later)
 // Copyright (C) 2026 Hermann Hartenthaler (webtrees adapter)
 // SPDX-License-Identifier: GPL-3.0-or-later
@@ -121,6 +121,8 @@ final readonly class PersonReader
             'birth' => $birth['date'], 'death' => $death['date'], 'life_events' => $life,
             'alive' => $death['present'] ? 'N' : 'Y', 'father' => $parents['selected'][0],
             'mother' => $parents['selected'][1], 'biological_parent_pairs' => $parents['pairs'],
+            'parent_family_handle' => $parents['family']?->xref(),
+            'families' => $this->families->familyRecords($person),
             'has_biological_descendants' => $descendants,
             'marriages' => array_map(static fn (Union $union): array => $union->toArray(), $this->families->unions($person)),
             'birth_fallback' => $birth['tag'] !== null && $birth['tag'] !== 'BIRT' ? $birth['tag'] : null,

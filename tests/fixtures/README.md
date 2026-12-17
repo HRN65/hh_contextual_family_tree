@@ -148,3 +148,13 @@ Diese beiden Dateien wurden noch nicht in Gramps/webtrees importiert und sind
 nicht in automatische Renderer-/Erwartungstests eingebunden; das folgt mit #29.
 Die gezielten Tests für #61 verwenden separate synthetische Datensätze in
 `tests/core/ChildLinkageStatusTest.php`.
+
+## Quellreihenfolge für CFT 1.0.0 (#55)
+
+`source-order.ged` ist eine separate synthetische Fixture mit drei Kindern in
+CHIL-Reihenfolge: I_ORDER_OLDEST, I_ORDER_MIDDLE, I_ORDER_YOUNGEST. Das mittlere
+Kind hat kein Geburtsdatum, aber DEAT 1823 mit AGE 1d. Der Vater nennt zuerst
+F_ORDER_FIRST (MARR 1820), danach F_ORDER_SECOND (MARR ohne Datum). Die Reihenfolge
+und Randmarken bleiben bei Wurzelwechsel erhalten. `SourceOrderTest` importiert
+zusätzlich die unveränderte `komplex.ged` für X116/X118/X126. Deren ursprüngliche
+Datei wird nicht modifiziert. [Nachweise](../../docs/upstream-100.md).

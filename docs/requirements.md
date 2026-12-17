@@ -200,3 +200,16 @@ und alternativer sozialer/rechtlicher Ansichten in #29 sind davon unabhängig.
 José hat die gespeicherte Kinder-/Partnerschaftsreihenfolge im Original-Issue #1 befürwortet. #55 wartet auf das nächste stabile CFT-Release und die veröffentlichte Schnittstelle; bis dahin bleiben Datenübergabe und Pin unverändert. Die chronologische Ereignisliste im Popup bleibt bestehen.
 
 #64 bleibt auf Josés Wunsch für eine spätere Diskussion offen. Es gibt noch keine Entscheidung zu einem anderen Standard für Namenslängen oder zu flexiblen Boxbreiten. [Claudes Entwurf](64-name-length.md) schlägt eine im Modul aufgelöste Automatik und eine Schnelleinstellung vor; 30/12/9 sind zu prüfende Startwerte. Gespeicherte explizite Einstellungen sollen erhalten bleiben. CFT-Design und Renderer werden im Original-Repository, webtrees-spezifische Integration hier abgestimmt; gemeinsame Themen werden verlinkt.
+
+## CFT 1.0.0 – 17. Dezember 2026
+
+Die Abhängigkeit aus #55 ist erfüllt: Upstream 874dbbf liefert explizite Familien-
+und Kinderreihenfolgen, die der Reader und Python-Adapter nun durchgängig erhalten.
+Die `/1`-PeopleMap erhält optionale Felder, alte Eingaben bleiben unterstützt.
+Popup-Ereignisse bleiben chronologisch; Sichtbarkeit und STAT gelten weiterhin.
+
+Für #64 gilt nun der Upstream-Standard 25 statt des Automatik-Vorschlags. Hinzu
+kommen `box_width_factor` und `long_return_offset_x/y`. Explizit gespeicherte
+Einstellungen bleiben erhalten. #64 bleibt für die Grundsatzfrage offen;
+eine Schnelleinstellung ist später neu zu bewerten. [Vertrag und Abnahme](upstream-100.md).
+E-10 und die sozialen/rechtlichen Familien aus Original-Issue #2 bleiben separat offen.

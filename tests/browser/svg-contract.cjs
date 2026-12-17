@@ -159,7 +159,7 @@ async function securityAndIds(page) {
     }), {data,id:++serial,base:origin+'/runtime/'});
     const tagSet = new Set(), attributeSet = new Set();
     const inventory = async (result, people) => {
-      assert.equal(result.type,'result',result.message || 'Original renderer failed');
+      assert.equal(result.type,'result',JSON.stringify(result.message || 'Original renderer failed'));
       const found = await page.evaluate(({result,people}) => {
         const plot=CftContract.validateSvg(result,new Set(people)).svg;
         const legend=result.legend_svg ? CftContract.validateSvg({svg:result.legend_svg,regions:[]},new Set()).svg : null;
@@ -183,6 +183,18 @@ async function securityAndIds(page) {
         const result=await request({payload:payload(document,g),options});
         await inventory(result,Object.keys(document.people));rendered++;
       }
+    }
+    for (const fixture of ['F_ORDER_FIRST', 'F_ORDER_SECOND', 'komplex']) {
+      activeCase = 'source-order/' + fixture;
+      const document = JSON.parse(read(`tests/runtime/fixtures/source-order/${fixture}.json`));
+      const result = await request({payload: payload(document, 2), options: {name_length: 25, box_width_factor: 1.5}});
+      await inventory(result, Object.keys(document.people));
+      if (fixture === 'F_ORDER_FIRST') {
+        const children = result.regions.filter(region => region.kind === 'child');
+        assert.deepEqual(children.map(region => region.person_id),
+          ['I_ORDER_OLDEST', 'I_ORDER_MIDDLE', 'I_ORDER_YOUNGEST']);
+      }
+      rendered++;
     }
     for(const profile of [profiles[0],profiles.find(p=>p.name==='all-max')]){
       activeCase='dense-six/'+profile.name;

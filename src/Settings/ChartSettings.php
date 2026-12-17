@@ -21,7 +21,8 @@ final readonly class ChartSettings
     }
 
     /** @return array<string,array{
-     *      label:string,default:bool|int|float,min?:int|float,max?:int|float,step?:int|float,choices?:array<int,string>
+     *      label:string,default:bool|int|float,min?:int|float,max?:int|float,step?:int|float,
+     *      help?:string,choices?:array<int,string>
      *  }>
      */
     public static function fields(): array
@@ -52,8 +53,11 @@ final readonly class ChartSettings
             'show_footer' => ['label' => I18N::translate('Display the chart footer'), 'default' => true],
             'font_factor' => ['label' => I18N::translate('Chart font size factor'), 'default' => 1.0,
                 'min' => 0.5, 'max' => 2, 'step' => 0.05],
-            'name_length' => ['label' => I18N::translate('Maximum name length in chart boxes'), 'default' => 7,
+            'name_length' => ['label' => I18N::translate('Maximum name length in chart boxes'), 'default' => 25,
                 'min' => 4, 'max' => 30, 'step' => 1],
+            'box_width_factor' => ['label' => I18N::translate('Box width factor'), 'default' => 1.0,
+                'min' => 0.5, 'max' => 3.0, 'step' => 0.1,
+                'help' => I18N::translate('Adjust the width of individual boxes without changing their height, font size or child symbols. 1.0 is the original width. Each generation is limited separately by its available horizontal space.')],
             'auto_couple_span' => ['label' => I18N::translate('Determine the couple timespan automatically'),
                 'default' => true],
             'couple_time_span' => ['label' => I18N::translate('Years per couple box height'), 'default' => 100,
@@ -65,6 +69,10 @@ final readonly class ChartSettings
             'long_arrow_offset_x' => ['label' => I18N::translate('Long arrow horizontal offset'), 'default' => 0.0,
                 'min' => -1, 'max' => 1, 'step' => 0.05],
             'long_arrow_offset_y' => ['label' => I18N::translate('Long arrow vertical offset'), 'default' => 0.0,
+                'min' => -1, 'max' => 1, 'step' => 0.05],
+            'long_return_offset_x' => ['label' => I18N::translate('Long return arrow offset X'), 'default' => 0.0,
+                'min' => -1, 'max' => 1, 'step' => 0.05],
+            'long_return_offset_y' => ['label' => I18N::translate('Long return arrow offset Y'), 'default' => 0.0,
                 'min' => -1, 'max' => 1, 'step' => 0.05],
         ];
     }

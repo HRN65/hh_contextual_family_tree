@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Contextual Family Tree\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-13 21:59+0100\n"
+"POT-Creation-Date: 2026-12-17 18:54+0100\n"
 "PO-Revision-Date: 2026-12-17 12:00+0100\n"
 "Last-Translator: HRN\n"
 "Language-Team: \n"
@@ -12,67 +12,62 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: Poedit 3.10\n"
 
-#: resources/views/chart-page.phtml:45
+#: resources/views/chart-page.phtml:46
 msgid "Ancestor generations above the root family"
 msgstr "Tal på generasjonar over startfamilien"
 
-#: resources/views/chart-page.phtml:52
+#: resources/views/chart-page.phtml:53
 msgid "The root family is shown in addition."
 msgstr "Startfamilien visast i tillegg."
 
-#: resources/views/chart-page.phtml:70 resources/views/person-tab.phtml:20
+#: resources/views/chart-page.phtml:71 resources/views/person-tab.phtml:20
 #, php-format
 msgid "Root: family of origin of %s"
 msgstr "Start: familieopphav for %s"
 
-#: resources/views/chart-page.phtml:94 src/Presentation/RendererMessages.php:49
+#: resources/views/chart-page.phtml:95 src/Presentation/RendererMessages.php:49
 msgid "View individual"
 msgstr "Vis person"
 
-#: resources/views/chart-page.phtml:103 resources/views/person-tab.phtml:32
+#: resources/views/chart-page.phtml:104 resources/views/person-tab.phtml:32
 msgid "Chart controls"
 msgstr "Diagramkontrollar"
 
-#: resources/views/chart-page.phtml:107 resources/views/person-tab.phtml:39
+#: resources/views/chart-page.phtml:108 resources/views/person-tab.phtml:39
 msgid "Fit to window"
 msgstr "Tilpass til vindauge"
 
-#: resources/views/chart-page.phtml:110 resources/views/chart-page.phtml:141
+#: resources/views/chart-page.phtml:111 resources/views/chart-page.phtml:142
 msgid "Legend"
 msgstr "Forklaring"
 
-#: resources/views/chart-page.phtml:117
+#: resources/views/chart-page.phtml:118
 msgid "Include legend"
 msgstr "Legg til forklaring"
 
-#: resources/views/chart-page.phtml:123
+#: resources/views/chart-page.phtml:124
 msgid "Print"
 msgstr "Skriv ut"
 
-#: resources/views/chart-page.phtml:129 resources/views/chart-page.phtml:130
+#: resources/views/chart-page.phtml:130 resources/views/chart-page.phtml:131
 #: resources/views/settings-user.phtml:20
 msgid "Chart preferences"
 msgstr "Diagraminnstillingar"
 
-#: resources/views/chart-page.phtml:136 resources/views/person-tab.phtml:28
+#: resources/views/chart-page.phtml:137 resources/views/person-tab.phtml:28
 msgid "Try again"
 msgstr "Prøv igjen"
 
-#: resources/views/chart-page.phtml:138
-msgid ""
-"Click a person for details; double-click to change the root. Use +/− to "
-"zoom, arrow keys to move, 0 to fit, and F for full screen."
-msgstr ""
-"Klikk på ein person for detaljer; dobbelklikk for å endre startperson. Bruk "
-"+/- for zoom, piltastar for å flytte, 0 for å tilpasse skjerm, og F for "
-"heile vindauget."
+#: resources/views/chart-page.phtml:139
+msgid "Click a person for details; double-click to change the root. Use +/− to zoom, arrow keys to move, 0 to fit, and F for full screen."
+msgstr "Klikk på ein person for detaljer; dobbelklikk for å endre startperson. Bruk +/- for zoom, piltastar for å flytte, 0 for å tilpasse skjerm, og F for heile vindauget."
 
-#: resources/views/chart-page.phtml:140 src/ContextualFamilyTreeModule.php:138
-#: src/Presentation/RendererMessages.php:92
+#: resources/views/chart-page.phtml:141 src/ContextualFamilyTreeModule.php:139
+#: src/Presentation/RendererMessages.php:93
 msgid "Contextual family tree"
 msgstr "Kontekstuelt familietre"
 
-#: resources/views/chart-page.phtml:149 resources/views/person-tab.phtml:50
+#: resources/views/chart-page.phtml:150 resources/views/person-tab.phtml:50
 msgid "JavaScript is required to display the diagram."
 msgstr "JavaScript er naudsynt for å vise diagrammet."
 
@@ -85,31 +80,52 @@ msgid "Open full chart"
 msgstr "Opne fullt diagram"
 
 #: resources/views/person-tab.phtml:45
-msgid ""
-"Click a person to open their individual page. Use +/− to zoom and 0 to fit."
-msgstr ""
-"Klikk på ein person for å opne personsida. Bruk +/- for zoom, og 0 for å "
-"tilpasse."
+msgid "Click a person to open their individual page. Use +/− to zoom and 0 to fit."
+msgstr "Klikk på ein person for å opne personsida. Bruk +/- for zoom, og 0 for å tilpasse."
 
-#: resources/views/settings-admin.phtml:15
-msgid ""
-"These defaults apply to guests. Signed-in users can save their own chart "
-"preferences."
-msgstr ""
-"Desse innstillingane gjeld for besøkande. Innloggabrukarar kan lagre sine "
-"eigne innstillingar."
+#: resources/views/settings-admin.phtml:17
+msgid "These defaults apply to guests. Signed-in users can save their own chart preferences."
+msgstr "Desse innstillingane gjeld for besøkande. Innloggabrukarar kan lagre sine eigne innstillingar."
 
-#: resources/views/settings-admin.phtml:22
+#: resources/views/settings-admin.phtml:24
 msgid "Show the chart button on family pages"
 msgstr "Vis diagramlenke på familiesider"
 
-#: resources/views/settings-admin.phtml:34
+#: resources/views/settings-admin.phtml:36
 msgid "The chart background stays white in both palettes, including exports."
 msgstr "Diagrambakgrunnen er kvit i begge palettar, også ved eksport."
 
-#: resources/views/settings-admin.phtml:38
+#: resources/views/settings-admin.phtml:40
 msgid "Restore original chart defaults"
 msgstr "Tilbakestill til opphavelege innstillinger"
+
+#: resources/views/settings-admin.phtml:46
+msgid "Runtime self-test"
+msgstr ""
+
+#: resources/views/settings-admin.phtml:47
+msgid "This check downloads the local runtime and starts Python without using family data."
+msgstr ""
+
+#: resources/views/settings-admin.phtml:49
+msgid "Check runtime"
+msgstr ""
+
+#: resources/views/settings-admin.phtml:59
+msgid "Size (bytes)"
+msgstr ""
+
+#: resources/views/settings-admin.phtml:68
+msgid "Checking runtime…"
+msgstr ""
+
+#: resources/views/settings-admin.phtml:69
+msgid "The runtime started successfully. No family data was used."
+msgstr ""
+
+#: resources/views/settings-admin.phtml:70
+msgid "The runtime check failed."
+msgstr ""
 
 #: resources/views/settings-fields.phtml:19
 msgid "CFT paper palette"
@@ -120,12 +136,8 @@ msgid "Administrator module palette"
 msgstr "Modulpalett Administrator"
 
 #: resources/views/settings-user.phtml:26
-msgid ""
-"Only display preferences are saved in your user profile, never family tree "
-"data."
-msgstr ""
-"Kun visningspreferanser blir lagra i din brukarprofil, ingen data frå "
-"familietreet."
+msgid "Only display preferences are saved in your user profile, never family tree data."
+msgstr "Kun visningspreferanser blir lagra i din brukarprofil, ingen data frå familietreet."
 
 #: resources/views/settings-user.phtml:40
 msgid "Apply chart preferences"
@@ -135,89 +147,72 @@ msgstr "Bruk diagraminnstillingar"
 msgid "Restore administrator defaults"
 msgstr "Tilbakestill til opphavelege innstillingar"
 
-#: src/ContextualFamilyTreeModule.php:143
-msgid ""
-"Contextual Family Tree chart for webtrees, based on the design by José Luís "
-"Borges."
-msgstr ""
-"Kontekstuelt familietre for webtrees, basert på design av José Luís Borges."
+#: src/ContextualFamilyTreeModule.php:144
+msgid "Contextual Family Tree chart for webtrees, based on the design by José Luís Borges."
+msgstr "Kontekstuelt familietre for webtrees, basert på design av José Luís Borges."
 
-#: src/ContextualFamilyTreeModule.php:175
+#: src/ContextualFamilyTreeModule.php:176
 msgid "Contextual family tree display preferences"
 msgstr "Visingsinnstillingar for Kontekstuelt familietre"
 
-#: src/ContextualFamilyTreeModule.php:178
-msgid ""
-"The legend preference is saved in browser storage. Personal chart settings "
-"are saved in the user profile."
-msgstr ""
-"Innstilling for forklaring vert lagra i nettlesaren. Personlege "
-"innstillingar vert lagra i brukarprofilen."
+#: src/ContextualFamilyTreeModule.php:179
+msgid "The legend preference is saved in browser storage. Personal chart settings are saved in the user profile."
+msgstr "Innstilling for forklaring vert lagra i nettlesaren. Personlege innstillingar vert lagra i brukarprofilen."
 
-#: src/ContextualFamilyTreeModule.php:180
+#: src/ContextualFamilyTreeModule.php:181
 msgid "Legend visibility (open or closed)"
 msgstr "Vising av forklaring (open eller lukka)"
 
-#: src/ContextualFamilyTreeModule.php:181
+#: src/ContextualFamilyTreeModule.php:182
 msgid "Personal chart display settings"
 msgstr "Personlege innstillingar for vising av diagram"
 
-#: src/ContextualFamilyTreeModule.php:185
-msgid ""
-"The server checks webtrees permissions before sending family tree data to "
-"the browser."
-msgstr ""
-"Serveren kontrollerer webtrees sine personvernreglar før data sendast til "
-"nettlesaren."
+#: src/ContextualFamilyTreeModule.php:186
+msgid "The server checks webtrees permissions before sending family tree data to the browser."
+msgstr "Serveren kontrollerer webtrees sine personvernreglar før data sendast til nettlesaren."
 
-#: src/ContextualFamilyTreeModule.php:188
-msgid ""
-"Charts are calculated in the browser with local resources, without external "
-"rendering services."
-msgstr ""
-"Diagram vert kalkulert i nettlesaren med locale ressursar, utan bruk av "
-"eksterne ressursar for framstilling."
+#: src/ContextualFamilyTreeModule.php:189
+msgid "Charts are calculated in the browser with local resources, without external rendering services."
+msgstr "Diagram vert kalkulert i nettlesaren med locale ressursar, utan bruk av eksterne ressursar for framstilling."
 
-#: src/ContextualFamilyTreeModule.php:191
-msgid ""
-"Genealogical chart data stays in memory; the module does not save it in "
-"browser storage."
-msgstr ""
-"Genealogiske diagramdata vert i minne; modulen lagrar dei ikkje i "
-"nettlesaren."
+#: src/ContextualFamilyTreeModule.php:192
+msgid "Genealogical chart data stays in memory; the module does not save it in browser storage."
+msgstr "Genealogiske diagramdata vert i minne; modulen lagrar dei ikkje i nettlesaren."
 
-#: src/Data/FamilyReader.php:108
-msgid ""
-"More than one visible biological parent couple is recorded; the first is "
-"used."
+#: src/Data/FamilyReader.php:124
+msgid "A disproven parent–child link was excluded. No biological parent family remains."
 msgstr ""
-"Ved meir enn eitt par biologiske foreldre registrert; det første paret blir "
-"brukt."
 
-#: src/Data/FamilyReader.php:185
+#: src/Data/FamilyReader.php:133
+#, php-format
+msgid "The parent–child link to family %s is challenged."
+msgstr ""
+
+#: src/Data/FamilyReader.php:167
+msgid "More than one visible biological parent couple is recorded; the first is used."
+msgstr "Ved meir enn eitt par biologiske foreldre registrert; det første paret blir brukt."
+
+#: src/Data/FamilyReader.php:268
 msgid "Repeated visible unions of the same couple have been combined."
 msgstr "Gjentekne synlege samanslutningar av same ektepar vert kombinert."
 
-#: src/Data/TreeReader.php:152 src/Presentation/RendererMessages.php:54
+#: src/Data/TreeReader.php:165 src/Presentation/RendererMessages.php:54
 msgid "No accessible couple is available for this contextual family tree."
 msgstr "Ingen ektepar er tilgjengelege for det kontekstuelle familietreet."
 
-#: src/Data/TreeReader.php:229 src/Data/TreeReader.php:244
+#: src/Data/TreeReader.php:242 src/Data/TreeReader.php:257
 msgid "This family tree contains too many records for one request."
-msgstr ""
-"Dette familietreet inneheld for mange registreringar for éin førespurnad."
+msgstr "Dette familietreet inneheld for mange registreringar for éin førespurnad."
 
-#: src/Http/ChartData.php:37
+#: src/Http/ChartData.php:38
 msgid "Method not allowed."
 msgstr "Metode ikkje tillaten."
 
 #: src/Http/ChartData.php:52 src/Http/ChartPage.php:55
-#: src/Http/PeopleMapRequest.php:37
 msgid "Invalid contextual family tree parameters."
 msgstr "Ugyldige parametrar for kontekstuelt familietre."
 
-#: src/Http/ChartData.php:80 src/Http/PeopleMapRequest.php:42
-#: src/Privacy/VisibilityPolicy.php:55
+#: src/Http/ChartData.php:80 src/Privacy/VisibilityPolicy.php:55
 msgid "The requested family tree data is not available."
 msgstr "Førespurte slektsdata er ikkje tilgjengelege."
 
@@ -283,18 +278,12 @@ msgid "The diagram took too long to start. Please try again."
 msgstr "Det tok for lang tid å starte diagrammet.  Venlegast prøv igjen."
 
 #: src/Presentation/RendererMessages.php:38
-msgid ""
-"Your browser could not start the diagram. Please try again or contact the "
-"site administrator."
-msgstr ""
-"Din nettlesar kunne ikkje starte diagrammet.  Venlegast prøv igjen, eller "
-"kontakt administrator for nettsida."
+msgid "Your browser could not start the diagram. Please try again or contact the site administrator."
+msgstr "Din nettlesar kunne ikkje starte diagrammet.  Venlegast prøv igjen, eller kontakt administrator for nettsida."
 
 #: src/Presentation/RendererMessages.php:39
-msgid ""
-"The diagram could not be displayed. Please contact the site administrator."
-msgstr ""
-"Diagrammet kunne ikke visast. Venlegast kontakt administrator for nettsida."
+msgid "The diagram could not be displayed. Please contact the site administrator."
+msgstr "Diagrammet kunne ikke visast. Venlegast kontakt administrator for nettsida."
 
 #: src/Presentation/RendererMessages.php:47
 msgid "Make root"
@@ -337,196 +326,201 @@ msgid "Missing dates"
 msgstr "Manglande datoar"
 
 #: src/Presentation/RendererMessages.php:71
-msgid "Previous marriage"
-msgstr "Tidligare ekteskap"
+msgid "Previous family"
+msgstr ""
 
 #: src/Presentation/RendererMessages.php:72
-msgid "Subsequent marriage"
-msgstr "Seinare ekteskap"
+msgid "Subsequent family"
+msgstr ""
 
-#: src/Presentation/RendererMessages.php:74
+#: src/Presentation/RendererMessages.php:73
+msgid "Further ancestry recorded"
+msgstr ""
+
+#: src/Presentation/RendererMessages.php:75
 msgid "Without further news"
 msgstr "Utan videre informasjon"
 
-#: src/Presentation/RendererMessages.php:75
+#: src/Presentation/RendererMessages.php:76
 msgid "Died in infancy (under 5 years)"
 msgstr "Døde som spebarn (under 5 år)"
 
-#: src/Presentation/RendererMessages.php:76
+#: src/Presentation/RendererMessages.php:77
 msgid "Died as a minor (5–17 years)"
 msgstr "Døde som ung (5-17 år)"
 
-#: src/Presentation/RendererMessages.php:77
+#: src/Presentation/RendererMessages.php:78
 msgid "Alive or died with no recorded descendants"
 msgstr "Levende eller død utan registrerte etterkomarar"
 
-#: src/Presentation/RendererMessages.php:78
+#: src/Presentation/RendererMessages.php:79
 msgid "With partner but no recorded descendants"
 msgstr "Med partnar, men ingen registrerte etterkomarar"
 
-#: src/Presentation/RendererMessages.php:79
+#: src/Presentation/RendererMessages.php:80
 msgid "With recorded descendants"
 msgstr "Med registrerte etterkomarar"
 
-#: src/Presentation/RendererMessages.php:80
+#: src/Presentation/RendererMessages.php:81
 msgid "Direct ancestor (connecting arrow)"
 msgstr "Direkte etterkomarar"
 
-#: src/Presentation/RendererMessages.php:82
+#: src/Presentation/RendererMessages.php:83
 msgid "Date prefixes: ~ estimated, < before, > after, ? unknown."
 msgstr "Prefiks for datoar: ~ estimert, < før, > etter, ? ukjent."
 
-#: src/Presentation/RendererMessages.php:84
-msgid "Dashed empty box: insufficient dates; one edge tick per other marriage."
+#: src/Presentation/RendererMessages.php:85
+msgid "Dashed empty box: insufficient dates; one edge tick per other family."
 msgstr ""
-
-#: src/Presentation/RendererMessages.php:93
-msgid ""
-"Box height represents lifespan. Dotted edges mark missing dates; ~ marks an "
-"estimate."
-msgstr ""
-"Bokshøgde representerar levealder. Prikkete kant angir manglande datoar; ~ "
-"angir eit estimat."
 
 #: src/Presentation/RendererMessages.php:94
-msgid ""
-"These are drawing conventions, not additional recorded facts. Crossed rings "
-"also represent annulment."
-msgstr ""
-"Dette er grafiske konvensjonar, ikkje supplerande fakta. Utkryssa ringar "
-"representerar annulert ekteskap."
+msgid "Box height represents lifespan. Dotted edges mark missing dates; ~ marks an estimate."
+msgstr "Bokshøgde representerar levealder. Prikkete kant angir manglande datoar; ~ angir eit estimat."
 
 #: src/Presentation/RendererMessages.php:95
-msgid ""
-"Prints the whole diagram on one page. Choose landscape orientation; browser "
-"headers and footers can be disabled."
-msgstr ""
-"Skriv heile diagrammet på ei side. Vel landskapsformat; topp og botntekst "
-"kan velgast bort."
+msgid "These are drawing conventions, not additional recorded facts. Crossed rings also represent annulment."
+msgstr "Dette er grafiske konvensjonar, ikkje supplerande fakta. Utkryssa ringar representerar annulert ekteskap."
 
 #: src/Presentation/RendererMessages.php:96
-msgid ""
-"The diagram could not be exported. Try a lower PNG resolution or use SVG."
-msgstr ""
-"Diagrammet kunne ikkje eksporterast. Prøv lavare PNG-oppløysing, eller bruk "
-"SVG."
+msgid "Prints the whole diagram on one page. Choose landscape orientation; browser headers and footers can be disabled."
+msgstr "Skriv heile diagrammet på ei side. Vel landskapsformat; topp og botntekst kan velgast bort."
 
 #: src/Presentation/RendererMessages.php:97
+msgid "The diagram could not be exported. Try a lower PNG resolution or use SVG."
+msgstr "Diagrammet kunne ikkje eksporterast. Prøv lavare PNG-oppløysing, eller bruk SVG."
+
+#: src/Presentation/RendererMessages.php:98
 msgid "Preparing the export…"
 msgstr "Førebur eksport..."
 
-#: src/Settings/ChartSettings.php:29
+#: src/Settings/ChartSettings.php:31
 msgid "Places: use GEDCOM PLAC"
 msgstr "Stadnamn: bruk GEDCOM PLAC"
 
-#: src/Settings/ChartSettings.php:30
+#: src/Settings/ChartSettings.php:32
 msgid "Places: use shared-place hierarchy at the event date"
 msgstr "Stadnamn: bruk delt stadhierarki på dato for hending"
 
-#: src/Settings/ChartSettings.php:32
+#: src/Settings/ChartSettings.php:34
 msgid "Places: use current shared-place hierarchy"
 msgstr "Stadnamn: bruk noverande delt stadnamnhierarki"
 
-#: src/Settings/ChartSettings.php:34
+#: src/Settings/ChartSettings.php:36
 msgid "GEDCOM PLAC display format"
 msgstr "GEDCOM PLAC visingsformat"
 
-#: src/Settings/ChartSettings.php:36
+#: src/Settings/ChartSettings.php:38
 msgid "Follow the webtrees place display preference"
 msgstr "Bruk webtees sine innstillingar for vising av stadnamn"
 
-#: src/Settings/ChartSettings.php:37
+#: src/Settings/ChartSettings.php:39
 msgid "Complete place"
 msgstr "Komplett stadnamn"
 
-#: src/Settings/ChartSettings.php:38
+#: src/Settings/ChartSettings.php:40
 msgid "Locality only"
 msgstr "Kun lavaste nivå"
 
-#: src/Settings/ChartSettings.php:39
+#: src/Settings/ChartSettings.php:41
 msgid "Locality and country name"
 msgstr "Lavaste nivå og namn på land"
 
-#: src/Settings/ChartSettings.php:40
+#: src/Settings/ChartSettings.php:42
 msgid "Locality and two-letter country code"
 msgstr "Lavaste nivå og tobokstavs landskode"
 
-#: src/Settings/ChartSettings.php:41
+#: src/Settings/ChartSettings.php:43
 msgid "Locality and three-letter country code"
 msgstr "Lavaste nivå og trebokstavs landskode"
 
-#: src/Settings/ChartSettings.php:43
+#: src/Settings/ChartSettings.php:45
 msgid "Default ancestor generations"
 msgstr "Standard tal på generasjonar av anar"
 
-#: src/Settings/ChartSettings.php:45
+#: src/Settings/ChartSettings.php:47
 msgid "Maximum lifespan in years"
 msgstr "Maksimum levetid i år"
 
-#: src/Settings/ChartSettings.php:47
+#: src/Settings/ChartSettings.php:49
 msgid "Display dates in the chart"
 msgstr "Vis datoar i diagram"
 
-#: src/Settings/ChartSettings.php:48
+#: src/Settings/ChartSettings.php:50
 msgid "Display ages in the chart"
 msgstr "Vis alder i diagram"
 
-#: src/Settings/ChartSettings.php:49
+#: src/Settings/ChartSettings.php:51
 msgid "Display other marriages"
 msgstr "Vis andre ekteskap"
 
-#: src/Settings/ChartSettings.php:50
+#: src/Settings/ChartSettings.php:52
 msgid "Display the chart title"
 msgstr "Vis diagramtittel"
 
-#: src/Settings/ChartSettings.php:51
+#: src/Settings/ChartSettings.php:53
 msgid "Display the chart footer"
 msgstr "Vis botntekst"
 
-#: src/Settings/ChartSettings.php:52
+#: src/Settings/ChartSettings.php:54
 msgid "Chart font size factor"
 msgstr "Faktor for fontstorleik"
 
-#: src/Settings/ChartSettings.php:54
+#: src/Settings/ChartSettings.php:56
 msgid "Maximum name length in chart boxes"
 msgstr "Maksimal lengde på namn i diagrambokser"
 
-#: src/Settings/ChartSettings.php:56
+#: src/Settings/ChartSettings.php:58
+msgid "Box width factor"
+msgstr ""
+
+#: src/Settings/ChartSettings.php:60
+msgid "Adjust the width of individual boxes without changing their height, font size or child symbols. 1.0 is the original width. Each generation is limited separately by its available horizontal space."
+msgstr ""
+
+#: src/Settings/ChartSettings.php:61
 msgid "Determine the couple timespan automatically"
 msgstr "Kalkuler ektepar si livslengde automatisk"
 
-#: src/Settings/ChartSettings.php:58
+#: src/Settings/ChartSettings.php:63
 msgid "Years per couple box height"
 msgstr "År pr ektepar bokshøgde"
 
-#: src/Settings/ChartSettings.php:60
+#: src/Settings/ChartSettings.php:65
 msgid "Chart color palette"
 msgstr "Fargepalett diagram"
 
-#: src/Settings/ChartSettings.php:61
+#: src/Settings/ChartSettings.php:66
 msgid "Return arrow vertical clearance"
 msgstr "Vertikal klaring for returpil"
 
-#: src/Settings/ChartSettings.php:64
+#: src/Settings/ChartSettings.php:69
 msgid "Long arrow horizontal offset"
 msgstr "Horisontal forskyving lang pil"
 
-#: src/Settings/ChartSettings.php:66
+#: src/Settings/ChartSettings.php:71
 msgid "Long arrow vertical offset"
 msgstr "Vertikal forskyving lang pil"
 
-#: src/Settings/ChartSettings.php:165
+#: src/Settings/ChartSettings.php:73
+msgid "Long return arrow offset X"
+msgstr ""
+
+#: src/Settings/ChartSettings.php:75
+msgid "Long return arrow offset Y"
+msgstr ""
+
+#: src/Settings/ChartSettings.php:174
 msgid "Module palette: male"
 msgstr "Modulpalett: mann"
 
-#: src/Settings/ChartSettings.php:166
+#: src/Settings/ChartSettings.php:175
 msgid "Module palette: female"
 msgstr "Modulpalett: kvinne"
 
-#: src/Settings/ChartSettings.php:167
+#: src/Settings/ChartSettings.php:176
 msgid "Module palette: other"
 msgstr "Modulpalett: andre"
 
-#: src/Settings/ChartSettings.php:168
+#: src/Settings/ChartSettings.php:177
 msgid "Module palette: unknown"
 msgstr "Modulpalett: ukjent"

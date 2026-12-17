@@ -4,7 +4,7 @@ let contractReady = false;
 self.onmessage = ({data}) => {
   queue = queue.then(async () => {
     try {
-      const py = await initialize(new URL(data.base));
+      const py = await initialize(new URL(data.base), () => {});
       if (!contractReady) {
         const source = await fetch('/contract-python.py');
         if (!source.ok) throw Error('test harness');
@@ -25,12 +25,12 @@ self.onmessage = ({data}) => {
         } finally { py.globals.delete('_contract_raw_options'); }
       }
     } catch (error) {
-      self.postMessage({id: data.id, type: 'contract-error', message: String(error)});
+      self.postMessage({id: data.id, type: 'contract-error', message: error?.cftDiagnostic || String(error)});
     }
   });
 };
 
 self.contractGlobalsClean = async () => {
-  const py = await initialize(new URL(location.origin + '/runtime/'));
+  const py = await initialize(new URL(location.origin + '/runtime/'), () => {});
   return py.runPythonAsync("'_cft_payload' not in globals() and '_cft_labels' not in globals()");
 };

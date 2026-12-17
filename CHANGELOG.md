@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- Update the unchanged original CFT calculation and renderer to stable 1.0.0
+  (`874dbbf`), with thanks to José Luís Borges.
+- Preserve recorded child and family order, including undated children and unions;
+  base family markers and root choices on source order while keeping popup events chronological (#55).
+- Raise the unset name-word limit to 25, add adjustable box width and long-return-arrow
+  offsets, and retain explicitly saved settings. The proposed name-length automatic mode
+  is superseded; the broader abbreviation discussion remains open (#64).
+
 - Add Norwegian Bokmål and Nynorsk translations contributed by HRN.
 
 - Automatically include every translation catalog in module packages and check

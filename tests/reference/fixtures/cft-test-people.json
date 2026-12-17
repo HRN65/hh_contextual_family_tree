@@ -51,6 +51,68 @@
           "I_SHARED_F"
         ]
       ],
+      "parent_family_handle": "F_SHARED",
+      "families": [
+        {
+          "handle": "F_ADOPT",
+          "id": "F_ADOPT",
+          "father": "I_GRANDPA",
+          "mother": "I_AUNT",
+          "date": null,
+          "split": null,
+          "status": "O",
+          "child_order_by_parents": [
+            {
+              "father": "I_GRANDPA",
+              "mother": "I_AUNT",
+              "children": []
+            }
+          ]
+        },
+        {
+          "handle": "F_MATERNAL",
+          "id": "F_MATERNAL",
+          "father": "I_GRANDPA",
+          "mother": "I_AUNT",
+          "date": {
+            "year": 1946,
+            "month": 0,
+            "day": 0,
+            "end_year": null,
+            "qualifier": "exact",
+            "sort_value": 2431822
+          },
+          "split": null,
+          "status": "M",
+          "child_order_by_parents": [
+            {
+              "father": "I_GRANDPA",
+              "mother": "I_AUNT",
+              "children": [
+                "I_MOTHER"
+              ]
+            }
+          ]
+        },
+        {
+          "handle": "F_SECOND_PARENTS",
+          "id": "F_SECOND_PARENTS",
+          "father": "I_UNCLE",
+          "mother": "I_AUNT",
+          "date": null,
+          "split": null,
+          "status": "O",
+          "child_order_by_parents": [
+            {
+              "father": "I_UNCLE",
+              "mother": "I_AUNT",
+              "children": [
+                "I_AMBIG"
+              ]
+            }
+          ]
+        }
+      ],
       "has_biological_descendants": true,
       "marriages": [
         {
@@ -122,6 +184,34 @@
           "I_GRANDMA"
         ]
       ],
+      "parent_family_handle": "F_PATERNAL",
+      "families": [
+        {
+          "handle": "F_ROOT",
+          "id": "F_ROOT",
+          "father": "I_FATHER",
+          "mother": "I_MOTHER",
+          "date": {
+            "year": 1975,
+            "month": 0,
+            "day": 0,
+            "end_year": null,
+            "qualifier": "exact",
+            "sort_value": 2442414
+          },
+          "split": null,
+          "status": "M",
+          "child_order_by_parents": [
+            {
+              "father": "I_FATHER",
+              "mother": "I_MOTHER",
+              "children": [
+                "I_ROOT"
+              ]
+            }
+          ]
+        }
+      ],
       "has_biological_descendants": true,
       "marriages": [
         {
@@ -182,6 +272,52 @@
       "father": "",
       "mother": "",
       "biological_parent_pairs": [],
+      "parent_family_handle": null,
+      "families": [
+        {
+          "handle": "F_PATERNAL",
+          "id": "F_PATERNAL",
+          "father": "I_UNCLE",
+          "mother": "I_GRANDMA",
+          "date": {
+            "year": 1945,
+            "month": 0,
+            "day": 0,
+            "end_year": null,
+            "qualifier": "exact",
+            "sort_value": 2431457
+          },
+          "split": null,
+          "status": "M",
+          "child_order_by_parents": [
+            {
+              "father": "I_UNCLE",
+              "mother": "I_GRANDMA",
+              "children": [
+                "I_FATHER"
+              ]
+            }
+          ]
+        },
+        {
+          "handle": "F_NO_MARR",
+          "id": "F_NO_MARR",
+          "father": "I_GRANDPA",
+          "mother": "I_GRANDMA",
+          "date": null,
+          "split": null,
+          "status": "O",
+          "child_order_by_parents": [
+            {
+              "father": "I_GRANDPA",
+              "mother": "I_GRANDMA",
+              "children": [
+                "I_AMBIG"
+              ]
+            }
+          ]
+        }
+      ],
       "has_biological_descendants": true,
       "marriages": [
         {
@@ -248,6 +384,68 @@
       "father": "",
       "mother": "",
       "biological_parent_pairs": [],
+      "parent_family_handle": null,
+      "families": [
+        {
+          "handle": "F_ADOPT",
+          "id": "F_ADOPT",
+          "father": "I_GRANDPA",
+          "mother": "I_AUNT",
+          "date": null,
+          "split": null,
+          "status": "O",
+          "child_order_by_parents": [
+            {
+              "father": "I_GRANDPA",
+              "mother": "I_AUNT",
+              "children": []
+            }
+          ]
+        },
+        {
+          "handle": "F_MATERNAL",
+          "id": "F_MATERNAL",
+          "father": "I_GRANDPA",
+          "mother": "I_AUNT",
+          "date": {
+            "year": 1946,
+            "month": 0,
+            "day": 0,
+            "end_year": null,
+            "qualifier": "exact",
+            "sort_value": 2431822
+          },
+          "split": null,
+          "status": "M",
+          "child_order_by_parents": [
+            {
+              "father": "I_GRANDPA",
+              "mother": "I_AUNT",
+              "children": [
+                "I_MOTHER"
+              ]
+            }
+          ]
+        },
+        {
+          "handle": "F_NO_MARR",
+          "id": "F_NO_MARR",
+          "father": "I_GRANDPA",
+          "mother": "I_GRANDMA",
+          "date": null,
+          "split": null,
+          "status": "O",
+          "child_order_by_parents": [
+            {
+              "father": "I_GRANDPA",
+              "mother": "I_GRANDMA",
+              "children": [
+                "I_AMBIG"
+              ]
+            }
+          ]
+        }
+      ],
       "has_biological_descendants": true,
       "marriages": [
         {
@@ -319,6 +517,34 @@
           "I_AUNT"
         ]
       ],
+      "parent_family_handle": "F_MATERNAL",
+      "families": [
+        {
+          "handle": "F_ROOT",
+          "id": "F_ROOT",
+          "father": "I_FATHER",
+          "mother": "I_MOTHER",
+          "date": {
+            "year": 1975,
+            "month": 0,
+            "day": 0,
+            "end_year": null,
+            "qualifier": "exact",
+            "sort_value": 2442414
+          },
+          "split": null,
+          "status": "M",
+          "child_order_by_parents": [
+            {
+              "father": "I_FATHER",
+              "mother": "I_MOTHER",
+              "children": [
+                "I_ROOT"
+              ]
+            }
+          ]
+        }
+      ],
       "has_biological_descendants": true,
       "marriages": [
         {
@@ -375,6 +601,8 @@
           "I_MOTHER"
         ]
       ],
+      "parent_family_handle": "F_ROOT",
+      "families": [],
       "has_biological_descendants": false,
       "marriages": [],
       "birth_fallback": null,
@@ -421,6 +649,35 @@
       "father": "",
       "mother": "",
       "biological_parent_pairs": [],
+      "parent_family_handle": null,
+      "families": [
+        {
+          "handle": "F_SHARED",
+          "id": "F_SHARED",
+          "father": "I_SHARED_M",
+          "mother": "I_SHARED_F",
+          "date": {
+            "year": 1915,
+            "month": 0,
+            "day": 0,
+            "end_year": null,
+            "qualifier": "exact",
+            "sort_value": 2420499
+          },
+          "split": null,
+          "status": "M",
+          "child_order_by_parents": [
+            {
+              "father": "I_SHARED_M",
+              "mother": "I_SHARED_F",
+              "children": [
+                "I_UNCLE",
+                "I_AUNT"
+              ]
+            }
+          ]
+        }
+      ],
       "has_biological_descendants": true,
       "marriages": [
         {
@@ -481,6 +738,35 @@
       "father": "",
       "mother": "",
       "biological_parent_pairs": [],
+      "parent_family_handle": null,
+      "families": [
+        {
+          "handle": "F_SHARED",
+          "id": "F_SHARED",
+          "father": "I_SHARED_M",
+          "mother": "I_SHARED_F",
+          "date": {
+            "year": 1915,
+            "month": 0,
+            "day": 0,
+            "end_year": null,
+            "qualifier": "exact",
+            "sort_value": 2420499
+          },
+          "split": null,
+          "status": "M",
+          "child_order_by_parents": [
+            {
+              "father": "I_SHARED_M",
+              "mother": "I_SHARED_F",
+              "children": [
+                "I_UNCLE",
+                "I_AUNT"
+              ]
+            }
+          ]
+        }
+      ],
       "has_biological_descendants": true,
       "marriages": [
         {
@@ -545,6 +831,52 @@
           "I_SHARED_M",
           "I_SHARED_F"
         ]
+      ],
+      "parent_family_handle": "F_SHARED",
+      "families": [
+        {
+          "handle": "F_PATERNAL",
+          "id": "F_PATERNAL",
+          "father": "I_UNCLE",
+          "mother": "I_GRANDMA",
+          "date": {
+            "year": 1945,
+            "month": 0,
+            "day": 0,
+            "end_year": null,
+            "qualifier": "exact",
+            "sort_value": 2431457
+          },
+          "split": null,
+          "status": "M",
+          "child_order_by_parents": [
+            {
+              "father": "I_UNCLE",
+              "mother": "I_GRANDMA",
+              "children": [
+                "I_FATHER"
+              ]
+            }
+          ]
+        },
+        {
+          "handle": "F_SECOND_PARENTS",
+          "id": "F_SECOND_PARENTS",
+          "father": "I_UNCLE",
+          "mother": "I_AUNT",
+          "date": null,
+          "split": null,
+          "status": "O",
+          "child_order_by_parents": [
+            {
+              "father": "I_UNCLE",
+              "mother": "I_AUNT",
+              "children": [
+                "I_AMBIG"
+              ]
+            }
+          ]
+        }
       ],
       "has_biological_descendants": true,
       "marriages": [

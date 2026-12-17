@@ -1,0 +1,1007 @@
+{
+  "schema": "cft-people-map/1",
+  "root": {
+    "h": "X116",
+    "m": "X117"
+  },
+  "generations": 4,
+  "reference_year": 2026,
+  "people": {
+    "X116": {
+      "id": "X116",
+      "name": "Biologischer Vater",
+      "name_parts": [
+        "Biologischer",
+        "Vater",
+        [
+          [
+            "",
+            "Vater",
+            ""
+          ]
+        ],
+        ""
+      ],
+      "sex": "M",
+      "birth": {
+        "year": 1950,
+        "month": 1,
+        "day": 1,
+        "end_year": null,
+        "qualifier": "exact",
+        "sort_value": 2433283
+      },
+      "death": {
+        "year": 2000,
+        "month": 1,
+        "day": 1,
+        "end_year": null,
+        "qualifier": "exact",
+        "sort_value": 2451545
+      },
+      "life_events": [
+        {
+          "year": 1984,
+          "month": 2,
+          "day": 29,
+          "end_year": null,
+          "qualifier": "exact",
+          "sort_value": 2445760
+        }
+      ],
+      "alive": "N",
+      "father": "X132",
+      "mother": "X170",
+      "biological_parent_pairs": [
+        [
+          "X132",
+          "X170"
+        ]
+      ],
+      "parent_family_handle": "X159",
+      "families": [
+        {
+          "handle": "X118",
+          "id": "X118",
+          "father": "X116",
+          "mother": "X117",
+          "date": {
+            "year": 1984,
+            "month": 2,
+            "day": 29,
+            "end_year": null,
+            "qualifier": "exact",
+            "sort_value": 2445760
+          },
+          "split": null,
+          "status": "M",
+          "child_order_by_parents": [
+            {
+              "father": "X116",
+              "mother": "X117",
+              "children": [
+                "X119"
+              ]
+            }
+          ]
+        },
+        {
+          "handle": "X126",
+          "id": "X126",
+          "father": "X116",
+          "mother": "X121",
+          "date": null,
+          "split": null,
+          "status": "O",
+          "child_order_by_parents": [
+            {
+              "father": "X116",
+              "mother": "X121",
+              "children": [
+                "X127"
+              ]
+            }
+          ]
+        }
+      ],
+      "has_biological_descendants": true,
+      "marriages": [
+        {
+          "spouse": "X117",
+          "status": "M",
+          "date": {
+            "year": 1984,
+            "month": 2,
+            "day": 29,
+            "end_year": null,
+            "qualifier": "exact",
+            "sort_value": 2445760
+          },
+          "split": null
+        },
+        {
+          "spouse": "X121",
+          "status": "O",
+          "date": null,
+          "split": null
+        }
+      ],
+      "birth_fallback": null,
+      "death_fallback": null,
+      "recorded_birth": "01 JAN 1950",
+      "recorded_death": "01 JAN 2000"
+    },
+    "X117": {
+      "id": "X117",
+      "name": "Biologische Mutter",
+      "name_parts": [
+        "Biologische",
+        "Mutter",
+        [
+          [
+            "",
+            "Mutter",
+            ""
+          ]
+        ],
+        ""
+      ],
+      "sex": "F",
+      "birth": {
+        "year": 1955,
+        "month": 12,
+        "day": 31,
+        "end_year": null,
+        "qualifier": "exact",
+        "sort_value": 2435473
+      },
+      "death": {
+        "year": 1999,
+        "month": 12,
+        "day": 31,
+        "end_year": null,
+        "qualifier": "exact",
+        "sort_value": 2451544
+      },
+      "life_events": [
+        {
+          "year": 1984,
+          "month": 2,
+          "day": 29,
+          "end_year": null,
+          "qualifier": "exact",
+          "sort_value": 2445760
+        }
+      ],
+      "alive": "N",
+      "father": "X123",
+      "mother": "X125",
+      "biological_parent_pairs": [
+        [
+          "X123",
+          "X125"
+        ]
+      ],
+      "parent_family_handle": "X124",
+      "families": [
+        {
+          "handle": "X118",
+          "id": "X118",
+          "father": "X116",
+          "mother": "X117",
+          "date": {
+            "year": 1984,
+            "month": 2,
+            "day": 29,
+            "end_year": null,
+            "qualifier": "exact",
+            "sort_value": 2445760
+          },
+          "split": null,
+          "status": "M",
+          "child_order_by_parents": [
+            {
+              "father": "X116",
+              "mother": "X117",
+              "children": [
+                "X119"
+              ]
+            }
+          ]
+        }
+      ],
+      "has_biological_descendants": true,
+      "marriages": [
+        {
+          "spouse": "X116",
+          "status": "M",
+          "date": {
+            "year": 1984,
+            "month": 2,
+            "day": 29,
+            "end_year": null,
+            "qualifier": "exact",
+            "sort_value": 2445760
+          },
+          "split": null
+        }
+      ],
+      "birth_fallback": null,
+      "death_fallback": null,
+      "recorded_birth": "31 DEC 1955",
+      "recorded_death": "31 DEC 1999"
+    },
+    "X119": {
+      "id": "X119",
+      "name": "Diverses Kind des Vater",
+      "name_parts": [
+        "Diverses Kind",
+        "des Vater",
+        [
+          [
+            "",
+            "des Vater",
+            ""
+          ]
+        ],
+        ""
+      ],
+      "sex": "O",
+      "birth": {
+        "year": 1985,
+        "month": 5,
+        "day": 5,
+        "end_year": null,
+        "qualifier": "exact",
+        "sort_value": 2446191
+      },
+      "death": null,
+      "life_events": [
+        {
+          "year": 2002,
+          "month": 2,
+          "day": 2,
+          "end_year": null,
+          "qualifier": "exact",
+          "sort_value": 2452308
+        }
+      ],
+      "alive": "Y",
+      "father": "X116",
+      "mother": "X117",
+      "biological_parent_pairs": [
+        [
+          "X116",
+          "X117"
+        ]
+      ],
+      "parent_family_handle": "X118",
+      "families": [],
+      "has_biological_descendants": false,
+      "marriages": [],
+      "birth_fallback": null,
+      "death_fallback": null,
+      "recorded_birth": "05 MAY 1985",
+      "recorded_death": null
+    },
+    "X121": {
+      "id": "X121",
+      "name": "Adoptiv Mutter 2",
+      "name_parts": [
+        "Adoptiv",
+        "Mutter",
+        [
+          [
+            "",
+            "Mutter",
+            ""
+          ]
+        ],
+        ""
+      ],
+      "sex": "F",
+      "birth": {
+        "year": 1962,
+        "month": 2,
+        "day": 2,
+        "end_year": null,
+        "qualifier": "exact",
+        "sort_value": 2437698
+      },
+      "death": null,
+      "life_events": [
+        {
+          "year": 2000,
+          "month": 1,
+          "day": 1,
+          "end_year": null,
+          "qualifier": "exact",
+          "sort_value": 2451545
+        }
+      ],
+      "alive": "Y",
+      "father": "X123",
+      "mother": "X125",
+      "biological_parent_pairs": [
+        [
+          "X123",
+          "X125"
+        ]
+      ],
+      "parent_family_handle": "X124",
+      "families": [
+        {
+          "handle": "X122",
+          "id": "X122",
+          "father": "X121",
+          "mother": "X120",
+          "date": {
+            "year": 2000,
+            "month": 1,
+            "day": 1,
+            "end_year": null,
+            "qualifier": "exact",
+            "sort_value": 2451545
+          },
+          "split": null,
+          "status": "M",
+          "child_order_by_parents": [
+            {
+              "father": "X121",
+              "mother": "X120",
+              "children": []
+            }
+          ]
+        },
+        {
+          "handle": "X126",
+          "id": "X126",
+          "father": "X116",
+          "mother": "X121",
+          "date": null,
+          "split": null,
+          "status": "O",
+          "child_order_by_parents": [
+            {
+              "father": "X116",
+              "mother": "X121",
+              "children": [
+                "X127"
+              ]
+            }
+          ]
+        }
+      ],
+      "has_biological_descendants": true,
+      "marriages": [
+        {
+          "spouse": "X120",
+          "status": "M",
+          "date": {
+            "year": 2000,
+            "month": 1,
+            "day": 1,
+            "end_year": null,
+            "qualifier": "exact",
+            "sort_value": 2451545
+          },
+          "split": null
+        },
+        {
+          "spouse": "X116",
+          "status": "O",
+          "date": null,
+          "split": null
+        }
+      ],
+      "birth_fallback": null,
+      "death_fallback": null,
+      "recorded_birth": "02 FEB 1962",
+      "recorded_death": null
+    },
+    "X123": {
+      "id": "X123",
+      "name": "Vater der Mutter 2",
+      "name_parts": [
+        "Vater",
+        "der Mutter",
+        [
+          [
+            "",
+            "der Mutter",
+            ""
+          ]
+        ],
+        ""
+      ],
+      "sex": "M",
+      "birth": {
+        "year": 1920,
+        "month": 0,
+        "day": 0,
+        "end_year": null,
+        "qualifier": "exact",
+        "sort_value": 2422325
+      },
+      "death": {
+        "year": 1963,
+        "month": 0,
+        "day": 0,
+        "end_year": null,
+        "qualifier": "exact",
+        "sort_value": 2438031
+      },
+      "life_events": [
+        {
+          "year": 1940,
+          "month": 0,
+          "day": 0,
+          "end_year": null,
+          "qualifier": "exact",
+          "sort_value": 2429630
+        }
+      ],
+      "alive": "N",
+      "father": "X129",
+      "mother": "X131",
+      "biological_parent_pairs": [
+        [
+          "X129",
+          "X131"
+        ]
+      ],
+      "parent_family_handle": "X130",
+      "families": [
+        {
+          "handle": "X124",
+          "id": "X124",
+          "father": "X123",
+          "mother": "X125",
+          "date": {
+            "year": 1940,
+            "month": 0,
+            "day": 0,
+            "end_year": null,
+            "qualifier": "exact",
+            "sort_value": 2429630
+          },
+          "split": null,
+          "status": "M",
+          "child_order_by_parents": [
+            {
+              "father": "X123",
+              "mother": "X125",
+              "children": [
+                "X117",
+                "X121"
+              ]
+            }
+          ]
+        }
+      ],
+      "has_biological_descendants": true,
+      "marriages": [
+        {
+          "spouse": "X125",
+          "status": "M",
+          "date": {
+            "year": 1940,
+            "month": 0,
+            "day": 0,
+            "end_year": null,
+            "qualifier": "exact",
+            "sort_value": 2429630
+          },
+          "split": null
+        }
+      ],
+      "birth_fallback": null,
+      "death_fallback": null,
+      "recorded_birth": "1920",
+      "recorded_death": "1963"
+    },
+    "X125": {
+      "id": "X125",
+      "name": "Mutter der Mutter 2",
+      "name_parts": [
+        "Mutter",
+        "der Mutter",
+        [
+          [
+            "",
+            "der Mutter",
+            ""
+          ]
+        ],
+        ""
+      ],
+      "sex": "F",
+      "birth": {
+        "year": 1920,
+        "month": 0,
+        "day": 0,
+        "end_year": null,
+        "qualifier": "exact",
+        "sort_value": 2422325
+      },
+      "death": {
+        "year": 1963,
+        "month": 0,
+        "day": 0,
+        "end_year": null,
+        "qualifier": "exact",
+        "sort_value": 2438031
+      },
+      "life_events": [
+        {
+          "year": 1940,
+          "month": 0,
+          "day": 0,
+          "end_year": null,
+          "qualifier": "exact",
+          "sort_value": 2429630
+        }
+      ],
+      "alive": "N",
+      "father": "",
+      "mother": "",
+      "biological_parent_pairs": [],
+      "parent_family_handle": null,
+      "families": [
+        {
+          "handle": "X124",
+          "id": "X124",
+          "father": "X123",
+          "mother": "X125",
+          "date": {
+            "year": 1940,
+            "month": 0,
+            "day": 0,
+            "end_year": null,
+            "qualifier": "exact",
+            "sort_value": 2429630
+          },
+          "split": null,
+          "status": "M",
+          "child_order_by_parents": [
+            {
+              "father": "X123",
+              "mother": "X125",
+              "children": [
+                "X117",
+                "X121"
+              ]
+            }
+          ]
+        }
+      ],
+      "has_biological_descendants": true,
+      "marriages": [
+        {
+          "spouse": "X123",
+          "status": "M",
+          "date": {
+            "year": 1940,
+            "month": 0,
+            "day": 0,
+            "end_year": null,
+            "qualifier": "exact",
+            "sort_value": 2429630
+          },
+          "split": null
+        }
+      ],
+      "birth_fallback": null,
+      "death_fallback": null,
+      "recorded_birth": "1920",
+      "recorded_death": "1963"
+    },
+    "X129": {
+      "id": "X129",
+      "name": "Urgroßvater Mutter",
+      "name_parts": [
+        "Urgroßvater",
+        "Mutter",
+        [
+          [
+            "",
+            "Mutter",
+            ""
+          ]
+        ],
+        ""
+      ],
+      "sex": "M",
+      "birth": {
+        "year": 1900,
+        "month": 0,
+        "day": 0,
+        "end_year": null,
+        "qualifier": "exact",
+        "sort_value": 2415021
+      },
+      "death": {
+        "year": 1960,
+        "month": 0,
+        "day": 0,
+        "end_year": null,
+        "qualifier": "exact",
+        "sort_value": 2436935
+      },
+      "life_events": [
+        {
+          "year": 1919,
+          "month": 0,
+          "day": 0,
+          "end_year": null,
+          "qualifier": "exact",
+          "sort_value": 2421960
+        }
+      ],
+      "alive": "N",
+      "father": "",
+      "mother": "",
+      "biological_parent_pairs": [],
+      "parent_family_handle": null,
+      "families": [
+        {
+          "handle": "X130",
+          "id": "X130",
+          "father": "X129",
+          "mother": "X131",
+          "date": {
+            "year": 1919,
+            "month": 0,
+            "day": 0,
+            "end_year": null,
+            "qualifier": "exact",
+            "sort_value": 2421960
+          },
+          "split": null,
+          "status": "M",
+          "child_order_by_parents": [
+            {
+              "father": "X129",
+              "mother": "X131",
+              "children": [
+                "X123",
+                "X170"
+              ]
+            }
+          ]
+        }
+      ],
+      "has_biological_descendants": true,
+      "marriages": [
+        {
+          "spouse": "X131",
+          "status": "M",
+          "date": {
+            "year": 1919,
+            "month": 0,
+            "day": 0,
+            "end_year": null,
+            "qualifier": "exact",
+            "sort_value": 2421960
+          },
+          "split": null
+        }
+      ],
+      "birth_fallback": null,
+      "death_fallback": null,
+      "recorded_birth": "1900",
+      "recorded_death": "1960"
+    },
+    "X131": {
+      "id": "X131",
+      "name": "Urgroßmutter Müller",
+      "name_parts": [
+        "Urgroßmutter",
+        "Müller",
+        [
+          [
+            "",
+            "Müller",
+            ""
+          ]
+        ],
+        ""
+      ],
+      "sex": "F",
+      "birth": {
+        "year": 1901,
+        "month": 0,
+        "day": 0,
+        "end_year": null,
+        "qualifier": "exact",
+        "sort_value": 2415386
+      },
+      "death": {
+        "year": 1961,
+        "month": 0,
+        "day": 0,
+        "end_year": null,
+        "qualifier": "exact",
+        "sort_value": 2437301
+      },
+      "life_events": [
+        {
+          "year": 1919,
+          "month": 0,
+          "day": 0,
+          "end_year": null,
+          "qualifier": "exact",
+          "sort_value": 2421960
+        }
+      ],
+      "alive": "N",
+      "father": "",
+      "mother": "",
+      "biological_parent_pairs": [],
+      "parent_family_handle": null,
+      "families": [
+        {
+          "handle": "X130",
+          "id": "X130",
+          "father": "X129",
+          "mother": "X131",
+          "date": {
+            "year": 1919,
+            "month": 0,
+            "day": 0,
+            "end_year": null,
+            "qualifier": "exact",
+            "sort_value": 2421960
+          },
+          "split": null,
+          "status": "M",
+          "child_order_by_parents": [
+            {
+              "father": "X129",
+              "mother": "X131",
+              "children": [
+                "X123",
+                "X170"
+              ]
+            }
+          ]
+        }
+      ],
+      "has_biological_descendants": true,
+      "marriages": [
+        {
+          "spouse": "X129",
+          "status": "M",
+          "date": {
+            "year": 1919,
+            "month": 0,
+            "day": 0,
+            "end_year": null,
+            "qualifier": "exact",
+            "sort_value": 2421960
+          },
+          "split": null
+        }
+      ],
+      "birth_fallback": null,
+      "death_fallback": null,
+      "recorded_birth": "1901",
+      "recorded_death": "1961"
+    },
+    "X132": {
+      "id": "X132",
+      "name": "Vater des Vater",
+      "name_parts": [
+        "Vater",
+        "des Vater",
+        [
+          [
+            "",
+            "des Vater",
+            ""
+          ]
+        ],
+        ""
+      ],
+      "sex": "M",
+      "birth": {
+        "year": 1922,
+        "month": 0,
+        "day": 0,
+        "end_year": null,
+        "qualifier": "exact",
+        "sort_value": 2423056
+      },
+      "death": {
+        "year": 1980,
+        "month": 0,
+        "day": 0,
+        "end_year": null,
+        "qualifier": "exact",
+        "sort_value": 2444240
+      },
+      "life_events": [
+        {
+          "year": 1942,
+          "month": 0,
+          "day": 0,
+          "end_year": null,
+          "qualifier": "exact",
+          "sort_value": 2430361
+        }
+      ],
+      "alive": "N",
+      "father": "",
+      "mother": "",
+      "biological_parent_pairs": [],
+      "parent_family_handle": null,
+      "families": [
+        {
+          "handle": "X159",
+          "id": "X159",
+          "father": "X132",
+          "mother": "X170",
+          "date": {
+            "year": 1942,
+            "month": 0,
+            "day": 0,
+            "end_year": null,
+            "qualifier": "exact",
+            "sort_value": 2430361
+          },
+          "split": null,
+          "status": "M",
+          "child_order_by_parents": [
+            {
+              "father": "X132",
+              "mother": "X170",
+              "children": [
+                "X116"
+              ]
+            }
+          ]
+        }
+      ],
+      "has_biological_descendants": true,
+      "marriages": [
+        {
+          "spouse": "X170",
+          "status": "M",
+          "date": {
+            "year": 1942,
+            "month": 0,
+            "day": 0,
+            "end_year": null,
+            "qualifier": "exact",
+            "sort_value": 2430361
+          },
+          "split": null
+        }
+      ],
+      "birth_fallback": null,
+      "death_fallback": null,
+      "recorded_birth": "1922",
+      "recorded_death": "1980"
+    },
+    "X170": {
+      "id": "X170",
+      "name": "Mutter Mutter",
+      "name_parts": [
+        "Mutter",
+        "Mutter",
+        [
+          [
+            "",
+            "Mutter",
+            ""
+          ]
+        ],
+        ""
+      ],
+      "sex": "F",
+      "birth": {
+        "year": 1921,
+        "month": 0,
+        "day": 0,
+        "end_year": null,
+        "qualifier": "exact",
+        "sort_value": 2422691
+      },
+      "death": {
+        "year": 1981,
+        "month": 0,
+        "day": 0,
+        "end_year": null,
+        "qualifier": "exact",
+        "sort_value": 2444606
+      },
+      "life_events": [
+        {
+          "year": 1942,
+          "month": 0,
+          "day": 0,
+          "end_year": null,
+          "qualifier": "exact",
+          "sort_value": 2430361
+        }
+      ],
+      "alive": "N",
+      "father": "X129",
+      "mother": "X131",
+      "biological_parent_pairs": [
+        [
+          "X129",
+          "X131"
+        ]
+      ],
+      "parent_family_handle": "X130",
+      "families": [
+        {
+          "handle": "X159",
+          "id": "X159",
+          "father": "X132",
+          "mother": "X170",
+          "date": {
+            "year": 1942,
+            "month": 0,
+            "day": 0,
+            "end_year": null,
+            "qualifier": "exact",
+            "sort_value": 2430361
+          },
+          "split": null,
+          "status": "M",
+          "child_order_by_parents": [
+            {
+              "father": "X132",
+              "mother": "X170",
+              "children": [
+                "X116"
+              ]
+            }
+          ]
+        }
+      ],
+      "has_biological_descendants": true,
+      "marriages": [
+        {
+          "spouse": "X132",
+          "status": "M",
+          "date": {
+            "year": 1942,
+            "month": 0,
+            "day": 0,
+            "end_year": null,
+            "qualifier": "exact",
+            "sort_value": 2430361
+          },
+          "split": null
+        }
+      ],
+      "birth_fallback": null,
+      "death_fallback": null,
+      "recorded_birth": "1921",
+      "recorded_death": "1981"
+    }
+  },
+  "selection": {
+    "choices": [
+      {
+        "xref": "X118",
+        "h": "X116",
+        "m": "X117",
+        "label": "Biologischer Vater + Biologische Mutter — 1984"
+      },
+      {
+        "xref": "X126",
+        "h": "X116",
+        "m": "X121",
+        "label": "Biologischer Vater + Adoptiv Mutter 2"
+      }
+    ],
+    "selected": "X118",
+    "focus": null,
+    "message": null
+  },
+  "warnings": []
+}

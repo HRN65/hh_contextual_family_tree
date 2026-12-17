@@ -1,0 +1,206 @@
+{
+  "schema": "cft-people-map/1",
+  "root": {
+    "h": "I_ORDER_FATHER",
+    "m": "I_ORDER_PARTNER"
+  },
+  "generations": 4,
+  "reference_year": 2026,
+  "people": {
+    "I_ORDER_FATHER": {
+      "id": "I_ORDER_FATHER",
+      "name": "Synthetic Father",
+      "name_parts": [
+        "Synthetic",
+        "Father",
+        [
+          [
+            "",
+            "Father",
+            ""
+          ]
+        ],
+        ""
+      ],
+      "sex": "M",
+      "birth": {
+        "year": 1800,
+        "month": 0,
+        "day": 0,
+        "end_year": null,
+        "qualifier": "exact",
+        "sort_value": 2378497
+      },
+      "death": null,
+      "life_events": [
+        {
+          "year": 1820,
+          "month": 0,
+          "day": 0,
+          "end_year": null,
+          "qualifier": "exact",
+          "sort_value": 2385801
+        }
+      ],
+      "alive": "Y",
+      "father": "",
+      "mother": "",
+      "biological_parent_pairs": [],
+      "parent_family_handle": null,
+      "families": [
+        {
+          "handle": "F_ORDER_FIRST",
+          "id": "F_ORDER_FIRST",
+          "father": "I_ORDER_FATHER",
+          "mother": "I_ORDER_MOTHER",
+          "date": {
+            "year": 1820,
+            "month": 0,
+            "day": 0,
+            "end_year": null,
+            "qualifier": "exact",
+            "sort_value": 2385801
+          },
+          "split": null,
+          "status": "M",
+          "child_order_by_parents": [
+            {
+              "father": "I_ORDER_FATHER",
+              "mother": "I_ORDER_MOTHER",
+              "children": [
+                "I_ORDER_OLDEST",
+                "I_ORDER_MIDDLE",
+                "I_ORDER_YOUNGEST"
+              ]
+            }
+          ]
+        },
+        {
+          "handle": "F_ORDER_SECOND",
+          "id": "F_ORDER_SECOND",
+          "father": "I_ORDER_FATHER",
+          "mother": "I_ORDER_PARTNER",
+          "date": null,
+          "split": null,
+          "status": "M",
+          "child_order_by_parents": [
+            {
+              "father": "I_ORDER_FATHER",
+              "mother": "I_ORDER_PARTNER",
+              "children": []
+            }
+          ]
+        }
+      ],
+      "has_biological_descendants": true,
+      "marriages": [
+        {
+          "spouse": "I_ORDER_MOTHER",
+          "status": "M",
+          "date": {
+            "year": 1820,
+            "month": 0,
+            "day": 0,
+            "end_year": null,
+            "qualifier": "exact",
+            "sort_value": 2385801
+          },
+          "split": null
+        },
+        {
+          "spouse": "I_ORDER_PARTNER",
+          "status": "M",
+          "date": null,
+          "split": null
+        }
+      ],
+      "birth_fallback": null,
+      "death_fallback": null,
+      "recorded_birth": "1800",
+      "recorded_death": null
+    },
+    "I_ORDER_PARTNER": {
+      "id": "I_ORDER_PARTNER",
+      "name": "Synthetic Partner",
+      "name_parts": [
+        "Synthetic",
+        "Partner",
+        [
+          [
+            "",
+            "Partner",
+            ""
+          ]
+        ],
+        ""
+      ],
+      "sex": "F",
+      "birth": {
+        "year": 1800,
+        "month": 0,
+        "day": 0,
+        "end_year": null,
+        "qualifier": "exact",
+        "sort_value": 2378497
+      },
+      "death": null,
+      "life_events": [],
+      "alive": "Y",
+      "father": "",
+      "mother": "",
+      "biological_parent_pairs": [],
+      "parent_family_handle": null,
+      "families": [
+        {
+          "handle": "F_ORDER_SECOND",
+          "id": "F_ORDER_SECOND",
+          "father": "I_ORDER_FATHER",
+          "mother": "I_ORDER_PARTNER",
+          "date": null,
+          "split": null,
+          "status": "M",
+          "child_order_by_parents": [
+            {
+              "father": "I_ORDER_FATHER",
+              "mother": "I_ORDER_PARTNER",
+              "children": []
+            }
+          ]
+        }
+      ],
+      "has_biological_descendants": false,
+      "marriages": [
+        {
+          "spouse": "I_ORDER_FATHER",
+          "status": "M",
+          "date": null,
+          "split": null
+        }
+      ],
+      "birth_fallback": null,
+      "death_fallback": null,
+      "recorded_birth": "1800",
+      "recorded_death": null
+    }
+  },
+  "selection": {
+    "choices": [
+      {
+        "xref": "F_ORDER_FIRST",
+        "h": "I_ORDER_FATHER",
+        "m": "I_ORDER_MOTHER",
+        "label": "Synthetic Father + Synthetic Mother — 1820"
+      },
+      {
+        "xref": "F_ORDER_SECOND",
+        "h": "I_ORDER_FATHER",
+        "m": "I_ORDER_PARTNER",
+        "label": "Synthetic Father + Synthetic Partner"
+      }
+    ],
+    "selected": "F_ORDER_SECOND",
+    "focus": null,
+    "message": null
+  },
+  "warnings": []
+}

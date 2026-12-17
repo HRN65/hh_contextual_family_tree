@@ -43,6 +43,9 @@ use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Settings\ChartSettings;
                 <input type="number" class="form-control" id="<?= e($id) ?>" name="options[<?= e($key) ?>]"
                        min="<?= $field['min'] ?>" max="<?= $field['max'] ?>" step="<?= $field['step'] ?>"
                        value="<?= e((string) $options[$key]) ?>" required>
+                <?php if (isset($field['help'])) : ?>
+                    <div class="form-text"><?= e($field['help']) ?></div>
+                <?php endif ?>
             <?php endif ?>
         </div>
     <?php endforeach ?>

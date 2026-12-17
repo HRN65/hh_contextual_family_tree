@@ -68,8 +68,9 @@ final class RendererMessages
             'Divorce recorded' => I18N::translate('Divorce recorded'),
             'Divorce date known' => I18N::translate('Divorce date known'),
             'Missing dates' => I18N::translate('Missing dates'),
-            'Previous marriage' => I18N::translate('Previous marriage'),
-            'Subsequent marriage' => I18N::translate('Subsequent marriage'),
+            'Previous family' => I18N::translate('Previous family'),
+            'Subsequent family' => I18N::translate('Subsequent family'),
+            'Further ancestry recorded' => I18N::translate('Further ancestry recorded'),
             'Children' => MoreI18N::xlate('Children'),
             'Without further news' => I18N::translate('Without further news'),
             'Died in infancy (under 5 years)' => I18N::translate('Died in infancy (under 5 years)'),
@@ -80,8 +81,8 @@ final class RendererMessages
             'Direct ancestor (connecting arrow)' => I18N::translate('Direct ancestor (connecting arrow)'),
             'Date prefixes: ~ estimated, < before, > after, ? unknown.' =>
                 I18N::translate('Date prefixes: ~ estimated, < before, > after, ? unknown.'),
-            'Dashed empty box: insufficient dates; one edge tick per other marriage.' =>
-                I18N::translate('Dashed empty box: insufficient dates; one edge tick per other marriage.'),
+            'Dashed empty box: insufficient dates; one edge tick per other family.' =>
+                I18N::translate('Dashed empty box: insufficient dates; one edge tick per other family.'),
         ];
     }
 

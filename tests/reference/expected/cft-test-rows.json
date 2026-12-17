@@ -16,6 +16,10 @@
       "child_ids": [
         "I_ROOT"
       ],
+      "family_after_h": 0,
+      "family_after_m": 0,
+      "family_before_h": 0,
+      "family_before_m": 0,
       "filhos": 1,
       "genero": "F",
       "ger": 1,
@@ -83,6 +87,10 @@
       "child_ids": [
         "I_FATHER"
       ],
+      "family_after_h": 1,
+      "family_after_m": 1,
+      "family_before_h": 0,
+      "family_before_m": 0,
       "filhos": 1,
       "genero": "M",
       "ger": 2,
@@ -150,6 +158,10 @@
       "child_ids": [
         "I_MOTHER"
       ],
+      "family_after_h": 1,
+      "family_after_m": 1,
+      "family_before_h": 1,
+      "family_before_m": 1,
       "filhos": 1,
       "genero": "F",
       "ger": 2,
@@ -218,6 +230,10 @@
         "I_UNCLE",
         "I_AUNT"
       ],
+      "family_after_h": 0,
+      "family_after_m": 0,
+      "family_before_h": 0,
+      "family_before_m": 0,
       "filhos": 2,
       "genero": "MO",
       "ger": 3,
@@ -370,6 +386,10 @@
         "I_UNCLE",
         "I_AUNT"
       ],
+      "family_after_h": 0,
+      "family_after_m": 0,
+      "family_before_h": 0,
+      "family_before_m": 0,
       "filhos": 2,
       "genero": "MO",
       "ger": 3,
@@ -760,5 +780,5 @@
     }
   ],
   "schema": "cft-rows/1",
-  "upstream_commit": "c1772e83b9c87a153642bf16578404f9af9fcf07"
+  "upstream_commit": "874dbbf513e51b382c01f23f9340b36065e62b79"
 }

@@ -70,7 +70,8 @@ measures. CFT has no dependency on that module or `hh_privacy_assistant`.
 
 * Entry from the Charts menu, an individual-box menu or a family-page button.
 * Person search and selection of the root family, including unions of both partners.
-* Chronological family choices with both partner names and the marriage year when visible.
+* Family choices follow the recorded family order, with both partner names and
+  the marriage year when visible. Children retain their recorded order even without birth dates.
 * One to six ancestor generations above the root couple; the root couple is additional.
 * Disproven parent–child links are excluded from biological ancestry; challenged
   links remain included with a notice in the person popup.
@@ -114,7 +115,7 @@ keyboard controls, examples, privacy behavior and troubleshooting.
 ## 🧩 Architecture
 
 PHP reads only the permitted webtrees data and supplies it to a local Pyodide
-module worker. The unchanged CFT 0.9.3 calculation and renderer create the SVG;
+module worker. The unchanged CFT 1.0.0 calculation and renderer create the SVG;
 JavaScript supplies webtrees controls, safe interaction and export around it.
 The runtime, original sources and GPL-approved Cairo/Pango stand-ins are bundled
 locally. There is no CDN requirement and no runtime Composer installation.
@@ -175,7 +176,8 @@ existing translation hook. [Translation workflow](docs/translations.md).
 ## 🙏 Credits
 
 * **José Luís Cabral de Moura Borges**, University of Porto, for the CFT design,
-  research paper, original Gramps implementation and support for this adaptation.
+  research paper, original Gramps implementation and support for this adaptation,
+  including the family-order improvements and adjustable box widths in CFT 1.0.0.
   [Original project](https://github.com/jlmborges/ContextualFamilyTrees) ·
   [Project website](https://pages.up.pt/~up211706/cft/contextual-family-tree.html).
 * **Doug Blank** for demonstrating unchanged CFT rendering in Gramps Connect,

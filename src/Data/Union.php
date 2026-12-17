@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 namespace Hartenthaler\Webtrees\Module\ContextualFamilyTree\Data;
 
-// Adapter semantics derived from CFT 0.9.3 cft_gramps_adapter.py,
-// upstream c1772e83b9c87a153642bf16578404f9af9fcf07.
-// Compute/render reference: c1772e83b9c87a153642bf16578404f9af9fcf07.
+// Adapter semantics derived from CFT 1.0.0 cft_gramps_adapter.py,
+// upstream 874dbbf513e51b382c01f23f9340b36065e62b79.
+// Compute/render reference: 874dbbf513e51b382c01f23f9340b36065e62b79.
 // Copyright (C) 2019-2026 José Luís Cabral de Moura Borges (original, GPL-2.0-or-later)
 // Copyright (C) 2026 Hermann Hartenthaler (webtrees adapter)
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Merge semantics adapted from cft_gramps_adapter.py, José Luís Borges,
-// GPL-2.0-or-later, upstream CFT 0.9.3 c1772e83b9c87a153642bf16578404f9af9fcf07.
+// GPL-2.0-or-later, upstream CFT 1.0.0 874dbbf513e51b382c01f23f9340b36065e62b79.
 
 final readonly class Union
 {

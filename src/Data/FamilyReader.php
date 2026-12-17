@@ -9,9 +9,9 @@ use Fisharebest\Webtrees\I18N;
 use Fisharebest\Webtrees\Individual;
 use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Privacy\VisibilityPolicy;
 
-// Adapter semantics derived from CFT 0.9.3 cft_gramps_adapter.py,
-// upstream c1772e83b9c87a153642bf16578404f9af9fcf07.
-// Compute/render reference: c1772e83b9c87a153642bf16578404f9af9fcf07.
+// Adapter semantics derived from CFT 1.0.0 cft_gramps_adapter.py,
+// upstream 874dbbf513e51b382c01f23f9340b36065e62b79.
+// Compute/render reference: 874dbbf513e51b382c01f23f9340b36065e62b79.
 // Copyright (C) 2019-2026 José Luís Cabral de Moura Borges (original, GPL-2.0-or-later)
 // Copyright (C) 2026 Hermann Hartenthaler (webtrees adapter)
 // SPDX-License-Identifier: GPL-3.0-or-later
@@ -27,6 +27,9 @@ final class FamilyReader
 
     /** @var array<string,list<array{family:Family,status:string}>> */
     private array $birthLinks = [];
+
+    /** @var array<string,array<string,mixed>> */
+    private array $familyRecords = [];
 
     public function __construct(private readonly VisibilityPolicy $visibility)
     {
@@ -204,6 +207,30 @@ final class FamilyReader
             }
         }
         return array_values($children);
+    }
+
+    /** Source FAMS/CHIL order, restricted to authorized biological links, including STAT.
+     *  @return list<array<string,mixed>>
+     */
+    public function familyRecords(Individual $person): array
+    {
+        $records = [];
+        foreach ($this->spouseFamilies($person) as $family) {
+            $id = $family->xref();
+            if (!isset($this->familyRecords[$id])) {
+                [$h, $m] = $this->partners($family);
+                $father = $h?->xref() ?? '';
+                $mother = $m?->xref() ?? '';
+                $union = $this->union($family, '');
+                $children = array_map(static fn (Individual $child): string => $child->xref(), $this->children($family));
+                $this->familyRecords[$id] = ['handle' => $id, 'id' => $id,
+                    'father' => $father, 'mother' => $mother,
+                    'date' => $union->date, 'split' => $union->split, 'status' => $union->status,
+                    'child_order_by_parents' => [['father' => $father, 'mother' => $mother, 'children' => $children]]];
+            }
+            $records[] = $this->familyRecords[$id];
+        }
+        return $records;
     }
 
     public function union(Family $family, string $spouse): Union

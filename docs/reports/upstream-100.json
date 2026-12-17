@@ -1,0 +1,226 @@
+{
+  "cft_commit": "874dbbf513e51b382c01f23f9340b36065e62b79",
+  "core": {
+    "core22": {
+      "reader_settings_privacy_tests": 29,
+      "reader_settings_privacy_assertions": 471,
+      "http_translation_tests": 25,
+      "http_translation_assertions": 1455,
+      "http_translation_skipped": 0
+    },
+    "core23": {
+      "reader_settings_privacy_tests": 29,
+      "reader_settings_privacy_assertions": 471,
+      "http_translation_tests": 25,
+      "http_translation_assertions": 1451,
+      "http_translation_skipped": 1,
+      "skip_reason": "Aura-only inherited-route-default test does not apply to the 2.3 router."
+    }
+  },
+  "original_sha256": {
+    "cft_preprocessing.py": "ea46d8e0ffc6b5c2e5111c163834d52315f3195640823f1ab9050ffab9a908ad",
+    "cft_cairo_renderer.py": "00265c79a077a7e47c8aded59bb15eaefd0e633678315b2d00375da3fc98c9a6"
+  },
+  "svg": {
+    "worker_type": "module",
+    "csp": "none (explicit loader regression)",
+    "schema": "cft-svg-contract/1",
+    "cft_commit": "874dbbf513e51b382c01f23f9340b36065e62b79",
+    "binding_commit": "8a6d010a46b314e69bd339dc548243e654f37462",
+    "browser": "159.0.4402.55",
+    "rendered_pairs": 48,
+    "option_profiles": 8,
+    "family_roles": [
+      {
+        "hSex": "O",
+        "mSex": "F",
+        "childSex": "O",
+        "left": "I1",
+        "right": "I2"
+      },
+      {
+        "hSex": "M",
+        "mSex": "O",
+        "childSex": "O",
+        "left": "I1",
+        "right": "I2"
+      },
+      {
+        "hSex": "O",
+        "mSex": "O",
+        "childSex": "O",
+        "left": "I1",
+        "right": "I2"
+      },
+      {
+        "hSex": "F",
+        "mSex": "M",
+        "childSex": "O",
+        "left": "I1",
+        "right": "I2"
+      }
+    ],
+    "direct_probes": [
+      "fill-rule",
+      "clip-rule",
+      "text-decoration",
+      "escaped-text",
+      "quoted-font",
+      "vertical-clip",
+      "horizontal-clip"
+    ],
+    "guards": {
+      "rejected": 31,
+      "scoped_svgs": 4,
+      "export_ids": 2
+    },
+    "rendered_tags": [
+      "clipPath",
+      "g",
+      "path",
+      "rect",
+      "svg",
+      "text",
+      "tspan"
+    ],
+    "rendered_attributes": [
+      "clip-path",
+      "d",
+      "data-gramplet-drawing",
+      "fill",
+      "fill-opacity",
+      "font-family",
+      "font-size",
+      "height",
+      "id",
+      "stroke",
+      "stroke-dasharray",
+      "stroke-linecap",
+      "stroke-linejoin",
+      "stroke-miterlimit",
+      "stroke-width",
+      "style",
+      "transform",
+      "viewBox",
+      "width",
+      "x",
+      "xml:space",
+      "xmlns",
+      "y"
+    ],
+    "external_requests": [],
+    "unexpected_requests": []
+  },
+  "reference_tests": 14,
+  "runtime_tests": 16,
+  "reference_differences": {
+    "sample": [],
+    "cft-test": [
+      [
+        "$.rows[0].family_after_h",
+        "<missing>",
+        0
+      ],
+      [
+        "$.rows[0].family_after_m",
+        "<missing>",
+        0
+      ],
+      [
+        "$.rows[0].family_before_h",
+        "<missing>",
+        0
+      ],
+      [
+        "$.rows[0].family_before_m",
+        "<missing>",
+        0
+      ],
+      [
+        "$.rows[1].family_after_h",
+        "<missing>",
+        1
+      ],
+      [
+        "$.rows[1].family_after_m",
+        "<missing>",
+        1
+      ],
+      [
+        "$.rows[1].family_before_h",
+        "<missing>",
+        0
+      ],
+      [
+        "$.rows[1].family_before_m",
+        "<missing>",
+        0
+      ],
+      [
+        "$.rows[2].family_after_h",
+        "<missing>",
+        1
+      ],
+      [
+        "$.rows[2].family_after_m",
+        "<missing>",
+        1
+      ],
+      [
+        "$.rows[2].family_before_h",
+        "<missing>",
+        1
+      ],
+      [
+        "$.rows[2].family_before_m",
+        "<missing>",
+        1
+      ],
+      [
+        "$.rows[3].family_after_h",
+        "<missing>",
+        0
+      ],
+      [
+        "$.rows[3].family_after_m",
+        "<missing>",
+        0
+      ],
+      [
+        "$.rows[3].family_before_h",
+        "<missing>",
+        0
+      ],
+      [
+        "$.rows[3].family_before_m",
+        "<missing>",
+        0
+      ],
+      [
+        "$.rows[6].family_after_h",
+        "<missing>",
+        0
+      ],
+      [
+        "$.rows[6].family_after_m",
+        "<missing>",
+        0
+      ],
+      [
+        "$.rows[6].family_before_h",
+        "<missing>",
+        0
+      ],
+      [
+        "$.rows[6].family_before_m",
+        "<missing>",
+        0
+      ]
+    ]
+  },
+  "limitations": [
+    "8 selected option profiles, not the full 66-profile matrix",
+    "Local Edge/Pyodide renderer; no production-server test",
+    "New Norwegian strings remain untranslated; English fallback applies"
+  ]
+}

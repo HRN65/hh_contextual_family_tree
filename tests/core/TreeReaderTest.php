@@ -32,7 +32,7 @@ final class TreeReaderTest extends TestCase
     {
         $reader = new TreeReader($this->role('admin'));
         $own = $reader->rootFamilies('I_MULTI');
-        self::assertSame(['F_MULTI1', 'F_MULTI2', 'F_ANUL_DATED', 'F_MULTI3'], array_column($own->choices, 'xref'));
+        self::assertSame(['F_MULTI1', 'F_MULTI2', 'F_MULTI3', 'F_ANUL_DATED'], array_column($own->choices, 'xref'));
         self::assertNull($own->focus);
         self::assertSame('F_MULTI2', $reader->rootFamilies('I_MULTI', 'F_MULTI2')->selected);
         self::assertCount(3, $reader->rootFamilies('I_MULTI', 'F_MULTI2')->choices);
@@ -82,7 +82,7 @@ final class TreeReaderTest extends TestCase
         }
     }
 
-    public function testInitialRootAndChoicesUseMarriageDateThenFamilyId(): void
+    public function testInitialRootAndChoicesUseStoredFamilyOrderWithoutDates(): void
     {
         foreach ([
             "0 @I_ROOTSORT_M@ INDI\n1 NAME Initial /Partner/\n1 BIRT\n2 DATE 1800"
@@ -97,9 +97,9 @@ final class TreeReaderTest extends TestCase
         }
         $reader = new TreeReader($this->role('admin'));
         $selection = $reader->rootFamilies('I_ROOTSORT_M');
-        self::assertSame('F_ROOTSORT_A', $selection->selected);
-        self::assertSame(['F_ROOTSORT_A', 'F_ROOTSORT_B', 'F_ROOTSORT_UNKNOWN'], array_column($selection->choices, 'xref'));
-        self::assertSame('Initial Partner + Other Partner — 1820', $selection->choices[0]['label']);
+        self::assertSame('F_ROOTSORT_UNKNOWN', $selection->selected);
+        self::assertSame(['F_ROOTSORT_UNKNOWN', 'F_ROOTSORT_B', 'F_ROOTSORT_A'], array_column($selection->choices, 'xref'));
+        self::assertSame('Initial Partner + Other Partner', $selection->choices[0]['label']);
         self::assertSame($selection->selected, $reader->rootFamilies('I_ROOTSORT_F')->selected);
     }
 

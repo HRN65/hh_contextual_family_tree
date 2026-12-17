@@ -12,9 +12,9 @@ use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Privacy\VisibilityPolicy;
 use InvalidArgumentException;
 use LengthException;
 
-// Adapter semantics derived from CFT 0.9.3 cft_gramps_adapter.py,
-// upstream c1772e83b9c87a153642bf16578404f9af9fcf07.
-// Compute/render reference: c1772e83b9c87a153642bf16578404f9af9fcf07.
+// Adapter semantics derived from CFT 1.0.0 cft_gramps_adapter.py,
+// upstream 874dbbf513e51b382c01f23f9340b36065e62b79.
+// Compute/render reference: 874dbbf513e51b382c01f23f9340b36065e62b79.
 // Copyright (C) 2019-2026 José Luís Cabral de Moura Borges (original, GPL-2.0-or-later)
 // Copyright (C) 2026 Hermann Hartenthaler (webtrees adapter)
 // SPDX-License-Identifier: GPL-3.0-or-later
@@ -63,30 +63,41 @@ final readonly class TreeReader
     private function completeFamilies(array $families, FamilyReader $reader): array
     {
         $complete = [];
-        $dates = [];
         foreach ($families as $family) {
             if ($this->choice($family, $reader) !== null) {
                 $complete[$family->xref()] = $family;
-                $dates[$family->xref()] = $reader->union($family, '')->date;
             }
         }
-        uasort($complete, static fn (Family $a, Family $b): int =>
-            Union::compareDates($dates[$a->xref()], $dates[$b->xref()]) ?: strcmp($a->xref(), $b->xref()));
         return array_values($complete);
     }
 
     /** @return list<array{xref:string,h:string,m:string,label:string}> */
-    private function coupleChoices(Family $selected, FamilyReader $reader): array
+    private function coupleChoices(Family $selected, FamilyReader $reader, Individual $active): array
     {
-        $families = [$selected];
-        foreach ($reader->partners($selected) as $partner) {
+        $partners = $reader->partners($selected);
+        if ($partners[1]?->xref() === $active->xref()) {
+            $partners = array_reverse($partners);
+        }
+        $families = [];
+        $sequences = [];
+        foreach ($partners as $partner) {
+            $sequence = [];
             if ($partner !== null) {
-                array_push($families, ...$reader->spouseFamilies($partner));
+                foreach ($reader->spouseFamilies($partner) as $family) {
+                    $families[$family->xref()] = $family;
+                    $sequence[] = $family->xref();
+                }
             }
+            $sequences[] = $sequence;
+        }
+        $order = FamilyOrder::merge($sequences[0], $sequences[1]);
+        $families[$selected->xref()] = $selected;
+        if (!in_array($selected->xref(), $order, true)) {
+            $order[] = $selected->xref();
         }
         $choices = [];
-        foreach ($this->completeFamilies($families, $reader) as $family) {
-            $choice = $this->choice($family, $reader);
+        foreach ($order as $id) {
+            $choice = $this->choice($families[$id], $reader);
             if ($choice !== null) {
                 $choices[] = $choice;
             }
@@ -155,7 +166,7 @@ final readonly class TreeReader
         }
         $isOwn = in_array($selected->xref(), array_map(static fn (Family $f): string => $f->xref(), $own), true);
         $isOrigin = in_array($selected->xref(), array_map(static fn (Family $f): string => $f->xref(), $origins), true);
-        return new RootSelection($this->coupleChoices($selected, $reader), $selected->xref(),
+        return new RootSelection($this->coupleChoices($selected, $reader, $person), $selected->xref(),
             !$isOwn && $isOrigin ? $person->xref() : null, null);
     }
 

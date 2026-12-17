@@ -95,6 +95,24 @@ final class ChartSettingsTest extends TestCase
         self::assertSame(GenerationLimits::MAX, $settings->generations());
     }
 
+    public function testStableRendererOptionsPreserveSavedNameLength(): void
+    {
+        $module = $GLOBALS['cft_module'];
+        $module->setPreference('chart_options', '{}');
+        $settings = new ChartSettings($module);
+        self::assertSame(25, $settings->defaults()['name_length']);
+        $module->setPreference('chart_options', '{"name_length":7}');
+        self::assertSame(7, $settings->defaults()['name_length']);
+        $settings->saveUser(['name_length' => 12, 'box_width_factor' => 4,
+            'long_return_offset_x' => -5, 'long_return_offset_y' => 5]);
+        self::assertSame(12, $settings->effective()['name_length']);
+        self::assertSame(3.0, $settings->effective()['box_width_factor']);
+        self::assertSame(-1.0, $settings->effective()['long_return_offset_x']);
+        self::assertSame(1.0, $settings->effective()['long_return_offset_y']);
+        $settings->resetUser();
+        self::assertSame(7, $settings->effective()['name_length']);
+    }
+
     public function testAdminPageAndFamilyButtonSwitch(): void
     {
         $module = $GLOBALS['cft_module'];

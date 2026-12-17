@@ -23,6 +23,28 @@ contents = importlib.import_module('package_contents')
 
 
 class RuntimeTest(unittest.TestCase):
+    def test_source_order_from_real_reader_preserves_missing_dates_and_family_ticks(self):
+        fixtures = ROOT / 'tests/runtime/fixtures/source-order'
+        for family, before, after in [('F_ORDER_FIRST', 0, 1), ('F_ORDER_SECOND', 1, 0)]:
+            document = json.loads((fixtures / (family + '.json')).read_text(encoding='utf-8'))
+            rows, _ = adapter.prepare(document)
+            self.assertEqual((rows[0]['family_before_h'], rows[0]['family_after_h']), (before, after))
+            if family == 'F_ORDER_FIRST':
+                self.assertEqual(rows[0]['child_ids'], ['I_ORDER_OLDEST', 'I_ORDER_MIDDLE', 'I_ORDER_YOUNGEST'])
+                self.assertEqual(rows[0]['status'][1], 'i')
+                self.assertIsNone(document['people']['I_ORDER_MIDDLE']['birth'])
+                # Private existence may be shown, but receives no recorded position.
+                document['people']['private-synthetic'] = dict(
+                    id='private-synthetic', name='', name_parts=['', '', [], ''], sex='U', alive='U',
+                    birth=None, death=None, life_events=[], father='I_ORDER_FATHER', mother='I_ORDER_MOTHER',
+                    biological_parent_pairs=[['I_ORDER_FATHER', 'I_ORDER_MOTHER']], marriages=[],
+                    has_biological_descendants=False, private=True)
+                rows, _ = adapter.prepare(document)
+                self.assertEqual(rows[0]['child_ids'][-1], 'private-synthetic')
+        document = json.loads((fixtures / 'komplex.json').read_text(encoding='utf-8'))
+        rows, _ = adapter.prepare(document)
+        self.assertEqual((rows[0]['family_before_h'], rows[0]['family_after_h']), (0, 1))
+
     def test_original_legend_labels_are_extractable(self):
         tree = ast.parse((RUNTIME / 'cft_cairo_renderer.py').read_text(encoding='utf-8'))
         required = set()
@@ -133,6 +155,7 @@ class RuntimeTest(unittest.TestCase):
             self.assertEqual({name for name in files if '/resources/js/' in name}, {
                 'hh_contextual_family_tree/resources/js/cft.min.js',
                 'hh_contextual_family_tree/resources/js/family-page.js',
+                'hh_contextual_family_tree/resources/js/runtime-check.min.js',
             })
             contents.verify_archive(ROOT / 'build/hh_contextual_family_tree-test.zip',
                                     contents.production_files(ROOT, manifest))

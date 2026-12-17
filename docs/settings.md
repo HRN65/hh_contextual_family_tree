@@ -32,12 +32,14 @@ colors and re-enables the family-page button. Personal user overrides are retain
 | Maximum lifespan | 95; 65–130 years, for layout estimates, not privacy rules |
 | Dates, ages, other marriages, title, footer | on |
 | Font size factor | 1.0; 0.5–2.0 |
-| Name length | 7; 4–30 |
+| Name word length | 25; 4–30; explicitly saved values are retained |
+| Box width factor | 1.0; 0.5–3.0, step 0.1 |
 | Automatic couple timespan | on |
 | Fixed years per box height | 100; 100–250, used when automatic span is off |
 | Palette | CFT paper palette or administrator module palette |
 | Return-arrow vertical clearance | 1.0; 0–2.5 |
 | Long-arrow horizontal/vertical offsets | 0; −1 to 1 |
+| Long-return-arrow horizontal/vertical offsets | 0; −1 to 1 |
 
 The administrator chooses male, female, other and unknown module colors. Both
 palettes keep a white background. All other original renderer settings retain their
@@ -107,3 +109,10 @@ names and parent links, independently of extension-specific location classes.
 A private/missing parent stops the hierarchy at the visible prefix; a private
 root/name is omitted. Cyclic hierarchies or more than 32 levels are omitted.
 No protected identifiers, counts or placeholders are transmitted.
+
+## Stable CFT 1.0.0
+
+The original name-word limit is now 25. Explicitly stored administrator and user
+values remain unchanged. Wider boxes use the available horizontal generation
+spacing; they do not enlarge fonts or child symbols. No automatic name-length
+mode or quick selector has been introduced. See [integration notes](upstream-100.md).

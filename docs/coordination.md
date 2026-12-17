@@ -1,13 +1,13 @@
 # Abstimmung mit José Luís Borges und Doug Blank
 
-Stand: 16. Dezember 2026.
+Stand: 17. Dezember 2026.
 
 José unterstützt die webtrees-Portierung und den weiteren Austausch. Adoption und
 Pflege sind als Erweiterungsthemen für Phase 3 abgestimmt, noch nicht als konkrete
 Darstellung entschieden. Zeitachse und Annotationen werden ebenfalls weiter
 abgestimmt. Urheberschaft, Original und Paper bleiben deutlich genannt.
 
-CFT 0.9.3 (`c1772e83b9c87a153642bf16578404f9af9fcf07`) ist unverändert eingebunden.
+CFT 1.0.0 (`874dbbf513e51b382c01f23f9340b36065e62b79`) ist unverändert eingebunden.
 Geschlecht Other/Unknown (#44), Rufnamen (#46) und die Familienauswahl über beide
 Partner (#47) sind im Modul übernommen. Der Fork bleibt für mögliche Beiträge
 zum Original erhalten; daraus folgt keine bereits versandte Upstream-Änderung.
@@ -55,7 +55,7 @@ Mit dem ersten öffentlichen Release beginnen ab 14. Dezember 2026 die offenen
 konzeptionellen Diskussionen mit José und Doug: Adoptiv-/Pflegeansichten (#29/#30),
 Zeitachse (#31) und Annotationen (#32). Bedeutung, Darstellung und Schnittstellen
 werden zuerst abgestimmt; es gibt noch keine pauschale Umsetzungszusage.
-#55 wartet nach Josés Zustimmung auf das nächste stabile CFT-Release. Performance ist als `performance` in #33 und #51
+#55 ist mit der Übernahme von CFT 1.0.0 umgesetzt und gezielt nachgewiesen. Performance ist als `performance` in #33 und #51
 markiert; der konkrete Ladefehler ab vier Generationen steht getrennt in #57.
 #28 betrifft die unabhängige webtrees-Theme-/Bedienintegration.
 
@@ -94,3 +94,19 @@ Zu #64 möchte José die Diskussion später führen. Der Issue bleibt offen; Sta
 Künftige Themen werden nach Schwerpunkt im Original-CFT-Repository oder im webtrees-Modul behandelt: gemeinsames Design und Renderer im Original, webtrees-Datenübergabe, Datenschutz und Bedienintegration hier. Übergreifende Aufgaben werden gegenseitig verlinkt; kein paralleler Renderer-Fork.
 
 #58 ist als bereits unterstützter Legendenexport geschlossen. Der Nutzer ro-la und der Maintainer bestätigen die Behebung von #62 nach dem Update; dieser Issue ist ebenfalls geschlossen.
+
+## CFT 1.0.0 – 17. Dezember 2026
+
+Das angekündigte Release liegt vor und ist bytegleich eingebunden (#55).
+Explizite CHIL-/FAMS-Listen, Wurzelfamilie und aktive Partnerpriorität sind im
+Adapter umgesetzt; Reihenfolgen und Familienmarken sind mit synthetischen Fällen
+und `komplex.ged` geprüft. Popup-Ereignisse bleiben chronologisch.
+
+#64: Upstream-Standard 25 für ungesetzte Namenslängen, Kartenbreitenfaktor und
+neue Rückkehrpfeil-Offsets übernommen. Gespeicherte Werte bleiben erhalten.
+Der Automatik-Entwurf entfällt; eine Schnelleinstellung wird später neu bewertet.
+Die Grundsatzfrage zur Kürzung bleibt auf Josés Wunsch offen.
+
+Die soziale/rechtliche Erweiterung aus [Original-Issue #2](https://github.com/jlmborges/ContextualFamilyTrees/issues/2)
+ist hiervon unabhängig: `parent_links` und E-10 sind weiterhin nicht vereinbart.
+Aktuelle Abnahme: [CFT 1.0.0](upstream-100.md). Frühere datierte Wartestände sind historisch.

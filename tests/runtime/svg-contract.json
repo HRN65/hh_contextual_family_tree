@@ -1,10 +1,10 @@
 {
   "schema": "cft-svg-contract/1",
-  "cft_commit": "c1772e83b9c87a153642bf16578404f9af9fcf07",
+  "cft_commit": "874dbbf513e51b382c01f23f9340b36065e62b79",
   "pyodide": "314.0.8",
   "original_files": {
-    "cft_preprocessing.py": "2fdfe648357aff93192562fb6b348e3cc984f9424ba781a25d5cd547c32bf133",
-    "cft_cairo_renderer.py": "7781ce70e6dd3400a8b72c16da3a22d7229d69b4f3d71e130334691b8efe93a6"
+    "cft_preprocessing.py": "ea46d8e0ffc6b5c2e5111c163834d52315f3195640823f1ab9050ffab9a908ad",
+    "cft_cairo_renderer.py": "00265c79a077a7e47c8aded59bb15eaefd0e633678315b2d00375da3fc98c9a6"
   },
   "binding_repository": "dsblank/gramps-connect",
   "binding_commit": "8a6d010a46b314e69bd339dc548243e654f37462",
@@ -24,6 +24,7 @@
     "arrow_return_vertical_clearance",
     "arrowhead_factor",
     "auto_couple_span",
+    "box_width_factor",
     "couple_time_span",
     "font_factor",
     "font_family",
@@ -31,6 +32,8 @@
     "long_arrow_curvature",
     "long_arrow_offset_x",
     "long_arrow_offset_y",
+    "long_return_offset_x",
+    "long_return_offset_y",
     "max_age",
     "missing_dot_factor",
     "multiple_marriages",
@@ -65,6 +68,14 @@
       -1.0,
       1.0
     ],
+    "long_return_offset_x": [
+      -1.0,
+      1.0
+    ],
+    "long_return_offset_y": [
+      -1.0,
+      1.0
+    ],
     "arrow_return_clearance": [
       0.0,
       2.5
@@ -72,6 +83,10 @@
     "arrow_return_vertical_clearance": [
       0.0,
       2.5
+    ],
+    "box_width_factor": [
+      0.5,
+      3.0
     ],
     "line_factor": [
       0.5,

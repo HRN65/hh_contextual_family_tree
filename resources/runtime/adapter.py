@@ -1,6 +1,7 @@
 """webtrees PeopleMap adapter; original compute/paint modules remain unchanged.
 
 Copyright (C) 2026 Hermann Hartenthaler, GPL-3.0-or-later.
+Family-order adapter semantics: CFT 1.0.0, upstream 874dbbf513e51b382c01f23f9340b36065e62b79.
 No Gramps-Connect code or replacement implementation is included here.
 """
 from contextlib import contextmanager
@@ -59,10 +60,18 @@ def prepare(document, *, infant_age=5, minor_age=18, max_age=95):
             date=CFTDate(**union['date']) if union.get('date') else None,
             split=CFTDate(**union['split']) if union.get('split') else None)
             for union in raw.get('marriages', [])]
+        if 'families' in raw:
+            person['families'] = [dict(family,
+                date=CFTDate(**family['date']) if family.get('date') else None,
+                split=CFTDate(**family['split']) if family.get('split') else None,
+                child_order_by_parents={(order['father'], order['mother']): order['children']
+                    for order in family.get('child_order_by_parents', [])})
+                for family in raw['families']]
         people[key] = person
     root = document['root']
     rows, others = compute(people, root['h'], root['m'], document['generations'],
-                           reference_year=document['reference_year'], infant_age=infant_age, minor_age=minor_age, max_age=max_age)
+                           reference_year=document['reference_year'], infant_age=infant_age, minor_age=minor_age,
+                           max_age=max_age, root_family_handle=document.get('selection', {}).get('selected'))
     for row in rows:
         statuses = list(row.get('status') or '')
         for index, person_id in enumerate(row.get('child_ids', [])):

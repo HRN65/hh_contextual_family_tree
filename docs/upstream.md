@@ -2,7 +2,7 @@
 
 - Original: <https://github.com/jlmborges/ContextualFamilyTrees>
 - Fork: <https://github.com/hartenthaler/ContextualFamilyTrees>
-- Gepinnter Ausgangsstand: `c1772e83b9c87a153642bf16578404f9af9fcf07` (Gramplet beta 0.9.3).
+- Aktueller Pin: `874dbbf513e51b382c01f23f9340b36065e62b79` (CFT 1.0.0 Stable).
 - Quellcode: `source/CFTGramplet/`; insbesondere `cft_preprocessing.py`,
   `cft_gramps_adapter.py`, `cft_cairo_renderer.py`, `cft_viewport.py` und `cft_person_details.py`.
 - Lizenz des Originals: GPL-2.0-or-later, © José Luís Cabral de Moura Borges.
@@ -71,3 +71,8 @@ Aktualisierung vom 13. Dezember 2026: Die Paketierung und Runtime-Abnahme aus
 Renderer mit Modul-Worker. Frühere Hinweise auf fehlende Bindings bzw. eine
 noch ausstehende Aktivierung beschreiben den damaligen Stand. Hardware-Messung
 auf einem echten schwachen Gerät bleibt #51. [Aktueller Einbindungsstand](runtime-integration.md).
+
+## Übernahme von CFT 1.0.0
+
+[Quellreihenfolge, Optionen, Prüfsummen und gezielte Abnahme](upstream-100.md).
+Die früheren datierten Abschnitte halten historische Pins fest.

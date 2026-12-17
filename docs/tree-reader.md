@@ -1,8 +1,12 @@
 # Datums- und TreeReader-Vertrag (CFT-05 bis CFT-08)
 
-Stand: 12. Dezember 2026. Implementierung gegen webtrees 2.2.6 und den gepinnten
+Stand: 17. Dezember 2026. Implementierung gegen webtrees 2.2.6 und den gepinnten
 2.3.0-dev-Core; Adapterregeln nach `cft_gramps_adapter.py` am Upstream-Commit
-`c1772e83b9c87a153642bf16578404f9af9fcf07`.
+`874dbbf513e51b382c01f23f9340b36065e62b79`.
+
+Die optionalen CFT-1.0.0-Familienfelder, explizite CHIL-/FAMS-Reihenfolge und
+Datenschutzgrenzen sind im [Übernahmebericht](upstream-100.md) dokumentiert.
+Die natürliche XREF-Sortierung der PeopleMap bestimmt keine Kinderreihenfolge.
 
 ## Aufgezeichnete Daten und Kalender
 

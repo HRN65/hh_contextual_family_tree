@@ -1,5 +1,16 @@
 # Projektplan und GitHub-Issues
 
+## Aktueller Stand CFT 1.0.0 – 17. Dezember 2026
+
+#55 ist umgesetzt: stabile Originaldateien, Quellreihenfolgen für Kinder/Familien,
+aktive Partnerpriorität und Familienmarken sind gezielt nachgewiesen.
+#64 bleibt für die Grundsatzfrage offen; Standard 25 und Kartenbreitenfaktor
+sind übernommen. Der Automatik-Plan entfällt, die Schnelleinstellung wird später
+neu bewertet. Die soziale/rechtliche Erweiterung (#29/#30, Original-Issue #2)
+bleibt separat in Abstimmung. [Details und Prüfgrenzen](upstream-100.md).
+
+Die folgenden datierten Abschnitte bewahren den damaligen Planungsstand.
+
 ## Phase 2 completion order
 
 Verbindlicher Arbeitsplan vom 13. Dezember 2026; ersetzt die historischen

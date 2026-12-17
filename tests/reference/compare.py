@@ -29,9 +29,9 @@ import sys
 from dataclasses import asdict, is_dataclass
 from pathlib import Path
 
-PINNED_COMMIT = 'c1772e83b9c87a153642bf16578404f9af9fcf07'
+PINNED_COMMIT = '874dbbf513e51b382c01f23f9340b36065e62b79'
 PINNED_FILE = 'source/CFTGramplet/cft_preprocessing.py'
-PINNED_SHA256 = '2fdfe648357aff93192562fb6b348e3cc984f9424ba781a25d5cd547c32bf133'
+PINNED_SHA256 = 'ea46d8e0ffc6b5c2e5111c163834d52315f3195640823f1ab9050ffab9a908ad'
 
 PEOPLE_SCHEMA = 'cft-people-map/1'
 ROWS_SCHEMA = 'cft-rows/1'
@@ -131,6 +131,13 @@ def decode_people(cft, document: dict) -> dict:
                               'date': decode_date(cft, m.get('date'), f'{where}.marriages[{i}].date'),
                               'split': decode_date(cft, m.get('split'), f'{where}.marriages[{i}].split')})
         p['marriages'] = marriages
+        if 'families' in raw:
+            p['families'] = [dict(family,
+                date=decode_date(cft, family.get('date'), where + '.families.date'),
+                split=decode_date(cft, family.get('split'), where + '.families.split'),
+                child_order_by_parents={(order['father'], order['mother']): tuple(order['children'])
+                    for order in family.get('child_order_by_parents', [])})
+                for family in raw['families']]
         people[key] = p
     return people
 
@@ -145,7 +152,8 @@ def compute_rows(cft, document: dict) -> dict:
         raise InputError('"reference_year" is required for reproducible results')
     rows, others = cft.compute(decode_people(cft, document), root.get('h'), root.get('m'),
                                generations=document.get('generations', 4),
-                               reference_year=document['reference_year'], **params)
+                               reference_year=document['reference_year'],
+                               root_family_handle=document.get('selection', {}).get('selected'), **params)
     return {'schema': ROWS_SCHEMA, 'upstream_commit': PINNED_COMMIT,
             'rows': to_json(rows), 'others': to_json(others)}
 
