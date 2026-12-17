@@ -1,0 +1,34 @@
+{
+  "nb": {
+    "messages": 127,
+    "template_messages": 127,
+    "missing": [],
+    "extra": [],
+    "empty": [],
+    "fuzzy": [],
+    "duplicates": [],
+    "format_mismatches": [],
+    "msgfmt_exit": 0,
+    "msgfmt_output": "127 translated messages.",
+    "mo_matches_po": true,
+    "mo_matches_recompiled_bytes": true,
+    "review_scope": "Correct ancestor/descendant confusion, obvious spelling and language-mixing errors; complete 17 missing messages. Further native review welcome.",
+    "mo_sha256": "63f0379464a8456dde33fdd8dc0e360b07ff4ed13af9da83bf067d15e10abced"
+  },
+  "nn": {
+    "messages": 127,
+    "template_messages": 127,
+    "missing": [],
+    "extra": [],
+    "empty": [],
+    "fuzzy": [],
+    "duplicates": [],
+    "format_mismatches": [],
+    "msgfmt_exit": 0,
+    "msgfmt_output": "127 translated messages.",
+    "mo_matches_po": true,
+    "mo_matches_recompiled_bytes": true,
+    "review_scope": "Correct ancestor/descendant confusion, obvious spelling and language-mixing errors; complete 17 missing messages. Further native review welcome.",
+    "mo_sha256": "318d1401a4998ed846ea822dc5f1feb343c8424f45000d8fdda6859f64e60d85"
+  }
+}

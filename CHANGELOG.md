@@ -1,6 +1,10 @@
 # Change log
 
-## Unreleased
+## 2.2.6.3 — 2026-12-18
+
+- Correct ancestor terminology and obvious errors in Norwegian Bokmål/Nynorsk,
+  and complete all current interface messages in both catalogs.
+- Fix update metadata for Custom Module Manager.
 
 - Update the unchanged original CFT calculation and renderer to stable 1.0.0
   (`874dbbf`), with thanks to José Luís Borges.

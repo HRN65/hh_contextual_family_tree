@@ -1,9 +1,10 @@
+# Minor corrections and missing interface strings: OpenAI Codex, 2026-12-18.
 msgid ""
 msgstr ""
 "Project-Id-Version: Contextual Family Tree\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-17 18:54+0100\n"
-"PO-Revision-Date: 2026-12-17 12:00+0100\n"
+"PO-Revision-Date: 2026-12-18 00:16+0100\n"
 "Last-Translator: HRN\n"
 "Language-Team: \n"
 "Language: nn\n"
@@ -85,7 +86,7 @@ msgstr "Klikk på ein person for å opne personsida. Bruk +/- for zoom, og 0 for
 
 #: resources/views/settings-admin.phtml:17
 msgid "These defaults apply to guests. Signed-in users can save their own chart preferences."
-msgstr "Desse innstillingane gjeld for besøkande. Innloggabrukarar kan lagre sine eigne innstillingar."
+msgstr "Desse standardinnstillingane gjeld for gjester. Innlogga brukarar kan lagre sine eigne diagraminnstillingar."
 
 #: resources/views/settings-admin.phtml:24
 msgid "Show the chart button on family pages"
@@ -97,35 +98,35 @@ msgstr "Diagrambakgrunnen er kvit i begge palettar, også ved eksport."
 
 #: resources/views/settings-admin.phtml:40
 msgid "Restore original chart defaults"
-msgstr "Tilbakestill til opphavelege innstillinger"
+msgstr "Tilbakestill til opphavlege diagraminnstillingar"
 
 #: resources/views/settings-admin.phtml:46
 msgid "Runtime self-test"
-msgstr ""
+msgstr "Sjølvtest av køyremiljøet"
 
 #: resources/views/settings-admin.phtml:47
 msgid "This check downloads the local runtime and starts Python without using family data."
-msgstr ""
+msgstr "Denne kontrollen lastar ned det lokale køyremiljøet og startar Python utan å bruke familiedata."
 
 #: resources/views/settings-admin.phtml:49
 msgid "Check runtime"
-msgstr ""
+msgstr "Kontroller køyremiljøet"
 
 #: resources/views/settings-admin.phtml:59
 msgid "Size (bytes)"
-msgstr ""
+msgstr "Storleik (byte)"
 
 #: resources/views/settings-admin.phtml:68
 msgid "Checking runtime…"
-msgstr ""
+msgstr "Kontrollerer køyremiljøet…"
 
 #: resources/views/settings-admin.phtml:69
 msgid "The runtime started successfully. No family data was used."
-msgstr ""
+msgstr "Køyremiljøet starta utan feil. Ingen familiedata vart brukte."
 
 #: resources/views/settings-admin.phtml:70
 msgid "The runtime check failed."
-msgstr ""
+msgstr "Kontrollen av køyremiljøet mislukkast."
 
 #: resources/views/settings-fields.phtml:19
 msgid "CFT paper palette"
@@ -137,7 +138,7 @@ msgstr "Modulpalett Administrator"
 
 #: resources/views/settings-user.phtml:26
 msgid "Only display preferences are saved in your user profile, never family tree data."
-msgstr "Kun visningspreferanser blir lagra i din brukarprofil, ingen data frå familietreet."
+msgstr "Berre visingsinnstillingar vert lagra i brukarprofilen din, aldri slektsdata."
 
 #: resources/views/settings-user.phtml:40
 msgid "Apply chart preferences"
@@ -173,7 +174,7 @@ msgstr "Serveren kontrollerer webtrees sine personvernreglar før data sendast t
 
 #: src/ContextualFamilyTreeModule.php:189
 msgid "Charts are calculated in the browser with local resources, without external rendering services."
-msgstr "Diagram vert kalkulert i nettlesaren med locale ressursar, utan bruk av eksterne ressursar for framstilling."
+msgstr "Diagram vert rekna ut i nettlesaren med lokale ressursar, utan eksterne tenester for framstilling."
 
 #: src/ContextualFamilyTreeModule.php:192
 msgid "Genealogical chart data stays in memory; the module does not save it in browser storage."
@@ -181,12 +182,12 @@ msgstr "Genealogiske diagramdata vert i minne; modulen lagrar dei ikkje i nettle
 
 #: src/Data/FamilyReader.php:124
 msgid "A disproven parent–child link was excluded. No biological parent family remains."
-msgstr ""
+msgstr "Ei avkrefta foreldre–barn-kopling vart utelaten. Ingen biologisk foreldrefamilie står att."
 
 #: src/Data/FamilyReader.php:133
 #, php-format
 msgid "The parent–child link to family %s is challenged."
-msgstr ""
+msgstr "Foreldre–barn-koplinga til familie %s er omstridd."
 
 #: src/Data/FamilyReader.php:167
 msgid "More than one visible biological parent couple is recorded; the first is used."
@@ -194,11 +195,11 @@ msgstr "Ved meir enn eitt par biologiske foreldre registrert; det første paret 
 
 #: src/Data/FamilyReader.php:268
 msgid "Repeated visible unions of the same couple have been combined."
-msgstr "Gjentekne synlege samanslutningar av same ektepar vert kombinert."
+msgstr "Gjentekne synlege familieband mellom dei same personane er slått saman."
 
 #: src/Data/TreeReader.php:165 src/Presentation/RendererMessages.php:54
 msgid "No accessible couple is available for this contextual family tree."
-msgstr "Ingen ektepar er tilgjengelege for det kontekstuelle familietreet."
+msgstr "Det finst ingen tilgjengelege par for dette kontekstuelle familietreet."
 
 #: src/Data/TreeReader.php:242 src/Data/TreeReader.php:257
 msgid "This family tree contains too many records for one request."
@@ -218,7 +219,7 @@ msgstr "Førespurte slektsdata er ikkje tilgjengelege."
 
 #: src/Http/ChartData.php:83
 msgid "The requested chart data exceeds the processing limit."
-msgstr "Dei førespurte diagramdata overskrid prosseseringsgrensa."
+msgstr "Dei førespurde diagramdataa overskrid handsamingsgrensa."
 
 #: src/Presentation/RendererMessages.php:17
 msgid "b."
@@ -243,7 +244,7 @@ msgstr "(startperson utan partner)"
 
 #: src/Presentation/RendererMessages.php:22
 msgid "Generated on {date}"
-msgstr "Generert  {date}"
+msgstr "Generert {date}"
 
 #: src/Presentation/RendererMessages.php:30
 msgid "The diagram is not yet available in this module version."
@@ -271,7 +272,7 @@ msgstr "Diagramlastinga blei avbroten."
 
 #: src/Presentation/RendererMessages.php:36
 msgid "The family data could not be loaded. Please try again."
-msgstr "Familiedata kunne ikkje lasta. Venlegast prøv igjen."
+msgstr "Familiedataa kunne ikkje lastast. Prøv igjen."
 
 #: src/Presentation/RendererMessages.php:37
 msgid "The diagram took too long to start. Please try again."
@@ -283,7 +284,7 @@ msgstr "Din nettlesar kunne ikkje starte diagrammet.  Venlegast prøv igjen, ell
 
 #: src/Presentation/RendererMessages.php:39
 msgid "The diagram could not be displayed. Please contact the site administrator."
-msgstr "Diagrammet kunne ikke visast. Venlegast kontakt administrator for nettsida."
+msgstr "Diagrammet kunne ikkje visast. Kontakt administratoren for nettstaden."
 
 #: src/Presentation/RendererMessages.php:47
 msgid "Make root"
@@ -311,7 +312,7 @@ msgstr "Ekteskap registrert"
 
 #: src/Presentation/RendererMessages.php:67
 msgid "Marriage date known"
-msgstr "Kjent dato for vielse"
+msgstr "Kjent vigselsdato"
 
 #: src/Presentation/RendererMessages.php:68
 msgid "Divorce recorded"
@@ -327,19 +328,19 @@ msgstr "Manglande datoar"
 
 #: src/Presentation/RendererMessages.php:71
 msgid "Previous family"
-msgstr ""
+msgstr "Tidlegare familie"
 
 #: src/Presentation/RendererMessages.php:72
 msgid "Subsequent family"
-msgstr ""
+msgstr "Seinare familie"
 
 #: src/Presentation/RendererMessages.php:73
 msgid "Further ancestry recorded"
-msgstr ""
+msgstr "Fleire anar er registrerte"
 
 #: src/Presentation/RendererMessages.php:75
 msgid "Without further news"
-msgstr "Utan videre informasjon"
+msgstr "Utan vidare opplysningar"
 
 #: src/Presentation/RendererMessages.php:76
 msgid "Died in infancy (under 5 years)"
@@ -351,7 +352,7 @@ msgstr "Døde som ung (5-17 år)"
 
 #: src/Presentation/RendererMessages.php:78
 msgid "Alive or died with no recorded descendants"
-msgstr "Levende eller død utan registrerte etterkomarar"
+msgstr "Levande eller død utan registrerte etterkomarar"
 
 #: src/Presentation/RendererMessages.php:79
 msgid "With partner but no recorded descendants"
@@ -363,7 +364,7 @@ msgstr "Med registrerte etterkomarar"
 
 #: src/Presentation/RendererMessages.php:81
 msgid "Direct ancestor (connecting arrow)"
-msgstr "Direkte etterkomarar"
+msgstr "Direkte ane (sambandspil)"
 
 #: src/Presentation/RendererMessages.php:83
 msgid "Date prefixes: ~ estimated, < before, > after, ? unknown."
@@ -371,7 +372,7 @@ msgstr "Prefiks for datoar: ~ estimert, < før, > etter, ? ukjent."
 
 #: src/Presentation/RendererMessages.php:85
 msgid "Dashed empty box: insufficient dates; one edge tick per other family."
-msgstr ""
+msgstr "Tom boks med stipla kant: utilstrekkelege datoar; éi kantmarkering for kvar annan familie."
 
 #: src/Presentation/RendererMessages.php:94
 msgid "Box height represents lifespan. Dotted edges mark missing dates; ~ marks an estimate."
@@ -411,7 +412,7 @@ msgstr "GEDCOM PLAC visingsformat"
 
 #: src/Settings/ChartSettings.php:38
 msgid "Follow the webtrees place display preference"
-msgstr "Bruk webtees sine innstillingar for vising av stadnamn"
+msgstr "Følg webtrees-innstillingane for vising av stadnamn"
 
 #: src/Settings/ChartSettings.php:39
 msgid "Complete place"
@@ -419,19 +420,19 @@ msgstr "Komplett stadnamn"
 
 #: src/Settings/ChartSettings.php:40
 msgid "Locality only"
-msgstr "Kun lavaste nivå"
+msgstr "Berre lågaste nivå"
 
 #: src/Settings/ChartSettings.php:41
 msgid "Locality and country name"
-msgstr "Lavaste nivå og namn på land"
+msgstr "Lågaste nivå og namn på land"
 
 #: src/Settings/ChartSettings.php:42
 msgid "Locality and two-letter country code"
-msgstr "Lavaste nivå og tobokstavs landskode"
+msgstr "Lågaste nivå og landskode med to bokstavar"
 
 #: src/Settings/ChartSettings.php:43
 msgid "Locality and three-letter country code"
-msgstr "Lavaste nivå og trebokstavs landskode"
+msgstr "Lågaste nivå og landskode med tre bokstavar"
 
 #: src/Settings/ChartSettings.php:45
 msgid "Default ancestor generations"
@@ -467,23 +468,23 @@ msgstr "Faktor for fontstorleik"
 
 #: src/Settings/ChartSettings.php:56
 msgid "Maximum name length in chart boxes"
-msgstr "Maksimal lengde på namn i diagrambokser"
+msgstr "Maksimal lengd på namn i diagramboksar"
 
 #: src/Settings/ChartSettings.php:58
 msgid "Box width factor"
-msgstr ""
+msgstr "Boksbreidd (faktor)"
 
 #: src/Settings/ChartSettings.php:60
 msgid "Adjust the width of individual boxes without changing their height, font size or child symbols. 1.0 is the original width. Each generation is limited separately by its available horizontal space."
-msgstr ""
+msgstr "Juster breidda på personboksane utan å endre høgda, skriftstorleiken eller barnesymbola. 1,0 er den opphavlege breidda. Kvar generasjon vert avgrensa av den tilgjengelege plassen i breidda."
 
 #: src/Settings/ChartSettings.php:61
 msgid "Determine the couple timespan automatically"
-msgstr "Kalkuler ektepar si livslengde automatisk"
+msgstr "Rekn ut tidsrommet til paret automatisk"
 
 #: src/Settings/ChartSettings.php:63
 msgid "Years per couple box height"
-msgstr "År pr ektepar bokshøgde"
+msgstr "År per bokshøgd for par"
 
 #: src/Settings/ChartSettings.php:65
 msgid "Chart color palette"
@@ -503,11 +504,11 @@ msgstr "Vertikal forskyving lang pil"
 
 #: src/Settings/ChartSettings.php:73
 msgid "Long return arrow offset X"
-msgstr ""
+msgstr "Vassrett forskyving av lange returpiler"
 
 #: src/Settings/ChartSettings.php:75
 msgid "Long return arrow offset Y"
-msgstr ""
+msgstr "Loddrett forskyving av lange returpiler"
 
 #: src/Settings/ChartSettings.php:174
 msgid "Module palette: male"

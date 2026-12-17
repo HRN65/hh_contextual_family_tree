@@ -1,7 +1,8 @@
-# Übersetzungen: Deutsch, Niederländisch, Englisch und Original-Renderer (#18)
+# Übersetzungen und Original-Renderer (#18)
 
-Englisch ist die Quellsprache und der normale Rückfall. Deutsch und Niederländisch werden als
-PO/MO gepflegt, mit einem gemeinsamen POT. Die Locale-Aliasse `de-DE`, `de-AT`,
+Englisch ist die Quellsprache und der normale Rückfall. Deutsch, Niederländisch
+sowie Norwegisch (Bokmål `nb` und Nynorsk `nn`) werden als PO/MO gepflegt, mit
+einem gemeinsamen POT. Die Locale-Aliasse `de-DE`, `de-AT`,
 `de-CH` sowie `nl-NL` und `nl-BE` (auch mit Unterstrich) verwenden den jeweiligen
 Sprachkatalog. Niederländisch stammt von [TheDutchJewel](https://github.com/TheDutchJewel),
 übernommen aus PR #56. Der Loader prüft Sprachcodes und lädt nur vorhandene MO-Dateien.
@@ -11,6 +12,17 @@ diesem Verzeichnis auf; Sicherungsdateien und andere Dateitypen bleiben außen v
 Auch Aktualisierung/Kompilierung und CI-Prüfung erfassen alle vorhandenen PO-Dateien.
 Für eine neue Sprache genügt es, ihren Katalog dort abzulegen und die passende
 MO-Datei zu kompilieren. Fehlende Übersetzungen fallen auf die Quellsprache zurück.
+
+Bokmål und Nynorsk stammen von **HRN**. Zum Release 2.2.6.3 wurden eindeutige
+Fehler korrigiert (insbesondere Vorfahr statt Nachkomme, englisches „and“ und
+Tippfehler) sowie die 17 noch fehlenden aktuellen Texte je Sprache ergänzt.
+Beide Kataloge enthalten nun 127 übersetzte Nachrichten ohne leere oder
+fuzzy-Einträge. Platzhalter und kompilierte MO-Dateien sind geprüft;
+[Prüfbericht](reports/norwegian-2026-12-18.json). Weitere sprachliche
+Verbesserungen durch den Übersetzer sind willkommen.
+
+Im laufenden Modul werden ausschließlich MO-Dateien gelesen. PO-Dateien sind
+bearbeitbare Kataloge; `default.pot` ist nur die Vorlage für Übersetzer.
 
 Alle endlichen Modultexte stehen als literale `I18N::translate()`-Aufrufe in PHP
 oder PHTML. `tests/extractable-translations.php` und die CI prüfen diese Regel.

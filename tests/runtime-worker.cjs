@@ -57,13 +57,20 @@ test('initialization rejection is forgotten for retry', async () => {
   f.send(1); await f.settle(); f.send(2); await f.settle();
   assert.equal(f.stats.loads, 2);
   assert.deepEqual(f.messages.filter(m => ['error','result'].includes(m.type)).map(m => m.type), ['error','result']);
-  assert.deepEqual(Object.keys(f.messages.find(m => m.type === 'error')), ['id','type']);
+  const error = f.messages.find(m => m.type === 'error');
+  assert.deepEqual(Object.keys(error), ['id','type','phase','name','detail']);
+  assert.equal(error.phase, 'pyodide-load');
+  assert.equal(error.name, 'Error');
 });
 test('drawing errors remove request globals and do not break queue', async () => {
   const f = fixture({failDraw: true});
   f.send(1); f.send(2); await f.settle();
   assert.equal(f.stats.loads, 1); assert.equal(f.globals.size, 0);
   assert.deepEqual(f.messages.filter(m => ['error','result'].includes(m.type)).map(m => m.type), ['error','result']);
+  const error = f.messages.find(m => m.type === 'error');
+  assert.equal(error.phase, 'python-draw');
+  assert.equal(error.detail, '');
+  assert.ok(!JSON.stringify(error).includes('private trace'));
 });
 
 test('blocked Wasm fails before loading Python and permits retry', async () => {

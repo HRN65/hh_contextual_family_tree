@@ -80,6 +80,7 @@ measures. CFT has no dependency on that module or `hh_privacy_assistant`.
 * Recorded ages at death support child glyphs when birth dates are missing;
   deceased children remain visible even without a known birth or age.
 * Recorded call names from `_RUFNAME` or webtrees' star notation; no stars in displayed names.
+* Configurable name-word limits and box widths, with administrator defaults and personal preferences.
 * Male, female, other (`SEX X`) and unknown, using the core's localized labels.
 * Person popups with visible events, configurable PLAC/shared-place hierarchies,
   family context and links to ordinary webtrees pages. Administrators set defaults;
@@ -89,7 +90,7 @@ measures. CFT has no dependency on that module or `hh_privacy_assistant`.
   directly to person pages or the full chart with the same root.
 * Back/forward navigation and reuse of the browser runtime between root changes.
 * SVG export, PNG at 1×/2×/4×, optional legend and a one-page browser print/PDF view.
-* English/German interface with standard terminology supplied by webtrees itself.
+* English, German, Dutch and Norwegian interface, with standard terminology supplied by webtrees itself.
 
 ## ⚙️ Configuration and use
 
@@ -121,7 +122,7 @@ The runtime, original sources and GPL-approved Cairo/Pango stand-ins are bundled
 locally. There is no CDN requirement and no runtime Composer installation.
 Genealogy remains in memory, without persistent browser storage.
 
-The package is about **18.5 MB**, or **26.2 MB** installed, including gzip/Brotli
+The package is about **18.5 MB**, or **26.3 MB** installed, including gzip/Brotli
 alternatives. A first local runtime transfer was about **5.51 MB**; a warm cache
 avoids downloading the runtime again. Timing depends on the device and data.
 [Runtime details and measurements](docs/runtime-integration.md) ·
@@ -168,6 +169,8 @@ upgrade; runtime assets use versioned URLs. Genealogical records are not changed
 
 English is the source language; German, Dutch and Norwegian (Bokmål and Nynorsk)
 translations are included. Many thanks to **HRN** for both Norwegian translations.
+The Bokmål and Nynorsk catalogs cover all current module messages; ancestor
+terminology, spelling and the latest settings and diagnostics texts have been corrected or completed.
 Standard webtrees terms are
 reused through the local `MoreI18N` adapter and must not be added to this module's
 POT/PO/MO files. The original renderer receives the translated strings through its

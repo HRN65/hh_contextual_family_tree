@@ -68,8 +68,9 @@ sie wurde hier nicht ergänzt. #64 bleibt für Josés vertagte Grundsatzdiskussi
 Die geänderten Legendenbegriffe beziehen sich auf Familien statt nur auf Heiraten.
 Der neue Hinweis auf weitere Vorfahren wird über den `_`-Hook übersetzt.
 POT und alle vorhandenen PO/MO sind synchronisiert; neue deutsche/niederländische
-Texte sind ergänzt. Fehlende norwegische Texte bleiben als englischer Rückfall
-sichtbar und wurden nicht ungeprüft als Übersetzungen ausgegeben.
+Texte sind ergänzt. Bei der ursprünglichen Integrationsabnahme fehlende norwegische
+Texte wurden für Modul-Release 2.2.6.3 ergänzt und die gröbsten Fehler korrigiert;
+der damalige Prüfbericht hält den früheren Stand fest.
 
 ## Referenzunterschiede und gezielte Abnahme
 
