@@ -7,6 +7,7 @@ namespace Hartenthaler\Webtrees\Module\ContextualFamilyTree\Settings;
 use Fisharebest\Webtrees\Auth;
 use Fisharebest\Webtrees\I18N;
 use Hartenthaler\Webtrees\Module\ContextualFamilyTree\ContextualFamilyTreeModule;
+use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Data\GenerationLimits;
 
 // Copyright (C) 2026 Hermann Hartenthaler
 // SPDX-License-Identifier: GPL-3.0-or-later
@@ -41,7 +42,7 @@ final readonly class ChartSettings
                     30 => I18N::translate('Locality and three-letter country code'),
                 ]],
             'generations' => ['label' => I18N::translate('Default ancestor generations'), 'default' => 2,
-                'min' => 1, 'max' => 6, 'step' => 1],
+                'min' => 1, 'max' => GenerationLimits::MAX, 'step' => 1],
             'max_age' => ['label' => I18N::translate('Maximum lifespan in years'), 'default' => 95,
                 'min' => 65, 'max' => 130, 'step' => 1],
             'show_dates' => ['label' => I18N::translate('Display dates in the chart'), 'default' => true],

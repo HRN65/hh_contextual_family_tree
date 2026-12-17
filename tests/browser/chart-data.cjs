@@ -28,7 +28,7 @@ const assert = require('node:assert/strict');
       }
       assert.equal(errors[0], errors[1]);
       assert.equal(errors[1], errors[2]);
-      assert.equal((await context.request.get(url('I_MULTI', '&generations=7'))).status(), 400);
+      assert.equal((await context.request.get(url('I_MULTI', '&generations=0'))).status(), 400);
       assert.equal((await context.request.get(url('I_MULTI', '&xref=I_CONF'))).status(), 400);
 
       await page.goto(`${base}?route=/login`);

@@ -162,8 +162,8 @@ final readonly class TreeReader
     public function read(string $xref, string|null $family = null, int $generations = 2,
         int|null $referenceYear = null): PeopleMap
     {
-        if ($generations < 1 || $generations > 6) {
-            throw new InvalidArgumentException('Generations must be between 1 and 6.');
+        if (!GenerationLimits::isValid($generations)) {
+            throw new InvalidArgumentException('Generations must be between 1 and ' . GenerationLimits::MAX . '.');
         }
         $this->visibility->assertScope();
         $families = new FamilyReader($this->visibility);

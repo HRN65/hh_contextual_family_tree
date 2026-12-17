@@ -165,7 +165,9 @@ upgrade; runtime assets use versioned URLs. Genealogical records are not changed
 
 ## 🌐 Translation
 
-English is the source language; German and Dutch translations are included. Standard webtrees terms are
+English is the source language; German, Dutch and Norwegian (Bokmål and Nynorsk)
+translations are included. Many thanks to **HRN** for both Norwegian translations.
+Standard webtrees terms are
 reused through the local `MoreI18N` adapter and must not be added to this module's
 POT/PO/MO files. The original renderer receives the translated strings through its
 existing translation hook. [Translation workflow](docs/translations.md).

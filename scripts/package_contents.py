@@ -8,12 +8,10 @@ from pathlib import PurePosixPath
 import re
 import zipfile
 
-# Distribution metadata, licenses and editable translation catalogs are intentional exceptions
-# to runtime loading. Keep this list explicit rather than packaging whole resource directories.
+# Distribution metadata and licenses are intentional exceptions to runtime loading.
+# Translation catalogs are discovered separately, without a list of supported languages.
 SUPPORT = {
     'autoload.php', 'latest-version.txt', 'LICENSE', 'composer.json', 'README.md', 'CHANGELOG.md',
-    'resources/lang/default.pot', 'resources/lang/de.po', 'resources/lang/de.mo',
-    'resources/lang/nl.po', 'resources/lang/nl.mo',
     'resources/data/LICENSE-world-countries.txt', 'resources/data/README.md',
 }
 RUNTIME_SUPPORT = {
@@ -56,6 +54,12 @@ def loaded_files(root):
     return selected
 
 
+def translation_files(root):
+    """Include every source, compiled catalog and template, but no editor backup files."""
+    return {path.relative_to(root).as_posix() for path in (root / 'resources/lang').iterdir()
+            if path.is_file() and path.suffix in {'.po', '.mo', '.pot'}}
+
+
 def production_files(root, manifest):
     runtime = root / 'resources/runtime'
     expected = set(RUNTIME_SUPPORT)
@@ -73,7 +77,7 @@ def production_files(root, manifest):
               if p.is_file() and '__pycache__' not in p.parts and p.suffix != '.pyc'}
     if actual != expected:
         raise ValueError('Unexpected/missing runtime entries: ' + str(sorted(actual ^ expected)))
-    names = SUPPORT | loaded_files(root) | {'resources/runtime/' + name for name in expected}
+    names = SUPPORT | translation_files(root) | loaded_files(root) | {'resources/runtime/' + name for name in expected}
     for name in names:
         if not (root / name).is_file():
             raise ValueError('Missing release entry: ' + name)

@@ -54,7 +54,15 @@ zugängliche vollständige Paare:
 4. Ohne zulässiges vollständiges Paar gibt es einen verständlichen Hinweis und
    keine Wurzel. Teilpaare können innerhalb der Vorfahrenstruktur vorkommen.
 
-`read()` akzeptiert 1–6 sichtbare Ahnengenerationen. Intern werden G+2 Ebenen
+`read()` akzeptiert 1 bis `GenerationLimits::MAX` sichtbare Ahnengenerationen
+(derzeit 6). Die Obergrenze ist ausschließlich in `src/Data/GenerationLimits.php`
+festgelegt; Reader, HTTP-Validierung, Generationenauswahl und Einstellungsgrenzen
+verwenden denselben Wert. Auch zweistellige Grenzen werden von der Validierung
+unterstützt. Der gepinnte Original-Renderer begrenzt die sichtbaren Ebenen jedoch
+separat auf 7 einschließlich Wurzelfamilie (`cft_cairo_renderer.py::layout_for`).
+Mehr als 6 Ahnengenerationen erfordern deshalb auch eine abgestimmte
+Upstream-Änderung; die Modulkonstante allein zu erhöhen genügt nicht.
+Intern werden G+2 Ebenen
 einschließlich der Wurzel und der Hilfsgeneration gelesen. Die Traversierung ist
 besucht-/tiefenbegrenzt; Ahnenschwund und zyklische Eingaben führen nicht zu einer
 unbegrenzten Verfolgung. Bei mehr als 10.000 benötigten Personen bricht die

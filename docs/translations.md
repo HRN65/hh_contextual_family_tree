@@ -5,7 +5,12 @@ PO/MO gepflegt, mit einem gemeinsamen POT. Die Locale-Aliasse `de-DE`, `de-AT`,
 `de-CH` sowie `nl-NL` und `nl-BE` (auch mit Unterstrich) verwenden den jeweiligen
 Sprachkatalog. Niederländisch stammt von [TheDutchJewel](https://github.com/TheDutchJewel),
 übernommen aus PR #56. Der Loader prüft Sprachcodes und lädt nur vorhandene MO-Dateien.
-Neue Kataloge müssen auch im expliziten Paketinventar berücksichtigt werden.
+Neue Sprachen werden ohne Codeänderung aus `resources/lang` geladen. Die
+Paketierung nimmt automatisch sämtliche `.po`-, `.mo`- und `.pot`-Dateien aus
+diesem Verzeichnis auf; Sicherungsdateien und andere Dateitypen bleiben außen vor.
+Auch Aktualisierung/Kompilierung und CI-Prüfung erfassen alle vorhandenen PO-Dateien.
+Für eine neue Sprache genügt es, ihren Katalog dort abzulegen und die passende
+MO-Datei zu kompilieren. Fehlende Übersetzungen fallen auf die Quellsprache zurück.
 
 Alle endlichen Modultexte stehen als literale `I18N::translate()`-Aufrufe in PHP
 oder PHTML. `tests/extractable-translations.php` und die CI prüfen diese Regel.

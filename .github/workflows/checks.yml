@@ -17,7 +17,11 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y gettext
       - run: find src scripts tests resources/views \( -name '*.php' -o -name '*.phtml' \) -not -path 'tests/tools/vendor/*' -print0 | xargs -0 -n1 php -l
       - run: php -l module.php && php -l autoload.php
-      - run: msgfmt --check --check-format -o /tmp/de.mo resources/lang/de.po
+      - name: Check every translation catalog
+        run: |
+          for catalog in resources/lang/*.po; do
+            msgfmt --check --check-format --check-header -o /tmp/cft-translation.mo "$catalog"
+          done
       - run: php tests/extractable-translations.php
       - run: git diff --check
   php-quality:

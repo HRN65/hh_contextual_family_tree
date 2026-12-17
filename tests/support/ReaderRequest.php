@@ -7,6 +7,7 @@ namespace CftTests\Support;
 use Fisharebest\Webtrees\Http\Exceptions\HttpNotFoundException;
 use Fisharebest\Webtrees\Gedcom;
 use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Data\TreeReader;
+use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Data\GenerationLimits;
 use Nyholm\Psr7\Response;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
@@ -31,8 +32,7 @@ final readonly class ReaderRequest implements RequestHandlerInterface
         $pattern = '/^' . Gedcom::REGEX_XREF . '$/D';
         if (!is_string($xref) || !preg_match($pattern, $xref)
             || ($family !== null && (!is_string($family) || !preg_match($pattern, $family)))
-            || (!is_string($generations) && !is_int($generations))
-            || !preg_match('/^[1-6]$/D', (string) $generations)) {
+            || !GenerationLimits::isValid($generations)) {
             return $this->response(['error' => 'invalid-test-reader-parameters'], 400);
         }
         try {

@@ -12,6 +12,7 @@ use Fisharebest\Webtrees\Module\WebtreesTheme;
 use Fisharebest\Webtrees\Registry;
 use Fisharebest\Webtrees\Services\ModuleService;
 use Fisharebest\Webtrees\Tree;
+use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Data\GenerationLimits;
 use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Http\ChartPage;
 use Nyholm\Psr7\Response;
 use Nyholm\Psr7\ServerRequest;
@@ -137,7 +138,29 @@ final class ChartPageTest extends TestCase
     public function testInvalidGenerationsCannotReachTheView(): void
     {
         $this->expectException(Fisharebest\Webtrees\Http\Exceptions\HttpBadRequestException::class);
-        (new ChartPage($GLOBALS['cft_module']))->handle($this->request('GET', ['generations' => '7']));
+        (new ChartPage($GLOBALS['cft_module']))->handle(
+            $this->request('GET', ['generations' => (string) (GenerationLimits::MAX + 1)]),
+        );
+    }
+
+    public function testGenerationSelectorAcceptsAndOffersTheConfiguredMaximum(): void
+    {
+        $response = (new ChartPage($GLOBALS['cft_module']))->handle($this->request('GET', [
+            'family' => 'F_MULTI1', 'generations' => (string) GenerationLimits::MAX,
+        ]));
+        self::assertSame(200, $response->getStatusCode());
+        $document = new DOMDocument();
+        @$document->loadHTML((string) $response->getBody());
+        $options = (new DOMXPath($document))->query('//select[@id="cft-generations"]/option');
+        self::assertNotFalse($options);
+        $values = [];
+        foreach ($options as $option) {
+            $values[] = (int) $option->getAttribute('value');
+            if ($option->getAttribute('value') === (string) GenerationLimits::MAX) {
+                self::assertTrue($option->hasAttribute('selected'));
+            }
+        }
+        self::assertSame(range(1, GenerationLimits::MAX), $values);
     }
 
     public function testUnrelatedFamilyCannotReachTheView(): void

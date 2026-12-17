@@ -13,6 +13,7 @@ use Fisharebest\Webtrees\Module\WebtreesTheme;
 use Fisharebest\Webtrees\Registry;
 use Fisharebest\Webtrees\Services\ModuleService;
 use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Data\ChartDetails;
+use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Data\GenerationLimits;
 use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Http\ChartData;
 use Nyholm\Psr7\Response;
 use Nyholm\Psr7\ServerRequest;
@@ -73,11 +74,13 @@ final class ChartDataTest extends TestCase
     {
         self::assertStringContainsString('cft-data', route(ChartData::class,
             ['tree' => $GLOBALS['cft_tree']->name(), 'xref' => 'I_MULTI']));
-        $data = $this->data($this->request('I_MULTI', ['family' => 'F_MULTI2', 'generations' => '6']));
+        $data = $this->data($this->request('I_MULTI', [
+            'family' => 'F_MULTI2', 'generations' => (string) GenerationLimits::MAX,
+        ]));
         self::assertSame('cft-chart-data/1', $data['schema']);
         self::assertSame('cft-people-map/1', $data['people_map']['schema']);
-        self::assertSame(8, $data['people_map']['generations']);
-        self::assertSame(7, $data['renderer']['visible_generations']);
+        self::assertSame(GenerationLimits::MAX + 2, $data['people_map']['generations']);
+        self::assertSame(GenerationLimits::MAX + 1, $data['renderer']['visible_generations']);
         self::assertSame('F_MULTI2', $data['request']['family']);
         self::assertSame('I_SPOUSE2', $data['people_map']['root']['m']);
         self::assertArrayNotHasKey('scene', $data);
@@ -106,8 +109,12 @@ final class ChartDataTest extends TestCase
 
     public function testMalformedAndSpoofedParametersAndUnsupportedMethodsAreRejected(): void
     {
-        foreach ([['generations' => '7'], ['generations' => ['2']], ['family' => ['F_ROOT']],
-            ['xref' => 'I_CONF'], ['family' => ''], ['generations' => '2.0']] as $params) {
+        foreach ([['generations' => (string) (GenerationLimits::MAX + 1)],
+            ['generations' => ['2']], ['family' => ['F_ROOT']], ['xref' => 'I_CONF'], ['family' => ''],
+            ['generations' => '2.0'], ['generations' => 2.0], ['generations' => true],
+            ['generations' => '0'], ['generations' => '-1'], ['generations' => '02'],
+            ['generations' => ' 2'], ['generations' => "2\n"],
+            ['generations' => str_repeat('9', 30)]] as $params) {
             $response = $this->request('I_MULTI', $params);
             self::assertSame(400, $response->getStatusCode());
             self::assertArrayHasKey('error', json_decode((string) $response->getBody(), true));

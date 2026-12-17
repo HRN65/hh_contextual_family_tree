@@ -1,5 +1,15 @@
 # Change log
 
+## Unreleased
+
+- Add Norwegian Bokmål and Nynorsk translations contributed by HRN.
+
+- Automatically include every translation catalog in module packages and check
+  every PO file in CI, without maintaining a language list in code.
+
+- Define the ancestor-generation limit once and share it across the reader,
+  request validation, chart selector and settings.
+
 ## 2.2.6.2 — 2026-12-16
 
 - Fix chart start in Chromium behind proxies that compress responses (#62).

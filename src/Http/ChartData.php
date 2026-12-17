@@ -10,6 +10,7 @@ use Fisharebest\Webtrees\I18N;
 use Fisharebest\Webtrees\Tree;
 use Hartenthaler\Webtrees\Module\ContextualFamilyTree\ContextualFamilyTreeModule;
 use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Data\ChartDetails;
+use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Data\GenerationLimits;
 use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Data\TreeReader;
 use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Privacy\VisibilityPolicy;
 use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Settings\ChartSettings;
@@ -47,8 +48,7 @@ final readonly class ChartData implements RequestHandlerInterface
             || ($context === 'tab' && !in_array($generations, [2, '2'], true))
             || !is_string($xref) || !preg_match($pattern, $xref) || isset($query['xref'])
             || ($family !== null && (!is_string($family) || !preg_match($pattern, $family)))
-            || (!is_string($generations) && !is_int($generations))
-            || !preg_match('/^[1-6]$/D', (string) $generations)) {
+            || !GenerationLimits::isValid($generations)) {
             return $this->response(['error' => I18N::translate('Invalid contextual family tree parameters.')], 400);
         }
         try {

@@ -13,6 +13,7 @@ use Fisharebest\Webtrees\Module\WebtreesTheme;
 use Fisharebest\Webtrees\Registry;
 use Fisharebest\Webtrees\Services\ModuleService;
 use Fisharebest\Webtrees\Tree;
+use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Data\GenerationLimits;
 use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Http\ChartPage;
 use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Settings\ChartSettings;
 use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Http\ChartData;
@@ -83,6 +84,15 @@ final class ChartSettingsTest extends TestCase
         Registry::cache(new CacheFactory());
         $settings->resetUser();
         self::assertSame($settings->defaults(), $settings->effective());
+    }
+
+    public function testGenerationPreferencesUseTheConfiguredMaximum(): void
+    {
+        $settings = new ChartSettings($GLOBALS['cft_module']);
+        $settings->saveDefaults(['generations' => GenerationLimits::MAX + 1]);
+        self::assertSame(GenerationLimits::MAX, $settings->generations());
+        $settings->saveUser(['generations' => GenerationLimits::MAX + 1]);
+        self::assertSame(GenerationLimits::MAX, $settings->generations());
     }
 
     public function testAdminPageAndFamilyButtonSwitch(): void

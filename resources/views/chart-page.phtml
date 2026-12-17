@@ -6,6 +6,7 @@ use Fisharebest\Webtrees\I18N;
 use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Internationalization\MoreI18N;
 use Fisharebest\Webtrees\Individual;
 use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Data\RootSelection;
+use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Data\GenerationLimits;
 
 /**
  * @var string $title
@@ -45,7 +46,7 @@ use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Data\RootSelection;
         <label class="col-sm-3 col-form-label" for="cft-generations"><?= I18N::translate('Ancestor generations above the root family') ?></label>
         <div class="col-sm-9">
             <select id="cft-generations" name="generations" class="form-select">
-                <?php foreach (range(1, 6) as $number) : ?>
+                <?php foreach (range(1, GenerationLimits::MAX) as $number) : ?>
                     <option value="<?= $number ?>" <?= $number === $generations ? 'selected' : '' ?>><?= $number ?></option>
                 <?php endforeach ?>
             </select>

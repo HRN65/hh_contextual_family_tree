@@ -7,6 +7,7 @@ use Fisharebest\Webtrees\Registry;
 use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Data\FamilyReader;
 use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Data\PersonReader;
 use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Data\TreeReader;
+use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Data\GenerationLimits;
 use CftTests\Support\ReaderRequest;
 use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Privacy\VisibilityPolicy;
 use Nyholm\Psr7\ServerRequest;
@@ -409,7 +410,8 @@ final class TreeReaderTest extends TestCase
             self::assertStringNotContainsString($q['family'] ?? $q['xref'], (string) $response->getBody());
             self::assertSame('private, no-store', $response->getHeaderLine('Cache-Control'));
         }
-        foreach ([['xref' => ['I_MULTI']], ['xref' => 'I_MULTI', 'generations' => '7'],
+        foreach ([['xref' => ['I_MULTI']],
+            ['xref' => 'I_MULTI', 'generations' => (string) (GenerationLimits::MAX + 1)],
             ['xref' => 'I_MULTI', 'family' => []]] as $q) {
             self::assertSame(400, $query($q)->getStatusCode());
         }
@@ -421,6 +423,6 @@ final class TreeReaderTest extends TestCase
     {
         $reader = new TreeReader($this->role('admin'));
         $this->expectException(InvalidArgumentException::class);
-        $reader->read('I_ROOT', null, 7);
+        $reader->read('I_ROOT', null, GenerationLimits::MAX + 1);
     }
 }

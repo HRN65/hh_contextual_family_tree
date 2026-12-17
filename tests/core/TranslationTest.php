@@ -13,6 +13,18 @@ use PHPUnit\Framework\TestCase;
 
 final class TranslationTest extends TestCase
 {
+    public function testEveryCompiledCatalogAndRegionalAliasCanBeLoaded(): void
+    {
+        $module = $GLOBALS['cft_module'];
+        foreach (glob(dirname(__DIR__, 2) . '/resources/lang/*.mo') as $file) {
+            $language = basename($file, '.mo');
+            $catalog = $module->customTranslations($language);
+            self::assertNotEmpty($catalog, $language);
+            self::assertSame($catalog, $module->customTranslations($language . '-XX'), $language);
+            self::assertSame($catalog, $module->customTranslations($language . '_XX'), $language);
+        }
+    }
+
     public function testCatalogsAndAliasesCoverAllInterfaceMessagesAndPythonPlaceholders(): void
     {
         $module = $GLOBALS['cft_module'];

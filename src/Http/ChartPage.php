@@ -12,6 +12,7 @@ use Fisharebest\Webtrees\I18N;
 use Fisharebest\Webtrees\Registry;
 use Fisharebest\Webtrees\Validator;
 use Hartenthaler\Webtrees\Module\ContextualFamilyTree\ContextualFamilyTreeModule;
+use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Data\GenerationLimits;
 use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Data\TreeReader;
 use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Data\RootSelection;
 use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Privacy\VisibilityPolicy;
@@ -50,8 +51,7 @@ final class ChartPage implements RequestHandlerInterface
         if (!is_string($xref) || !preg_match('/^' . Gedcom::REGEX_XREF . '$/D', $xref)
             || ($family !== null && (!is_string($family)
                 || ($family !== '' && !preg_match('/^' . Gedcom::REGEX_XREF . '$/D', $family))))
-            || (!is_string($generations) && !is_int($generations))
-            || !preg_match('/^[1-6]$/D', (string) $generations)) {
+            || !GenerationLimits::isValid($generations)) {
             throw new HttpBadRequestException(I18N::translate('Invalid contextual family tree parameters.'));
         }
         // A newly selected person must not inherit the previous person's selected family.

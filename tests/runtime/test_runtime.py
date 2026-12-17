@@ -127,14 +127,27 @@ class RuntimeTest(unittest.TestCase):
             self.assertNotIn('hh_contextual_family_tree/resources/js/cft-worker.js', files)
             self.assertIn('hh_contextual_family_tree/resources/js/family-page.js', files)
             self.assertIn('hh_contextual_family_tree/resources/js/cft.min.js', files)
-            self.assertIn('hh_contextual_family_tree/resources/lang/nl.po', files)
-            self.assertIn('hh_contextual_family_tree/resources/lang/nl.mo', files)
+            expected_catalogs = {'hh_contextual_family_tree/' + name
+                                 for name in contents.translation_files(ROOT)}
+            self.assertEqual({name for name in files if '/resources/lang/' in name}, expected_catalogs)
             self.assertEqual({name for name in files if '/resources/js/' in name}, {
                 'hh_contextual_family_tree/resources/js/cft.min.js',
                 'hh_contextual_family_tree/resources/js/family-page.js',
             })
             contents.verify_archive(ROOT / 'build/hh_contextual_family_tree-test.zip',
                                     contents.production_files(ROOT, manifest))
+
+    def test_translation_inventory_accepts_new_languages_without_code_changes(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            lang = root / 'resources/lang'
+            lang.mkdir(parents=True)
+            for name in ['default.pot', 'nb.po', 'nb.mo', 'nn.po', 'nn.mo',
+                         'zz.po', 'zz.mo', 'zz.po~', 'notes.txt']:
+                (lang / name).write_text('Synthetic packaging fixture', encoding='utf-8')
+            self.assertEqual(contents.translation_files(root), {
+                'resources/lang/' + name for name in
+                ['default.pot', 'nb.po', 'nb.mo', 'nn.po', 'nn.mo', 'zz.po', 'zz.mo']})
 
     def test_release_inventory_follows_entry_references_and_rejects_unknown_zip_files(self):
         with tempfile.TemporaryDirectory() as directory:
