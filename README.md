@@ -167,14 +167,19 @@ upgrade; runtime assets use versioned URLs. Genealogical records are not changed
 
 ## 🌐 Translation
 
-English is the source language; German, Dutch and Norwegian (Bokmål and Nynorsk)
-translations are included. Many thanks to **HRN** for both Norwegian translations.
-The Bokmål and Nynorsk catalogs cover all current module messages; ancestor
-terminology, spelling and the latest settings and diagnostics texts have been corrected or completed.
-Standard webtrees terms are
-reused through the local `MoreI18N` adapter and must not be added to this module's
-POT/PO/MO files. The original renderer receives the translated strings through its
-existing translation hook. [Translation workflow](docs/translations.md).
+English is the source language. Thanks to our translators:
+
+| Language | Translator |
+|---|---|
+| German | [Hermann Hartenthaler](https://github.com/hartenthaler) |
+| Dutch | [TheDutchJewel](https://github.com/TheDutchJewel) |
+| Norwegian Bokmål | HRN |
+| Norwegian Nynorsk | HRN |
+
+Contributions are welcome by pull request or e-mail. Edit `resources/lang/*.po`
+using `default.pot` as the template; the module loads compiled `.mo` files only.
+Standard webtrees terms use the core translations.
+[Translation workflow](docs/translations.md).
 
 ## 🙏 Credits
 
@@ -190,7 +195,6 @@ existing translation hook. [Translation workflow](docs/translations.md).
   [License contribution, PR #176](https://github.com/dsblank/gramps-connect/pull/176).
 * **Brian McCullough**, acknowledged by the original CFT project for Gramps
   integration, packaging, internationalization and documentation.
-* **[TheDutchJewel](https://github.com/TheDutchJewel)** for the Dutch translation.
 * The webtrees, Pyodide and Python contributors for the underlying platforms.
 
 Maintained for webtrees by Hermann Hartenthaler. The
