@@ -33,8 +33,11 @@ final class SettingsPage
         }
         $this->layout = 'layouts/administration';
         $settings = new ChartSettings($this->module);
+        $controlPanel = 'Fisharebest\\Webtrees\\Http\\Controllers\\ControlPanel';
         return $this->viewResponse($this->module->name() . '::settings-admin', [
             'title' => $this->module->title(), 'module' => $this->module,
+            'control_panel_url' => route(class_exists($controlPanel) ? $controlPanel
+                : 'Fisharebest\\Webtrees\\Http\\RequestHandlers\\ControlPanel'),
             'options' => $settings->defaults(), 'colors' => $settings->colors(),
             'runtime_base' => (new ChartRuntimeConfig($this->module))->baseUrl(),
         ])->withHeader('Cache-Control', 'private, no-store');

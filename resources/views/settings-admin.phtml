@@ -11,8 +11,12 @@ use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Settings\ChartSettings;
 /** @var array<string,bool|int|float> $options */
 /** @var array<string,string> $colors */
 /** @var string $title */
+/** @var string $control_panel_url */
 /** @var string $runtime_base */
 ?>
+<?= view('components/breadcrumbs', [
+    'links' => [$control_panel_url => MoreI18N::xlate('Control panel'), $title],
+]) ?>
 <h2><?= e($title) ?></h2>
 <p><?= I18N::translate('These defaults apply to guests. Signed-in users can save their own chart preferences.') ?></p>
 <form method="post" novalidate action="<?= e($module->getConfigLink()) ?>">
