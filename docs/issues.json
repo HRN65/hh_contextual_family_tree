@@ -458,7 +458,8 @@
       "upstream"
     ],
     "issueNumber": 31,
-    "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/31"
+    "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/31",
+    "status": "Vorschlag im Original-CFT-Issue #3 veröffentlicht: https://github.com/jlmborges/ContextualFamilyTrees/issues/3. Varianten/Schnittstelle noch nicht vereinbart; #31/#34 verweisen auf die Diskussion."
   },
   {
     "planId": "CFT-33",
@@ -470,7 +471,8 @@
       "frontend"
     ],
     "issueNumber": 32,
-    "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/32"
+    "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/32",
+    "status": "Implementiert: Klartext-Anmerkung mit Position/Breite/Schriftfaktor, im Speicher der geöffneten Ansicht, in Export und Druck. Gezielte Core-/Worker-/Dialogtests bestanden; erneute Serverabnahme ausstehend."
   },
   {
     "planId": "CFT-34",
@@ -499,7 +501,7 @@
     ],
     "issueNumber": 34,
     "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/34",
-    "status": "CFT 1.0.0 integriert; #55 nachgewiesen. #64: Standard 25 und Kartenbreite übernommen, Automatik entfällt; Grundsatzfrage bleibt offen. Original-Issue #2/E-10 separat offen."
+    "status": "CFT 1.0.0 integriert, #55 nachgewiesen; #64 auf Maintainerwunsch geschlossen. Original-Issue #2/E-10 separat offen. Zeitachse: Original #3; fehlerhafte Darstellung von Datumsbereichen: Original #4. #32 implementiert, #60 in Serverabnahme. Aktueller Stand in docs/coordination.md."
   },
   {
     "planId": "CFT-36",
@@ -744,5 +746,14 @@
     "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/54",
     "acceptance": "## Wunsch\n\nIm Personen-Popup steht derzeit zuerst der Partnername und danach „Heirat: …“. Diese Reihenfolge ist unlogisch. Die Ereignisangabe (Ereignisart und Datum) soll zuerst stehen, der zugehörige Partner danach, mit dem Familienkontext erkennbar.\n\n## Zuständigkeit und Abnahme\n\nDas Popup ist eine eigene webtrees-Ansicht (ChartDetails.php/person-popover.js), keine portierte Original-Komponente. Daher hier umsetzen; der unveränderte CFT-Renderer bleibt erhalten. Kein Original-Issue erforderlich, solange dort kein eigener gleicher Befund nachgewiesen ist.\n\n- [ ] Ereignisart/Datum vor den dazugehörigen Partnernamen stellen; lokale Core-Begriffe und Links weiterverwenden.\n- [ ] Mehrfache Partnerschaften, Scheidung/Annullierung, fehlendes Datum und unbekannten Partner verständlich behandeln; keinen Status aus fehlenden Ereignissen ableiten.\n- [ ] Mit dem separaten Issue zur chronologischen Ereignisfolge gemeinsam gestalten, ohne dass Partnergruppen die Chronologie wieder aufbrechen.\n- [ ] Datenschutz und Tastaturbedienung beibehalten; Test auf 2.2 und 2.3.\n\nSiehe auch #53.\n",
     "status": "Umgesetzt: Ereignisart/Datum vor Partner; Familienlink je Ereignis und Behandlung fehlender Daten erhalten. Lint, Build und kleine Popup-Prüfung bestanden."
+  },
+  {
+    "planId": "CFT-60",
+    "phase": 3,
+    "title": "Ortsquellen und historische/heutige Hierarchien unterscheiden",
+    "issueNumber": 60,
+    "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/60",
+    "acceptance": "Vertrag und gezielte Abnahme in docs/places.md: PLAC, lokale _LOC- und optionale GOV-Quellen mit sichtbarem Zeitbezug; datierte Varianten und administrative Alternativen; GOV nur beim Popup-Abruf; Core-Datenschutz, Cache und Limits erhalten.",
+    "status": "Implementiert und gezielt geprüft; Server bestätigt PLAC-Ausgabe. Quellenhinweise geklammert, Datumsanzeige per I18N, GOV-Ausgangsobjekte auch Friedhöfe/Gebäude, sechs Ebenen bis Staat offline geprüft. Konkrete GOV-Abbruchkennung noch ausstehend. Historisch/heutig-Umbenennung vom Maintainer zurückgenommen; kein heutiger Ersatz bei offenen Daten. Issue bleibt für weitere Serverabnahme offen."
   }
 ]

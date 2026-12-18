@@ -19,7 +19,7 @@ final class PlaceFormatter
     public static function format(string $place, int $format): string
     {
         $parts = array_map('trim', explode(',', $place));
-        if ($format === 0 || count($parts) < 2) {
+        if ($format === 0) {
             return $place;
         }
         $city = $parts[0];
@@ -28,6 +28,9 @@ final class PlaceFormatter
         }
         $country = $parts[count($parts) - 1];
         $codes = self::codes($country);
+        if ($codes === null && in_array($format, [20, 30], true)) {
+            return $place; // Never invent an ISO code for an unknown or historical country.
+        }
         if ($codes !== null) {
             $country = match ($format) {
                 20 => $codes[0],
@@ -35,15 +38,18 @@ final class PlaceFormatter
                 default => self::countryName($country, $codes),
             };
         }
-        return implode(', ', array_filter([$city, $country], static fn (string $part): bool => $part !== ''));
+        $formatted = count($parts) === 1 ? $country
+            : implode(', ', array_filter([$city, $country], static fn (string $part): bool => $part !== ''));
+        return $formatted !== '' ? $formatted : $place;
     }
 
     /** @return array{string,string}|null */
     private static function codes(string $name): array|null
     {
         if (self::$countries === null) {
-            $json = file_get_contents(dirname(__DIR__, 3) . '/resources/data/country-codes.json');
-            $decoded = $json === false ? [] : json_decode($json, true, 512, JSON_THROW_ON_ERROR);
+            $file = dirname(__DIR__, 3) . '/resources/data/country-codes.json';
+            $json = is_readable($file) ? file_get_contents($file) : false;
+            $decoded = $json === false ? [] : json_decode($json, true);
             self::$countries = [];
             if (is_array($decoded)) {
                 foreach ($decoded as $key => $codes) {

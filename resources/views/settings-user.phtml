@@ -11,17 +11,21 @@ use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Internationalization\MoreI
 /** @var string|null $family */
 /** @var int $generations */
 /** @var string $view_namespace */
+/** @var bool $can_configure */
 ?>
 <div class="modal" id="cft-settings" tabindex="-1" aria-labelledby="cft-settings-title" aria-hidden="true">
     <div class="modal-dialog modal-lg modal-dialog-scrollable">
-        <form class="modal-content" method="post" novalidate action="<?= e($form_action) ?>"
-              data-cft-options data-cft-settings-form>
+        <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title" id="cft-settings-title"><?= I18N::translate('Chart preferences') ?></h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal"
                         aria-label="<?= e(MoreI18N::xlate('close')) ?>"></button>
             </div>
             <div class="modal-body">
+                <?= view($view_namespace . '::annotation-controls') ?>
+                <?php if ($can_configure) : ?>
+                <form id="cft-user-settings-form" method="post" novalidate action="<?= e($form_action) ?>"
+                      data-cft-options data-cft-settings-form>
                 <p><?= I18N::translate(
                     'Only display preferences are saved in your user profile, never family tree data.'
                 ) ?></p>
@@ -31,19 +35,23 @@ use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Internationalization\MoreI
                 <input type="hidden" name="generations" value="<?= $generations ?>">
                 <input type="hidden" name="settings_action" value="apply">
                 <?= csrf_field() ?>
+                </form>
+                <?php endif ?>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">
                     <?= MoreI18N::xlate('cancel') ?>
                 </button>
-                <button type="submit" class="btn btn-primary">
+                <?php if ($can_configure) : ?>
+                <button type="submit" class="btn btn-primary" form="cft-user-settings-form">
                     <?= I18N::translate('Apply chart preferences') ?>
                 </button>
                 <button type="submit" class="btn btn-outline-secondary" data-cft-settings-reset
-                        name="settings_action" value="reset" formnovalidate>
+                        name="settings_action" value="reset" form="cft-user-settings-form" formnovalidate>
                     <?= I18N::translate('Restore administrator defaults') ?>
                 </button>
+                <?php endif ?>
             </div>
-        </form>
+        </div>
     </div>
 </div>

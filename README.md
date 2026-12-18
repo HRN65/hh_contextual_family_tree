@@ -82,14 +82,17 @@ measures. CFT has no dependency on that module or `hh_privacy_assistant`.
 * Recorded call names from `_RUFNAME` or webtrees' star notation; no stars in displayed names.
 * Configurable name-word limits and box widths, with administrator defaults and personal preferences.
 * Male, female, other (`SEX X`) and unknown, using the core's localized labels.
-* Person popups with visible events, configurable PLAC/shared-place hierarchies,
+* Person popups with visible events, configurable PLAC, local _LOC and optional GOV hierarchies,
   family context and links to ordinary webtrees pages. Administrators set defaults;
   signed-in users can choose their own place sources and PLAC format.
+  Source and time reference remain visible; GOV is loaded only when opening a popup.
 * Click for details, double-click to change the root, zoom, pan, fit and full screen.
 * A compact person tab loads on opening, shows two ancestor generations and links
   directly to person pages or the full chart with the same root.
 * Back/forward navigation and reuse of the browser runtime between root changes.
 * SVG export, PNG at 1×/2×/4×, optional legend and a one-page browser print/PDF view.
+* View-local annotations with configurable position, width and font size, included
+  in exports and print; no profile, URL or browser-storage persistence.
 * English, German, Dutch and Norwegian interface, with standard terminology supplied by webtrees itself.
 
 ## ⚙️ Configuration and use
@@ -107,6 +110,11 @@ the family list to the unions of that couple's two partners.
 Signed-in users open the gear dialog to save personal display preferences or
 restore administrator defaults; guests use administrator defaults. Numeric values
 are bounded, and display choices cannot relax privacy rules. [Settings](docs/settings.md).
+
+Place sources distinguish recorded `PLAC`, local `_LOC` data and GOV, each with an
+event-date or today view where applicable. GOV requires an enabled GOV4Webtrees module
+and an explicit GOV identifier; local place display remains available without it.
+[Place sources, dates and fallbacks](docs/places.md).
 
 Open the legend to interpret missing-date markings and child glyphs. Use the
 export menu for SVG, PNG or Print; the browser can offer PDF through its print
@@ -195,6 +203,8 @@ Standard webtrees terms use the core translations.
   [License contribution, PR #176](https://github.com/dsblank/gramps-connect/pull/176).
 * **Brian McCullough**, acknowledged by the original CFT project for Gramps
   integration, packaging, internationalization and documentation.
+* **Richard Cissée**, for GOV4Webtrees and its reusable GOV hierarchy API;
+  the optional place integration adapts its lookup under GPL-3.0-or-later.
 * The webtrees, Pyodide and Python contributors for the underlying platforms.
 
 Maintained for webtrees by Hermann Hartenthaler. The

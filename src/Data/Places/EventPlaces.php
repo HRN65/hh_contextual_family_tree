@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Hartenthaler\Webtrees\Module\ContextualFamilyTree\Data\Places;
 
 use Fisharebest\Webtrees\Fact;
+use Fisharebest\Webtrees\I18N;
 use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Data\ChartDetails;
 use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Privacy\VisibilityPolicy;
 use LengthException;
@@ -33,34 +34,43 @@ final readonly class EventPlaces
             $full = $this->text($place->fullName());
             $format = (int) ($this->options['place_format'] ?? -1);
             $places[] = ['label' => $format === -1 ? $this->text($place->shortName())
-                : PlaceFormatter::format($this->text($fact->attribute('PLAC')), $format),
+                : PlaceFormatter::format($this->bounded($fact->attribute('PLAC')), $format),
                 'full_name' => $full, 'url' => $place->url(),
-                'latitude' => $fact->latitude(), 'longitude' => $fact->longitude()];
+                'latitude' => $fact->latitude(), 'longitude' => $fact->longitude(),
+                'origins' => [PlaceRows::origin('plac', 'recorded')]];
         }
         if (($this->options['place_loc_historical'] ?? false) || ($this->options['place_loc_current'] ?? false)) {
             $xref = $this->shared->reference($fact);
             if ($xref !== null) {
                 if ($this->options['place_loc_historical'] ?? false) {
-                    $places[] = $this->shared->resolve($xref, $fact->attribute('DATE'));
+                    $historical = $this->shared->resolveAll($xref, $fact->attribute('DATE'));
+                    foreach ($historical as $place) {
+                        $places[] = $place + ['origins' => [PlaceRows::origin('local', 'historical')]];
+                    }
+                    if ($historical === [] && $this->shared->hasPublicName($xref)) {
+                        $places[] = ['label' => I18N::translate('Historical hierarchy could not be determined.'),
+                            'full_name' => '', 'url' => '', 'status' => 'unknown',
+                            'origins' => [PlaceRows::origin('local', 'historical')]];
+                    }
                 }
                 if ($this->options['place_loc_current'] ?? false) {
-                    $places[] = $this->shared->resolve($xref, null);
+                    foreach ($this->shared->resolveAll($xref, null) as $place) {
+                        $places[] = $place + ['origins' => [PlaceRows::origin('local', 'current')]];
+                    }
                 }
             }
         }
-        $unique = [];
-        foreach ($places as $place) {
-            if ($place !== null && $place['label'] !== '') {
-                $key = $place['label'] . "\n" . $place['full_name'];
-                $unique[$key] ??= $place;
-            }
-        }
-        return array_values($unique);
+        return PlaceRows::merge($places);
     }
 
     private function text(string $html): string
     {
         $text = html_entity_decode(strip_tags($html), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        return $this->bounded($text);
+    }
+
+    private function bounded(string $text): string
+    {
         if (strlen($text) > ChartDetails::MAX_TEXT_BYTES) {
             throw new LengthException();
         }

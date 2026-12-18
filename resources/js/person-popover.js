@@ -21,6 +21,19 @@ function link(text, value) {
   return element;
 }
 
+function placeRows(container, places, labels) {
+  for (const entry of places) {
+    const item = node('span', '', 'd-block');
+    const place = link(entry.label, entry.url);
+    place.dataset.cftPlace = '';
+    place.title = entry.full_name || labels.place;
+    item.append(place);
+    const provenance = [...(entry.origins || []), entry.validity, entry.adjustment].filter(Boolean).join(' · ');
+    if (provenance) item.append(node('small', '(' + provenance + ')', 'd-block'));
+    container.append(item);
+  }
+}
+
 function events(container, facts, labels, family = null) {
   for (const fact of facts || []) {
     const row = node('p', '', 'mb-1');
@@ -28,13 +41,10 @@ function events(container, facts, labels, family = null) {
     if (family) {
       row.append(document.createTextNode(fact.date ? ' — ' : ''), link(family.label, family.url));
     }
-    for (const entry of fact.places ?? (fact.place ? [fact.place] : [])) {
-      row.append(document.createTextNode(' — '));
-      const place = link(entry.label, entry.url);
-      place.dataset.cftPlace = '';
-      place.title = entry.full_name || labels.place;
-      row.append(place);
-    }
+    const places = node('span', '', 'd-block ms-2');
+    if (typeof fact.event_key === 'string') places.dataset.cftEventPlaces = fact.event_key;
+    placeRows(places, fact.places ?? (fact.place ? [fact.place] : []), labels);
+    row.append(places);
     container.append(row);
   }
 }
@@ -115,9 +125,13 @@ export function showPerson(anchor, person, payload, labels, navigate) {
     customClass: 'cft-popover', title, content, animation: false,
   });
   let disposed = false;
+  const controller = new AbortController();
+  let placeTimer;
   const dispose = () => {
     if (disposed) return;
     disposed = true;
+    controller.abort();
+    clearTimeout(placeTimer);
     popover.dispose();
     anchor.setAttribute('aria-expanded', 'false');
     anchor.removeAttribute('aria-controls');
@@ -143,6 +157,30 @@ export function showPerson(anchor, person, payload, labels, navigate) {
     popup.setAttribute('aria-modal', 'false');
     popup.setAttribute('aria-label', person.name);
     popup.querySelector('a,button')?.focus();
+  }
+  const placesUrl = localUrl(person.places_url);
+  if (placesUrl) {
+    const status = node('p', labels.govLoading, 'small mt-2');
+    status.setAttribute('role', 'status');
+    content.insertBefore(status, close);
+    placeTimer = setTimeout(() => controller.abort(), 12000);
+    fetch(placesUrl, {credentials: 'same-origin', cache: 'no-store', signal: controller.signal,
+      headers: {Accept: 'application/json'}})
+      .then(response => {
+        if (!response.ok) throw new Error('Place lookup failed');
+        return response.json();
+      }).then(data => {
+        if (disposed) return;
+        if (!data.places || typeof data.places !== 'object' || Array.isArray(data.places)) throw new Error('Invalid places');
+        for (const target of content.querySelectorAll('[data-cft-event-places]')) {
+          const rows = data.places[target.dataset.cftEventPlaces];
+          if (Array.isArray(rows)) placeRows(target, rows, labels);
+        }
+        status.remove();
+        popover.update();
+      }).catch(() => {
+        if (!disposed) status.textContent = labels.govUnavailable;
+      }).finally(() => clearTimeout(placeTimer));
   }
   return {dispose, popup};
 }

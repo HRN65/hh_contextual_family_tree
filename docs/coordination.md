@@ -110,3 +110,27 @@ Die Grundsatzfrage zur Kürzung bleibt auf Josés Wunsch offen.
 Die soziale/rechtliche Erweiterung aus [Original-Issue #2](https://github.com/jlmborges/ContextualFamilyTrees/issues/2)
 ist hiervon unabhängig: `parent_links` und E-10 sind weiterhin nicht vereinbart.
 Aktuelle Abnahme: [CFT 1.0.0](upstream-100.md). Frühere datierte Wartestände sind historisch.
+
+## Aktueller Abstimmungsstand vor der nächsten Serverabnahme
+
+- #64 ist auf Wunsch des Maintainers geschlossen. Die Verbesserungen aus CFT
+  1.0.0 (Standard 25, Kartenbreitenfaktor) lösen das gemeldete Problem vorerst
+  ausreichend; die früheren Offenlassen-Vermerke sind überholt.
+- Die Zeitachsen-Diskussion steht im [Original-Issue #3](https://github.com/jlmborges/ContextualFamilyTrees/issues/3).
+  #31 und #34 enthalten den Verweis. Gemeinsamer Zeitursprung je Generation oder
+  eine kleinere SVG-Metadatenschnittstelle sind Vorschläge, keine Vereinbarung.
+- Der Verlust der Bedeutung von Datumsbereichen ist als Bug im
+  [Original-Issue #4](https://github.com/jlmborges/ContextualFamilyTrees/issues/4)
+  gemeldet. Beide Grenzen sollen erhalten bleiben, etwa als `[1800,1810]`;
+  interne Layoutkoordinaten dürfen nicht die angezeigte Datumsangabe ersetzen.
+  Die aktuelle Erläuterung in Legende/Export beschreibt den vorhandenen Fehler,
+  nicht dessen Behebung. Der gepinnte Original-Code bleibt unverändert.
+- #32 ist im webtrees-Modul umgesetzt: Anmerkungen nutzt der unveränderte Renderer;
+  die Bedienung und Klartext-Eingabe liegen im Diagramm-Dialog. Eine Markdown-
+  Integration wurde nach Rückfrage ausdrücklich nicht gewählt.
+- #60 bleibt für die Orts-Serverabnahme offen. PLAC wird laut Maintainer korrekt
+  ausgegeben. Quellenhinweise sind geklammert, Gültigkeitsdaten lokalisiert,
+  GOV-Ausgangsobjekte dürfen auch Friedhöfe/Gebäude sein. Der konkrete gemeldete
+  GOV-Abbruch benötigt weiterhin die Kennung und den ausgegebenen Pfad.
+  Die gewünschte Umbenennung „historisch“ zu „heutig“ wurde vom Maintainer als
+  Denkfehler zurückgenommen; kein heutiger Ersatz bei offenen Ereignisdaten.

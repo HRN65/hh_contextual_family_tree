@@ -63,7 +63,8 @@ erhalten. Die chronologische Ereignisliste im Popup wird nicht verändert.
 
 Der frühere Automatik-Entwurf aus `64-name-length.md` entfällt. Eine
 Schnelleinstellung für Wortlänge und Kartenbreite wird später neu bewertet;
-sie wurde hier nicht ergänzt. #64 bleibt für Josés vertagte Grundsatzdiskussion offen.
+sie wurde hier nicht ergänzt. #64 ist inzwischen auf Wunsch des Maintainers geschlossen:
+Die Verbesserungen aus CFT 1.0.0 lösen das gemeldete Problem vorerst ausreichend.
 
 Die geänderten Legendenbegriffe beziehen sich auf Familien statt nur auf Heiraten.
 Der neue Hinweis auf weitere Vorfahren wird über den `_`-Hook übersetzt.

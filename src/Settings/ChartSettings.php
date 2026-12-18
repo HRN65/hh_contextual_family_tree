@@ -29,10 +29,15 @@ final readonly class ChartSettings
     {
         return [
             'place_plac' => ['label' => I18N::translate('Places: use GEDCOM PLAC'), 'default' => true],
-            'place_loc_historical' => ['label' => I18N::translate('Places: use shared-place hierarchy at the event date'),
+            'place_loc_historical' => ['label' => I18N::translate('Places: local _LOC hierarchy at the event date'),
                 'default' => false],
-            'place_loc_current' => ['label' => I18N::translate('Places: use current shared-place hierarchy'),
+            'place_loc_current' => ['label' => I18N::translate('Places: local _LOC hierarchy today'),
                 'default' => false],
+            'place_gov_historical' => ['label' => I18N::translate('Places: GOV hierarchy at the event date'),
+                'default' => false,
+                'help' => I18N::translate('Requires GOV4Webtrees and a GOV identifier. Administrative hierarchies are loaded when opening a person popup. Date ranges may show several variants; missing or open dates are not replaced with today.')],
+            'place_gov_current' => ['label' => I18N::translate('Places: GOV hierarchy today'), 'default' => false,
+                'help' => I18N::translate('Local _LOC data and GOV are separate sources. Neither source silently replaces the other. Religious hierarchies are not included.')],
             'place_format' => ['label' => I18N::translate('GEDCOM PLAC display format'), 'default' => -1,
                 'choices' => [
                     -1 => I18N::translate('Follow the webtrees place display preference'),
@@ -100,7 +105,8 @@ final readonly class ChartSettings
                 $result[$key] = $fallback;
             }
         }
-        if (!$result['place_plac'] && !$result['place_loc_historical'] && !$result['place_loc_current']) {
+        if (!$result['place_plac'] && !$result['place_loc_historical'] && !$result['place_loc_current']
+            && !$result['place_gov_historical'] && !$result['place_gov_current']) {
             $result['place_plac'] = true;
         }
         return $result;

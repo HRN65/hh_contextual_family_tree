@@ -23,6 +23,7 @@ use Fisharebest\Webtrees\Registry;
 use Fisharebest\Webtrees\View;
 use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Http\ChartPage;
 use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Http\ChartData;
+use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Http\PlaceDetails;
 use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Http\RuntimeAsset;
 use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Runtime\RuntimeFiles;
 use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Presentation\FamilyPageLink;
@@ -97,6 +98,7 @@ final class ContextualFamilyTreeModule extends AbstractModule implements
         View::registerNamespace($this->name(), $this->resourcesFolder() . 'views/');
         Registry::container()->set(ChartPage::class, new ChartPage($this));
         Registry::container()->set(ChartData::class, new ChartData($this));
+        Registry::container()->set(PlaceDetails::class, new PlaceDetails($this));
         $runtime = new RuntimeFiles($this->resourcesFolder() . 'runtime');
         Registry::container()->set(RuntimeFiles::class, $runtime);
         Registry::container()->set(RuntimeAsset::class, new RuntimeAsset($runtime));
@@ -105,6 +107,7 @@ final class ContextualFamilyTreeModule extends AbstractModule implements
         $methods = new ReflectionObject($routes);
         foreach ([ChartPage::class => '/tree/{tree}/cft/{xref}',
             ChartData::class => '/tree/{tree}/cft-data/{xref}',
+            PlaceDetails::class => '/tree/{tree}/cft-places/{xref}',
             RuntimeAsset::class => '/cft-runtime'] as $handler => $path) {
             if ($methods->hasMethod('add')) {
                 $methods->getMethod('add')->invoke($routes, $path, $handler);
@@ -170,7 +173,12 @@ final class ContextualFamilyTreeModule extends AbstractModule implements
     public function privacyNotices(): array
     {
         return [
-            'third_party_services' => [],
+            'third_party_services' => [[
+                'service_id' => 'genealogy-net-gov', 'name' => 'GOV (genealogy.net)',
+                'url' => 'https://gov.genealogy.net/', 'country' => 'Germany',
+                'description' => I18N::translate('If GOV place hierarchies are selected, opening a person popup retrieves public place objects through GOV4Webtrees and its server cache. Person names, record identifiers and event dates are not sent to GOV.'),
+                'data' => [I18N::translate('Public GOV place identifiers, server IP address and technical request metadata')],
+            ]],
             'personal_data' => [[
                 'category_id' => 'display-preferences',
                 'name' => I18N::translate('Contextual family tree display preferences'),

@@ -47,6 +47,17 @@ final class CftDateTest extends TestCase
             CftDate::fromGedcom('@#DJULIAN@ 1 JAN 1800')?->sortValue);
     }
 
+    public function testLegendClarifiesRangesAndBiologicalDescendants(): void
+    {
+        $messages = \Hartenthaler\Webtrees\Module\ContextualFamilyTree\Presentation\RendererMessages::legend();
+        foreach (['Alive or died with no recorded descendants', 'With partner but no recorded descendants',
+            'With recorded descendants'] as $key) {
+            self::assertStringContainsString('biological descendants', $messages[$key]);
+        }
+        $tools = \Hartenthaler\Webtrees\Module\ContextualFamilyTree\Presentation\RendererMessages::tools();
+        self::assertStringContainsString('BET 1800 AND 1810', $tools['dateRanges']);
+    }
+
     public function testUnionMergeMatchesOriginalChronology(): void
     {
         $a = new Union('I2', 'D', CftDate::fromGedcom('1920'), CftDate::fromGedcom('1925'));

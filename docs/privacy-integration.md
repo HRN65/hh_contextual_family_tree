@@ -26,7 +26,8 @@ wird nicht eingeführt. Der Assistant selbst wurde nicht verändert.
   Jeder Lesevorgang beginnt mit frischem Core-Cache.
 - Aufbau der optionalen `privacyNotices()`-Meldung nach dem Vertrag von
   hh_legal_notice: eine nicht sensible Anzeigepräferenz, keine Darstellungs-
-  Drittanbieter und drei konkrete Schutzmaßnahmen.
+  Drittanbieter zur Diagrammberechnung und drei konkrete Schutzmaßnahmen.
+  Seit #60 wird zusätzlich der optionale GOV-Abruf als externer Dienst beschrieben.
 
 Auf webtrees 2.2.6 und dem gepinnten 2.3-Core bestanden jeweils zwei Tests mit
 30 Assertions. Die erste Prüfung bildet die wirksame GEDCOM-Änderung des Assistants
@@ -51,9 +52,13 @@ und Englisch vorhanden und enthalten keine konkreten Personen oder Datensätze.
 - **Schutzmaßnahmen:** serverseitige webtrees-Zugriffsprüfung, lokale Berechnung
   im Browser mit mitgelieferten Ressourcen ohne externen Darstellungsdienst und
   keine Speicherung der eigentlichen Diagrammdaten im lokalen Browserspeicher.
-- **Drittanbieter:** Für die Diagrammberechnung wird kein externer Dienst verwendet;
-  `third_party_services` ist leer. Normale Core-Funktionen wie Modul-Updates und
-  deren externe Zugriffe sind davon zu unterscheiden.
+- **Drittanbieter:** Für die Diagrammberechnung wird kein externer Dienst verwendet.
+  Bei gewählter GOV-Ortshierarchie ruft der Server beim Öffnen des Popups öffentliche
+  Ortsobjekte über GOV4Webtrees und dessen Cache ab. An GOV gehen öffentliche
+  GOV-Kennungen, Server-IP und technische Abrufdaten; keine Personennamen, XREFs
+  oder Ereignisdaten. Zeitliche Auswahl erfolgt lokal. Diese optionale Nutzung
+  steht in `third_party_services`; lokale PLAC-/LOC-Angaben benötigen sie nicht.
+  Normale Core-Funktionen wie Modul-Updates sind davon zu unterscheiden.
 
 Die üblichen genealogischen Kategorien werden nicht als neue zusätzliche Datenart
 oder DNA-Auswertung gemeldet. Die Verarbeitungsbeschreibung sollte ergänzend die
@@ -72,6 +77,13 @@ lokal, ob die Legende geöffnet oder geschlossen ist; diese Einstellung enthält
 keine genealogischen Daten und kann durch Löschen des Browserspeichers entfernt werden.
 Angemeldete Nutzer können zusätzlich persönliche Diagrammeinstellungen in ihrem
 Nutzerprofil speichern und über den Einstellungsdialog zurücksetzen.
+Freie Diagrammanmerkungen bleiben nur im Arbeitsspeicher der geöffneten Seite,
+werden nicht an den Server geschickt und nicht im Profil oder Browserspeicher
+abgelegt. Sie können in selbst gespeicherten Exporten und Ausdrucken enthalten sein.
+Bei optional gewählten GOV-Ortshierarchien werden öffentliche Ortsdaten über
+GOV4Webtrees vom Server abgerufen und zwischengespeichert. Dabei erhält GOV
+öffentliche Ortskennungen und technische Verbindungsdaten des Servers, keine
+Personennamen, Datensatzkennungen oder genealogischen Ereignisdaten.
 
 Diese Angaben beschreiben Zweck, Datenfluss und Speichervorgänge. Angaben zur
 Rechtsgrundlage und zu websiteweiten Fristen bleiben in der vom Betreiber

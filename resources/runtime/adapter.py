@@ -134,7 +134,7 @@ def draw(payload, labels):
         legend = cairo.ImageSurface(cairo.FORMAT_ARGB32, 660, 760)
         original_states = renderer.LEGEND_STATES
         try:
-            renderer.LEGEND_STATES = tuple((code, color, f'{code}: {labels.get(label, label)}')
+            renderer.LEGEND_STATES = tuple((code, color, labels.get(label, label))
                                           for code, color, label in original_states)
             renderer.paint_legend(cairo.Context(legend), 660, 760, (Pango, PangoCairo),
                                   options)

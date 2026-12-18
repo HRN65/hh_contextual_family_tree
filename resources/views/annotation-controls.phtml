@@ -1,0 +1,44 @@
+<?php
+
+declare(strict_types=1);
+
+use Fisharebest\Webtrees\I18N;
+?>
+<fieldset class="border-bottom pb-3 mb-3" data-cft-annotation-controls>
+    <legend class="h6"><?= I18N::translate('Annotation for this view') ?></legend>
+    <p class="form-text"><?= I18N::translate('Appears in the diagram, export and print. Kept only on this open page, including root changes; reloading the page clears it. It is not saved in your profile or sent to the server.') ?></p>
+    <label class="form-label" for="cft-annotation-text"><?= I18N::translate('Annotation text') ?></label>
+    <textarea id="cft-annotation-text" class="form-control mb-3" rows="3" maxlength="2000"
+              data-cft-annotation-key="annotation"></textarea>
+    <div class="row g-3 mb-3">
+        <div class="col-6">
+            <label class="form-label" for="cft-annotation-x"><?= I18N::translate('Horizontal position (percent)') ?></label>
+            <input id="cft-annotation-x" class="form-control" type="number" min="0" max="100" step="0.5"
+                   value="1.5" data-cft-annotation-key="annotation_anchor_x">
+        </div>
+        <div class="col-6">
+            <label class="form-label" for="cft-annotation-y"><?= I18N::translate('Vertical position (percent)') ?></label>
+            <input id="cft-annotation-y" class="form-control" type="number" min="0" max="100" step="0.5"
+                   value="25" data-cft-annotation-key="annotation_anchor_y">
+        </div>
+        <div class="col-6">
+            <label class="form-label" for="cft-annotation-width"><?= I18N::translate('Annotation width (percent)') ?></label>
+            <input id="cft-annotation-width" class="form-control" type="number" min="10" max="50" step="1"
+                   value="30" data-cft-annotation-key="annotation_width">
+        </div>
+        <div class="col-6">
+            <label class="form-label" for="cft-annotation-font"><?= I18N::translate('Annotation font size factor') ?></label>
+            <input id="cft-annotation-font" class="form-control" type="number" min="0.5" max="2" step="0.05"
+                   value="1" data-cft-annotation-key="annotation_font_factor">
+        </div>
+    </div>
+    <p class="form-text"><?= I18N::translate('Position is measured from the left and top of the diagram. The renderer keeps the text inside its margins and wraps it to the available width.') ?></p>
+    <div class="d-flex flex-wrap gap-2">
+        <button type="button" class="btn btn-primary" data-cft-annotation-action="apply">
+            <?= I18N::translate('Apply annotation') ?>
+        </button>
+        <button type="button" class="btn btn-outline-secondary" data-cft-annotation-action="clear">
+            <?= I18N::translate('Clear annotation') ?>
+        </button>
+    </div>
+</fieldset>

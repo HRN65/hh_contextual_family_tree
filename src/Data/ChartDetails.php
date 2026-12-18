@@ -8,6 +8,7 @@ use Fisharebest\Webtrees\GedcomRecord;
 use Fisharebest\Webtrees\Individual;
 use Fisharebest\Webtrees\Registry;
 use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Http\ChartPage;
+use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Http\PlaceDetails;
 use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Privacy\VisibilityPolicy;
 use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Data\Places\EventPlaces;
 use LengthException;
@@ -26,7 +27,7 @@ final class ChartDetails
     private readonly EventPlaces $eventPlaces;
 
     /** @param array<string,bool|int|float> $options */
-    public function __construct(private readonly VisibilityPolicy $visibility, array $options = [])
+    public function __construct(private readonly VisibilityPolicy $visibility, private readonly array $options = [])
     {
         $this->eventPlaces = new EventPlaces($visibility, $options);
     }
@@ -82,6 +83,10 @@ final class ChartDetails
                 'root_url' => !$canRoot ? null : route(ChartPage::class,
                     ['tree' => $this->visibility->tree->name(), 'xref' => $person->xref(), 'generations' => $map->generations]),
                 'events' => $this->facts($person, ['BIRT', 'CHR', 'BAPM', 'DEAT', 'BURI', 'CREM']),
+                'places_url' => ($this->options['place_gov_historical'] ?? false)
+                    || ($this->options['place_gov_current'] ?? false)
+                    ? route(PlaceDetails::class, ['tree' => $this->visibility->tree->name(), 'xref' => $person->xref()])
+                    : null,
                 'families' => $own, 'notices' => $reader->parentNotices($person),
             ];
         }
@@ -116,7 +121,8 @@ final class ChartDetails
             }
             $date = $fact->date();
             $places = $this->eventPlaces->read($fact);
-            $events[] = ['tag' => $fact->tag(), 'label' => $this->text($fact->label()),
+            $events[] = ['event_key' => PlaceDetails::eventKey($record, $fact->id()),
+                'tag' => $fact->tag(), 'label' => $this->text($fact->label()),
                 'date' => $this->text($date->display($this->visibility->tree)),
                 'sort_value' => $date->isOK() ? $date->minimumJulianDay() : null,
                 'date_original' => $this->bounded($fact->attribute('DATE')),

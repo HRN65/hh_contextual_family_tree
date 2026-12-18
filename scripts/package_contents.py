@@ -29,7 +29,7 @@ def loaded_files(root):
     for path in (root / 'src').rglob('*.php'):
         text = path.read_text(encoding='utf-8')
         namespace = re.search(r'^namespace ([^;]+);', text, re.M)
-        name = re.search(r'\bclass (\w+)', text)
+        name = re.search(r'\b(?:class|interface|enum|trait) (\w+)', text)
         if namespace and name:
             classes[namespace[1] + '\\' + name[1]] = path.relative_to(root).as_posix()
     pending = ['module.php']

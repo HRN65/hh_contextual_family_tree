@@ -80,12 +80,14 @@ No external storage, rendering service or module dependency is introduced.
 - Lint, build, targeted PHPStan and gettext compilation. No full suites, theme matrix,
   performance runs or broad browser tests were run for this change.
 
-## Place display (#21)
+## Place display (#21 / #60)
 
-Administrator defaults and personal overrides include three place sources:
-GEDCOM `PLAC` (initially enabled), `_LOC` hierarchy at the event date, and current
-`_LOC` hierarchy. Any combination is possible. If all are switched off, PLAC is
-restored. No additional place icon or popup is created.
+Administrator defaults and personal overrides distinguish recorded GEDCOM `PLAC`
+(initially enabled), local `_LOC` hierarchies at the event date/today, and optional
+GOV hierarchies at the event date/today. The existing `_LOC` preferences retain
+their meaning. Any combination is possible; if all are off, PLAC is restored.
+GOV requires an enabled, compatible GOV4Webtrees module and an explicit GOV ID.
+GOV data loads only when opening a person popup, not while preparing the chart.
 
 PLAC initially follows the existing webtrees place-display preference. Other
 choices are complete place, locality alone, locality and country name, or locality
@@ -94,21 +96,43 @@ country is the last. Unknown country names, including historical ones, are
 preserved. Existing country names retain their recorded language; ISO codes are
 expanded using the core country list (English fallback on webtrees 2.3).
 
-Shared-place hierarchies remain complete. Standard `PLAC/_LOC` and legacy event
-`_LOC` references work without a Shared Places extension. NAME and parent `_LOC`
-facts with DATE are selected for the event's entire date range, or for today.
-An applicable dated fact takes precedence over an undated fallback. Invalid or
-missing event dates produce no historical source; no event date is guessed.
-The first applicable fact in GEDCOM order wins if several dated facts overlap.
-This does not attempt extension-specific language selection or geocoding.
+Hierarchies remain complete and administrative; religious links are not mixed in.
+Local names prefer the interface language. Date ranges crossing a hierarchy change
+show dated variants; parallel administrative parents remain alternatives. Missing
+or open event dates produce an explicit unknown historical result, never an
+unlabelled today fallback. Source and time reference stay visible when equal rows
+are merged. Core permissions, an isolated request cache and processing limits
+apply throughout. [Complete place-display contract and test checklist](places.md).
 
-Identical label/full-name pairs are shown once, retaining the first source's link
-(PLAC, historical hierarchy, current hierarchy). Full names remain in tooltips.
-Core record and fact restrictions are checked at every shared-place node, including
-names and parent links, independently of extension-specific location classes.
-A private/missing parent stops the hierarchy at the visible prefix; a private
-root/name is omitted. Cyclic hierarchies or more than 32 levels are omitted.
-No protected identifiers, counts or placeholders are transmitted.
+## View-local annotations (#32)
+
+The chart gear dialog offers **Annotation for this view** to guests and signed-in
+users. Enter up to 2,000 characters, including line breaks, and choose horizontal/
+vertical anchors (0–100 percent, from left/top), width (10–50 percent) and font
+factor (0.5–2.0). Defaults follow the original renderer: x 1.5, y 25, width 30,
+font factor 1.0. **Apply annotation** redraws the current chart with the existing
+data and worker; **Clear annotation** removes it. No genealogy is fetched again
+for this redraw. Positions are bounded by the original renderer's margins and
+available text width; annotations can overlap the chart, so check the result.
+
+The unchanged renderer draws plain text with its own wrapping. The annotation is
+part of its SVG, so SVG/PNG exports and browser print/PDF include it automatically.
+The original Python files and runtime manifest are unchanged.
+
+Annotation text and placement live only in the open page's memory. They survive
+in-page root changes and personal-preference updates, but not a full reload or
+new page. They are never put in URLs/history, profile preferences, sessionStorage
+or localStorage, and are not submitted to the server. Annotation controls have
+no field names and are outside the profile form. User-selected exports can
+retain the text as part of the saved diagram; it does not change GEDCOM data.
+
+Focused checks: settings/profile isolation and guest dialog markup on 2.2 and
+2.3.0-dev; one small Edge test with bounds, memory state and two real Pyodide
+drawings for special-character escaping, export inclusion and removal.
+The dialog uses one scrollable body and a fixed footer. A focused layout check
+with both core styles covers desktop/mobile widths, a resized textarea, field
+separation and the footer's Apply/Reset form association. The annotation remains
+plain text; TinyMDE/Markdown formatting is not enabled for this renderer.
 
 ## Stable CFT 1.0.0
 

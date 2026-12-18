@@ -1,5 +1,19 @@
 # Change log
 
+## Unreleased
+
+- Clarify date-range handling and biological descendants in the legend; remove
+  internal child-status letters from its user-facing labels.
+- Identify the affected person in parent-family warnings so they cannot be mistaken
+  for a warning about the root; remove misleading biological/visibility wording.
+- Add view-local diagram annotations with text, position, width and font controls;
+  include them in exports and print without saving them in profiles or browser storage (#32).
+- Separate recorded PLAC, local shared-place hierarchies and optional GOV hierarchies
+  in person popups, with explicit sources, time references and dated variants (#60).
+- Load GOV hierarchies on demand through GOV4Webtrees without delaying chart preparation;
+  retain local place display without that optional module.
+- Preserve place text when no ISO code is known and support country-only ISO formatting.
+
 ## 2.2.6.3 — 2026-12-18
 
 - Correct ancestor terminology and obvious errors in Norwegian Bokmål/Nynorsk,

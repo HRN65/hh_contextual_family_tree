@@ -76,6 +76,9 @@ final class ChartSettingsTest extends TestCase
         self::assertSame(2.0, $settings->effective()['font_factor']);
         self::assertArrayNotHasKey('font_family', $settings->effective());
         self::assertArrayNotHasKey('privacy', $settings->effective());
+        $settings->saveUser(['annotation' => 'Private text', 'annotation_width' => 40]);
+        self::assertArrayNotHasKey('annotation', $settings->effective());
+        self::assertStringNotContainsString('Private text', Auth::user()->getPreference(ChartSettings::USER_KEY));
         $_SESSION = [];
         Registry::cache(new CacheFactory());
         self::assertSame(130, $settings->effective()['max_age']);
@@ -84,6 +87,24 @@ final class ChartSettingsTest extends TestCase
         Registry::cache(new CacheFactory());
         $settings->resetUser();
         self::assertSame($settings->defaults(), $settings->effective());
+    }
+
+    public function testAnnotationDialogIsAvailableToGuestsWithoutProfileFields(): void
+    {
+        $_SESSION = [];
+        Registry::cache(new CacheFactory());
+        $request = Registry::container()->get(ServerRequestInterface::class)
+            ->withQueryParams(['family' => 'F_MULTI1', 'generations' => '2']);
+        $response = (new ChartPage($GLOBALS['cft_module']))->handle($request);
+        self::assertSame(200, $response->getStatusCode());
+        $html = (string) $response->getBody();
+        self::assertStringContainsString('data-cft-annotation-controls', $html);
+        self::assertStringNotContainsString('data-cft-settings-form', $html);
+        $dom = new DOMDocument();
+        @$dom->loadHTML($html);
+        $xpath = new DOMXPath($dom);
+        self::assertSame(0, $xpath->query('//*[@data-cft-annotation-key]/@name')->length);
+        self::assertSame(0, $xpath->query('//form//*[@data-cft-annotation-key]')->length);
     }
 
     public function testGenerationPreferencesUseTheConfiguredMaximum(): void
@@ -171,6 +192,12 @@ final class ChartSettingsTest extends TestCase
         $html = (string) $page->handle($query)->getBody();
         self::assertStringContainsString('id="cft-settings"', $html);
         self::assertStringContainsString('data-cft-settings-form', $html);
+        $dom = new DOMDocument();
+        @$dom->loadHTML($html);
+        $xpath = new DOMXPath($dom);
+        self::assertSame(1, $xpath->query('//*[@id="cft-settings"]//*[contains(concat(" ",normalize-space(@class)," ")," modal-body ")]')->length);
+        self::assertSame(0, $xpath->query('//form//*[@data-cft-annotation-key]')->length);
+        self::assertSame('cft-user-settings-form', $xpath->query('//*[@data-cft-settings-reset]/@form')->item(0)->nodeValue);
         $data = json_decode((string) (new ChartData($module))->handle($query)->getBody(), true);
         self::assertSame(120, $data['renderer']['options']['max_age']);
         self::assertFalse($data['renderer']['options']['show_dates']);

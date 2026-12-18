@@ -1,0 +1,119 @@
+<?php
+
+// Optional API signatures inspected at vesta_gov4webtrees 3d37f758. Not loaded at runtime.
+// The provider supplies these libraries on platforms where they are absent from core.
+namespace Fisharebest\Localization\Locale;
+interface LocaleInterface
+{
+    public function endonym(): string;
+}
+
+namespace Fisharebest\Localization;
+class Locale
+{
+    public static function create(string $code): \Fisharebest\Localization\Locale\LocaleInterface {}
+}
+
+namespace GuzzleHttp;
+class Client
+{
+    /** @param array<string,mixed> $config */
+    public function __construct(array $config = []) {}
+    /** @return array<string,mixed> */
+    public function getConfig(): array {}
+}
+
+namespace Illuminate\Support;
+/** @template TKey of array-key
+ *  @template TValue
+ *  @implements \IteratorAggregate<TKey,TValue>
+ */
+class Collection implements \IteratorAggregate, \Countable
+{
+    /** @param array<TKey,TValue> $items */
+    public function __construct(array $items = []) {}
+    public function count(): int {}
+    /** @return \Traversable<TKey,TValue> */
+    public function getIterator(): \Traversable {}
+}
+
+namespace Cissee\Webtrees\Module\Gov4Webtrees;
+
+class Gov4WebtreesModule extends \Fisharebest\Webtrees\Module\AbstractModule
+{
+    public \GuzzleHttp\Client $guzzleClient;
+}
+class GovObject
+{
+    /** @return list<GovProperty> */
+    public function getTypes(): array {}
+    /** @return list<GovProperty> */
+    public function getParents(): array {}
+}
+class GovProperty
+{
+    public function getProp(): string {}
+    public function getSticky(): bool {}
+    public function getInterval(): \Cissee\Webtrees\Module\Gov4Webtrees\Model\JulianDayInterval {}
+}
+
+namespace Cissee\Webtrees\Module\Gov4Webtrees\Model;
+
+class JulianDayInterval
+{
+    public function __construct(?int $from, ?int $toExclusively) {}
+    public function getFrom(): ?int {}
+    public function getToExclusively(): ?int {}
+    public function includes(JulianDayInterval $other): bool {}
+}
+class GovHierarchyRequest
+{
+    public function __construct(?string $id, ?int $type, bool $modified, JulianDayInterval $interval) {}
+    public function govId(): ?string {}
+}
+class GovHierarchyRequestArgs
+{
+    /** @param list<string> $languages
+     *  @param list<string> $types
+     */
+    public function __construct(\Fisharebest\Localization\Locale\LocaleInterface $locale, array $languages,
+        array $types, bool $compact, int $internal, bool $settlements, bool $organizations) {}
+    public function locale(): \Fisharebest\Localization\Locale\LocaleInterface {}
+    /** @return list<string> */
+    public function languages(): array {}
+    /** @return list<string> */
+    public function languagesForTypes(): array {}
+}
+class GovHierarchy
+{
+    public function labelsHtml(): string {}
+    public function interval(): JulianDayInterval {}
+    public function hasLocalModifications(): bool {}
+}
+class GovHierarchyUtils
+{
+    protected \Cissee\Webtrees\Module\Gov4Webtrees\Gov4WebtreesModule $module;
+    public function __construct(\Cissee\Webtrees\Module\Gov4Webtrees\Gov4WebtreesModule $module,
+        \Fisharebest\Webtrees\Tree $tree, int $version = -1) {}
+    protected function retrieveGovObject(string $id): ?\Cissee\Webtrees\Module\Gov4Webtrees\GovObject {}
+    public function initArgs(): GovHierarchyRequestArgs {}
+    /** @return list<string> */
+    public static function getResolvedLanguages(\Cissee\Webtrees\Module\Gov4Webtrees\Gov4WebtreesModule $module,
+        \Fisharebest\Localization\Locale\LocaleInterface $locale): array {}
+    /** @return list<string> */
+    public static function getResolvedLanguagesForTypes(\Cissee\Webtrees\Module\Gov4Webtrees\Gov4WebtreesModule $module,
+        \Fisharebest\Localization\Locale\LocaleInterface $locale): array {}
+    /** @param list<\Cissee\Webtrees\Module\Gov4Webtrees\GovProperty> $props
+     *  @return \Illuminate\Support\Collection<int,JulianDayInterval>
+     */
+    public static function collectAndFillIntervals(array $props, JulianDayInterval $interval): \Illuminate\Support\Collection {}
+    /** @return array{typeLevel:int,type:?int} */
+    public static function getRelevantTypeData(\Cissee\Webtrees\Module\Gov4Webtrees\GovObject $gov,
+        JulianDayInterval $interval, bool $skipStickies = false): array {}
+    /** @return \Illuminate\Support\Collection<int,GovHierarchy> */
+    protected function getHierarchies(GovHierarchyRequest $request, bool $head,
+        GovHierarchyRequestArgs $args): \Illuminate\Support\Collection {}
+    /** @return \Illuminate\Support\Collection<int,GovHierarchyRequest> */
+    public function parentIntervals(\Cissee\Webtrees\Module\Gov4Webtrees\GovObject $gov,
+        JulianDayInterval $interval): \Illuminate\Support\Collection {}
+}

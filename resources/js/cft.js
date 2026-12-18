@@ -5,6 +5,7 @@ import {mountViewer} from './viewer.js';
 import {attachNavigation} from './navigation.js';
 import {localUrl} from './person-popover.js';
 import {runtimePhases, logRuntimeFailure, workerFailure} from './runtime-errors.js';
+import {attachAnnotations} from './annotations.js';
 
 const element = document.getElementById('cft-config');
 if (element) {
@@ -21,6 +22,8 @@ if (element) {
   let abort;
   let timer;
   let viewer;
+  let lastPayload;
+  const annotations = compact ? null : attachAnnotations(() => start(true));
   let focus = false;
   const stop = () => {
     worker?.terminate(); worker = null; workerBase = null;
@@ -49,7 +52,9 @@ if (element) {
     () => { ++serial; clear(); controls.hidden = false; report('data'); },
     next => { config = next; focus = true; start(); },
     () => { document.getElementById('cft-loading')?.classList.add('d-none'); report('network'); });
-  const start = async () => {
+  const start = async (reuseData = false) => {
+    const cached = reuseData ? lastPayload : null;
+    lastPayload = null;
     const id = ++serial;
     clear();
     document.getElementById('cft-viewer').hidden = !config.hasRoot;
@@ -75,12 +80,16 @@ if (element) {
       const url = new URL(config.dataUrl, location.href);
       const base = new URL(config.runtimeBase, location.href);
       if (url.origin !== location.origin || base.origin !== location.origin) throw new Error('invalid');
-      const response = await fetch(url, {signal: abort.signal, credentials: 'same-origin', cache: 'no-store'});
-      if (!response.ok) throw new Error('network');
-      const payload = await response.json();
+      let payload = cached;
+      if (!payload) {
+        const response = await fetch(url, {signal: abort.signal, credentials: 'same-origin', cache: 'no-store'});
+        if (!response.ok) throw new Error('network');
+        payload = await response.json();
+      }
       if (id !== serial) return;
       if (payload.schema !== 'cft-chart-data/1' || payload.people_map?.schema !== 'cft-people-map/1'
           || !payload.people_map.people || !payload.request?.family) throw new Error('invalid');
+      lastPayload = payload;
       report('runtime');
       failure = 'runtimeError';
       // A new runtime version/base requires a new worker; normal navigation does not.
@@ -122,7 +131,8 @@ if (element) {
         } catch { stop(); report('invalid'); }
       };
       worker.postMessage({id, base: base.href, labels: config.labels, payload: {
-        schema: payload.schema, people_map: payload.people_map, renderer: payload.renderer,
+        schema: payload.schema, people_map: payload.people_map, renderer: {...payload.renderer,
+          options: {...payload.renderer.options, ...annotations?.options()}},
         tree_name: config.treeName,
       }});
     } catch (error) {
@@ -135,7 +145,7 @@ if (element) {
   };
   cancel.addEventListener('click', () => { ++serial; navigation.cancel(); stop(); clear(); report('cancelled'); });
   retry.addEventListener('click', () => compact ? start() : navigation.navigate(location.href, {push: false}));
-  addEventListener('pagehide', () => { ++serial; stop(); clear(); navigation.cancel(); });
+  addEventListener('pagehide', () => { ++serial; lastPayload = null; stop(); clear(); navigation.cancel(); });
   addEventListener('pageshow', event => {
     if (event.persisted) {
       if (compact) { start(); return; }

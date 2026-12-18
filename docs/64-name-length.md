@@ -10,7 +10,9 @@ für `0 = automatisch` entfällt. Das Modul übernimmt den Upstream-Standard 25
 für ungesetzte Wortlängen und `box_width_factor` (0,5–3,0; Standard 1,0).
 Explizit gespeicherte Werte bleiben erhalten. Eine mögliche Schnelleinstellung
 für beide Optionen ist nach der Integration neu zu bewerten, noch nicht beschlossen.
-#64 bleibt für die grundsätzliche, von José vertagte Kürzungsfrage offen.
+#64 ist inzwischen auf Wunsch des Maintainers geschlossen: CFT 1.0.0 löst das
+gemeldete Problem vorerst ausreichend. Die früheren Offenlassen-Vermerke unten
+dokumentieren den damaligen Stand.
 [Umsetzung und Abnahme](upstream-100.md).
 
 ## Historischer Entwurf zu CFT 0.9.3

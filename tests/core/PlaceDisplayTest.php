@@ -74,6 +74,15 @@ final class PlaceDisplayTest extends TestCase
         }
         self::assertSame('Village, Historical Empire', PlaceFormatter::format('Village, Historical Empire', 20));
         self::assertSame('Berlin, Germany', PlaceFormatter::format('Berlin, DEU', 10));
+        self::assertSame('DE', PlaceFormatter::format('Deutschland', 20));
+        self::assertSame('DEU', PlaceFormatter::format('Deutschland', 30));
+        self::assertSame('<Town>, DE', $this->places("1 BIRT\n2 PLAC <Town>, Deutschland",
+            ['place_plac' => true, 'place_format' => 20])[0]['label']);
+        self::assertSame('Village, Historical Empire', PlaceFormatter::format('Village, Historical Empire', 30));
+        foreach ([20, 30] as $format) {
+            self::assertNotEmpty($this->places("1 BIRT\n2 PLAC Berlin, Brandenburg, Deutschland",
+                ['place_plac' => true, 'place_format' => $format])[0]['label']);
+        }
         $request = Registry::container()->get(ServerRequestInterface::class);
         $html = (string) $GLOBALS['cft_module']->getAdminAction($request)->getBody();
         self::assertStringContainsString('options[place_format]', $html);
@@ -88,6 +97,118 @@ final class PlaceDisplayTest extends TestCase
         self::assertSame(-1, ChartSettings::normalize(['place_format' => 'banana'])['place_format']);
         self::assertTrue(ChartSettings::normalize(['place_plac' => false])['place_plac']);
         $settings->saveDefaults([]);
+    }
+
+    public function testLocalLanguageAndParallelAdministrativeParents(): void
+    {
+        $this->importLocations();
+        $GLOBALS['cft_importer']->importRecord("0 @L_VARIANTS@ _LOC\n1 NAME Town\n2 LANG English"
+            . "\n1 NAME Ort\n2 LANG German\n1 _LOC @L_OLD@\n2 TYPE POLI\n1 _LOC @L_NEW@\n2 TYPE POLI"
+            . "\n1 _LOC @L_PRIVATE@\n2 TYPE RELI", $GLOBALS['cft_tree'], false);
+        Registry::cache(new CacheFactory());
+        $places = $this->places("1 BIRT\n2 DATE 1850\n2 _LOC @L_VARIANTS@",
+            ['place_plac' => false, 'place_loc_historical' => true]);
+        self::assertSame(['Town, Old Country', 'Town, New Country'], array_column($places, 'label'));
+        $old = \Fisharebest\Webtrees\I18N::languageTag();
+        try {
+            $this->setLanguage('de');
+            $places = $this->places("1 BIRT\n2 DATE 1850\n2 _LOC @L_VARIANTS@",
+                ['place_plac' => false, 'place_loc_historical' => true]);
+            self::assertSame(['Ort, Old Country', 'Ort, New Country'], array_column($places, 'label'));
+        } finally {
+            $this->setLanguage($old);
+        }
+    }
+
+    private function setLanguage(string $tag): void
+    {
+        if (method_exists(\Fisharebest\Webtrees\I18N::class, 'locale')) {
+            \Fisharebest\Webtrees\I18N::init($tag, true);
+        } else {
+            \Fisharebest\Webtrees\I18N::init($tag);
+        }
+    }
+
+    public function testPlaceValidityUsesTheCoreDateFormatForTheSelectedLanguage(): void
+    {
+        $previous = \Fisharebest\Webtrees\I18N::languageTag();
+        try {
+            foreach (['de', 'en-US'] as $language) {
+                $this->setLanguage($language);
+                $date = new \Fisharebest\Webtrees\Date('24 JUL 1957');
+                $period = [$date->minimumJulianDay(), $date->maximumJulianDay()];
+                $expected = html_entity_decode(strip_tags($date->display()), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+                $actual = \Hartenthaler\Webtrees\Module\ContextualFamilyTree\Data\Places\PlacePeriod::label($period);
+                self::assertSame($expected, $actual);
+                self::assertStringNotContainsString('1957-07-24', $actual);
+            }
+        } finally {
+            $this->setLanguage($previous);
+        }
+    }
+
+    public function testDeferredGovLookupRechecksAccessAndKeepsUnknownDatesExplicit(): void
+    {
+        $GLOBALS['cft_importer']->importRecord("0 @I_GOV@ INDI\n1 NAME Public /Test/\n1 BIRT\n2 DATE 1850"
+            . "\n2 PLAC Recorded place\n3 _GOV GOV_TEST\n1 DEAT Y\n2 DATE 1900\n2 _GOV GOV_HIDDEN"
+            . "\n2 RESN confidential\n1 BURI Y\n2 _GOV GOV_UNKNOWN", $GLOBALS['cft_tree'], false);
+        $_SESSION = [];
+        Registry::cache(new CacheFactory());
+        $provider = new class implements \Hartenthaler\Webtrees\Module\ContextualFamilyTree\Data\Places\GovProvider {
+            public array $calls = [];
+            public function available(): bool { return true; }
+            public function hierarchies(string $id, array $period): array
+            {
+                $this->calls[] = [$id, $period];
+                return [['label' => '<Public GOV> & hierarchy', 'period' => $period, 'modified' => false]];
+            }
+        };
+        $settings = new ChartSettings($GLOBALS['cft_module']);
+        try {
+            $settings->saveDefaults(['place_gov_historical' => true]);
+            $handler = new \Hartenthaler\Webtrees\Module\ContextualFamilyTree\Http\PlaceDetails(
+                $GLOBALS['cft_module'], $provider);
+            $request = Registry::container()->get(ServerRequestInterface::class)->withAttribute('xref', 'I_GOV');
+            $response = $handler->handle($request);
+            self::assertSame(200, $response->getStatusCode());
+            self::assertSame('private, no-store', $response->getHeaderLine('Cache-Control'));
+            $data = json_decode((string) $response->getBody(), true, 512, JSON_THROW_ON_ERROR);
+            self::assertCount(2, $data['places']);
+            self::assertSame(['GOV_TEST'], array_column($provider->calls, 0));
+            self::assertStringContainsString('Historical hierarchy could not be determined', json_encode($data));
+            self::assertStringNotContainsString('GOV_HIDDEN', json_encode($data));
+            self::assertSame(405, $handler->handle($request->withMethod('POST'))->getStatusCode());
+            self::assertSame(404, $handler->handle($request->withAttribute('xref', 'I_CONF'))->getStatusCode());
+            $GLOBALS['cft_module']->setEnabled(false);
+            self::assertSame(404, $handler->handle($request)->getStatusCode());
+            self::assertCount(1, $provider->calls);
+        } finally {
+            $GLOBALS['cft_module']->setEnabled(true);
+            $settings->saveDefaults([]);
+        }
+    }
+
+    public function testGovAbsenceAndPrivateIdentifiersDoNotTriggerLookup(): void
+    {
+        $this->importLocations();
+        $_SESSION = [];
+        Registry::cache(new CacheFactory());
+        $provider = new class implements \Hartenthaler\Webtrees\Module\ContextualFamilyTree\Data\Places\GovProvider {
+            public int $calls = 0;
+            public function available(): bool { return true; }
+            public function hierarchies(string $id, array $period): array { ++$this->calls; return []; }
+        };
+        $reader = new \Hartenthaler\Webtrees\Module\ContextualFamilyTree\Data\Places\GovPlaces(
+            new VisibilityPolicy($GLOBALS['cft_tree'], $GLOBALS['cft_module']), $provider,
+            ['place_gov_historical' => true]);
+        $person = Registry::individualFactory()->make('I_SAFE', $GLOBALS['cft_tree']);
+        foreach (["1 BIRT\n2 DATE 1850\n2 _GOV HIDDEN\n3 RESN confidential",
+            "1 BIRT\n2 DATE 1850\n2 _LOC @L_PRIVATE@", "1 BIRT\n2 _GOV GOV_UNKNOWN"] as $gedcom) {
+            self::assertSame('unknown', $reader->read(new Fact($gedcom, $person, sha1($gedcom)))[0]['status']);
+        }
+        self::assertSame(0, $provider->calls);
+        self::assertFalse((new \Hartenthaler\Webtrees\Module\ContextualFamilyTree\Data\Places\VestaGovProvider(
+            $GLOBALS['cft_tree']))->available());
     }
 
     private function importLocations(): void
@@ -115,14 +236,22 @@ final class PlaceDisplayTest extends TestCase
         $this->importLocations();
         $options = ['place_plac' => true, 'place_loc_historical' => true, 'place_loc_current' => true];
         $places = $this->places("1 BIRT\n2 DATE 1850\n2 PLAC Oldtown, Old Country\n3 _LOC @L_CFT@", $options);
-        self::assertSame(['Oldtown, Old Country', 'Newtown, New Country'], array_column($places, 'full_name'));
+        self::assertSame(['Oldtown, Old Country', 'Oldtown, Old Country', 'Newtown, New Country'],
+            array_column($places, 'full_name'));
+        self::assertStringContainsString('Recorded PLAC', $places[0]['origins'][0]);
+        self::assertStringContainsString('event date', $places[1]['origins'][0]);
+        self::assertStringContainsString('today', $places[2]['origins'][0]);
         self::assertStringContainsString('L_CFT', $places[1]['url']);
         $options['place_plac'] = false;
         $places = $this->places("1 DEAT\n2 DATE 1850\n2 _LOC @L_CFT@", $options);
         self::assertSame(['Oldtown, Old Country', 'Newtown, New Country'], array_column($places, 'label'));
         $options['place_loc_current'] = false;
-        self::assertSame([], $this->places("1 DEAT\n2 _LOC @L_CFT@", $options));
-        self::assertSame([], $this->places("1 DEAT\n2 DATE BET 1899 AND 1902\n2 _LOC @L_CFT@", $options));
+        self::assertSame('unknown', $this->places("1 DEAT\n2 _LOC @L_CFT@", $options)[0]['status']);
+        $variants = $this->places("1 DEAT\n2 DATE BET 1899 AND 1902\n2 _LOC @L_CFT@", $options);
+        self::assertSame(['Oldtown, Old Country', 'Newtown, New Country'], array_column($variants, 'label'));
+        self::assertStringContainsString('1900', $variants[0]['validity']);
+        self::assertStringContainsString('1901', $variants[1]['validity']);
+        self::assertSame('unknown', $this->places("1 DEAT\n2 DATE BEF 1900\n2 _LOC @L_CFT@", $options)[0]['status']);
     }
 
     public function testRepeatedSharedPlacesReuseQueriesButKeepHistoricalDates(): void

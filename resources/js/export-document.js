@@ -88,6 +88,7 @@ export function exportDocument(plot, legend, payload, config, includeLegend, dat
     svg.append(copy(legend, 'legend', x, top));
     legendBottom = lines(svg, config.tools.lifespan, x, top + key.height + 20, 72);
     legendBottom = lines(svg, config.tools.conventions, x, legendBottom, 72);
+    if (config.tools.dateRanges) legendBottom = lines(svg, config.tools.dateRanges, x, legendBottom, 72);
   }
   let bottom = Math.max(top + size.height, legendBottom) + 28;
   bottom = lines(svg, CITATION, 24, bottom, 110, 13);

@@ -121,11 +121,49 @@ behavior and, if possible, a fictional GEDCOM reproduction. Avoid posting privat
 family data. Known popup ordering and unnamed-child investigations are tracked
 in #52–#54; see the repository issues for current status.
 
+## Date ranges and child symbols
+
+`BET 1800 AND 1810` is read as a range. The unchanged original CFT simplifies
+it for drawing: birth `>1800`, death `<1810`, marriage or separation `1805`
+(midpoint). It does not print the complete interval; these drawing conventions
+are not a full reproduction of GEDCOM date semantics. The popup retains the
+full recorded date. `FROM … TO …` follows the same convention. Exports with
+the legend include the explanation.
+
+The letters n/i/m/s/c/g/a were internal renderer status codes. The legend now
+shows just the symbols and descriptions. They mean insufficient further life
+information; death under five; death at 5–17; alive or died without recorded
+biological descendants; partner without recorded biological descendants;
+recorded biological descendants; and direct ancestor/connecting arrow.
+Descendant statements refer to authorized data read for the chart, not to an
+assertion that no other children exist. Adoptive/foster links are not counted
+as biological descendants.
+
+## Warnings about parent-family links
+
+The status area collects warnings for all people read for the chart, including
+on the person tab. A warning about several parent-family links identifies the
+affected person when their name is permitted; it need not concern the root.
+A parent's other unions do not become parent-family links of the child. With a
+single FAMC link, that family remains the family of origin regardless of the
+order of the parent's unions.
+
+## Add a diagram annotation
+
+Open the chart's gear dialog and use **Annotation for this view**. Enter text and
+choose its position, width and font size, then **Apply annotation**. Guests can
+use this section too. The text appears in SVG/PNG exports and print/PDF. **Clear
+annotation** removes it. It stays in this open page during root changes, but a
+full reload clears it. It is not stored in your profile or browser storage and
+is not sent to the server. Check that the chosen position does not cover people.
+
 ## Choose place sources
 
 In the administrator configuration or your personal gear dialog, choose GEDCOM
-PLAC, the shared-place hierarchy at the event date, and/or its current hierarchy.
+PLAC, local _LOC hierarchies at the event date/today, and/or optional GOV hierarchies.
 Choose a PLAC format from the webtrees default, full place, locality alone, or
 locality with country name or ISO code. Shared-place hierarchies stay complete;
-no historical hierarchy is inferred without a usable event date. These choices
-apply to the places already shown with events in the person popup.
+no historical hierarchy is inferred without a bounded event date. Sources, time
+references and dated variants remain visible. GOV requires GOV4Webtrees and an
+explicit GOV ID and loads on popup opening; local sources work without it.
+[Place-display details](places.md).

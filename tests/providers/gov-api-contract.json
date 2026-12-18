@@ -1,0 +1,11 @@
+{
+  "repository": "vesta-webtrees-2-custom-modules/vesta_gov4webtrees",
+  "commit": "3d37f758a964e0fdd93104f05ee17cc0ea2e3db4",
+  "files": {
+    "Model/JulianDayInterval.php": "7c749923069cbb5c58096218ac86a46e0da3925ca3f57d6c42a42d9d7598446c",
+    "Model/GovHierarchyRequest.php": "f2cb706e9ec7aeef9c1be46d6fa57eb6efc502b6d168699ddb6365978372b1ad",
+    "Model/GovHierarchyRequestArgs.php": "5e5e5b5f523c195725e6540c8ec3afbc3791a491eed8789f98bfa7310a02b41e",
+    "Model/GovHierarchy.php": "ea1cfaf9d95919d9293ceb0820235d6e523fdc488b26bb3357863d251046676b",
+    "Model/GovHierarchyUtils.php": "d6978ac86e24ae2b5c6b09675ba7f09f83145602910eddb587cd109471e16a92"
+  }
+}

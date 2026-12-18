@@ -94,11 +94,9 @@ use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Data\GenerationLimits;
     <p class="alert alert-info" role="status"><?= e($selection->message) ?></p>
     <p><a href="<?= e($person_url) ?>"><?= I18N::translate('View individual') ?></a></p>
 <?php endif ?>
-<?php if ($can_configure) : ?>
     <?= view($view_namespace . '::settings-user', ['options' => $settings_options,
         'form_action' => $form_action, 'xref' => $individual->xref(), 'family' => $selection->selected,
-        'generations' => $generations, 'view_namespace' => $view_namespace]) ?>
-<?php endif ?>
+        'generations' => $generations, 'view_namespace' => $view_namespace, 'can_configure' => $can_configure]) ?>
 </div>
 <section id="cft-viewer" <?= $selection->message !== null ? 'hidden' : '' ?>>
     <div class="btn-toolbar gap-2 mb-3 d-print-none" role="toolbar" aria-label="<?= I18N::translate('Chart controls') ?>">
@@ -126,7 +124,7 @@ use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Data\GenerationLimits;
             </div>
         </div>
         <button type="button" class="btn btn-outline-secondary" id="cft-settings-toggle" aria-haspopup="dialog" aria-controls="cft-settings"
-                data-bs-toggle="modal" data-bs-target="#cft-settings" <?= $can_configure ? '' : 'disabled' ?>
+                data-bs-toggle="modal" data-bs-target="#cft-settings"
                 title="<?= e(I18N::translate('Chart preferences')) ?>"
                 aria-label="<?= e(I18N::translate('Chart preferences')) ?>">&#9881;</button>
     </div>
@@ -143,6 +141,7 @@ use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Data\GenerationLimits;
             <div id="cft-legend-image"></div>
             <p class="small"><?= e($runtime_config['tools']['lifespan']) ?></p>
             <p class="small"><?= e($runtime_config['tools']['conventions']) ?></p>
+            <p class="small"><?= e($runtime_config['tools']['dateRanges']) ?></p>
             <p class="small"><a href="https://doi.org/10.1177/1473871619845095">Borges, J. (2019), <cite>A contextual family tree visualization design</cite>.</a></p>
         </aside>
         </div>

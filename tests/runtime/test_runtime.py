@@ -23,6 +23,18 @@ contents = importlib.import_module('package_contents')
 
 
 class RuntimeTest(unittest.TestCase):
+    def test_date_range_display_uses_bounds_and_union_midpoint(self):
+        renderer = importlib.import_module('cft_cairo_renderer')
+        birth = adapter.CFTDate(1800, end_year=1810, qualifier='range')
+        death = adapter.CFTDate(1850, end_year=1860, qualifier='range')
+        preprocessing = importlib.import_module('cft_preprocessing')
+        person = dict(id='P', name='Synthetic', sex='M', father='', mother='',
+                      birth=birth, death=death, alive='N')
+        fields = preprocessing.person_fields(person, 'h', None, 'n', 2026, 95, 70, 25)
+        self.assertEqual(renderer.year_text(fields['nasc_h'], fields['nasc_h_c']), '>1800')
+        self.assertEqual(renderer.year_text(fields['last_h'], fields['last_h_c']), '<1860')
+        self.assertEqual(preprocessing.marriage_year(birth), (1805, 's'))
+
     def test_source_order_from_real_reader_preserves_missing_dates_and_family_ticks(self):
         fixtures = ROOT / 'tests/runtime/fixtures/source-order'
         for family, before, after in [('F_ORDER_FIRST', 0, 1), ('F_ORDER_SECOND', 1, 0)]:
@@ -60,6 +72,8 @@ class RuntimeTest(unittest.TestCase):
         literal.update(re.findall(r"I18N::translateContext\('[^']*',\s*'([^']*)'\)", source))
         self.assertTrue(required)
         literal.update(re.findall(r"MoreI18N::xlate\('([^']*)'\)", source))
+        # Original keys may intentionally map to more precise module-owned wording.
+        literal.update(re.findall(r"'([^']*)'\s*=>\s*I18N::translate\(", source))
         # These four labels deliberately come from the version-specific core API, not the POT.
         self.assertEqual(required - literal, {'Male', 'Female', 'Other', 'Unknown'})
 

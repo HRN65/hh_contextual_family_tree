@@ -129,11 +129,60 @@ Verhalten und möglichst einer erfundenen GEDCOM-Datei melden. Keine privaten
 Familiendaten veröffentlichen. Die Sortierung der Popup-Angaben und ein fehlendes
 Kind ohne Vornamen werden in #52–#54 untersucht; maßgeblich ist der aktuelle Issue-Stand.
 
+## Datumsbereiche und Kindersymbole in der Legende
+
+`BET 1800 AND 1810` wird vollständig eingelesen. Das unveränderte Original-CFT
+verdichtet den Bereich für die Zeichnung: Geburt als `>1800`, Tod als `<1810`,
+Heirat oder Scheidung/Aufhebung als Mitteljahr `1805`. Der Bereich wird also
+nicht als `1800–1810` ausgeschrieben; die Grenzzeichen sind eine vereinfachte
+Darstellung, keine vollständige Wiedergabe der GEDCOM-Datumssemantik. Das
+vollständige erfasste Datum steht im Personen-Popup. Dasselbe Prinzip gilt
+für `FROM … TO …`. Die Erläuterung erscheint auch beim Export mit Legende.
+
+Die früher vorangestellten Buchstaben waren interne Statuscodes, keine
+GEDCOM-Kennzeichen. In der Legende stehen nun nur Symbol und Beschreibung:
+
+| Interner Code | Bedeutung |
+|---|---|
+| n | Angaben reichen für eine genauere Einordnung des weiteren Lebens nicht aus |
+| i | Vor dem fünften Geburtstag verstorben |
+| m | Mit 5 bis 17 Jahren verstorben |
+| s | Lebend oder verstorben, ohne erfasste biologische Nachkommen |
+| c | Mit Partner, aber ohne erfasste biologische Nachkommen |
+| g | Mit erfassten biologischen Nachkommen |
+| a | Direkter Vorfahr; Verbindungspfeil zur nächsten Generation |
+
+Die Aussage über Nachkommen bezieht sich auf die für den Nutzer freigegebenen,
+eingelesenen genealogischen Daten. Adoptiv- und Pflegekinder zählen derzeit
+nicht als biologische Nachkommen.
+
+## Hinweise zu mehreren Elternzuordnungen
+
+Der Statusbereich sammelt Hinweise für alle eingelesenen Personen, auch auf der
+Personenseite. Ein Hinweis auf mehrere Elternzuordnungen nennt deshalb die
+betroffene Person, soweit ihr Name freigegeben ist. Er bezieht sich nicht
+automatisch auf den Probanden. Weitere Partnerschaften eines Elternteils werden
+nicht zu Elternverknüpfungen des Kindes: Bei nur einer FAMC-Zuordnung bleibt
+diese die Herkunftsfamilie, unabhängig von der Reihenfolge der Partnerschaften.
+
+## Eine Anmerkung im Diagramm ergänzen
+
+Im Zahnrad-Dialog steht **Anmerkung für diese Ansicht** auch Gästen zur Verfügung.
+Text eingeben, Position, Breite und Schriftgröße wählen und **Anmerkung anwenden**
+anklicken. Die Anmerkung erscheint auch in SVG-/PNG-Exporten und Druck/PDF.
+**Anmerkung löschen** entfernt sie. Beim Wurzelwechsel innerhalb der geöffneten
+Seite bleibt sie erhalten; vollständiges Neuladen löscht sie. Sie wird weder im
+Nutzerprofil noch im Browserspeicher gespeichert oder an den Server geschickt.
+Bitte prüfen, ob der gewählte Platz andere Diagrammelemente überdeckt.
+
 ## Ortsdarstellung wählen
 
 In der Modulverwaltung oder im persönlichen Zahnrad-Dialog lassen sich GEDCOM
-PLAC, die _LOC-Hierarchie zum Ereigniszeitpunkt und/oder die heutige Hierarchie
+PLAC, lokale _LOC-Hierarchien zum Ereigniszeitpunkt/heute sowie optionale GOV-Hierarchien
 wählen. Für PLAC stehen die webtrees-Vorgabe, vollständiger Ort, Ort allein und
 Ort mit Ländername oder ISO-Ländercode zur Auswahl. _LOC-Hierarchien bleiben
-vollständig. Ohne brauchbares Ereignisdatum wird keine historische Hierarchie
-angenommen. Die Auswahl gilt für die Ortsangaben bei Ereignissen im Personen-Popup.
+vollständig. Quelle und Zeitbezug werden angezeigt. Bei einem Wechsel innerhalb
+eines Datumsbereichs erscheinen datierte Varianten. Fehlende oder offene Daten
+werden nicht stillschweigend durch heute ersetzt. GOV benötigt GOV4Webtrees und
+eine ausdrückliche GOV-Kennung und lädt erst beim Öffnen des Personen-Popups;
+lokale Angaben funktionieren ohne dieses Zusatzmodul. [Einzelheiten](places.md).

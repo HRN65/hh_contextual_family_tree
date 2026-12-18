@@ -164,7 +164,12 @@ final class FamilyReader
             }
         }
         if (count($complete) > 1) {
-            $this->warnings[] = I18N::translate('More than one visible biological parent couple is recorded; the first is used.');
+            // Warnings from all collected people share one status area. Identify the
+            // affected person instead of implying that this concerns the root.
+            $this->warnings[] = $person->canShowName() && $this->visibility->facts($person, ['NAME']) !== []
+                ? I18N::translate('Several parent-family links are recorded for %s; the first eligible family is used for ancestry.',
+                    $this->visibility->name($person))
+                : I18N::translate('Several parent-family links are recorded for a person in the chart; the first eligible family is used for ancestry.');
         }
         return $this->parents[$person->xref()] = ($complete[0] ?? $partial
             ?? ['selected' => ['', ''], 'family' => null]) + ['pairs' => $pairs];

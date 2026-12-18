@@ -51,7 +51,11 @@ final class PrivacyIntegrationTest extends TestCase
     public function testPrivacyNoticesFollowTheOptionalLegalNoticeContract(): void
     {
         $notices = $GLOBALS['cft_module']->privacyNotices();
-        self::assertSame([], $notices['third_party_services']);
+        self::assertCount(1, $notices['third_party_services']);
+        self::assertSame('genealogy-net-gov', $notices['third_party_services'][0]['service_id']);
+        self::assertSame('https://gov.genealogy.net/', $notices['third_party_services'][0]['url']);
+        self::assertStringContainsString('If GOV place hierarchies are selected',
+            $notices['third_party_services'][0]['description']);
         self::assertCount(1, $notices['personal_data']);
         self::assertSame('display-preferences', $notices['personal_data'][0]['category_id']);
         self::assertFalse($notices['personal_data'][0]['special_category']);
