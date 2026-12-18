@@ -153,7 +153,10 @@ order of the parent's unions.
 Open the chart's gear dialog and use **Annotation for this view**. Enter text and
 choose its position, width and font size, then **Apply annotation**. Guests can
 use this section too. The text appears in SVG/PNG exports and print/PDF. **Clear
-annotation** removes it. It stays in this open page during root changes, but a
+annotation** removes only the text, keeps position/font settings and leaves the
+dialog open with other unsaved settings intact. Vertical position increases
+from top to bottom. **Apply chart preferences** also applies the annotation draft
+in memory without saving it in the profile. It stays during root changes, but a
 full reload clears it. It is not stored in your profile or browser storage and
 is not sent to the server. Check that the chosen position does not cover people.
 

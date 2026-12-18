@@ -115,9 +115,33 @@ final class TreeReaderTest extends TestCase
         $parents = $reader->parents($person);
         self::assertSame(['I_GRANDPA', 'I_GRANDMA'], $parents['selected']);
         self::assertCount(2, $parents['pairs']);
-        self::assertCount(1, $reader->warnings);
+        self::assertCount(1, $reader->warningsForAncestry());
         $partial = Registry::individualFactory()->make('I_FATHER_ONLY', $visibility->tree);
         self::assertSame(['I_ANUL', ''], $reader->parents($partial)['selected']);
+    }
+
+    public function testParentChoiceWarningRequiresDisplayedParents(): void
+    {
+        foreach ([
+            "0 @I_WARN0@ INDI\n1 NAME Warning /Root/\n1 FAMS @F_WARN0@\n1 FAMC @F_WARN1@",
+            "0 @I_WARN_SPOUSE@ INDI\n1 NAME Warning /Spouse/\n1 FAMS @F_WARN0@",
+            "0 @I_WARN1@ INDI\n1 NAME Warning /Parent/\n1 FAMC @F_WARN2@",
+            "0 @I_WARN2@ INDI\n1 NAME Warning /Grandparent/\n1 FAMC @F_WARN3@",
+            "0 @F_WARN0@ FAM\n1 HUSB @I_WARN0@\n1 WIFE @I_WARN_SPOUSE@",
+            "0 @F_WARN1@ FAM\n1 HUSB @I_WARN1@\n1 CHIL @I_WARN0@",
+            "0 @F_WARN2@ FAM\n1 HUSB @I_WARN2@\n1 CHIL @I_WARN1@",
+            "0 @F_WARN3@ FAM\n1 HUSB @I_AMBIG@\n1 CHIL @I_WARN2@",
+        ] as $record) {
+            $GLOBALS['cft_importer']->importRecord($record, $GLOBALS['cft_tree'], false);
+        }
+        $reader = new TreeReader($this->role('admin'));
+        $short = $reader->read('I_WARN0', null, 2, 2026);
+        self::assertArrayHasKey('I_AMBIG', $short->people); // Internal buffer, not a displayed couple.
+        $parentWarnings = static fn (array $warnings): array => array_values(array_filter($warnings,
+            static fn (string $warning): bool => str_contains($warning, 'parent-family links')));
+        self::assertSame([], $parentWarnings($short->warnings));
+        self::assertSame([], $parentWarnings($reader->read('I_WARN0', null, 3, 2026)->warnings));
+        self::assertCount(1, $parentWarnings($reader->read('I_WARN0', null, 4, 2026)->warnings));
     }
 
     public function testUnionStatusesAndRepeatedCouples(): void

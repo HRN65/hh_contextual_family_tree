@@ -129,6 +129,53 @@ final class PlaceDisplayTest extends TestCase
         }
     }
 
+    public function testEquivalentAliasesShareOneHierarchyAndPreferTheUsersLanguage(): void
+    {
+        foreach ([
+            "0 @L_ALIAS@ _LOC\n1 NAME Lysjanka\n1 NAME Lyssjanka\n1 NAME Lysjanka"
+                . "\n1 NAME Лисянка\n2 LANG Ukrainian\n1 NAME HiddenAlias\n2 RESN confidential\n1 _LOC @L_ALIAS_COUNTRY@",
+            "0 @L_ALIAS_COUNTRY@ _LOC\n1 NAME Ukraine\n1 NAME Ukraina\n1 NAME Україна\n2 LANG Ukrainian",
+        ] as $record) {
+            $GLOBALS['cft_importer']->importRecord($record, $GLOBALS['cft_tree'], false);
+        }
+        $_SESSION = [];
+        Registry::cache(new CacheFactory());
+        $previous = \Fisharebest\Webtrees\I18N::languageTag();
+        $options = ['place_plac' => false, 'place_loc_historical' => true, 'place_loc_current' => true];
+        try {
+            foreach (['de' => 'Lysjanka / Lyssjanka, Ukraine / Ukraina', 'uk' => 'Лисянка, Україна'] as $lang => $name) {
+                $this->setLanguage($lang);
+                $places = $this->places("1 DEAT\n2 DATE 17 FEB 1944\n2 _LOC @L_ALIAS@", $options);
+                self::assertCount(2, $places, 'One hierarchy per selected time reference, not one per name alias.');
+                self::assertSame([$name, $name], array_column($places, 'label'));
+                self::assertStringNotContainsString('HiddenAlias', json_encode($places));
+            }
+        } finally {
+            $this->setLanguage($previous);
+        }
+    }
+
+    public function testUnrestrictedNamesWinUnlessAnApplicableUserLanguageNameExists(): void
+    {
+        $GLOBALS['cft_importer']->importRecord("0 @L_NAME_PRIORITY@ _LOC\n1 NAME Unrestricted"
+            . "\n1 NAME Dated neutral\n2 DATE TO 1950\n1 NAME Deutsch\n2 LANG German\n2 DATE FROM 1951",
+            $GLOBALS['cft_tree'], false);
+        Registry::cache(new CacheFactory());
+        $previous = \Fisharebest\Webtrees\I18N::languageTag();
+        $options = ['place_plac' => false, 'place_loc_historical' => true];
+        try {
+            $this->setLanguage('de');
+            self::assertSame('Unrestricted', $this->places("1 DEAT\n2 DATE 1944\n2 _LOC @L_NAME_PRIORITY@", $options)[0]['label']);
+            self::assertSame('Deutsch', $this->places("1 DEAT\n2 DATE 1957\n2 _LOC @L_NAME_PRIORITY@", $options)[0]['label']);
+            $this->setLanguage('en-US');
+            $places = $this->places("1 DEAT\n2 DATE BET 1940 AND 1960\n2 _LOC @L_NAME_PRIORITY@", $options);
+            self::assertCount(1, $places, 'A change to an unselected name must not split an unchanged hierarchy.');
+            self::assertSame('Unrestricted', $places[0]['label']);
+        } finally {
+            $this->setLanguage($previous);
+        }
+    }
+
     public function testPlaceValidityUsesTheCoreDateFormatForTheSelectedLanguage(): void
     {
         $previous = \Fisharebest\Webtrees\I18N::languageTag();

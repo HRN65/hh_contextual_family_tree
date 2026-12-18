@@ -1,0 +1,14 @@
+{
+  "description": "Reduced current administrative path, verified using the public GOV API. Not a complete historical object snapshot. Type 46 is classified as organizational by GOV4Webtrees, but is a political Regierungsbezirk.",
+  "source": "https://gov.genealogy.net/item/show/WANGENJN48TR",
+  "valid_on": "2026-12-18",
+  "objects": [
+    {"id":"WANGENJN48TR","name":"Wangen","type":40,"parents":["object_256454"]},
+    {"id":"object_256454","name":"Wangen","type":18,"parents":["adm_138117"]},
+    {"id":"adm_138117","name":"Göppingen","type":36,"parents":["object_394080"]},
+    {"id":"object_394080","name":"Stuttgart","type":137,"parents":["adm_369081"]},
+    {"id":"adm_369081","name":"Stuttgart","type":46,"parents":["adm_369080"]},
+    {"id":"adm_369080","name":"Baden-Württemberg","type":7,"parents":["object_149273"]},
+    {"id":"object_149273","name":"Deutschland","type":130,"parents":[]}
+  ]
+}

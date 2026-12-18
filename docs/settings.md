@@ -109,11 +109,16 @@ apply throughout. [Complete place-display contract and test checklist](places.md
 The chart gear dialog offers **Annotation for this view** to guests and signed-in
 users. Enter up to 2,000 characters, including line breaks, and choose horizontal/
 vertical anchors (0–100 percent, from left/top), width (10–50 percent) and font
-factor (0.5–2.0). Defaults follow the original renderer: x 1.5, y 25, width 30,
+factor (0.5–2.0). Form defaults are x 1.5, y 25, width 30,
 font factor 1.0. **Apply annotation** redraws the current chart with the existing
-data and worker; **Clear annotation** removes it. No genealogy is fetched again
+data and worker; **Clear annotation** removes only its text, keeps position/size
+and leaves the dialog open with other unsaved settings intact. No genealogy is fetched again
 for this redraw. Positions are bounded by the original renderer's margins and
 available text width; annotations can overlap the chart, so check the result.
+The form measures vertical position from the top; its renderer options convert
+that value to the original bottom-up coordinate system. Applying the whole
+preferences dialog also applies the current annotation draft in page memory,
+without putting it in the submitted profile form or causing a duplicate redraw.
 
 The unchanged renderer draws plain text with its own wrapping. The annotation is
 part of its SVG, so SVG/PNG exports and browser print/PDF include it automatically.
@@ -127,8 +132,9 @@ no field names and are outside the profile form. User-selected exports can
 retain the text as part of the saved diagram; it does not change GEDCOM data.
 
 Focused checks: settings/profile isolation and guest dialog markup on 2.2 and
-2.3.0-dev; one small Edge test with bounds, memory state and two real Pyodide
-drawings for special-character escaping, export inclusion and removal.
+2.3.0-dev; one small Edge test with bounds, memory state and three real Pyodide
+drawings for vertical movement, special-character escaping, export inclusion,
+removal, draft preservation and whole-dialog application.
 The dialog uses one scrollable body and a fixed footer. A focused layout check
 with both core styles covers desktop/mobile widths, a resized textarea, field
 separation and the footer's Apply/Reset form association. The annotation remains

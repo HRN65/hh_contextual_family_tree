@@ -181,7 +181,7 @@ final readonly class TreeReader
         $selection = $this->select($this->individual($xref), $family, $families);
         $choices = array_column($selection->choices, null, 'xref');
         $root = $choices[$selection->selected ?? ''] ?? ['h' => '', 'm' => ''];
-        [$required, $placeholders] = $this->collect($root['h'], $root['m'], $generations + 2, $families);
+        [$required, $placeholders, $ancestry] = $this->collect($root['h'], $root['m'], $generations + 2, $families);
         uksort($required, static fn (string|int $a, string|int $b): int => strnatcmp((string) $a, (string) $b));
         $reader = new PersonReader($this->visibility, $families);
         $people = [];
@@ -192,7 +192,7 @@ final readonly class TreeReader
         ksort($placeholders);
         $people += $placeholders;
         return new PeopleMap($selection, $root['h'], $root['m'], $generations,
-            $referenceYear ?? (int) date('Y'), $people, array_values(array_unique($families->warnings)));
+            $referenceYear ?? (int) date('Y'), $people, $families->warningsForAncestry($ancestry));
     }
 
     /** Layout attachment only, not a biological assertion about a protected child.
@@ -207,7 +207,7 @@ final readonly class TreeReader
             'birth_fallback' => null, 'death_fallback' => null, 'recorded_birth' => null, 'recorded_death' => null];
     }
 
-    /** @return array{array<string,Individual>,array<string,array<string,mixed>>} */
+    /** @return array{array<string,Individual>,array<string,array<string,mixed>>,list<string>} */
     private function collect(string $h, string $m, int $depth, FamilyReader $families): array
     {
         $queue = [[$h, $m, $depth]];
@@ -215,6 +215,7 @@ final readonly class TreeReader
         $required = [];
         $anonymous = [];
         $placeholders = [];
+        $ancestry = [];
         for ($position = 0; $position < count($queue); ++$position) {
             [$father, $mother, $remaining] = $queue[$position];
             $key = json_encode([$father, $mother, $remaining], JSON_THROW_ON_ERROR);
@@ -227,6 +228,11 @@ final readonly class TreeReader
                     continue;
                 }
                 $person = $this->individual($id);
+                // The last internal generation supplies anchors. Parents of the
+                // last visible generation are not displayed and need no warning.
+                if ($remaining > 2) {
+                    $ancestry[$id] = $id;
+                }
                 $required[$id] = $person;
                 foreach ($families->spouseFamilies($person) as $family) {
                     [$fh, $fm] = $families->partners($family);
@@ -257,6 +263,6 @@ final readonly class TreeReader
                 throw new LengthException(I18N::translate('This family tree contains too many records for one request.'));
             }
         }
-        return [$required, $placeholders];
+        return [$required, $placeholders, array_values($ancestry)];
     }
 }

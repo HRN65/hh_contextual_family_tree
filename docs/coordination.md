@@ -130,7 +130,16 @@ Aktuelle Abnahme: [CFT 1.0.0](upstream-100.md). Frühere datierte Wartestände s
   Integration wurde nach Rückfrage ausdrücklich nicht gewählt.
 - #60 bleibt für die Orts-Serverabnahme offen. PLAC wird laut Maintainer korrekt
   ausgegeben. Quellenhinweise sind geklammert, Gültigkeitsdaten lokalisiert,
-  GOV-Ausgangsobjekte dürfen auch Friedhöfe/Gebäude sein. Der konkrete gemeldete
-  GOV-Abbruch benötigt weiterhin die Kennung und den ausgegebenen Pfad.
+  GOV-Ausgangsobjekte dürfen auch Friedhöfe/Gebäude sein. Der aktuelle Wangen-Abbruch wurde inzwischen über die öffentlichen GOV-Daten
+  auf den ausgeschlossenen Typ 46 (Regierungsbezirk) eingegrenzt und lokal korrigiert;
+  erneute Serverabnahme steht aus.
   Die gewünschte Umbenennung „historisch“ zu „heutig“ wurde vom Maintainer als
   Denkfehler zurückgenommen; kein heutiger Ersatz bei offenen Ereignisdaten.
+
+## Abschluss für Release 2.2.6.4 — 18. Dezember 2026
+
+Der Maintainer hat den Abschluss von #32 und #60 angeordnet. Beide Themen sind
+im Release enthalten; frühere Offen-/Nachtestvermerke oben sind historische
+Zwischenstände. Ortsnamenvarianten teilen eine Hierarchie und verwenden die
+vereinbarte Sprach-/Datumspriorität. Anmerkungen bleiben Klartext und nur in
+der geöffneten Ansicht. Die Original-CFT-Datumsbereichsfrage (#4) bleibt offen.

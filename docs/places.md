@@ -31,10 +31,13 @@ fallback. A selected today source remains clearly identified as today.
 
 No Shared Places extension is required. Standard `PLAC/_LOC` and legacy event
 `_LOC` references are supported. Authorized `NAME` and parent `_LOC` facts are
-split at changes in their validity intervals. Applicable dated facts take
+split at changes in their validity intervals. Applicable dated parent links take
 precedence over undated fallbacks. Names prefer the interface language (ISO tag
-or GEDCOM language name), then unspecified language; equally ranked alternatives
-remain visible. Administrative parent alternatives are retained, not decided by
+or GEDCOM language name). Without a matching language, names without language or
+date restrictions take precedence over other applicable fallbacks. Date restrictions
+are always respected. Equally ranked names are joined with ` / ` at each location,
+so `Lysjanka / Lyssjanka, Ukraine` has one shared hierarchy. An exact repeated name
+is shown only once. Administrative parent alternatives are retained, not decided by
 GEDCOM order. Parent `TYPE POLI` and unspecified TYPE are accepted; explicit
 religious/other types are not mixed into this hierarchy.
 
@@ -56,8 +59,11 @@ silent PLAC/local substitution.
 
 The starting object may also be a cemetery or building. Its parent hierarchy
 contains settlements and political/administrative units. Parallel GOV
-parents remain alternatives; ecclesiastical/organizational hierarchies are
-excluded. GOV4Webtrees supplies its interface-language/fallback settings and
+parents remain alternatives. Political administrative organizations (including
+Regierungsbezirk, GOV type 46) are retained even though GOV4Webtrees groups them
+as organizational rather than territorial units. Religious bodies, forestry
+organizations and supranational umbrella organizations are not added to that path.
+GOV4Webtrees supplies its interface-language/fallback settings and
 public GOV-object cache. Local public GOV adjustments are marked. The bridge
 disables substitutions of tree place names and internal record links and returns
 plain text rather than provider HTML.
@@ -108,6 +114,10 @@ An additional offline contract probe runs the actual pinned `GovHierarchyUtils`
 and interval models against synthetic public objects. It checks date splitting,
 parallel administrative parents, religious exclusion and internal-link suppression;
 it also checks a cemetery-to-country chain of six levels and cache reuse across dates.
+The reduced public Wangen fixture checks the reported current path through the
+Region Stuttgart and Regierungsbezirk Stuttgart to Baden-Württemberg and Germany.
+The two Stuttgart entries are distinct GOV units, not an accidental duplication:
+`object_394080` (Region) and `adm_369081` (Regierungsbezirk).
 Its source hashes are in `tests/providers/gov-api-contract.json`. With `CFT_CORE`
 pointing to the disposable 2.2 checkout, run:
 

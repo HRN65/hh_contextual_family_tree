@@ -170,7 +170,11 @@ diese die Herkunftsfamilie, unabhängig von der Reihenfolge der Partnerschaften.
 Im Zahnrad-Dialog steht **Anmerkung für diese Ansicht** auch Gästen zur Verfügung.
 Text eingeben, Position, Breite und Schriftgröße wählen und **Anmerkung anwenden**
 anklicken. Die Anmerkung erscheint auch in SVG-/PNG-Exporten und Druck/PDF.
-**Anmerkung löschen** entfernt sie. Beim Wurzelwechsel innerhalb der geöffneten
+**Anmerkung löschen** entfernt nur den Text und lässt den Dialog offen; Position,
+Schriftgröße und andere noch nicht übernommene Formularwerte bleiben erhalten.
+Die vertikale Position zählt von oben nach unten. **Diagrammeinstellungen
+übernehmen** wendet auch den Anmerkungsentwurf an, ohne ihn im Nutzerprofil
+zu speichern. Beim Wurzelwechsel innerhalb der geöffneten
 Seite bleibt sie erhalten; vollständiges Neuladen löscht sie. Sie wird weder im
 Nutzerprofil noch im Browserspeicher gespeichert oder an den Server geschickt.
 Bitte prüfen, ob der gewählte Platz andere Diagrammelemente überdeckt.

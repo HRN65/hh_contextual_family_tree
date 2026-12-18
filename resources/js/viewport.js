@@ -64,8 +64,8 @@ export function attachViewport(chart, scene, width, height, labels) {
         if (viewer.querySelector('[data-cft-view="fullscreen"]')) fullscreen();
       }
       else {
-        x += event.key === 'ArrowLeft' ? 40 : event.key === 'ArrowRight' ? -40 : 0;
-        y += event.key === 'ArrowUp' ? 40 : event.key === 'ArrowDown' ? -40 : 0;
+        x += event.key === 'ArrowLeft' ? -40 : event.key === 'ArrowRight' ? 40 : 0;
+        y += event.key === 'ArrowUp' ? -40 : event.key === 'ArrowDown' ? 40 : 0;
         fitted = false;
         draw();
       }

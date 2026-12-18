@@ -22,6 +22,20 @@ final class FamilyReader
     /** @var list<string> */
     public array $warnings = [];
 
+    /** @var array<string,string> */
+    private array $parentSelectionWarnings = [];
+
+    /** Only report ambiguous choices whose parents are used in the displayed ancestry.
+     *  @param list<string>|null $people
+     *  @return list<string>
+     */
+    public function warningsForAncestry(array|null $people = null): array
+    {
+        $parents = $people === null ? $this->parentSelectionWarnings
+            : array_intersect_key($this->parentSelectionWarnings, array_fill_keys($people, true));
+        return array_values(array_unique(array_merge($this->warnings, array_values($parents))));
+    }
+
     /** @var array<string,array{selected:array{string,string},pairs:list<array{string,string}>,family:Family|null}> */
     private array $parents = [];
 
@@ -164,9 +178,10 @@ final class FamilyReader
             }
         }
         if (count($complete) > 1) {
-            // Warnings from all collected people share one status area. Identify the
-            // affected person instead of implying that this concerns the root.
-            $this->warnings[] = $person->canShowName() && $this->visibility->facts($person, ['NAME']) !== []
+            // Collection also reads buffer generations and children. Keep the owner
+            // so the chart can suppress choices outside its displayed ancestry.
+            $this->parentSelectionWarnings[$person->xref()] =
+                $person->canShowName() && $this->visibility->facts($person, ['NAME']) !== []
                 ? I18N::translate('Several parent-family links are recorded for %s; the first eligible family is used for ancestry.',
                     $this->visibility->name($person))
                 : I18N::translate('Several parent-family links are recorded for a person in the chart; the first eligible family is used for ancestry.');

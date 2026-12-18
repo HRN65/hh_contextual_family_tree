@@ -33,7 +33,7 @@ $labels=array_column($rows,'label');
 if($labels!==['Public Town, Old Country','Public Town, Parallel Country','Public Town, New Country','Public Town, Parallel Country']) {
     throw new RuntimeException(json_encode($rows));
 }
-if($bridge->initArgs()->withInternalLinks()!==0 || $bridge->initArgs()->showOrganizational()) throw new RuntimeException('Unsafe args');
+if($bridge->initArgs()->withInternalLinks()!==0) throw new RuntimeException('Unsafe internal links');
 
 // Non-settlement starting objects must still reach federal state and country.
 F::$objects += [
@@ -51,4 +51,14 @@ if(array_column($long,'label') !== ['Cemetery, Village, Municipality, District, 
 $count = count(F::$calls);
 $bridge->lookup('cemetery', [2450001,2450001]);
 if(count(F::$calls)!==$count) throw new RuntimeException('Public object cache not reused across dates');
+
+// Reduced public GOV path reported by the maintainer, checked through GOV's API.
+foreach(json_decode(file_get_contents('tests/providers/wangen-current.json'),true,512,JSON_THROW_ON_ERROR)['objects'] as $object) {
+    F::$objects[$object['id']]=new O($object['id'],$object['name'],$object['type'],
+        array_map(static fn(string $id): P=>new P($id,1,3000000),$object['parents']));
+}
+$wangen=$bridge->lookup('WANGENJN48TR',[2461393,2461393]);
+if(array_column($wangen,'label')!==['Wangen, Wangen, Göppingen, Stuttgart, Stuttgart, Baden-Württemberg, Deutschland']) {
+    throw new RuntimeException('Regierungsbezirk must not truncate current hierarchy: '.json_encode($wangen));
+}
 echo "Actual pinned GovHierarchyUtils: date split, parallel parents, religious exclusion and internal-link suppression passed; no network.\n";

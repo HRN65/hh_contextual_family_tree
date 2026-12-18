@@ -472,7 +472,8 @@
     ],
     "issueNumber": 32,
     "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/32",
-    "status": "Implementiert: Klartext-Anmerkung mit Position/Breite/Schriftfaktor, im Speicher der geöffneten Ansicht, in Export und Druck. Gezielte Core-/Worker-/Dialogtests bestanden; erneute Serverabnahme ausstehend."
+    "status": "Abgeschlossen auf Wunsch des Maintainers mit Release 2.2.6.4: Klartext-Anmerkung pro geöffneter Ansicht mit Position von oben/links, Breite und Schriftgröße; Export und Druck enthalten die Anmerkung. Löschen lässt den Dialog und andere Entwürfe offen. Keine Profil-, URL- oder Browser-Speicherung; gezielte Browserprüfung bestanden.",
+    "state": "closed"
   },
   {
     "planId": "CFT-34",
@@ -754,6 +755,7 @@
     "issueNumber": 60,
     "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/60",
     "acceptance": "Vertrag und gezielte Abnahme in docs/places.md: PLAC, lokale _LOC- und optionale GOV-Quellen mit sichtbarem Zeitbezug; datierte Varianten und administrative Alternativen; GOV nur beim Popup-Abruf; Core-Datenschutz, Cache und Limits erhalten.",
-    "status": "Implementiert und gezielt geprüft; Server bestätigt PLAC-Ausgabe. Quellenhinweise geklammert, Datumsanzeige per I18N, GOV-Ausgangsobjekte auch Friedhöfe/Gebäude, sechs Ebenen bis Staat offline geprüft. Konkrete GOV-Abbruchkennung noch ausstehend. Historisch/heutig-Umbenennung vom Maintainer zurückgenommen; kein heutiger Ersatz bei offenen Daten. Issue bleibt für weitere Serverabnahme offen."
+    "status": "Abgeschlossen auf Wunsch des Maintainers mit Release 2.2.6.4: PLAC, lokale _LOC- und optionale GOV-Hierarchien getrennt nach Ereignisdatum/heute. Lokalisierte Gültigkeitsdaten, Quellen in Klammern; GOV bis Bundesland/Staat einschließlich Regierungsbezirk. Gleichrangige Namen mit / je Hierarchiestufe, Nutzersprache bevorzugt, sonst uneingeschränkte Namen. PLAC-Ausgabe vom Maintainer am Server bestätigt; gezielte Core-2.2/2.3.0-dev- und Offline-GOV-Prüfungen bestanden.",
+    "state": "closed"
   }
 ]

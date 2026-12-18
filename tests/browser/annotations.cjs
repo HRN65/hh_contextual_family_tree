@@ -34,31 +34,55 @@ const bundle = esbuild.buildSync({stdin: {contents: [
       document.body.innerHTML = '<div id="cft-settings"><fieldset data-cft-annotation-controls>'
         + Object.keys(defaults).map(key => `<input data-cft-annotation-key="${key}">`).join('')
         + '<button data-cft-annotation-action="apply">Apply</button>'
-        + '<button data-cft-annotation-action="clear">Clear</button></fieldset></div>';
+        + '<button data-cft-annotation-action="clear">Clear</button></fieldset>'
+        + '<form data-cft-settings-form><input id="profile-draft" name="options[max_age]" value="95">'
+        + '<button id="apply-profile" type="submit">Save settings</button></form></div>';
       let redraws = 0;
+      let hides = 0;
+      window.bootstrap = {Modal: {getInstance: () => ({hide: () => ++hides})}};
       const control = AnnotationTest.attachAnnotations(() => ++redraws);
       const modal = document.getElementById('cft-settings');
       modal.dispatchEvent(new Event('show.bs.modal', {bubbles: true}));
       modal.querySelector('[data-cft-annotation-key="annotation"]').value = 'A <b> & "Q"';
       modal.querySelector('[data-cft-annotation-key="annotation_anchor_x"]').value = '999';
+      modal.querySelector('[data-cft-annotation-key="annotation_anchor_y"]').value = '20';
       modal.querySelector('[data-cft-annotation-action="apply"]').click();
       const applied = control.options();
       // Replaced controls during a root change must hydrate from memory, not browser storage.
       modal.querySelector('[data-cft-annotation-key="annotation"]').value = '';
       modal.dispatchEvent(new Event('show.bs.modal', {bubbles: true}));
       const restored = modal.querySelector('[data-cft-annotation-key="annotation"]').value;
+      const restoredY = modal.querySelector('[data-cft-annotation-key="annotation_anchor_y"]').value;
+      document.getElementById('profile-draft').value = '120';
       modal.querySelector('[data-cft-annotation-action="clear"]').click();
       const cleared = control.options();
+      modal.querySelector('[data-cft-annotation-key="annotation"]').value = 'Whole dialog draft';
+      modal.querySelector('[data-cft-annotation-key="annotation_anchor_y"]').value = '70';
+      document.addEventListener('submit', event => event.preventDefault(), {once: true});
+      document.getElementById('apply-profile').click();
+      const appliedWithProfile = control.options();
+      const submittedKeys = [...new FormData(modal.querySelector('form')).keys()];
       control.dispose();
       const bounded = AnnotationTest.annotationOptions({annotation: '😀'.repeat(2200), annotation_width: -5,
         annotation_font_factor: 'NaN', annotation_anchor_y: -1});
-      return {applied, restored, cleared, redraws, stored: localStorage.length + sessionStorage.length,
+      return {applied, restored, restoredY, cleared, appliedWithProfile, submittedKeys, redraws, hides,
+        profileDraft: document.getElementById('profile-draft').value,
+        stored: localStorage.length + sessionStorage.length,
         bounded: {...bounded, annotation: [...bounded.annotation].length}};
     });
     assert.equal(controls.applied.annotation, 'A <b> & "Q"');
     assert.equal(controls.applied.annotation_anchor_x, 100);
     assert.equal(controls.restored, controls.applied.annotation);
     assert.equal(controls.cleared.annotation, '');
+    assert.equal(controls.applied.annotation_anchor_y, 80);
+    assert.equal(controls.restoredY, '20');
+    assert.equal(controls.cleared.annotation_anchor_y, 80);
+    assert.equal(controls.cleared.annotation_anchor_x, 100);
+    assert.equal(controls.hides, 1, 'Clearing the annotation must not close the settings dialog');
+    assert.equal(controls.profileDraft, '120');
+    assert.equal(controls.appliedWithProfile.annotation, 'Whole dialog draft');
+    assert.equal(controls.appliedWithProfile.annotation_anchor_y, 30);
+    assert.deepEqual(controls.submittedKeys, ['options[max_age]']);
     assert.equal(controls.redraws, 2);
     assert.equal(controls.stored, 0);
     assert.equal(controls.bounded.annotation, 2000);
@@ -66,8 +90,10 @@ const bundle = esbuild.buildSync({stdin: {contents: [
     assert.equal(controls.bounded.annotation_font_factor, 1);
     assert.equal(controls.bounded.annotation_anchor_y, 0);
     await page.evaluate(() => { window.worker = new Worker('/runtime/cft-worker.js', {type: 'module'}); });
-    for (const [id, text] of [[1, 'A <b> & "Q"\nSecond line'], [2, '']]) {
-      const result = await page.evaluate(({people, id, text}) => new Promise((resolve, reject) => {
+    const positions = [];
+    for (const [id, text, anchor] of [[1, 'A <b> & "Q"\nSecond line', controls.applied.annotation_anchor_y],
+      [2, '', 80], [3, 'A <b> & "Q"\nSecond line', 20]]) {
+      const result = await page.evaluate(({people, id, text, anchor}) => new Promise((resolve, reject) => {
         const timer = setTimeout(() => reject(Error('Annotation draw timed out')), 30000);
         window.worker.onerror = error => { clearTimeout(timer); reject(Error(error.message)); };
         window.worker.onmessage = ({data}) => {
@@ -81,7 +107,13 @@ const bundle = esbuild.buildSync({stdin: {contents: [
             const exported = AnnotationTest.exportDocument(chart, legend, {request: {family: 'F1'}},
               {treeName: 'Synthetic', tools: {title: 'Annotation test', lifespan: 'Lifespan', conventions: 'Conventions',
                 dateRanges: 'BET 1800 AND 1810: birth >1800, death <1810, union 1805.'}}, true);
-            resolve({text: chart.textContent, exportText: exported.svg.textContent,
+            chart.style.position = 'absolute'; chart.style.top = '0'; chart.style.left = '0';
+            document.body.append(chart);
+            const note = [...chart.querySelectorAll('text')].find(item => item.textContent === 'A <b> & "Q"');
+            const noteY = note?.getBoundingClientRect().y ?? null;
+            const chartText = chart.textContent;
+            chart.remove();
+            resolve({text: chartText, exportText: exported.svg.textContent, noteY,
               legend: legend.textContent,
               markup: chart.querySelectorAll('b,script,foreignObject').length});
           } catch (error) { reject(error); }
@@ -93,16 +125,19 @@ const bundle = esbuild.buildSync({stdin: {contents: [
         }, payload: {
           schema: 'cft-chart-data/1', people_map: people,
           renderer: {visible_generations: 3, options: {annotation: text, annotation_anchor_x: 50,
-            annotation_anchor_y: 60, annotation_width: 40, annotation_font_factor: 1.2}}}});
-      }), {people, id, text});
+            annotation_anchor_y: anchor, annotation_width: 40, annotation_font_factor: 1.2}}}});
+      }), {people, id, text, anchor});
       assert.equal(result.markup, 0);
-      assert.equal(result.text.includes('A <b> & "Q"'), id === 1);
-      assert.equal(result.exportText.includes('Second line'), id === 1);
+      assert.equal(result.text.includes('A <b> & "Q"'), id !== 2);
+      assert.equal(result.exportText.includes('Second line'), id !== 2);
+      if (id !== 2) positions.push(result.noteY);
       assert.match(result.legend, /biological descendants/);
       assert.doesNotMatch(result.legend, /\b[nimscga]: /);
       assert.match(result.exportText, /BET 1800 AND 1810/);
     }
-    console.log('Annotation controls, limits, memory-only state, escaping, export and clear passed (2 drawings).');
+    assert.ok(positions.every(Number.isFinite));
+    assert.ok(positions[1] > positions[0] + 100, 'Increasing the top-based position must move the text downward');
+    console.log('Annotation position, draft preservation, clear, escaping and export passed (3 drawings).');
   } finally {
     if (browser) await browser.close();
     await new Promise(resolve => server.close(resolve));

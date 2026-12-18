@@ -167,18 +167,8 @@ final class SharedPlaceResolver
             return [['label' => '', 'period' => $period]]; // Public prefix only.
         }
         $result = [];
-        foreach ($this->segments($location['name'], $period, true) as $name) {
-            if ($name['fact'] === null) {
-                continue;
-            }
-            // Raw GEDCOM is plain text. The popup uses textContent, not HTML.
-            $label = trim($name['fact']->value());
-            if (strlen($label) > ChartDetails::MAX_TEXT_BYTES) {
-                throw new LengthException();
-            }
-            if ($label === '') {
-                continue;
-            }
+        foreach ($this->nameSegments($location['name'], $period) as $name) {
+            $label = $name['label'];
             $parents = $this->segments($location['parents'], $name['period'], false);
             if ($parents === []) {
                 $result[] = ['label' => $label, 'period' => $name['period']];
@@ -198,6 +188,45 @@ final class SharedPlaceResolver
                     }
                     $result[] = ['label' => $text, 'period' => $tail['period']];
                 }
+            }
+        }
+        return $result;
+    }
+
+    /** Aliases describe one location, not separate hierarchy branches.
+     *  @param list<Fact> $facts
+     *  @param array{int,int} $period
+     *  @return list<array{label:string,period:array{int,int}}>
+     */
+    private function nameSegments(array $facts, array $period): array
+    {
+        $groups = [];
+        foreach ($this->segments($facts, $period, true) as $entry) {
+            $label = trim($entry['fact']?->value() ?? '');
+            if ($label === '') {
+                continue;
+            }
+            $key = implode(':', $entry['period']);
+            $groups[$key] ??= ['names' => [], 'period' => $entry['period']];
+            $groups[$key]['names'][$label] = $label;
+            if (count($groups[$key]['names']) > 64) {
+                throw new LengthException();
+            }
+        }
+        $result = [];
+        foreach ($groups as $group) {
+            // Plain GEDCOM text; the popup inserts it with textContent.
+            $label = implode(' / ', $group['names']);
+            if (strlen($label) > ChartDetails::MAX_TEXT_BYTES) {
+                throw new LengthException();
+            }
+            $last = array_key_last($result);
+            if ($last !== null && $result[$last]['label'] === $label
+                && $result[$last]['period'][1] + 1 === $group['period'][0]) {
+                // Changes to an unselected language must not duplicate the selected name.
+                $result[$last]['period'][1] = $group['period'][1];
+            } else {
+                $result[] = ['label' => $label, 'period' => $group['period']];
             }
         }
         return $result;
@@ -230,12 +259,10 @@ final class SharedPlaceResolver
             $part = [$boundaries[$i - 1], $boundaries[$i] - 1];
             $matches = array_filter($entries, static fn (array $e): bool =>
                 $e['period'][0] <= $part[0] && $e['period'][1] >= $part[1]);
-            if (array_filter($matches, static fn (array $e): bool => $e['dated'])) {
+            if ($names) {
+                $matches = $this->preferredNames($matches);
+            } elseif (array_filter($matches, static fn (array $e): bool => $e['dated'])) {
                 $matches = array_filter($matches, static fn (array $e): bool => $e['dated']);
-            }
-            if ($names && $matches !== []) {
-                $rank = max(array_map(fn (array $e): int => $this->languageRank($e['fact']), $matches));
-                $matches = array_filter($matches, fn (array $e): bool => $this->languageRank($e['fact']) === $rank);
             }
             foreach ($matches as $entry) {
                 $result[] = ['fact' => $entry['fact'], 'period' => $part];
@@ -245,6 +272,25 @@ final class SharedPlaceResolver
             }
         }
         return $result;
+    }
+
+    /** @param array<int,array{fact:Fact,period:array{int,int},dated:bool}> $matches
+     *  @return array<int,array{fact:Fact,period:array{int,int},dated:bool}>
+     */
+    private function preferredNames(array $matches): array
+    {
+        $localized = array_filter($matches, fn (array $e): bool => $this->languageRank($e['fact']) === 2);
+        if ($localized === []) {
+            $unrestricted = array_filter($matches, fn (array $e): bool =>
+                !$e['dated'] && $this->languageRank($e['fact']) === 1);
+            if ($unrestricted !== []) {
+                return $unrestricted;
+            }
+            $localized = array_filter($matches, fn (array $e): bool => $this->languageRank($e['fact']) === 1);
+        }
+        $preferred = $localized !== [] ? $localized : $matches;
+        $dated = array_filter($preferred, static fn (array $e): bool => $e['dated']);
+        return $dated !== [] ? $dated : $preferred;
     }
 
     private function languageRank(Fact $fact): int

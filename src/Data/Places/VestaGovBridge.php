@@ -19,6 +19,11 @@ use Fisharebest\Webtrees\I18N;
 // Autoload ONLY after the optional provider has been found.
 final class VestaGovBridge extends GovHierarchyUtils
 {
+    // GOV4Webtrees groups these political/administrative units with organizations.
+    // Do not exclude a Regierungsbezirk (46) or municipal association from its path.
+    // Forestry, religious bodies and supranational organizations are not added.
+    private const POLITICAL_ORGANIZATIONS = [1, 46, 48, 52, 73, 77, 94, 127, 144, 148,
+        156, 161, 164, 177, 178, 179, 184, 216, 247, 262];
     private float $deadline;
     private int $objects = 0;
     /** @var array<string,GovObject|null> Public, date-independent objects; this request only. */
@@ -77,7 +82,7 @@ final class VestaGovBridge extends GovHierarchyUtils
                     continue;
                 }
                 $type = self::getRelevantTypeData($parents[$id], $part);
-                if ($type['typeLevel'] % 4 >= 2) {
+                if ($type['typeLevel'] % 4 >= 2 || in_array($type['type'], self::POLITICAL_ORGANIZATIONS, true)) {
                     $matches[$id] = new GovHierarchyRequest($id, $type['type'],
                         $property->getSticky() || $type['typeLevel'] > 3, $part);
                 }
@@ -115,7 +120,7 @@ final class VestaGovBridge extends GovHierarchyUtils
         // Never substitute local GEDCOM names or links without core permission checks.
         $locale = Locale::create(I18N::languageTag());
         return new GovHierarchyRequestArgs($locale, self::getResolvedLanguages($this->module, $locale),
-            self::getResolvedLanguagesForTypes($this->module, $locale), true, 0, true, false);
+            self::getResolvedLanguagesForTypes($this->module, $locale), true, 0, true, true);
     }
 
     /** @param array{int,int} $period
