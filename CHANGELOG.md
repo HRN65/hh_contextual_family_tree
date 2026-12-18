@@ -1,5 +1,9 @@
 # Change log
 
+## Unreleased
+
+- Omit place rows and unavailable-GOV notices for events without an accessible place reference.
+
 ## 2.2.6.4 — 2026-12-18
 
 - Clarify date-range handling and biological descendants in the legend; remove

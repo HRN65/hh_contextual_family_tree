@@ -272,6 +272,6 @@ Pyodide is MPL-2.0; Python and its bundled components retain their own licenses.
 ## 🧭 Planned extensions
 
 The agreed **Phase 3 discussion topics** with the CFT author are optional views
-for adoptive/foster families, an optional time axis and annotations. Large-tree
+for adoptive/foster families and an optional time axis. Large-tree
 performance is also tracked. These are coordinated directions for further work,
 not already implemented features or an agreement on their final visual design.

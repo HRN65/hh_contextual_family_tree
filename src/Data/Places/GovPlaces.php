@@ -24,6 +24,12 @@ final readonly class GovPlaces
     public function read(Fact $event): array
     {
         $id = $this->identifier($event);
+        if ($id === null && trim($event->attribute('PLAC')) === '') {
+            $xref = $this->shared->reference($event);
+            if ($xref === null || !$this->shared->hasPublicName($xref)) {
+                return [];
+            }
+        }
         $rows = [];
         foreach (['historical', 'current'] as $time) {
             if (!($this->options['place_gov_' . $time] ?? false)) {

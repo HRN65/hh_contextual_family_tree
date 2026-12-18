@@ -29,7 +29,7 @@ final readonly class EventPlaces
     public function read(Fact $fact): array
     {
         $places = [];
-        if (($this->options['place_plac'] ?? true) && $fact->attribute('PLAC') !== '') {
+        if (($this->options['place_plac'] ?? true) && trim($fact->attribute('PLAC')) !== '') {
             $place = $fact->place();
             $full = $this->text($place->fullName());
             $format = (int) ($this->options['place_format'] ?? -1);

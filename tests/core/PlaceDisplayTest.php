@@ -247,13 +247,20 @@ final class PlaceDisplayTest extends TestCase
         };
         $reader = new \Hartenthaler\Webtrees\Module\ContextualFamilyTree\Data\Places\GovPlaces(
             new VisibilityPolicy($GLOBALS['cft_tree'], $GLOBALS['cft_module']), $provider,
-            ['place_gov_historical' => true]);
+            ['place_gov_historical' => true, 'place_gov_current' => true]);
         $person = Registry::individualFactory()->make('I_SAFE', $GLOBALS['cft_tree']);
         foreach (["1 BIRT\n2 DATE 1850\n2 _GOV HIDDEN\n3 RESN confidential",
-            "1 BIRT\n2 DATE 1850\n2 _LOC @L_PRIVATE@", "1 BIRT\n2 _GOV GOV_UNKNOWN"] as $gedcom) {
-            self::assertSame('unknown', $reader->read(new Fact($gedcom, $person, sha1($gedcom)))[0]['status']);
+            "1 BIRT\n2 DATE 1850\n2 _LOC @L_PRIVATE@", "1 DEAT Y\n2 DATE 1900", '1 DEAT Y',
+            "1 DEAT\n2 DATE 1900\n2 PLAC   "] as $gedcom) {
+            self::assertSame([], $reader->read(new Fact($gedcom, $person, sha1($gedcom))));
+            self::assertSame([], $this->places($gedcom,
+                ['place_plac' => true, 'place_loc_historical' => true, 'place_loc_current' => true]));
         }
         self::assertSame(0, $provider->calls);
+        foreach (["1 BIRT\n2 _GOV GOV_UNKNOWN", "1 DEAT\n2 DATE 1900\n2 PLAC Known place"] as $gedcom) {
+            self::assertSame('unknown', $reader->read(new Fact($gedcom, $person, sha1($gedcom)))[0]['status']);
+        }
+        self::assertSame(1, $provider->calls); // The explicit GOV identifier still supports a current lookup.
         self::assertFalse((new \Hartenthaler\Webtrees\Module\ContextualFamilyTree\Data\Places\VestaGovProvider(
             $GLOBALS['cft_tree']))->available());
     }
