@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Update the Dutch translation, thanks to TheDutchJewel (#66).
+
 - Omit place rows and unavailable-GOV notices for events without an accessible place reference.
 
 ## 2.2.6.4 — 2026-12-18
