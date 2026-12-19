@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: Contextual Family Tree\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-18 16:05+0100\n"
-"PO-Revision-Date: 2026-12-14 07:50+0100\n"
+"PO-Revision-Date: 2026-12-19 07:56+0100\n"
 "Last-Translator: TheDutchJewel <thedutchjewel@gmail.com>\n"
 "Language-Team: \n"
 "Language: nl\n"
@@ -15,43 +15,43 @@ msgstr ""
 
 #: resources/views/annotation-controls.phtml:8
 msgid "Annotation for this view"
-msgstr ""
+msgstr "Aantekening voor deze weergave"
 
 #: resources/views/annotation-controls.phtml:9
 msgid "Appears in the diagram, export and print. Kept only on this open page, including root changes; reloading the page clears it. It is not saved in your profile or sent to the server."
-msgstr ""
+msgstr "Wordt weergegeven in het diagram, de export en de afdruk. Blijft alleen op deze geopende pagina behouden, ook bij wortelwijzigingen; bij het opnieuw laden van de pagina wordt de aantekening gewist. Deze wordt niet opgeslagen in uw profiel of naar de server verzonden."
 
 #: resources/views/annotation-controls.phtml:10
 msgid "Annotation text"
-msgstr ""
+msgstr "Tekst van de aantekening"
 
 #: resources/views/annotation-controls.phtml:15
 msgid "Horizontal position (percent)"
-msgstr ""
+msgstr "Horizontale positie (procent)"
 
 #: resources/views/annotation-controls.phtml:20
 msgid "Vertical position (percent)"
-msgstr ""
+msgstr "Verticale positie (procent)"
 
 #: resources/views/annotation-controls.phtml:25
 msgid "Annotation width (percent)"
-msgstr ""
+msgstr "Breedte van de aantekening (procent)"
 
 #: resources/views/annotation-controls.phtml:30
 msgid "Annotation font size factor"
-msgstr ""
+msgstr "Lettergroottefactor van de aantekening"
 
 #: resources/views/annotation-controls.phtml:35
 msgid "Position is measured from the left and top of the diagram. The renderer keeps the text inside its margins and wraps it to the available width."
-msgstr ""
+msgstr "De positie wordt gemeten vanaf de linker- en bovenrand van het diagram. De tekst blijft binnen de marges en wordt afgebroken op basis van de beschikbare breedte."
 
 #: resources/views/annotation-controls.phtml:38
 msgid "Apply annotation"
-msgstr ""
+msgstr "Aantekening toepassen"
 
 #: resources/views/annotation-controls.phtml:41
 msgid "Clear annotation"
-msgstr ""
+msgstr "Aantekening wissen"
 
 #: resources/views/chart-page.phtml:46
 msgid "Ancestor generations above the root family"
@@ -194,11 +194,11 @@ msgstr "Contextuele stamboom voor webtrees, gebaseerd op het ontwerp van José L
 
 #: src/ContextualFamilyTreeModule.php:179
 msgid "If GOV place hierarchies are selected, opening a person popup retrieves public place objects through GOV4Webtrees and its server cache. Person names, record identifiers and event dates are not sent to GOV."
-msgstr ""
+msgstr "Als GOV-plaatsenhiërarchieën zijn geselecteerd, worden bij het openen van een persoonsvenster openbare plaatsobjecten opgehaald via GOV4Webtrees en de servercache daarvan. Persoonsnamen, record-id's en gebeurtenisdatums worden niet naar GOV verzonden."
 
 #: src/ContextualFamilyTreeModule.php:180
 msgid "Public GOV place identifiers, server IP address and technical request metadata"
-msgstr ""
+msgstr "Openbare GOV-plaats-id's, IP-adres van de server en technische metagegevens van het verzoek"
 
 #: src/ContextualFamilyTreeModule.php:184
 msgid "Contextual family tree display preferences"
@@ -240,11 +240,11 @@ msgstr "De ouder-kindkoppeling met gezin %s wordt betwist."
 #: src/Data/FamilyReader.php:170
 #, php-format
 msgid "Several parent-family links are recorded for %s; the first eligible family is used for ancestry."
-msgstr "Voor %s zijn meerdere oudergezinnen vastgelegd; voor de afstamming wordt het eerste geschikte gezin gebruikt."
+msgstr "Voor %s zijn meerdere ouder-gezinskoppelingen geregistreerd; het eerste in aanmerking komende gezin wordt gebruikt voor de afstamming."
 
 #: src/Data/FamilyReader.php:172
 msgid "Several parent-family links are recorded for a person in the chart; the first eligible family is used for ancestry."
-msgstr "Voor een persoon in het diagram zijn meerdere oudergezinnen vastgelegd; voor de afstamming wordt het eerste geschikte gezin gebruikt."
+msgstr "Voor een persoon in het diagram zijn meerdere ouder-gezinskoppelingen geregistreerd; het eerste in aanmerking komende gezin wordt gebruikt voor de afstamming."
 
 #: src/Data/FamilyReader.php:273
 msgid "Repeated visible unions of the same couple have been combined."
@@ -252,35 +252,35 @@ msgstr "Meerdere zichtbare verbintenissen van hetzelfde paar zijn samengevoegd."
 
 #: src/Data/Places/EventPlaces.php:51 src/Data/Places/GovPlaces.php:35
 msgid "Historical hierarchy could not be determined."
-msgstr ""
+msgstr "De historische plaatsenhiërarchie kon niet worden bepaald."
 
 #: src/Data/Places/GovPlaces.php:47 src/Presentation/RendererMessages.php:55
 msgid "GOV hierarchy is not available."
-msgstr ""
+msgstr "GOV-hiërarchie is niet beschikbaar."
 
 #: src/Data/Places/GovPlaces.php:52
 msgid "With local GOV adjustments"
-msgstr ""
+msgstr "Met lokale GOV-aanpassingen"
 
 #: src/Data/Places/PlaceRows.php:15
 msgid "Recorded PLAC"
-msgstr ""
+msgstr "Geregistreerde PLAC"
 
 #: src/Data/Places/PlaceRows.php:16
 msgid "Local _LOC at the event date"
-msgstr ""
+msgstr "Lokale _LOC op de gebeurtenisdatum"
 
 #: src/Data/Places/PlaceRows.php:17
 msgid "Local _LOC today"
-msgstr ""
+msgstr "Lokale _LOC vandaag"
 
 #: src/Data/Places/PlaceRows.php:18
 msgid "GOV at the event date"
-msgstr ""
+msgstr "GOV op de gebeurtenisdatum"
 
 #: src/Data/Places/PlaceRows.php:19
 msgid "GOV today"
-msgstr ""
+msgstr "GOV vandaag"
 
 #: src/Data/TreeReader.php:165 src/Presentation/RendererMessages.php:56
 msgid "No accessible couple is available for this contextual family tree."
@@ -381,7 +381,7 @@ msgstr "Gezin met partner als wortel gebruiken"
 
 #: src/Presentation/RendererMessages.php:54
 msgid "Loading GOV hierarchies…"
-msgstr ""
+msgstr "GOV-hiërarchieën worden geladen…"
 
 #: src/Presentation/RendererMessages.php:57
 msgid "Full screen is not available in this browser."
@@ -417,11 +417,11 @@ msgstr "Ontbrekende datums"
 
 #: src/Presentation/RendererMessages.php:73
 msgid "Previous family"
-msgstr "Vorige familie"
+msgstr "Vorig gezin"
 
 #: src/Presentation/RendererMessages.php:74
 msgid "Subsequent family"
-msgstr "Volgende familie"
+msgstr "Volgend gezin"
 
 #: src/Presentation/RendererMessages.php:75
 msgid "Further ancestry recorded"
@@ -461,7 +461,7 @@ msgstr "Datumvoorvoegsels: ~ geschat, < vóór, > na, ? onbekend."
 
 #: src/Presentation/RendererMessages.php:87
 msgid "Dashed empty box: insufficient dates; one edge tick per other family."
-msgstr "Leeg gestreept vak: onvoldoende datums; een randmarkering per andere familie."
+msgstr "Leeg gestreept vak: onvoldoende datums; een randmarkering per ander gezin."
 
 #: src/Presentation/RendererMessages.php:96
 msgid "Box height represents lifespan. Dotted edges mark missing dates; ~ marks an estimate."
@@ -493,27 +493,27 @@ msgstr "Plaatsen: GEDCOM PLAC gebruiken"
 
 #: src/Settings/ChartSettings.php:32
 msgid "Places: local _LOC hierarchy at the event date"
-msgstr ""
+msgstr "Plaatsen: lokale _LOC-hiërarchie op de gebeurtenisdatum"
 
 #: src/Settings/ChartSettings.php:34
 msgid "Places: local _LOC hierarchy today"
-msgstr ""
+msgstr "Plaatsen: lokale _LOC-hiërarchie vandaag"
 
 #: src/Settings/ChartSettings.php:36
 msgid "Places: GOV hierarchy at the event date"
-msgstr ""
+msgstr "Plaatsen: GOV-hiërarchie op de gebeurtenisdatum"
 
 #: src/Settings/ChartSettings.php:38
 msgid "Requires GOV4Webtrees and a GOV identifier. Administrative hierarchies are loaded when opening a person popup. Date ranges may show several variants; missing or open dates are not replaced with today."
-msgstr ""
+msgstr "Vereist GOV4Webtrees en een GOV-id. Bestuurlijke hiërarchieën worden geladen bij het openen van een persoonsvenster. Datumbereiken kunnen meerdere varianten tonen; ontbrekende of open datums worden niet vervangen door de datum van vandaag."
 
 #: src/Settings/ChartSettings.php:39
 msgid "Places: GOV hierarchy today"
-msgstr ""
+msgstr "Plaatsen: GOV-hiërarchie vandaag"
 
 #: src/Settings/ChartSettings.php:40
 msgid "Local _LOC data and GOV are separate sources. Neither source silently replaces the other. Religious hierarchies are not included."
-msgstr ""
+msgstr "Lokale _LOC-gegevens en GOV zijn afzonderlijke bronnen. Geen van beide bronnen vervangt de andere zonder dit te melden. Religieuze hiërarchieën worden niet opgenomen."
 
 #: src/Settings/ChartSettings.php:41
 msgid "GEDCOM PLAC display format"
