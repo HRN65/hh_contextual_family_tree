@@ -11,6 +11,16 @@ const element = document.getElementById('cft-config');
 if (element) {
   let config = JSON.parse(element.textContent);
   const compact = config.compact === true;
+  if (compact) {
+    // The core loads tab HTML via a separate AJAX request. Read a selected family
+    // from the actual person-page URL, then let ChartData revalidate that choice.
+    const family = new URL(location.href).searchParams.get('cft_family');
+    if (family !== null) {
+      const url = new URL(config.dataUrl, location.href);
+      url.searchParams.set('family', family);
+      config.dataUrl = url.href;
+    }
+  }
   const status = document.getElementById('cft-status');
   const controls = document.getElementById('cft-load-controls');
   const cancel = document.getElementById('cft-cancel');
@@ -89,6 +99,14 @@ if (element) {
       if (id !== serial) return;
       if (payload.schema !== 'cft-chart-data/1' || payload.people_map?.schema !== 'cft-people-map/1'
           || !payload.people_map.people || !payload.request?.family) throw new Error('invalid');
+      if (compact) {
+        const link = document.querySelector('[data-cft-full-chart]');
+        if (link) {
+          const url = new URL(link.href);
+          url.searchParams.set('family', payload.request.family);
+          link.href = url.href;
+        }
+      }
       lastPayload = payload;
       report('runtime');
       failure = 'runtimeError';

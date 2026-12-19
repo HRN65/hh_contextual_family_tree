@@ -64,7 +64,8 @@ final readonly class ChartData implements RequestHandlerInterface
                 $options['show_title'] = false;
                 $options['show_footer'] = false;
             }
-            $details = (new ChartDetails($visibility, $options))->read($map, $context === 'tab');
+            $details = (new ChartDetails($visibility, $options))->read($map,
+                $context === 'tab' ? $this->module->name() : null);
             $data = ['schema' => 'cft-chart-data/1',
                 'request' => ['xref' => $xref, 'family' => $map->selection->selected,
                     'generations' => (int) $generations],

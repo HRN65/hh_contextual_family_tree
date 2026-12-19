@@ -39,10 +39,10 @@ use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Data\RootSelection;
                     <?= I18N::translate('Fit to window') ?>
                 </button>
             </div>
-            <a class="btn btn-primary" href="<?= e($chart_url) ?>"><?= I18N::translate('Open full chart') ?></a>
+            <a class="btn btn-primary" data-cft-full-chart href="<?= e($chart_url) ?>"><?= I18N::translate('Open full chart') ?></a>
         </div>
         <p id="cft-instructions" class="small">
-            <?= I18N::translate('Click a person to open their individual page. Use +/− to zoom and 0 to fit.') ?>
+            <?= I18N::translate('Click a person for details; double-click to open their contextual family tree.') ?>
         </p>
         <div id="cft-chart" tabindex="0" role="group" aria-describedby="cft-instructions"
              aria-label="<?= e($title) ?>"></div>

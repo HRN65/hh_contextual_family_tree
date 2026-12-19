@@ -97,7 +97,7 @@ export function personContent(person, payload, labels, navigate) {
     button.dataset.cftMakeRoot = '';
     button.addEventListener('click', () => {
       const url = new URL(rootUrl);
-      if (choice) url.searchParams.set('family', choice.value);
+      if (choice) url.searchParams.set(person.root_family_parameter === 'cft_family' ? 'cft_family' : 'family', choice.value);
       navigate(url.href);
     });
     actions.append(button);

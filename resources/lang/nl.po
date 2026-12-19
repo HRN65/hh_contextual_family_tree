@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Contextual Family Tree\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-18 16:05+0100\n"
+"POT-Creation-Date: 2026-12-18 23:46+0100\n"
 "PO-Revision-Date: 2026-12-19 07:56+0100\n"
 "Last-Translator: TheDutchJewel <thedutchjewel@gmail.com>\n"
 "Language-Team: \n"
@@ -121,50 +121,50 @@ msgid "Open full chart"
 msgstr "Volledig diagram openen"
 
 #: resources/views/person-tab.phtml:45
-msgid "Click a person to open their individual page. Use +/− to zoom and 0 to fit."
-msgstr "Klik op een persoon om diens persoonspagina te openen. Gebruik +/− om te zoomen en 0 om het diagram aan te passen."
+msgid "Click a person for details; double-click to open their contextual family tree."
+msgstr "Klik op een persoon voor details; dubbelklik om diens contextuele stamboom te openen."
 
-#: resources/views/settings-admin.phtml:17
+#: resources/views/settings-admin.phtml:21
 msgid "These defaults apply to guests. Signed-in users can save their own chart preferences."
 msgstr "Deze standaardinstellingen gelden voor gasten. Aangemelde gebruikers kunnen hun eigen diagramvoorkeuren opslaan."
 
-#: resources/views/settings-admin.phtml:24
+#: resources/views/settings-admin.phtml:28
 msgid "Show the chart button on family pages"
 msgstr "Diagramknop op gezinspagina's weergeven"
 
-#: resources/views/settings-admin.phtml:36
+#: resources/views/settings-admin.phtml:40
 msgid "The chart background stays white in both palettes, including exports."
 msgstr "De diagramachtergrond blijft in beide kleurenschema's wit, ook bij exporten."
 
-#: resources/views/settings-admin.phtml:40
+#: resources/views/settings-admin.phtml:44
 msgid "Restore original chart defaults"
 msgstr "Oorspronkelijke diagraminstellingen herstellen"
 
-#: resources/views/settings-admin.phtml:46
+#: resources/views/settings-admin.phtml:50
 msgid "Runtime self-test"
 msgstr "Runtime-zelftest"
 
-#: resources/views/settings-admin.phtml:47
+#: resources/views/settings-admin.phtml:51
 msgid "This check downloads the local runtime and starts Python without using family data."
 msgstr "Deze test downloadt de lokale runtime en start Python zonder familiegegevens te gebruiken."
 
-#: resources/views/settings-admin.phtml:49
+#: resources/views/settings-admin.phtml:53
 msgid "Check runtime"
 msgstr "Runtime controleren"
 
-#: resources/views/settings-admin.phtml:59
+#: resources/views/settings-admin.phtml:63
 msgid "Size (bytes)"
 msgstr "Grootte (bytes)"
 
-#: resources/views/settings-admin.phtml:68
+#: resources/views/settings-admin.phtml:72
 msgid "Checking runtime…"
 msgstr "Runtime wordt gecontroleerd…"
 
-#: resources/views/settings-admin.phtml:69
+#: resources/views/settings-admin.phtml:73
 msgid "The runtime started successfully. No family data was used."
 msgstr "De runtime is gestart. Er zijn geen familiegegevens gebruikt."
 
-#: resources/views/settings-admin.phtml:70
+#: resources/views/settings-admin.phtml:74
 msgid "The runtime check failed."
 msgstr "De runtimecontrole is mislukt."
 
@@ -228,37 +228,37 @@ msgstr "Diagrammen worden in de browser berekend met lokale bronnen, zonder exte
 msgid "Genealogical chart data stays in memory; the module does not save it in browser storage."
 msgstr "Genealogische diagramgegevens blijven in het geheugen; de module slaat deze niet op in de browseropslag."
 
-#: src/Data/FamilyReader.php:124
+#: src/Data/FamilyReader.php:138
 msgid "A disproven parent–child link was excluded. No biological parent family remains."
 msgstr "Een weerlegde ouder-kindkoppeling is uitgesloten. Er blijft geen biologisch oudergezin over."
 
-#: src/Data/FamilyReader.php:133
+#: src/Data/FamilyReader.php:147
 #, php-format
 msgid "The parent–child link to family %s is challenged."
 msgstr "De ouder-kindkoppeling met gezin %s wordt betwist."
 
-#: src/Data/FamilyReader.php:170
+#: src/Data/FamilyReader.php:185
 #, php-format
 msgid "Several parent-family links are recorded for %s; the first eligible family is used for ancestry."
 msgstr "Voor %s zijn meerdere ouder-gezinskoppelingen geregistreerd; het eerste in aanmerking komende gezin wordt gebruikt voor de afstamming."
 
-#: src/Data/FamilyReader.php:172
+#: src/Data/FamilyReader.php:187
 msgid "Several parent-family links are recorded for a person in the chart; the first eligible family is used for ancestry."
 msgstr "Voor een persoon in het diagram zijn meerdere ouder-gezinskoppelingen geregistreerd; het eerste in aanmerking komende gezin wordt gebruikt voor de afstamming."
 
-#: src/Data/FamilyReader.php:273
+#: src/Data/FamilyReader.php:288
 msgid "Repeated visible unions of the same couple have been combined."
 msgstr "Meerdere zichtbare verbintenissen van hetzelfde paar zijn samengevoegd."
 
-#: src/Data/Places/EventPlaces.php:51 src/Data/Places/GovPlaces.php:35
+#: src/Data/Places/EventPlaces.php:51 src/Data/Places/GovPlaces.php:41
 msgid "Historical hierarchy could not be determined."
 msgstr "De historische plaatsenhiërarchie kon niet worden bepaald."
 
-#: src/Data/Places/GovPlaces.php:47 src/Presentation/RendererMessages.php:55
+#: src/Data/Places/GovPlaces.php:53 src/Presentation/RendererMessages.php:55
 msgid "GOV hierarchy is not available."
 msgstr "GOV-hiërarchie is niet beschikbaar."
 
-#: src/Data/Places/GovPlaces.php:52
+#: src/Data/Places/GovPlaces.php:58
 msgid "With local GOV adjustments"
 msgstr "Met lokale GOV-aanpassingen"
 
@@ -286,7 +286,7 @@ msgstr "GOV vandaag"
 msgid "No accessible couple is available for this contextual family tree."
 msgstr "Er is geen toegankelijk paar beschikbaar voor deze contextuele stamboom."
 
-#: src/Data/TreeReader.php:242 src/Data/TreeReader.php:257
+#: src/Data/TreeReader.php:248 src/Data/TreeReader.php:263
 msgid "This family tree contains too many records for one request."
 msgstr "Deze stamboom bevat te veel records voor één aanvraag."
 
@@ -298,11 +298,11 @@ msgstr "Methode niet toegestaan."
 msgid "Invalid contextual family tree parameters."
 msgstr "Ongeldige parameters voor de contextuele stamboom."
 
-#: src/Http/ChartData.php:80 src/Privacy/VisibilityPolicy.php:55
+#: src/Http/ChartData.php:81 src/Privacy/VisibilityPolicy.php:55
 msgid "The requested family tree data is not available."
 msgstr "De gevraagde stamboomgegevens zijn niet beschikbaar."
 
-#: src/Http/ChartData.php:83
+#: src/Http/ChartData.php:84
 msgid "The requested chart data exceeds the processing limit."
 msgstr "De gevraagde diagramgegevens overschrijden de verwerkingslimiet."
 
@@ -488,32 +488,32 @@ msgid "Preparing the export…"
 msgstr "Export wordt voorbereid…"
 
 #: src/Settings/ChartSettings.php:31
-msgid "Places: use GEDCOM PLAC"
-msgstr "Plaatsen: GEDCOM PLAC gebruiken"
-
-#: src/Settings/ChartSettings.php:32
 msgid "Places: local _LOC hierarchy at the event date"
 msgstr "Plaatsen: lokale _LOC-hiërarchie op de gebeurtenisdatum"
 
-#: src/Settings/ChartSettings.php:34
+#: src/Settings/ChartSettings.php:33
 msgid "Places: local _LOC hierarchy today"
 msgstr "Plaatsen: lokale _LOC-hiërarchie vandaag"
 
-#: src/Settings/ChartSettings.php:36
+#: src/Settings/ChartSettings.php:35
 msgid "Places: GOV hierarchy at the event date"
 msgstr "Plaatsen: GOV-hiërarchie op de gebeurtenisdatum"
 
-#: src/Settings/ChartSettings.php:38
+#: src/Settings/ChartSettings.php:37
 msgid "Requires GOV4Webtrees and a GOV identifier. Administrative hierarchies are loaded when opening a person popup. Date ranges may show several variants; missing or open dates are not replaced with today."
 msgstr "Vereist GOV4Webtrees en een GOV-id. Bestuurlijke hiërarchieën worden geladen bij het openen van een persoonsvenster. Datumbereiken kunnen meerdere varianten tonen; ontbrekende of open datums worden niet vervangen door de datum van vandaag."
 
-#: src/Settings/ChartSettings.php:39
+#: src/Settings/ChartSettings.php:38
 msgid "Places: GOV hierarchy today"
 msgstr "Plaatsen: GOV-hiërarchie vandaag"
 
-#: src/Settings/ChartSettings.php:40
+#: src/Settings/ChartSettings.php:39
 msgid "Local _LOC data and GOV are separate sources. Neither source silently replaces the other. Religious hierarchies are not included."
 msgstr "Lokale _LOC-gegevens en GOV zijn afzonderlijke bronnen. Geen van beide bronnen vervangt de andere zonder dit te melden. Religieuze hiërarchieën worden niet opgenomen."
+
+#: src/Settings/ChartSettings.php:40
+msgid "Places: use GEDCOM PLAC"
+msgstr "Plaatsen: GEDCOM PLAC gebruiken"
 
 #: src/Settings/ChartSettings.php:41
 msgid "GEDCOM PLAC display format"

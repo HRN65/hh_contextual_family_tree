@@ -87,8 +87,9 @@ measures. CFT has no dependency on that module or `hh_privacy_assistant`.
   signed-in users can choose their own place sources and PLAC format.
   Source and time reference remain visible; GOV is loaded only when opening a popup.
 * Click for details, double-click to change the root, zoom, pan, fit and full screen.
-* A compact person tab loads on opening, shows two ancestor generations and links
-  directly to person pages or the full chart with the same root.
+* A compact person tab loads on opening, shows two ancestor generations and offers
+  the same person popups. Person navigation keeps the CFT tab active; the full-chart
+  link preserves the selected root family.
 * Back/forward navigation and reuse of the browser runtime between root changes.
 * SVG export, PNG at 1×/2×/4×, optional legend and a one-page browser print/PDF view.
 * View-local annotations with configurable position, width and font size, included

@@ -6,9 +6,11 @@
 
 Öffnen Sie auf der Personenseite den Tab **Kontext-Familienbaum**. Er lädt erst beim
 Öffnen und zeigt das Wurzelpaar und zwei Ahnengenerationen. Zoomen und Einpassen
-sind möglich; ein Klick auf eine Person öffnet direkt deren Personenseite.
+sind möglich. Ein Klick öffnet dasselbe Personen-Popup wie auf der Diagrammseite;
+ein Doppelklick oder die Wurzel-Aktion wechselt zur Person mit geöffnetem CFT-Reiter.
+Bei mehreren Partnerschaften bietet das Popup die Familienauswahl an.
 **Im Diagramm öffnen** übernimmt dieselbe Wurzelfamilie. Die kompakte Ansicht hat
-keine Personen-Popups, Exporte oder Einstellungen. Der Administrator konfiguriert
+keine Exporte oder Einstellungen. Der Administrator konfiguriert
 den Tab über die normale webtrees-Tabverwaltung. Sowohl Tab- als auch Diagrammzugriff
 müssen freigegeben sein.
 

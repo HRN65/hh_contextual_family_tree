@@ -4,6 +4,9 @@
 
 - Update the Dutch translation, thanks to TheDutchJewel (#66).
 
+- Use the same person popups and click/double-click controls in the person tab;
+  keep CFT active when opening another person and preserve the selected root family.
+- Add the standard control-panel breadcrumb to the module settings.
 - Omit place rows and unavailable-GOV notices for events without an accessible place reference.
 
 ## 2.2.6.4 — 2026-12-18

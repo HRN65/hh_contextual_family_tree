@@ -91,7 +91,7 @@ final class PersonTabTest extends TestCase
         self::assertStringContainsString('family=F_ROOT', html_entity_decode($html));
     }
 
-    public function testCompactDataReusesRootsWithBoundedGenerationsAndNoPopupData(): void
+    public function testCompactDataReusesRootsWithBoundedGenerationsAndPopupData(): void
     {
         $handler = new ChartData($GLOBALS['cft_module']);
         $response = $handler->handle($this->request('I_ROOT', ['context' => 'tab', 'generations' => '2']));
@@ -104,8 +104,13 @@ final class PersonTabTest extends TestCase
         self::assertSame(3, $data['renderer']['visible_generations']);
         self::assertFalse($data['renderer']['options']['show_title']);
         self::assertFalse($data['renderer']['options']['show_footer']);
-        self::assertArrayNotHasKey('events', $data['persons']['I_ROOT']);
-        self::assertSame([], $data['families']);
+        self::assertArrayHasKey('events', $data['persons']['I_ROOT']);
+        self::assertArrayHasKey('F_ROOT', $data['families']);
+        $fragment = '#tab-' . rawurlencode($GLOBALS['cft_module']->name());
+        self::assertStringEndsWith($fragment, $data['persons']['I_ROOT']['url']);
+        self::assertStringEndsWith($fragment, $data['persons']['I_FATHER']['root_url']);
+        self::assertSame('cft_family', $data['persons']['I_FATHER']['root_family_parameter']);
+        self::assertStringNotContainsString('Private person', json_encode($data['persons']));
         self::assertTrue((new ChartSettings($GLOBALS['cft_module']))->effective()['show_title']);
         self::assertSame(400, $handler->handle($this->request('I_ROOT',
             ['context' => 'tab', 'generations' => ['2']]))->getStatusCode());

@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Contextual Family Tree\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-18 16:05+0100\n"
+"POT-Creation-Date: 2026-12-18 23:46+0100\n"
 "PO-Revision-Date: 2026-12-18 00:16+0100\n"
 "Last-Translator: HRN\n"
 "Language-Team: \n"
@@ -121,50 +121,50 @@ msgid "Open full chart"
 msgstr "Åpne fullt diagram"
 
 #: resources/views/person-tab.phtml:45
-msgid "Click a person to open their individual page. Use +/− to zoom and 0 to fit."
-msgstr "Klikk på en person for å åpne personsiden. Bruk +/- for zoom, og 0 for å tilpasse til siden."
+msgid "Click a person for details; double-click to open their contextual family tree."
+msgstr "Klikk på en person for detaljer; dobbeltklikk for å åpne personens kontekstuelle familietre."
 
-#: resources/views/settings-admin.phtml:17
+#: resources/views/settings-admin.phtml:21
 msgid "These defaults apply to guests. Signed-in users can save their own chart preferences."
 msgstr "Disse innstillingene gjelder for besøkende. Innloggede brukere kan lagre sine egne innstillinger."
 
-#: resources/views/settings-admin.phtml:24
+#: resources/views/settings-admin.phtml:28
 msgid "Show the chart button on family pages"
 msgstr "Vis diagramlenke på familiesider"
 
-#: resources/views/settings-admin.phtml:36
+#: resources/views/settings-admin.phtml:40
 msgid "The chart background stays white in both palettes, including exports."
 msgstr "Diagrambakgrunnen er hvit i begge paletter, også ved eksport."
 
-#: resources/views/settings-admin.phtml:40
+#: resources/views/settings-admin.phtml:44
 msgid "Restore original chart defaults"
 msgstr "Tilbakestill til opprinnelige innstillinger"
 
-#: resources/views/settings-admin.phtml:46
+#: resources/views/settings-admin.phtml:50
 msgid "Runtime self-test"
 msgstr "Selvtest av kjøremiljøet"
 
-#: resources/views/settings-admin.phtml:47
+#: resources/views/settings-admin.phtml:51
 msgid "This check downloads the local runtime and starts Python without using family data."
 msgstr "Denne kontrollen laster ned det lokale kjøremiljøet og starter Python uten å bruke familiedata."
 
-#: resources/views/settings-admin.phtml:49
+#: resources/views/settings-admin.phtml:53
 msgid "Check runtime"
 msgstr "Kontroller kjøremiljøet"
 
-#: resources/views/settings-admin.phtml:59
+#: resources/views/settings-admin.phtml:63
 msgid "Size (bytes)"
 msgstr "Størrelse (byte)"
 
-#: resources/views/settings-admin.phtml:68
+#: resources/views/settings-admin.phtml:72
 msgid "Checking runtime…"
 msgstr "Kontrollerer kjøremiljøet…"
 
-#: resources/views/settings-admin.phtml:69
+#: resources/views/settings-admin.phtml:73
 msgid "The runtime started successfully. No family data was used."
 msgstr "Kjøremiljøet startet uten feil. Ingen familiedata ble brukt."
 
-#: resources/views/settings-admin.phtml:70
+#: resources/views/settings-admin.phtml:74
 msgid "The runtime check failed."
 msgstr "Kontrollen av kjøremiljøet mislyktes."
 
@@ -228,37 +228,37 @@ msgstr "Diagrammer beregnes i nettleseren med lokale ressurser, uten eksterne gj
 msgid "Genealogical chart data stays in memory; the module does not save it in browser storage."
 msgstr "Genealogiske diagramdata blir i minne; modulen lagrer dem ikke i nettleser."
 
-#: src/Data/FamilyReader.php:124
+#: src/Data/FamilyReader.php:138
 msgid "A disproven parent–child link was excluded. No biological parent family remains."
 msgstr "En motbevist foreldre–barn-forbindelse ble utelatt. Ingen biologisk foreldrefamilie gjenstår."
 
-#: src/Data/FamilyReader.php:133
+#: src/Data/FamilyReader.php:147
 #, php-format
 msgid "The parent–child link to family %s is challenged."
 msgstr "Foreldre–barn-forbindelsen til familie %s er bestridt."
 
-#: src/Data/FamilyReader.php:170
+#: src/Data/FamilyReader.php:185
 #, php-format
 msgid "Several parent-family links are recorded for %s; the first eligible family is used for ancestry."
 msgstr "Det er registrert flere foreldrefamilier for %s; den første aktuelle familien brukes for avstamningen."
 
-#: src/Data/FamilyReader.php:172
+#: src/Data/FamilyReader.php:187
 msgid "Several parent-family links are recorded for a person in the chart; the first eligible family is used for ancestry."
 msgstr "Det er registrert flere foreldrefamilier for en person i diagrammet; den første aktuelle familien brukes for avstamningen."
 
-#: src/Data/FamilyReader.php:273
+#: src/Data/FamilyReader.php:288
 msgid "Repeated visible unions of the same couple have been combined."
 msgstr "Gjentatte synlige familieforbindelser mellom de samme personene er slått sammen."
 
-#: src/Data/Places/EventPlaces.php:51 src/Data/Places/GovPlaces.php:35
+#: src/Data/Places/EventPlaces.php:51 src/Data/Places/GovPlaces.php:41
 msgid "Historical hierarchy could not be determined."
 msgstr ""
 
-#: src/Data/Places/GovPlaces.php:47 src/Presentation/RendererMessages.php:55
+#: src/Data/Places/GovPlaces.php:53 src/Presentation/RendererMessages.php:55
 msgid "GOV hierarchy is not available."
 msgstr ""
 
-#: src/Data/Places/GovPlaces.php:52
+#: src/Data/Places/GovPlaces.php:58
 msgid "With local GOV adjustments"
 msgstr ""
 
@@ -286,7 +286,7 @@ msgstr ""
 msgid "No accessible couple is available for this contextual family tree."
 msgstr "Ingen tilgjengelige par finnes for dette kontekstuelle familietreet."
 
-#: src/Data/TreeReader.php:242 src/Data/TreeReader.php:257
+#: src/Data/TreeReader.php:248 src/Data/TreeReader.php:263
 msgid "This family tree contains too many records for one request."
 msgstr "Dette familietreet inneholder for mange registreringer for én forespørsel."
 
@@ -298,11 +298,11 @@ msgstr "Metode ikke tillatt."
 msgid "Invalid contextual family tree parameters."
 msgstr "Ugyldige parametere for kontekstuelt familietre."
 
-#: src/Http/ChartData.php:80 src/Privacy/VisibilityPolicy.php:55
+#: src/Http/ChartData.php:81 src/Privacy/VisibilityPolicy.php:55
 msgid "The requested family tree data is not available."
 msgstr "De forespurte slektstredataene er ikke tilgjengelige."
 
-#: src/Http/ChartData.php:83
+#: src/Http/ChartData.php:84
 msgid "The requested chart data exceeds the processing limit."
 msgstr "De forespurte diagramdataene overskrider behandlingsgrensen."
 
@@ -488,32 +488,32 @@ msgid "Preparing the export…"
 msgstr "Forbereder eksport..."
 
 #: src/Settings/ChartSettings.php:31
-msgid "Places: use GEDCOM PLAC"
-msgstr "Stedsnavn: bruk GEDCOM PLAC"
-
-#: src/Settings/ChartSettings.php:32
 msgid "Places: local _LOC hierarchy at the event date"
 msgstr ""
 
-#: src/Settings/ChartSettings.php:34
+#: src/Settings/ChartSettings.php:33
 msgid "Places: local _LOC hierarchy today"
 msgstr ""
 
-#: src/Settings/ChartSettings.php:36
+#: src/Settings/ChartSettings.php:35
 msgid "Places: GOV hierarchy at the event date"
 msgstr ""
 
-#: src/Settings/ChartSettings.php:38
+#: src/Settings/ChartSettings.php:37
 msgid "Requires GOV4Webtrees and a GOV identifier. Administrative hierarchies are loaded when opening a person popup. Date ranges may show several variants; missing or open dates are not replaced with today."
 msgstr ""
 
-#: src/Settings/ChartSettings.php:39
+#: src/Settings/ChartSettings.php:38
 msgid "Places: GOV hierarchy today"
 msgstr ""
 
-#: src/Settings/ChartSettings.php:40
+#: src/Settings/ChartSettings.php:39
 msgid "Local _LOC data and GOV are separate sources. Neither source silently replaces the other. Religious hierarchies are not included."
 msgstr ""
+
+#: src/Settings/ChartSettings.php:40
+msgid "Places: use GEDCOM PLAC"
+msgstr "Stedsnavn: bruk GEDCOM PLAC"
 
 #: src/Settings/ChartSettings.php:41
 msgid "GEDCOM PLAC display format"

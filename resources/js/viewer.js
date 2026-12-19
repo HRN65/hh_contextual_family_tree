@@ -21,8 +21,7 @@ export function mountViewer(svg, regions, payload, config, navigate, focus, lege
   scene.style.height = `${height}px`;
   scene.append(svg);
   chart.replaceChildren(scene);
-  const interaction = attachInteraction(scene, svg, regions, payload, config.interaction,
-    navigate, config.compact === true);
+  const interaction = attachInteraction(scene, svg, regions, payload, config.interaction, navigate);
   const viewport = attachViewport(chart, scene, width, height, config.interaction);
   const legend = config.compact ? null : attachLegend(legendSvg);
   const download = config.compact ? null : attachExport(svg, legendSvg, payload, config);

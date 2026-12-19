@@ -5,9 +5,11 @@
 ## Compact view on a person page
 
 Open the **Contextual family tree** tab on a person page. It loads when opened and
-shows the root plus two ancestor generations. Zoom and fit are available; clicking
-a person opens their individual page directly. **Open full chart** preserves the
-same root family. There are no person popups, exports or settings in the compact
+shows the root plus two ancestor generations. Zoom and fit are available. A click
+opens the same person popup as on the chart page. Double-click or use **As root**
+to open that person's page with the CFT tab active. The popup offers a family
+choice when several partnerships exist. **Open full chart** preserves the
+same root family. There are no exports or settings in the compact
 view. Administrators configure the tab using the ordinary webtrees tab settings.
 The tab and chart permissions must both allow access.
 

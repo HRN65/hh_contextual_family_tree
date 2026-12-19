@@ -33,7 +33,7 @@ final class ChartDetails
     }
 
     /** @return array{persons:object,families:object} */
-    public function read(PeopleMap $map, bool $compact = false): array
+    public function read(PeopleMap $map, string|null $tab = null): array
     {
         $this->visibility->assertScope();
         $this->events = 0;
@@ -48,13 +48,6 @@ final class ChartDetails
             if ($person === null || !$this->visibility->person($person)) {
                 $this->visibility->deny();
             }
-            if ($compact) {
-                // The tab links directly to the core person page; no popup events or family links are needed.
-                $persons[$xref] = $this->identity($person) + [
-                    'interactive' => $person->canShowName() && $this->visibility->facts($person, ['NAME']) !== [],
-                ];
-                continue;
-            }
             $own = [];
             foreach ($reader->spouseFamilies($person) as $family) {
                 [$husband, $wife] = $reader->partners($family);
@@ -66,7 +59,7 @@ final class ChartDetails
                 $own[] = $id;
                 if (!isset($families[$id])) {
                     $families[$id] = ['xref' => $id, 'url' => $this->recordUrl($family, 'FamilyPage'),
-                        'partners' => [$this->identity($husband), $this->identity($wife)],
+                        'partners' => [$this->identity($husband, $tab), $this->identity($wife, $tab)],
                         'events' => $this->facts($family, ['MARR', 'DIV', 'ANUL', 'ENGA'])];
                 }
             }
@@ -75,13 +68,14 @@ final class ChartDetails
                 $parents = $reader->parents($person);
                 $canRoot = $parents['selected'][0] !== '' && $parents['selected'][1] !== '';
             }
-            $identity = $this->identity($person);
+            $identity = $this->identity($person, $tab);
             $persons[$xref] = $identity + [
                 'interactive' => $person->canShowName() && $this->visibility->facts($person, ['NAME']) !== [],
                 // Compatibility alias: editing is offered by the core on the person page.
                 'edit_url' => $person->canEdit() ? $identity['url'] : null,
-                'root_url' => !$canRoot ? null : route(ChartPage::class,
-                    ['tree' => $this->visibility->tree->name(), 'xref' => $person->xref(), 'generations' => $map->generations]),
+                'root_url' => !$canRoot ? null : ($tab !== null ? $identity['url'] : route(ChartPage::class,
+                    ['tree' => $this->visibility->tree->name(), 'xref' => $person->xref(), 'generations' => $map->generations])),
+                'root_family_parameter' => $tab !== null ? 'cft_family' : 'family',
                 'events' => $this->facts($person, ['BIRT', 'CHR', 'BAPM', 'DEAT', 'BURI', 'CREM']),
                 'places_url' => ($this->options['place_gov_historical'] ?? false)
                     || ($this->options['place_gov_current'] ?? false)
@@ -94,10 +88,11 @@ final class ChartDetails
     }
 
     /** @return array{xref:string,name:string,url:string} */
-    private function identity(Individual $person): array
+    private function identity(Individual $person, string|null $tab = null): array
     {
         return ['xref' => $person->xref(), 'name' => $this->bounded($this->visibility->name($person)),
-            'url' => $this->recordUrl($person, 'IndividualPage')];
+            'url' => $this->recordUrl($person, 'IndividualPage')
+                . ($tab !== null ? '#tab-' . rawurlencode($tab) : '')];
     }
 
     private function recordUrl(GedcomRecord $record, string $page): string
