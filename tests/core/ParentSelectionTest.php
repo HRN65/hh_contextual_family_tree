@@ -71,14 +71,16 @@ final class ParentSelectionTest extends TestCase
         $reader = new FamilyReader($policy);
         $sibling = Registry::individualFactory()->make('I_SF_AMBIG', $policy->tree);
         $reader->parents($sibling);
-        self::assertCount(1, $reader->warnings);
-        self::assertStringContainsString('Sibling MultipleLinks', $reader->warnings[0]);
-        self::assertStringNotContainsString('Root OnlyOneLink', $reader->warnings[0]);
-        self::assertStringNotContainsString('biological', $reader->warnings[0]);
-        self::assertStringNotContainsString('visible', $reader->warnings[0]);
+        $warnings = $reader->warningsForAncestry([$sibling->xref()]);
+        self::assertCount(1, $warnings);
+        self::assertStringContainsString('Sibling MultipleLinks', $warnings[0]);
+        self::assertStringNotContainsString('Root OnlyOneLink', $warnings[0]);
+        self::assertStringNotContainsString('biological', $warnings[0]);
+        self::assertStringNotContainsString('visible', $warnings[0]);
+        self::assertSame([], $reader->warningsForAncestry(['I_SF_ROOT']));
         $map = (new TreeReader($policy))->read('I_SF_ROOT', null, 2, 2026);
         self::assertSame('F_SF_BIO', $map->selection->selected);
-        self::assertContains($reader->warnings[0], $map->warnings);
+        self::assertNotContains($warnings[0], $map->warnings);
     }
 
     public function testWarningDoesNotDiscloseARestrictedName(): void
@@ -87,9 +89,10 @@ final class ParentSelectionTest extends TestCase
         $person = Registry::individualFactory()->make('I_SF_NAME_PRIVATE', $policy->tree);
         $reader = new FamilyReader($policy);
         $reader->parents($person);
-        self::assertCount(1, $reader->warnings);
-        self::assertStringContainsString('a person in the chart', $reader->warnings[0]);
-        self::assertStringNotContainsString('Hidden', $reader->warnings[0]);
-        self::assertStringNotContainsString('NeverPublish', $reader->warnings[0]);
+        $warnings = $reader->warningsForAncestry([$person->xref()]);
+        self::assertCount(1, $warnings);
+        self::assertStringContainsString('a person in the chart', $warnings[0]);
+        self::assertStringNotContainsString('Hidden', $warnings[0]);
+        self::assertStringNotContainsString('NeverPublish', $warnings[0]);
     }
 }
