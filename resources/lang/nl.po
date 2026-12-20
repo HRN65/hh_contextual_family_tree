@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: Contextual Family Tree\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-18 23:46+0100\n"
-"PO-Revision-Date: 2026-12-19 07:56+0100\n"
+"PO-Revision-Date: 2026-12-20 07:07+0100\n"
 "Last-Translator: TheDutchJewel <thedutchjewel@gmail.com>\n"
 "Language-Team: \n"
 "Language: nl\n"
@@ -19,7 +19,7 @@ msgstr "Aantekening voor deze weergave"
 
 #: resources/views/annotation-controls.phtml:9
 msgid "Appears in the diagram, export and print. Kept only on this open page, including root changes; reloading the page clears it. It is not saved in your profile or sent to the server."
-msgstr "Wordt weergegeven in het diagram, de export en de afdruk. Blijft alleen op deze geopende pagina behouden, ook bij wortelwijzigingen; bij het opnieuw laden van de pagina wordt de aantekening gewist. Deze wordt niet opgeslagen in uw profiel of naar de server verzonden."
+msgstr "Wordt weergegeven in het diagram, de export en de afdruk. Blijft alleen op deze geopende pagina behouden, ook bij wijziging van startpersoon; bij het opnieuw laden van de pagina wordt de aantekening gewist. Deze wordt niet opgeslagen in uw profiel of naar de server verzonden."
 
 #: resources/views/annotation-controls.phtml:10
 msgid "Annotation text"
@@ -55,16 +55,16 @@ msgstr "Aantekening wissen"
 
 #: resources/views/chart-page.phtml:46
 msgid "Ancestor generations above the root family"
-msgstr "Vooroudergeneraties boven het wortelgezin"
+msgstr "Vooroudergeneraties boven het startgezin"
 
 #: resources/views/chart-page.phtml:53
 msgid "The root family is shown in addition."
-msgstr "Het wortelgezin wordt daarnaast weergegeven."
+msgstr "Het startgezin wordt ook weergegeven."
 
 #: resources/views/chart-page.phtml:71 resources/views/person-tab.phtml:20
 #, php-format
 msgid "Root: family of origin of %s"
-msgstr "Wortel: gezin van herkomst van %s"
+msgstr "Startgezin: ouderlijk gezin van %s"
 
 #: resources/views/chart-page.phtml:95 src/Presentation/RendererMessages.php:49
 msgid "View individual"
@@ -101,7 +101,7 @@ msgstr "Opnieuw proberen"
 
 #: resources/views/chart-page.phtml:137
 msgid "Click a person for details; double-click to change the root. Use +/− to zoom, arrow keys to move, 0 to fit, and F for full screen."
-msgstr "Klik op een persoon voor details; dubbelklik om de wortel te wijzigen. Gebruik +/− om te zoomen, de pijltoetsen om te verplaatsen, 0 om het diagram aan te passen en F voor volledig scherm."
+msgstr "Klik op een persoon voor details; dubbelklik om de startpersoon te wijzigen. Gebruik +/− om te zoomen, de pijltoetsen om te verplaatsen, 0 om het diagram aan te passen en F voor volledig scherm."
 
 #: resources/views/chart-page.phtml:139 src/ContextualFamilyTreeModule.php:142
 #: src/Presentation/RendererMessages.php:95
@@ -325,7 +325,7 @@ msgstr "CFT voor {husband} en {wife}"
 
 #: src/Presentation/RendererMessages.php:21
 msgid "(root without partner)"
-msgstr "(wortel zonder partner)"
+msgstr "(startpersoon zonder partner)"
 
 #: src/Presentation/RendererMessages.php:22
 msgid "Generated on {date}"
@@ -373,11 +373,11 @@ msgstr "Het diagram kon niet worden weergegeven. Neem contact op met de beheerde
 
 #: src/Presentation/RendererMessages.php:47
 msgid "Make root"
-msgstr "Als wortel instellen"
+msgstr "Als startpersoon instellen"
 
 #: src/Presentation/RendererMessages.php:48
 msgid "Use family with partner as root"
-msgstr "Gezin met partner als wortel gebruiken"
+msgstr "Gezin met partner als startgezin gebruiken"
 
 #: src/Presentation/RendererMessages.php:54
 msgid "Loading GOV hierarchies…"
