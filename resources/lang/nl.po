@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: Contextual Family Tree\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-18 23:46+0100\n"
-"PO-Revision-Date: 2026-12-20 07:07+0100\n"
+"PO-Revision-Date: 2026-12-20 19:16+0100\n"
 "Last-Translator: TheDutchJewel <thedutchjewel@gmail.com>\n"
 "Language-Team: \n"
 "Language: nl\n"
@@ -19,7 +19,7 @@ msgstr "Aantekening voor deze weergave"
 
 #: resources/views/annotation-controls.phtml:9
 msgid "Appears in the diagram, export and print. Kept only on this open page, including root changes; reloading the page clears it. It is not saved in your profile or sent to the server."
-msgstr "Wordt weergegeven in het diagram, de export en de afdruk. Blijft alleen op deze geopende pagina behouden, ook bij wijziging van startpersoon; bij het opnieuw laden van de pagina wordt de aantekening gewist. Deze wordt niet opgeslagen in uw profiel of naar de server verzonden."
+msgstr "Wordt weergegeven in het diagram, de export en de afdruk. Blijft alleen op deze geopende pagina behouden, ook bij wijziging van het startgezin; bij het opnieuw laden van de pagina wordt de aantekening gewist. Deze wordt niet opgeslagen in uw profiel of naar de server verzonden."
 
 #: resources/views/annotation-controls.phtml:10
 msgid "Annotation text"
