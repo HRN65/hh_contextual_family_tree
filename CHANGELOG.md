@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Use the common GOV service identity and link its privacy notice to CompGen's privacy policy.
+
 - Update the Dutch translation, thanks to TheDutchJewel (#66).
 
 - Use the same person popups and click/double-click controls in the person tab;

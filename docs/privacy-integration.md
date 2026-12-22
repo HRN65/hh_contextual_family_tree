@@ -58,6 +58,13 @@ und Englisch vorhanden und enthalten keine konkreten Personen oder Datensätze.
   GOV-Kennungen, Server-IP und technische Abrufdaten; keine Personennamen, XREFs
   oder Ereignisdaten. Zeitliche Auswahl erfolgt lokal. Diese optionale Nutzung
   steht in `third_party_services`; lokale PLAC-/LOC-Angaben benötigen sie nicht.
+  Als Datenschutzhinweis (`privacy_url`) ist die
+  [CompGen-Datenschutzerklärung](https://www.compgen.de/datenschutzerklaerung/)
+  hinterlegt; die GOV-Startseite bleibt die getrennte Dienstadresse (`url`).
+  Der einheitliche Name `GOV` und die Kennung `gov` ermöglichen eine gemeinsame
+  Dienstangabe mit Großfamilie und Externe Orte, ohne deren Nutzungstexte zu verlieren.
+  Der Nutzungshinweis bleibt bedingt formuliert, weil Nutzer GOV auch unabhängig
+  von der Admin-Voreinstellung in ihren persönlichen Darstellungsoptionen wählen können.
   Normale Core-Funktionen wie Modul-Updates sind davon zu unterscheiden.
 
 Die üblichen genealogischen Kategorien werden nicht als neue zusätzliche Datenart

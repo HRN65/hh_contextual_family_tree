@@ -52,8 +52,11 @@ final class PrivacyIntegrationTest extends TestCase
     {
         $notices = $GLOBALS['cft_module']->privacyNotices();
         self::assertCount(1, $notices['third_party_services']);
-        self::assertSame('genealogy-net-gov', $notices['third_party_services'][0]['service_id']);
+        self::assertSame('gov', $notices['third_party_services'][0]['service_id']);
+        self::assertSame('GOV', $notices['third_party_services'][0]['name']);
         self::assertSame('https://gov.genealogy.net/', $notices['third_party_services'][0]['url']);
+        self::assertSame('https://www.compgen.de/datenschutzerklaerung/',
+            $notices['third_party_services'][0]['privacy_url']);
         self::assertStringContainsString('If GOV place hierarchies are selected',
             $notices['third_party_services'][0]['description']);
         self::assertCount(1, $notices['personal_data']);

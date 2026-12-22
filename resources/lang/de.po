@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Contextual Family Tree\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-18 23:46+0100\n"
+"POT-Creation-Date: 2026-12-21 15:36+0100\n"
 "PO-Revision-Date: 2026-12-08 00:00+0100\n"
 "Last-Translator: Hermann Hartenthaler\n"
 "Language-Team: German\n"
@@ -191,39 +191,39 @@ msgstr "Admin-Vorgaben wiederherstellen"
 msgid "Contextual Family Tree chart for webtrees, based on the design by José Luís Borges."
 msgstr "Kontext-Familienbaum für webtrees nach dem Entwurf von José Luís Borges."
 
-#: src/ContextualFamilyTreeModule.php:179
+#: src/ContextualFamilyTreeModule.php:180
 msgid "If GOV place hierarchies are selected, opening a person popup retrieves public place objects through GOV4Webtrees and its server cache. Person names, record identifiers and event dates are not sent to GOV."
 msgstr "Wenn GOV-Ortshierarchien gewählt sind, werden beim Öffnen eines Personen-Popups öffentliche Ortsobjekte über GOV4Webtrees und dessen Servercache abgerufen. Personennamen, Datensatzkennungen und Ereignisdaten werden nicht an GOV übermittelt."
 
-#: src/ContextualFamilyTreeModule.php:180
+#: src/ContextualFamilyTreeModule.php:181
 msgid "Public GOV place identifiers, server IP address and technical request metadata"
 msgstr "Öffentliche GOV-Ortskennungen, Server-IP-Adresse und technische Abrufdaten"
 
-#: src/ContextualFamilyTreeModule.php:184
+#: src/ContextualFamilyTreeModule.php:185
 msgid "Contextual family tree display preferences"
 msgstr "Anzeigeeinstellungen für den Kontext-Familienbaum"
 
-#: src/ContextualFamilyTreeModule.php:187
+#: src/ContextualFamilyTreeModule.php:188
 msgid "The legend preference is saved in browser storage. Personal chart settings are saved in the user profile."
 msgstr "Die Legendeneinstellung wird im lokalen Browserspeicher gespeichert. Persönliche Diagrammeinstellungen stehen im Nutzerprofil."
 
-#: src/ContextualFamilyTreeModule.php:189
+#: src/ContextualFamilyTreeModule.php:190
 msgid "Legend visibility (open or closed)"
 msgstr "Sichtbarkeit der Legende (geöffnet oder geschlossen)"
 
-#: src/ContextualFamilyTreeModule.php:190
+#: src/ContextualFamilyTreeModule.php:191
 msgid "Personal chart display settings"
 msgstr "Persönliche Darstellungsoptionen des Diagramms"
 
-#: src/ContextualFamilyTreeModule.php:194
+#: src/ContextualFamilyTreeModule.php:195
 msgid "The server checks webtrees permissions before sending family tree data to the browser."
 msgstr "Der Server prüft die webtrees-Zugriffsrechte, bevor er genealogische Daten an den Browser übermittelt."
 
-#: src/ContextualFamilyTreeModule.php:197
+#: src/ContextualFamilyTreeModule.php:198
 msgid "Charts are calculated in the browser with local resources, without external rendering services."
 msgstr "Die Diagramme werden im Browser mit lokal bereitgestellten Ressourcen berechnet, ohne externe Darstellungsdienste."
 
-#: src/ContextualFamilyTreeModule.php:200
+#: src/ContextualFamilyTreeModule.php:201
 msgid "Genealogical chart data stays in memory; the module does not save it in browser storage."
 msgstr "Genealogische Diagrammdaten bleiben im Arbeitsspeicher; das Modul speichert sie nicht im lokalen Browserspeicher."
 

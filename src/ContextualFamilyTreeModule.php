@@ -174,8 +174,9 @@ final class ContextualFamilyTreeModule extends AbstractModule implements
     {
         return [
             'third_party_services' => [[
-                'service_id' => 'genealogy-net-gov', 'name' => 'GOV (genealogy.net)',
+                'service_id' => 'gov', 'name' => 'GOV',
                 'url' => 'https://gov.genealogy.net/', 'country' => 'Germany',
+                'privacy_url' => 'https://www.compgen.de/datenschutzerklaerung/',
                 'description' => I18N::translate('If GOV place hierarchies are selected, opening a person popup retrieves public place objects through GOV4Webtrees and its server cache. Person names, record identifiers and event dates are not sent to GOV.'),
                 'data' => [I18N::translate('Public GOV place identifiers, server IP address and technical request metadata')],
             ]],

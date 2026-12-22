@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Contextual Family Tree\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-18 23:46+0100\n"
+"POT-Creation-Date: 2026-12-21 15:36+0100\n"
 "PO-Revision-Date: 2026-12-18 00:16+0100\n"
 "Last-Translator: HRN\n"
 "Language-Team: \n"
@@ -192,39 +192,39 @@ msgstr "Gjenopprett standardinnstillinger"
 msgid "Contextual Family Tree chart for webtrees, based on the design by José Luís Borges."
 msgstr "Kontekstuelt familietre for webtrees, basert på design av José Luís Borges."
 
-#: src/ContextualFamilyTreeModule.php:179
+#: src/ContextualFamilyTreeModule.php:180
 msgid "If GOV place hierarchies are selected, opening a person popup retrieves public place objects through GOV4Webtrees and its server cache. Person names, record identifiers and event dates are not sent to GOV."
 msgstr ""
 
-#: src/ContextualFamilyTreeModule.php:180
+#: src/ContextualFamilyTreeModule.php:181
 msgid "Public GOV place identifiers, server IP address and technical request metadata"
 msgstr ""
 
-#: src/ContextualFamilyTreeModule.php:184
+#: src/ContextualFamilyTreeModule.php:185
 msgid "Contextual family tree display preferences"
 msgstr "Visningsinnstillinger for Kontekstuelt familietre"
 
-#: src/ContextualFamilyTreeModule.php:187
+#: src/ContextualFamilyTreeModule.php:188
 msgid "The legend preference is saved in browser storage. Personal chart settings are saved in the user profile."
 msgstr "Innstilling for forklaring blir lagret i nettleser. Personlige innstillinger for diagrammet lagres i brukerprofilen."
 
-#: src/ContextualFamilyTreeModule.php:189
+#: src/ContextualFamilyTreeModule.php:190
 msgid "Legend visibility (open or closed)"
 msgstr "Visning av forklaring (åpen eller lukket)"
 
-#: src/ContextualFamilyTreeModule.php:190
+#: src/ContextualFamilyTreeModule.php:191
 msgid "Personal chart display settings"
 msgstr "Personlige innstillinger for visning av diagram"
 
-#: src/ContextualFamilyTreeModule.php:194
+#: src/ContextualFamilyTreeModule.php:195
 msgid "The server checks webtrees permissions before sending family tree data to the browser."
 msgstr "Serveren kontrollerer webtrees sine personvernsregler før data sendes til nettleseren."
 
-#: src/ContextualFamilyTreeModule.php:197
+#: src/ContextualFamilyTreeModule.php:198
 msgid "Charts are calculated in the browser with local resources, without external rendering services."
 msgstr "Diagrammer beregnes i nettleseren med lokale ressurser, uten eksterne gjengivelsestjenester."
 
-#: src/ContextualFamilyTreeModule.php:200
+#: src/ContextualFamilyTreeModule.php:201
 msgid "Genealogical chart data stays in memory; the module does not save it in browser storage."
 msgstr "Genealogiske diagramdata blir i minne; modulen lagrer dem ikke i nettleser."
 
