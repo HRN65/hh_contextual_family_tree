@@ -1,0 +1,25 @@
+{
+  "description": "Reduced cases for #71. Identifiers, types and periods of the object_ entries follow GOV; test_ objects and their links are synthetic. Parents are [id, first Julian day, exclusive last Julian day].",
+  "sources": [
+    "https://gov.genealogy.net/item/show/object_354642",
+    "https://gov.genealogy.net/item/show/object_306245",
+    "https://gov.genealogy.net/item/show/object_218127",
+    "https://gov.genealogy.net/item/show/object_320423",
+    "https://gov.genealogy.net/item/show/object_149273"
+  ],
+  "objects": [
+    {"id":"test_hu_village","name":"Village","type":55,"parents":[["test_hungary",2390000,2422000],["test_republic",2422000,3000000]]},
+    {"id":"test_hungary","name":"Kingdom of Hungary","type":31,"parents":[["object_354642",2390000,2422000],["object_306245",2402968,2421960]]},
+    {"id":"object_354642","name":"Transleithanien","type":215,"parents":[["object_306245",2402968,2421960]]},
+    {"id":"object_306245","name":"Österreich-Ungarn","type":71,"parents":[]},
+    {"id":"test_republic","name":"Republic","type":130,"parents":[["object_320423",2422334,2431929],["object_1285561",2431753,3000000],["object_1176980",2436205,3000000]]},
+    {"id":"object_320423","name":"Völkerbund","type":71,"parents":[]},
+    {"id":"object_1285561","name":"Vereinte Nationen","type":71,"parents":[]},
+    {"id":"object_1176980","name":"Europäische Union","type":71,"parents":[]},
+    {"id":"test_de_village","name":"Village","type":55,"parents":[["test_kingdom",2380000,2420000]]},
+    {"id":"test_kingdom","name":"Kingdom","type":31,"parents":[["object_218127",2384135,2402839]]},
+    {"id":"object_218127","name":"Deutscher Bund","type":71,"parents":[]},
+    {"id":"test_duchy","name":"Duchy","type":31,"parents":[["test_other_kingdom",2380000,2420000],["object_218127",2384135,2402839]]},
+    {"id":"test_other_kingdom","name":"Other Kingdom","type":31,"parents":[]}
+  ]
+}

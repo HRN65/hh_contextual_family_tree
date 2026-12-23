@@ -46,11 +46,13 @@ final readonly class PlaceDetails implements RequestHandlerInterface
             if ($person === null || !$visibility->person($person)) {
                 $visibility->deny();
             }
-            $options = (new ChartSettings($this->module))->effective();
+            $settings = new ChartSettings($this->module);
+            $options = $settings->effective();
             if (!$options['place_gov_historical'] && !$options['place_gov_current']) {
                 return $this->response(['places' => (object) []], 200);
             }
-            $places = new GovPlaces($visibility, $this->provider ?? new VestaGovProvider($tree), $options);
+            $places = new GovPlaces($visibility, $this->provider
+                ?? new VestaGovProvider($tree, $settings->hiddenConfederations()), $options);
             $records = [[$person, ['BIRT', 'CHR', 'BAPM', 'DEAT', 'BURI', 'CREM']]];
             $reader = new FamilyReader($visibility);
             foreach ($reader->spouseFamilies($person) as $family) {

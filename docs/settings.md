@@ -89,6 +89,13 @@ their meaning. Any combination is possible; if all are off, PLAC is restored.
 GOV requires an enabled, compatible GOV4Webtrees module and an explicit GOV ID.
 GOV data loads only when opening a person popup, not while preparing the chart.
 
+**Hidden confederations (GOV identifiers)** is a site-wide administrator setting (#71).
+It lists confederations that GOV hierarchies leave out, by default the League of
+Nations, the United Nations and the European Union. Identifiers or copied GOV
+addresses are separated by commas, semicolons or white space; other entries are
+dropped when saving. An empty field shows all confederations, and **Restore original
+chart defaults** restores the initial list.
+
 PLAC initially follows the existing webtrees place-display preference. Other
 choices are complete place, locality alone, locality and country name, or locality
 and ISO2/ISO3 country code. The locality is the first comma-separated component;

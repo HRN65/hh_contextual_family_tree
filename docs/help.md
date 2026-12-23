@@ -177,4 +177,7 @@ locality with country name or ISO code. Shared-place hierarchies stay complete;
 no historical hierarchy is inferred without a bounded event date. Sources, time
 references and dated variants remain visible. GOV requires GOV4Webtrees and an
 explicit GOV ID and loads on popup opening; local sources work without it.
+GOV hierarchies include confederations such as Austria-Hungary or the German
+Confederation. Administrators can hide confederations by GOV identifier; initially
+these are the League of Nations, the United Nations and the European Union.
 [Place-display details](places.md).

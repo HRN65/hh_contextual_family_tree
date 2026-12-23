@@ -13,6 +13,7 @@ use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Settings\ChartSettings;
 /** @var string $title */
 /** @var string $control_panel_url */
 /** @var string $runtime_base */
+/** @var string $hidden_confederations */
 ?>
 <?= view('components/breadcrumbs', [
     'links' => [$control_panel_url => MoreI18N::xlate('Control panel'), $title],
@@ -28,6 +29,17 @@ use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Settings\ChartSettings;
         <span class="form-check-label"><?= I18N::translate('Show the chart button on family pages') ?></span>
     </label>
     <?= view($module->name() . '::settings-fields', ['options' => $options, 'prefix' => 'cft-admin']) ?>
+    <div class="mt-3">
+        <label class="form-label" for="cft-gov-hidden-confederations">
+            <?= I18N::translate('Hidden confederations (GOV identifiers)') ?>
+        </label>
+        <input type="text" class="form-control" id="cft-gov-hidden-confederations" name="gov_hidden_confederations"
+               value="<?= e($hidden_confederations) ?>" aria-describedby="cft-gov-hidden-confederations-help"
+               autocomplete="off" spellcheck="false" dir="ltr">
+        <div class="form-text" id="cft-gov-hidden-confederations-help">
+            <?= I18N::translate('These confederations are not shown in GOV hierarchies. Separate several identifiers with commas. Default: League of Nations, United Nations and European Union. Leave the field empty to show all confederations.') ?>
+        </div>
+    </div>
     <div class="row g-3 mt-3">
         <?php foreach (ChartSettings::colorLabels() as $key => $label) : ?>
             <div class="col-6 col-md-3">

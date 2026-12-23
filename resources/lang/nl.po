@@ -132,6 +132,14 @@ msgstr "Deze standaardinstellingen gelden voor gasten. Aangemelde gebruikers kun
 msgid "Show the chart button on family pages"
 msgstr "Diagramknop op gezinspagina's weergeven"
 
+#: resources/views/settings-admin.phtml:34
+msgid "Hidden confederations (GOV identifiers)"
+msgstr "Verborgen statenbonden (GOV-id's)"
+
+#: resources/views/settings-admin.phtml:40
+msgid "These confederations are not shown in GOV hierarchies. Separate several identifiers with commas. Default: League of Nations, United Nations and European Union. Leave the field empty to show all confederations."
+msgstr "Deze statenbonden worden niet getoond in GOV-hiërarchieën. Scheid meerdere id's met komma's. Standaard: Volkenbond, Verenigde Naties en Europese Unie. Laat het veld leeg om alle statenbonden te tonen."
+
 #: resources/views/settings-admin.phtml:40
 msgid "The chart background stays white in both palettes, including exports."
 msgstr "De diagramachtergrond blijft in beide kleurenschema's wit, ook bij exporten."

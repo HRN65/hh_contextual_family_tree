@@ -21,9 +21,14 @@ final class VestaGovBridge extends GovHierarchyUtils
 {
     // GOV4Webtrees groups these political/administrative units with organizations.
     // Do not exclude a Regierungsbezirk (46) or municipal association from its path.
-    // Forestry, religious bodies and supranational organizations are not added.
+    // Forestry and religious bodies are not added.
     private const POLITICAL_ORGANIZATIONS = [1, 46, 48, 52, 73, 77, 94, 127, 144, 148,
         156, 161, 164, 177, 178, 179, 184, 216, 247, 262];
+    // Confederations (71) such as Austria-Hungary or the German Confederation belong to the path.
+    // GOV gives organizations such as the United Nations the same type; administrators can hide them.
+    private const CONFEDERATION = 71;
+    /** @var list<string> */
+    private array $hiddenConfederations = [];
     private float $deadline;
     private int $objects = 0;
     /** @var array<string,GovObject|null> Public, date-independent objects; this request only. */
@@ -75,6 +80,7 @@ final class VestaGovBridge extends GovHierarchyUtils
         $result = [];
         foreach (self::collectAndFillIntervals($properties, $interval) as $part) {
             $matches = [];
+            $confederations = [];
             foreach ($gov->getParents() as $property) {
                 $id = $property->getProp();
                 if (!isset($parents[$id]) || !$property->getInterval()->includes($part)
@@ -82,11 +88,23 @@ final class VestaGovBridge extends GovHierarchyUtils
                     continue;
                 }
                 $type = self::getRelevantTypeData($parents[$id], $part);
+                $request = new GovHierarchyRequest($id, $type['type'],
+                    $property->getSticky() || $type['typeLevel'] > 3, $part);
                 if ($type['typeLevel'] % 4 >= 2 || in_array($type['type'], self::POLITICAL_ORGANIZATIONS, true)) {
-                    $matches[$id] = new GovHierarchyRequest($id, $type['type'],
-                        $property->getSticky() || $type['typeLevel'] > 3, $part);
+                    $matches[$id] = $request;
+                } elseif ($type['type'] === self::CONFEDERATION && !in_array($id, $this->hiddenConfederations, true)) {
+                    $confederations[$id] = $request;
                 }
             }
+            // Omit a direct link that only repeats the path through a more specific parent.
+            foreach (array_keys($matches) as $id) {
+                foreach ($parents[$id]->getParents() as $property) {
+                    if ($property->getInterval()->includes($part)) {
+                        unset($confederations[$property->getProp()]);
+                    }
+                }
+            }
+            $matches += $confederations;
             array_push($result, ...($matches === [] ? [new GovHierarchyRequest(null, null, false, $part)]
                 : array_values($matches)));
             if (count($result) > 64) {
@@ -94,6 +112,12 @@ final class VestaGovBridge extends GovHierarchyUtils
             }
         }
         return new Collection($result);
+    }
+
+    /** @param list<string> $ids */
+    public function hideConfederations(array $ids): void
+    {
+        $this->hiddenConfederations = $ids;
     }
 
     public function setDeadline(float $deadline): void

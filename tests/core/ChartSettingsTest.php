@@ -61,6 +61,7 @@ final class ChartSettingsTest extends TestCase
         $module->setPreference('chart_options', '{}');
         $module->setPreference('show_family_page_button', '1');
         (new ChartSettings($module))->saveColors([]);
+        (new ChartSettings($module))->saveHiddenConfederations(implode(',', ChartSettings::HIDDEN_CONFEDERATIONS));
         foreach (['admin', 'member'] as $role) {
             $GLOBALS['cft_' . $role]->setPreference(ChartSettings::USER_KEY, '');
         }
@@ -175,6 +176,29 @@ final class ChartSettingsTest extends TestCase
         self::assertSame(403, $module->postAdminAction($request)->getStatusCode());
         self::assertSame(403, $module->getAdminAction($request)->getStatusCode());
         self::assertSame([], FlashMessages::getMessages());
+    }
+
+    public function testHiddenConfederationsAreAnAdministratorSetting(): void
+    {
+        $module = $GLOBALS['cft_module'];
+        $settings = new ChartSettings($module);
+        $request = Registry::container()->get(ServerRequestInterface::class);
+        self::assertSame(ChartSettings::HIDDEN_CONFEDERATIONS, $settings->hiddenConfederations());
+        self::assertStringContainsString('value="object_320423, object_1285561, object_1176980"',
+            (string) $module->getAdminAction($request)->getBody());
+        $module->postAdminAction($request->withParsedBody(['gov_hidden_confederations' =>
+            " object_218127;https://gov.genealogy.net/item/show/object_306245\nhttp://gov.genealogy.net/object_320423"
+            . ' object_218127, <script> https://example.org/object_1 ']));
+        self::assertSame(['object_218127', 'object_306245', 'object_320423'], $settings->hiddenConfederations());
+        // Other forms do not change the list; an empty field shows all confederations.
+        $module->postAdminAction($request->withParsedBody(['options' => []]));
+        self::assertCount(3, $settings->hiddenConfederations());
+        $module->postAdminAction($request->withParsedBody(['gov_hidden_confederations' => '']));
+        self::assertSame([], $settings->hiddenConfederations());
+        self::assertArrayNotHasKey('gov_hidden_confederations', $settings->effective());
+        $module->postAdminAction($request->withParsedBody(['settings_action' => 'reset']));
+        self::assertSame(ChartSettings::HIDDEN_CONFEDERATIONS, $settings->hiddenConfederations());
+        FlashMessages::getMessages();
     }
 
     public function testDialogSaveAndEndpointOptions(): void

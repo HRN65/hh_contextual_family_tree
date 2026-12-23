@@ -132,6 +132,14 @@ msgstr "Desse standardinnstillingane gjeld for gjester. Innlogga brukarar kan la
 msgid "Show the chart button on family pages"
 msgstr "Vis diagramlenke på familiesider"
 
+#: resources/views/settings-admin.phtml:34
+msgid "Hidden confederations (GOV identifiers)"
+msgstr ""
+
+#: resources/views/settings-admin.phtml:40
+msgid "These confederations are not shown in GOV hierarchies. Separate several identifiers with commas. Default: League of Nations, United Nations and European Union. Leave the field empty to show all confederations."
+msgstr ""
+
 #: resources/views/settings-admin.phtml:40
 msgid "The chart background stays white in both palettes, including exports."
 msgstr "Diagrambakgrunnen er kvit i begge palettar, også ved eksport."

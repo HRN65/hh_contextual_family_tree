@@ -197,4 +197,7 @@ vollständig. Quelle und Zeitbezug werden angezeigt. Bei einem Wechsel innerhalb
 eines Datumsbereichs erscheinen datierte Varianten. Fehlende oder offene Daten
 werden nicht stillschweigend durch heute ersetzt. GOV benötigt GOV4Webtrees und
 eine ausdrückliche GOV-Kennung und lädt erst beim Öffnen des Personen-Popups;
-lokale Angaben funktionieren ohne dieses Zusatzmodul. [Einzelheiten](places.md).
+lokale Angaben funktionieren ohne dieses Zusatzmodul. GOV-Hierarchien enthalten auch
+Staatenbünde wie Österreich-Ungarn oder den Deutschen Bund. In der Modulverwaltung
+lassen sich Staatenbünde über ihre GOV-Kennung ausblenden; anfangs sind das der
+Völkerbund, die Vereinten Nationen und die Europäische Union. [Einzelheiten](places.md).

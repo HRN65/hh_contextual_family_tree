@@ -19,7 +19,8 @@ final class VestaGovProvider implements GovProvider
     /** @var array<string,list<array{label:string,period:array{int,int},modified:bool}>> */
     private array $cache = [];
 
-    public function __construct(Tree $tree)
+    /** @param list<string> $hiddenConfederations */
+    public function __construct(Tree $tree, private readonly array $hiddenConfederations = [])
     {
         try {
             $this->connect($tree);
@@ -42,6 +43,7 @@ final class VestaGovProvider implements GovProvider
                     ['timeout' => 2.0, 'connect_timeout' => 1.0]));
                 $this->bridge = new VestaGovBridge($copy, $tree);
                 $this->bridge->setDeadline(microtime(true) + 6.0);
+                $this->bridge->hideConfederations($this->hiddenConfederations);
                 break;
             }
         }

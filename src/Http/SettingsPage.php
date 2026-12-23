@@ -39,6 +39,7 @@ final class SettingsPage
             'control_panel_url' => route(class_exists($controlPanel) ? $controlPanel
                 : 'Fisharebest\\Webtrees\\Http\\RequestHandlers\\ControlPanel'),
             'options' => $settings->defaults(), 'colors' => $settings->colors(),
+            'hidden_confederations' => implode(', ', $settings->hiddenConfederations()),
             'runtime_base' => (new ChartRuntimeConfig($this->module))->baseUrl(),
         ])->withHeader('Cache-Control', 'private, no-store');
     }
@@ -53,6 +54,11 @@ final class SettingsPage
         $reset = ($values['settings_action'] ?? '') === 'reset';
         $settings->saveDefaults(!$reset && is_array($values['options'] ?? null) ? $values['options'] : []);
         $settings->saveColors(!$reset && is_array($values['colors'] ?? null) ? $values['colors'] : []);
+        $hidden = $reset ? implode(', ', ChartSettings::HIDDEN_CONFEDERATIONS)
+            : ($values['gov_hidden_confederations'] ?? null);
+        if (is_string($hidden)) {
+            $settings->saveHiddenConfederations($hidden);
+        }
         $this->module->setPreference('show_family_page_button',
             $reset || ($values['show_family_page_button'] ?? '0') === '1' ? '1' : '0');
         FlashMessages::addMessage(MoreI18N::xlate('The preferences for the module “%s” have been updated.',

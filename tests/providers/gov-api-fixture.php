@@ -35,9 +35,9 @@ class FunctionsGov
     public static array $objects=[];
     public static array $calls=[];
     public static function retrieveGovObject($module,$id,$version) {self::$calls[]=$id;return self::$objects[$id]??null;}
-    public static function admTypes(): array {return array_fill_keys([1,7,18,36,130,137],'administrative');}
+    public static function admTypes(): array {return array_fill_keys([1,7,18,31,36,130,137,215],'administrative');}
     public static function settlementTypes(): array {return array_fill_keys([2,39,40,55],'settlement');}
-    public static function orgTypes(): array {return [3=>'religious',46=>'Regierungsbezirk'];}
+    public static function orgTypes(): array {return [3=>'religious',46=>'Regierungsbezirk',71=>'Staatenbund'];}
     public static function getGovObjectLanguageOverrides($file,$id): array {return [];}
     public static function toLang($language): string {return 'eng';}
     public static function getResolvedLabel($labels,$languages) {return $labels['eng'];}

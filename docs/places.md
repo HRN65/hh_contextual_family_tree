@@ -62,7 +62,12 @@ contains settlements and political/administrative units. Parallel GOV
 parents remain alternatives. Political administrative organizations (including
 Regierungsbezirk, GOV type 46) are retained even though GOV4Webtrees groups them
 as organizational rather than territorial units. Religious bodies, forestry
-organizations and supranational umbrella organizations are not added to that path.
+organizations are not added to that path. GOV confederations (type 71) are shown for
+their period, for example Austria-Hungary, the German Confederation and the
+Confederation of the Rhine (#71). Administrators can hide confederations by GOV
+identifier; the default list contains the League of Nations (`object_320423`), the
+United Nations (`object_1285561`) and the European Union (`object_1176980`). A place with a state and a confederation as separate parents
+keeps both alternatives; a direct link that only repeats the path is omitted.
 GOV4Webtrees supplies its interface-language/fallback settings and
 public GOV-object cache. Local public GOV adjustments are marked. The bridge
 disables substitutions of tree place names and internal record links and returns

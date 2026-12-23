@@ -15,6 +15,9 @@ use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Data\GenerationLimits;
 final readonly class ChartSettings
 {
     public const USER_KEY = 'hh_cft_options';
+    /** GOV confederations hidden by default: League of Nations, United Nations, European Union. */
+    public const HIDDEN_CONFEDERATIONS = ['object_320423', 'object_1285561', 'object_1176980'];
+    private const HIDDEN_CONFEDERATIONS_KEY = 'gov_hidden_confederations';
 
     public function __construct(private ContextualFamilyTreeModule $module)
     {
@@ -165,6 +168,35 @@ final readonly class ChartSettings
     public function generations(): int
     {
         return (int) $this->effective()['generations'];
+    }
+
+    /** Administrator setting only; an empty list shows every confederation.
+     *  @return list<string>
+     */
+    public function hiddenConfederations(): array
+    {
+        return self::govIdentifiers($this->module->getPreference(self::HIDDEN_CONFEDERATIONS_KEY,
+            implode(', ', self::HIDDEN_CONFEDERATIONS)));
+    }
+
+    public function saveHiddenConfederations(string $value): void
+    {
+        $this->module->setPreference(self::HIDDEN_CONFEDERATIONS_KEY, implode(', ', self::govIdentifiers($value)));
+    }
+
+    /** Accepts identifiers or copied GOV addresses, separated by commas, semicolons or white space.
+     *  @return list<string>
+     */
+    private static function govIdentifiers(string $value): array
+    {
+        $ids = [];
+        foreach (preg_split('/[\s,;]+/', $value, -1, PREG_SPLIT_NO_EMPTY) ?: [] as $entry) {
+            $id = preg_replace('~^https?://gov\.genealogy\.net/(?:item/show/)?~i', '', $entry) ?? '';
+            if (preg_match('/^[A-Za-z0-9_][A-Za-z0-9_.-]{1,63}$/D', $id)) {
+                $ids[$id] = $id;
+            }
+        }
+        return array_values(array_slice($ids, 0, 100));
     }
 
     /** @return array<string,string> */
