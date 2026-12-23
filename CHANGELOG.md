@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 2.2.6.5 — 2026-12-24
+
 - Show confederations such as Austria-Hungary and the German Confederation in GOV
   hierarchies. Administrators can hide confederations by GOV identifier, by default
   the League of Nations, the United Nations and the European Union; thanks to ro-la
