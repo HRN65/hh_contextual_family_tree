@@ -69,7 +69,7 @@ half-siblings.
 | Close details | Close or click outside | Escape |
 | New root | Double-click / popup action | Shift+Enter on a person |
 | Zoom | Wheel or pinch / buttons | + / − |
-| Pan | Drag chart background | Arrow keys |
+| Pan | Drag anywhere, including persons | Arrow keys |
 | Fit | Fit button | 0 |
 | Full screen | Full-screen button | F |
 

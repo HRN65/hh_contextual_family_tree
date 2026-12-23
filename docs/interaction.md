@@ -15,7 +15,7 @@ erfolgreich. Anonyme private Kinder erhalten keine Hit-Regionen (#43).
 | Mehrere eigene Familien | Partner im Detailfenster auswählen, dann „Als Wurzel“ | Auswahl mit Standardtasten bedienen |
 | Detailfenster schließen | „Schließen“ oder außerhalb tippen | Escape, mit Fokus zurück zur Person |
 | Zoomen | Mausrad am Zeiger, −/+, Zwei-Finger-Pinch | +/− im Diagramm |
-| Verschieben | Hintergrund ziehen; ein Finger | Pfeiltasten im Diagramm |
+| Verschieben | An beliebiger Stelle ziehen, auch über Personen; ein Finger | Pfeiltasten im Diagramm |
 | Einpassen | „Einpassen“ | 0 im Diagramm |
 | Vollbild | „Vollbild“ | F im Diagramm |
 
@@ -26,6 +26,11 @@ mit Nachkommen aus mehreren Verbindungen dagegen in jedem dieser Paare. Auch ihr
 Kindersymbol bei den Eltern wird markiert. Der blaue Rahmen zeigt Mauszeiger und
 Tastaturfokus an. Beide Rahmen gehören zur Interaktionsebene und erscheinen nicht
 in Export oder Druck.
+
+Eine Bewegung ab 4 Pixeln bei gedrückter Maustaste gilt als Ziehen (#73), darunter
+bleibt es ein Klick. Die Maus wird erst ab dieser Schwelle an das Diagramm gebunden,
+damit Klicks ihre Person behalten. Per Tastatur angesteuerte Personen werden in die
+Ansicht geholt; ein Mausklick verschiebt das Diagramm nicht.
 
 Ein Doppelklick auf eine Person mit mehreren eigenen Familien öffnet zuerst die
 Partnerauswahl. Er hinterlässt kein altes Detailfenster. Eine Person ohne eigene

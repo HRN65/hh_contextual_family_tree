@@ -86,7 +86,8 @@ measures. CFT has no dependency on that module or `hh_privacy_assistant`.
   family context and links to ordinary webtrees pages. Administrators set defaults;
   signed-in users can choose their own place sources and PLAC format.
   Source and time reference remain visible; GOV is loaded only when opening a popup.
-* Click for details, double-click to change the root, zoom, pan, fit and full screen.
+* Click for details, double-click to change the root, zoom, fit and full screen.
+  Drag from anywhere in the diagram to pan, by mouse or touch.
 * While details are open, every occurrence of the selected person is highlighted, which
   makes ancestors with several partners easy to spot.
 * A compact person tab loads on opening, shows two ancestor generations and offers
@@ -206,6 +207,11 @@ Standard webtrees terms use the core translations.
   [License contribution, PR #176](https://github.com/dsblank/gramps-connect/pull/176).
 * **Brian McCullough**, acknowledged by the original CFT project for Gramps
   integration, packaging, internationalization and documentation.
+* **Przemek Wiech (PeWu)**, for two interaction ideas from his CFT plugin for Topola
+  Studio: keeping the selected person highlighted and dragging the diagram from
+  anywhere, including persons.
+  [CFT plugin](https://github.com/PeWu/contextual-family-tree-oaks) ·
+  [Topola Studio](https://github.com/PeWu/topola-studio).
 * **Richard Cissée**, for GOV4Webtrees and its reusable GOV hierarchy API;
   the optional place integration adapts its lookup under GPL-3.0-or-later.
 * The webtrees, Pyodide and Python contributors for the underlying platforms.

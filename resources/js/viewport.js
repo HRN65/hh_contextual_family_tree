@@ -73,7 +73,8 @@ export function attachViewport(chart, scene, width, height, labels) {
   }, options);
   chart.addEventListener('focusin', event => {
     const target = event.target.closest('.cft-hit');
-    if (!target) return;
+    // Reveal persons reached by keyboard; a pressed pointer must not move the chart underneath itself.
+    if (!target || pointers.size) return;
     const box = target.getBBox();
     const reveal = (offset, start, extent, available) => {
       const lower = offset + start * scale;
@@ -99,12 +100,12 @@ export function attachViewport(chart, scene, width, height, labels) {
       distance: b ? Math.hypot(a.x - b.x, a.y - b.y) : 0};
   };
   chart.addEventListener('pointerdown', event => {
-    if (event.button !== 0 || (event.pointerType !== 'touch' && event.target.closest('.cft-hit'))) return;
+    if (event.button !== 0) return;
     if (pointers.size === 0) suppressClick = false;
     pointers.set(event.pointerId, position(event));
-    (event.target.closest('.cft-hit') || chart).setPointerCapture(event.pointerId);
+    // Capturing a mouse now would redirect a plain click away from its person; wait for a real drag.
+    if (event.pointerType === 'touch') (event.target.closest('.cft-hit') || chart).setPointerCapture(event.pointerId);
     startGesture();
-    chart.classList.add('cft-dragging');
   }, options);
   chart.addEventListener('pointermove', event => {
     if (!pointers.has(event.pointerId)) return;
@@ -117,15 +118,20 @@ export function attachViewport(chart, scene, width, height, labels) {
     x = centre.x - (gesture.centre.x - gesture.x) * scale / gesture.scale;
     y = centre.y - (gesture.centre.y - gesture.y) * scale / gesture.scale;
     fitted = false;
+    if (!suppressClick) {
+      if (event.pointerType !== 'touch') chart.setPointerCapture(event.pointerId);
+      chart.classList.add('cft-dragging');
+    }
     suppressClick = true;
     draw();
   }, options);
   const release = event => {
-    pointers.delete(event.pointerId);
+    if (!pointers.delete(event.pointerId)) return;
     if (pointers.size) startGesture();
     else { gesture = null; chart.classList.remove('cft-dragging'); }
   };
-  for (const name of ['pointerup', 'pointercancel', 'lostpointercapture']) chart.addEventListener(name, release, options);
+  // A mouse that is not captured yet may be released outside the chart.
+  for (const name of ['pointerup', 'pointercancel', 'lostpointercapture']) window.addEventListener(name, release, options);
   chart.addEventListener('click', event => {
     if (suppressClick) { event.preventDefault(); event.stopImmediatePropagation(); suppressClick = false; }
   }, {...options, capture: true});

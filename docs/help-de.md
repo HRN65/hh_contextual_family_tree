@@ -72,7 +72,7 @@ beide Partner von Halbgeschwistern abstammen.
 | Details schließen | Schließen / außerhalb klicken | Escape |
 | Neue Wurzel | Doppelklick / Popup-Aktion | Shift+Enter auf einer Person |
 | Zoomen | Mausrad / Pinch / Buttons | + / − |
-| Verschieben | Diagrammhintergrund ziehen | Pfeiltasten |
+| Verschieben | An beliebiger Stelle ziehen, auch über Personen | Pfeiltasten |
 | Einpassen | Button | 0 |
 | Vollbild | Button | F |
 

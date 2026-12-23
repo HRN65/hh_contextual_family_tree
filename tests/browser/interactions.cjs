@@ -52,8 +52,12 @@ async function chart(page, port, xref = 'I_MULTI', family = 'F_MULTI1') {
       const original = await page.locator('.cft-scene > svg:not(.cft-hit-overlay)').evaluate(el => el.outerHTML);
       await hit(page, 'I_MULTI').click();
       await page.locator('.cft-popover [data-cft-make-root]').waitFor();
-      assert.equal(await page.locator('.cft-popover [data-cft-root-family] option').count(),
-        await page.locator('#cft-partner option').count());
+      // The popup offers this person's families; the form also offers those of the partner.
+      const values = options => options.map(option => option.value);
+      const offered = await page.locator('.cft-popover [data-cft-root-family] option').evaluateAll(values);
+      const selectable = await page.locator('#cft-partner option').evaluateAll(values);
+      assert.ok(offered.length > 1);
+      assert.deepEqual(offered.filter(family => !selectable.includes(family)), []);
       assert.ok(await page.locator('.cft-popover a').count() >= 3);
       await page.keyboard.press('Escape');
       assert.equal(await page.locator('.cft-popover').count(), 0);
@@ -89,6 +93,62 @@ async function chart(page, port, xref = 'I_MULTI', family = 'F_MULTI1') {
       await page.mouse.move(bounds.x + 55, bounds.y + 35, {steps: 3});
       await page.mouse.up();
       assert.notEqual(await page.locator('.cft-scene').getAttribute('data-x').then(Number), offset);
+      await page.locator('[data-cft-view="fit"]').click();
+
+      // Drag with the mouse from persons, not just from the background (#73). Child symbols: see below.
+      const position = () => page.locator('.cft-scene').evaluate(el => [Number(el.dataset.x), Number(el.dataset.y)]);
+      const centre = async locator => {
+        const box = await locator.boundingBox();
+        return [box.x + box.width / 2, box.y + box.height / 2];
+      };
+      const drag = async (locator, dx, dy) => {
+        const [startX, startY] = await centre(locator);
+        await page.mouse.move(startX, startY);
+        await page.mouse.down();
+        await page.mouse.move(startX + dx, startY + dy, {steps: 4});
+        await page.mouse.up();
+        await page.waitForTimeout(350); // Longer than the double-click delay of a pending popup.
+      };
+      const [fromX, fromY] = await position();
+      await drag(hit(page, 'I_MULTI'), 12, 9);
+      const [toX, toY] = await position();
+      assert.ok(Math.abs(toX - fromX - 12) < 0.01 && Math.abs(toY - fromY - 9) < 0.01);
+      assert.equal(await page.locator('.cft-popover').count(), 0);
+      // A slightly unsteady click still opens the person, also directly after dragging.
+      const settled = await position();
+      await drag(hit(page, 'I_MULTI'), 2, 1);
+      await page.locator('.cft-popover').waitFor();
+      assert.deepEqual(await position(), settled);
+      // Controls and text in the popup keep their normal pointer behavior.
+      await drag(page.locator('.cft-popover .popover-header'), 30, 0);
+      assert.deepEqual(await position(), settled);
+      assert.equal(await page.locator('.cft-popover').count(), 1);
+      await page.keyboard.press('Escape');
+      // Releasing the button outside the chart ends the drag, even below the threshold.
+      const area = await page.locator('#cft-chart').boundingBox();
+      for (const inside of [60, 1]) {
+        await page.mouse.move(area.x + inside, area.y + area.height / 2);
+        await page.mouse.down();
+        await page.mouse.move(area.x - 8, area.y + area.height / 2);
+        await page.mouse.up();
+        const released = await position();
+        await page.mouse.move(area.x + 200, area.y + area.height / 2, {steps: 3});
+        assert.deepEqual(await position(), released);
+        assert.equal(await page.locator('#cft-chart.cft-dragging').count(), 0);
+      }
+      // Pressing a person larger than the view must not recenter the chart before dragging.
+      await page.locator('#cft-chart').focus();
+      await page.keyboard.press('0');
+      const [zoomX, zoomY] = await centre(hit(page, 'I_MULTI'));
+      await page.mouse.move(zoomX, zoomY);
+      for (let i = 0; i < 6; i++) await page.mouse.wheel(0, -200);
+      await page.waitForTimeout(100);
+      const zoomed = await position();
+      await page.mouse.down();
+      assert.deepEqual(await position(), zoomed);
+      await page.mouse.up();
+      await page.locator('.cft-popover').waitFor();
+      await page.keyboard.press('Escape');
       await page.locator('[data-cft-view="fit"]').click();
 
       await hit(page, 'I_MULTI').focus();
@@ -147,6 +207,26 @@ async function chart(page, port, xref = 'I_MULTI', family = 'F_MULTI1') {
       const box = await mobile.locator('#cft-chart').boundingBox();
       const points = distance => [{x: box.x + box.width / 2 - distance, y: box.y + box.height / 2},
         {x: box.x + box.width / 2 + distance, y: box.y + box.height / 2}];
+      // The mouse also drags from a child symbol, without opening its popup.
+      const symbol = await child.boundingBox();
+      const start = {x: symbol.x + symbol.width / 2, y: symbol.y + symbol.height / 2};
+      const origin = await mobile.locator('.cft-scene').getAttribute('data-x').then(Number);
+      await mobile.mouse.move(start.x, start.y);
+      await mobile.mouse.down();
+      await mobile.mouse.move(start.x + 30, start.y, {steps: 3});
+      await mobile.mouse.up();
+      await mobile.waitForTimeout(350);
+      assert.ok(Math.abs((await mobile.locator('.cft-scene').getAttribute('data-x').then(Number)) - origin - 30) < 0.01);
+      assert.equal(await mobile.locator('.cft-popover').count(), 0);
+      // One finger still pans when it starts on a person.
+      const person = await hit(mobile, 'I_ROOT').boundingBox();
+      const finger = {x: person.x + person.width / 2, y: person.y + person.height / 2};
+      const left = await mobile.locator('.cft-scene').getAttribute('data-x').then(Number);
+      await cd.send('Input.dispatchTouchEvent', {type: 'touchStart', touchPoints: [finger]});
+      await cd.send('Input.dispatchTouchEvent', {type: 'touchMove', touchPoints: [{...finger, x: finger.x + 40}]});
+      await cd.send('Input.dispatchTouchEvent', {type: 'touchEnd', touchPoints: []});
+      assert.ok((await mobile.locator('.cft-scene').getAttribute('data-x').then(Number)) > left + 20);
+      assert.equal(await mobile.locator('.cft-popover').count(), 0);
       const before = await scale(mobile);
       await cd.send('Input.dispatchTouchEvent', {type: 'touchStart', touchPoints: points(50)});
       await cd.send('Input.dispatchTouchEvent', {type: 'touchMove', touchPoints: points(100)});

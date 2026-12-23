@@ -499,3 +499,11 @@ The half-sibling case in `tests/fixtures/komplex-erweitert.ged` (root couple
 `X410`/`X411`, three ancestor generations, person `X403`) was checked with the real
 renderer in webtrees 2.2.6. The maintainer confirmed it on the test server on
 23 December 2026.
+
+## Dragging with the mouse (#73)
+
+`tests/browser/interactions.cjs` drags from a person and a child symbol, separates
+a click from a drag at 4 pixels, releases the button outside the chart, uses the
+popup afterwards and pans with one finger starting on a person. It needs the two
+marked local installations and the real renderer. The maintainer confirmed mouse
+and touch use on the test server, including an iPad, on 24 December 2026.
