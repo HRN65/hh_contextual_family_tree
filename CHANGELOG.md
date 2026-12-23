@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Keep the selected person highlighted while the details popup is open, and mark
+  all occurrences of that person in the diagram, including child symbols (#72).
+
 - Use the common GOV service identity and link its privacy notice to CompGen's privacy policy.
 
 - Update the Dutch translation, thanks to TheDutchJewel (#66).

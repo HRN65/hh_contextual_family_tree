@@ -113,8 +113,8 @@ SHA-256 des übernommenen Codeblocks: `badcd647964853e749b969b688d1934af02e9650f
 ## Erweiterte komplexe Familien (`komplex-erweitert.ged`)
 
 Eigenständig importierbare Erweiterung der obigen Ausgangsdatei, erstellt am
-14. Dezember 2026 für #29 und #61. Sie enthält **47 Personen, 18 Familien und
-einen Einsender**: alle ursprünglichen Datensätze plus zusätzliche synthetische
+14. Dezember 2026 für #29 und #61, am 23. Dezember 2026 für #72 ergänzt. Sie
+enthält **59 Personen, 24 Familien und einen Einsender**: alle ursprünglichen Datensätze plus zusätzliche synthetische
 Fälle. In der Kopie ist `HEAD:FILE` angepasst; die zusätzlichen Datensätze stehen
 vor `TRLR`. `komplex.ged` selbst bleibt bytegetreu erhalten. Der kopierte
 webtrees-Quellkopf ist Herkunft der Basis, kein neuer webtrees-Export.
@@ -134,8 +134,9 @@ Die folgenden IDs gehören ausschließlich zur Erweiterung:
 | Angefochtene Abstammung (#61) | `X304`, Familie `X305` | `STAT challenged` mit entsprechendem Hinweis unterscheiden |
 | Bestätigte Abstammung (#61) | `X306`, Familie `X305` | `STAT proven` |
 | Geschützte Verknüpfung (#61) | `X307`, Familie `X305` | `STAT disproven` steht unter einem insgesamt mit `RESN confidential` geschützten FAMC-Link |
+| Abstammung von zwei Halbgeschwistern (#72) | Wurzelpaar `X410` / `X411`, Familie `X426`; Stammvater `X403` mit `X404` (Familie `X422`) und `X405` (Familie `X423`) | `X403` steht ab zwei Vorfahrengenerationen in zwei Paaren; ab drei Generationen führt vom gemeinsamen Elternpaar `X421` ein Kindersymbol zu beiden Kästen |
 
-**Abgrenzung des letzten Falls:** Er schützt den vollständigen FAMC-Fakt, nicht
+**Abgrenzung der geschützten Verknüpfung (#61):** `X307` schützt den vollständigen FAMC-Fakt, nicht
 isoliert dessen STAT-Unterzeile. Die Umsetzung von #61 stellt klar: Der Core
 prüft die Sichtbarkeit am FAMC-Fakt; STAT ist keine eigenständig geschützte
 Standard-Unterangabe. Die Fixture behauptet keine solche Unterfakt-Sichtbarkeit.

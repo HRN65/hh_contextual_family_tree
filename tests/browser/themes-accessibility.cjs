@@ -136,6 +136,12 @@ function contrast(a, b) {
     assert.equal(await popup.getAttribute('role'), 'dialog');
     assert.equal(await popup.getAttribute('aria-modal'), 'false');
     assert.equal(await second.getAttribute('aria-expanded'), 'true');
+    // The selection frame remains distinct from the paper, both person colors and the focus frame.
+    const selected = await second.evaluate(rect => getComputedStyle(rect).stroke);
+    for (const surface of ['rgb(255, 255, 255)', 'rgb(201, 230, 237)', 'rgb(255, 165, 165)']) {
+      assert.ok(contrast(selected, surface) >= 3, `Selection contrast on ${surface}`);
+    }
+    assert.notEqual(selected, visible.stroke);
     assert.ok(await popup.evaluate(el => el.contains(document.activeElement)));
     assert.ok(await popup.evaluate(el => el.scrollWidth <= el.clientWidth + 2));
     await page.keyboard.press('Escape');

@@ -87,6 +87,8 @@ measures. CFT has no dependency on that module or `hh_privacy_assistant`.
   signed-in users can choose their own place sources and PLAC format.
   Source and time reference remain visible; GOV is loaded only when opening a popup.
 * Click for details, double-click to change the root, zoom, pan, fit and full screen.
+* While details are open, every occurrence of the selected person is highlighted, which
+  makes ancestors with several partners easy to spot.
 * A compact person tab loads on opening, shows two ancestor generations and offers
   the same person popups. Person navigation keeps the CFT tab active; the full-chart
   link preserves the selected root family.

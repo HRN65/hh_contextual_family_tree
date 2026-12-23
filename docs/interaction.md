@@ -19,6 +19,14 @@ erfolgreich. Anonyme private Kinder erhalten keine Hit-Regionen (#43).
 | Einpassen | „Einpassen“ | 0 im Diagramm |
 | Vollbild | „Vollbild“ | F im Diagramm |
 
+Solange das Detailfenster offen ist, bleibt die Person mit einem dunklen Rahmen
+und weichem Schatten hervorgehoben (#72). Das gilt für alle ihre Vorkommen im
+Diagramm: CFT zeichnet ein mehrfach vorkommendes Ahnenpaar nur einmal, eine Person
+mit Nachkommen aus mehreren Verbindungen dagegen in jedem dieser Paare. Auch ihr
+Kindersymbol bei den Eltern wird markiert. Der blaue Rahmen zeigt Mauszeiger und
+Tastaturfokus an. Beide Rahmen gehören zur Interaktionsebene und erscheinen nicht
+in Export oder Druck.
+
 Ein Doppelklick auf eine Person mit mehreren eigenen Familien öffnet zuerst die
 Partnerauswahl. Er hinterlässt kein altes Detailfenster. Eine Person ohne eigene
 Familie kann ihre zugängliche vollständige biologische Herkunftsfamilie als
@@ -76,6 +84,9 @@ nicht dauerhaft im Browser gespeichert.
 - `tests/browser/person-actions.cjs`: genau ein Personenaktionslink; auch ein
   älterer oder ungültiger `edit_url` erzeugt keine Rohdaten- oder Doppelaktion.
   Dieser Browser-Test benötigt keinen laufenden Core oder Python-Renderer.
+- `tests/browser/person-highlight.cjs`: Hervorhebung bei offenem Popup, mehrfach
+  dargestellte Person samt Kindersymbol, alle Wege des Schließens, Personenwechsel
+  und unverändertes Original-SVG. Benötigt keinen laufenden Core oder Python-Renderer.
 - `tests/browser/interactions.cjs`: tatsächliches Rendering, Bootstrap-Popover,
   Maus/Tastatur, Partnerwahl, Doppelklick, Verlauf ohne Dokumentwechsel,
   Formular/TomSelect, Zoom/Pan, Vollbild, Größenänderung und emulierte Touch-Pinch.

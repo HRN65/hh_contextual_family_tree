@@ -20,6 +20,13 @@ export function attachInteraction(scene, svg, regions, payload, labels, navigate
     active = null;
     if (restore) trigger?.focus();
   };
+  // Mark every occurrence: CFT merges repeated couples, but one person can appear in several couples.
+  const highlight = xref => {
+    for (const item of overlay.children) {
+      // A name label lies on its person box, which already carries the frame.
+      item.classList.toggle('cft-selected', item.dataset.person === xref && item.dataset.kind !== 'label');
+    }
+  };
   const root = (person, open) => {
     close();
     if (!localUrl(person.root_url)) return;
@@ -48,7 +55,8 @@ export function attachInteraction(scene, svg, regions, payload, labels, navigate
     const open = () => {
       close();
       trigger = rect;
-      active = showPerson(rect, person, payload, labels, navigate);
+      highlight(person.xref);
+      active = showPerson(rect, person, payload, labels, navigate, () => highlight(null));
     };
     rect.addEventListener('click', event => {
       event.stopPropagation();

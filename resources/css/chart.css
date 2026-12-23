@@ -18,6 +18,10 @@
   fill: #005a9c20; stroke: #005a9c;
   stroke-width: calc(3px / var(--cft-scale, 1)); outline: none;
 }
+.cft-hit.cft-selected {
+  stroke: #0f172a; stroke-width: calc(3px / var(--cft-scale, 1));
+  filter: drop-shadow(0 0 calc(4px / var(--cft-scale, 1)) rgb(15 23 42 / 60%));
+}
 .cft-popover {
   max-width: min(440px, calc(100vw - 24px)); overflow-wrap: anywhere;
   /* Some extension themes provide body colors without matching Bootstrap popover colors. */

@@ -113,7 +113,7 @@ export function personContent(person, payload, labels, navigate) {
   return content;
 }
 
-export function showPerson(anchor, person, payload, labels, navigate) {
+export function showPerson(anchor, person, payload, labels, navigate, closed = () => {}) {
   const content = personContent(person, payload, labels, navigate);
   const title = document.createElement('span');
   title.append(link(person.name, person.url));
@@ -135,6 +135,7 @@ export function showPerson(anchor, person, payload, labels, navigate) {
     popover.dispose();
     anchor.setAttribute('aria-expanded', 'false');
     anchor.removeAttribute('aria-controls');
+    closed();
   };
   close.addEventListener('click', () => { dispose(); anchor.focus(); });
   content.append(close);

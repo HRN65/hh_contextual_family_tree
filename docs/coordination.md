@@ -78,7 +78,8 @@ Für die Abstimmung liegen zwei vollständige GEDCOM-Dateien im Repository berei
 - `tests/fixtures/komplex.ged`: unveränderte Ausgangsdatei von Hermann Hartenthaler.
 - `tests/fixtures/komplex-erweitert.ged`: Ausgangsdatensätze plus einseitige Adoption,
   Pflege/Birth in derselben Familie, Rada, Sealing, `_FREL`/`_MREL`, ein geschütztes
-  Adoptionsereignis sowie Statusfälle für #61; insgesamt 47 Personen und 18 Familien.
+  Adoptionsereignis, Statusfälle für #61 sowie Abstammung von zwei Halbgeschwistern
+  für #72; insgesamt 59 Personen und 24 Familien.
 
 Herkunft, Fallzuordnung und Einschränkungen stehen in `tests/fixtures/README.md`.
 Die Dateien sind vorbereitet; Versand der Nachricht und Antwort von José sind

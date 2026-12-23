@@ -57,6 +57,12 @@ and a link to the ordinary webtrees person page. Editing takes place there under
 normal webtrees permissions. Double-click or use **As root** to change the root;
 people with several families can first choose the family in the popup.
 
+While the popup is open, a dark frame marks the selected person at every place in
+the diagram, including the child symbol below the parents. A repeated ancestor
+couple is drawn once, but a person with descendants from several partnerships
+appears in each of these couples, for example when both partners descend from
+half-siblings.
+
 | Action | Mouse/touch | Keyboard, with chart/person focus |
 |---|---|---|
 | Details | Click/tap | Tab to a person, Enter or Space |

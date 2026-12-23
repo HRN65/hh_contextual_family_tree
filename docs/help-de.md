@@ -60,6 +60,12 @@ Orte, den Familienkontext und einen Link zur normalen Personenseite. Dort gelten
 die gewöhnlichen Bearbeitungsrechte. Doppelklick oder **Als Wurzel** wechselt die
 Wurzel; bei mehreren Familien kann zuvor im Popup die Familie gewählt werden.
 
+Solange das Popup offen ist, markiert ein dunkler Rahmen die ausgewählte Person an
+allen Stellen im Diagramm, auch ihr Kindersymbol unter den Eltern. Ein mehrfach
+vorkommendes Ahnenpaar wird nur einmal gezeichnet; eine Person mit Nachkommen aus
+mehreren Verbindungen erscheint dagegen in jedem dieser Paare, zum Beispiel wenn
+beide Partner von Halbgeschwistern abstammen.
+
 | Aktion | Maus / Touch | Tastatur bei Fokus auf Diagramm / Person |
 |---|---|---|
 | Details | Klicken / Tippen | Tab zur Person, Enter oder Leertaste |

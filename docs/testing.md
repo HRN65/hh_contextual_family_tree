@@ -486,3 +486,16 @@ six focused settings/translation methods per core, eight deliberately failed
 startup cases, four real admin/browser combinations, the runtime pin/compression
 check and closed package inventory. No broad render/options matrix was run.
 The reporter's own proxy/browser check remains pending after a release.
+
+## Selected-person highlight (#72)
+
+`node tests/browser/person-highlight.cjs` mounts the production viewer with a
+synthetic SVG, without a running core or Python. It checks the frame while the
+popup is open, repeated occurrences, the child symbol, name labels, every way of
+closing and the unchanged original SVG. Set `CFT_BROWSER_CHANNEL=chrome` to use
+Chrome instead of Edge. `themes-accessibility.cjs` checks the frame's contrast.
+
+The half-sibling case in `tests/fixtures/komplex-erweitert.ged` (root couple
+`X410`/`X411`, three ancestor generations, person `X403`) was checked with the real
+renderer in webtrees 2.2.6. The maintainer confirmed it on the test server on
+23 December 2026.
