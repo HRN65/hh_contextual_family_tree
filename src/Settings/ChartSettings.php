@@ -59,6 +59,7 @@ final readonly class ChartSettings
             'multiple_marriages' => ['label' => I18N::translate('Display other marriages'), 'default' => true],
             'show_title' => ['label' => I18N::translate('Display the chart title'), 'default' => true],
             'show_footer' => ['label' => I18N::translate('Display the chart footer'), 'default' => true],
+            'show_time_axis' => ['label' => I18N::translate('Display time axes'), 'default' => false],
             'font_factor' => ['label' => I18N::translate('Chart font size factor'), 'default' => 1.0,
                 'min' => 0.5, 'max' => 2, 'step' => 0.05],
             'name_length' => ['label' => I18N::translate('Maximum name length in chart boxes'), 'default' => 25,
@@ -132,8 +133,22 @@ final readonly class ChartSettings
     public function effective(): array
     {
         $defaults = $this->defaults();
-        return Auth::check()
+        $options = Auth::check()
             ? self::normalize($this->decode(Auth::user()->getPreference(self::USER_KEY)), $defaults) : $defaults;
+        $options['show_time_axis'] = $options['show_time_axis'] && $this->timeAxisAllowed();
+        return $options;
+    }
+
+    /** Preferences offered to users; without the administrator's permission the time axis is left out.
+     *  @return array<string,bool|int|float>
+     */
+    public function userOptions(): array
+    {
+        $options = $this->effective();
+        if (!$this->timeAxisAllowed()) {
+            unset($options['show_time_axis']);
+        }
+        return $options;
     }
 
     /** @param array<string,mixed> $values */
@@ -143,6 +158,12 @@ final readonly class ChartSettings
             return;
         }
         $defaults = $this->defaults();
+        if (!$this->timeAxisAllowed()) {
+            // The form does not offer this choice now; keep the earlier one.
+            unset($values['show_time_axis']);
+            $values += array_intersect_key($this->decode(Auth::user()->getPreference(self::USER_KEY)),
+                ['show_time_axis' => true]);
+        }
         $overrides = [];
         foreach (self::normalize($values, $defaults) as $key => $value) {
             if ($value !== $defaults[$key]) {
@@ -168,6 +189,12 @@ final readonly class ChartSettings
     public function generations(): int
     {
         return (int) $this->effective()['generations'];
+    }
+
+    /** Administrator setting only: whether time axes can be displayed at all. */
+    public function timeAxisAllowed(): bool
+    {
+        return $this->module->getPreference('time_axis', '0') === '1';
     }
 
     /** Administrator setting only; an empty list shows every confederation.

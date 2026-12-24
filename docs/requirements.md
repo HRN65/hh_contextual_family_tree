@@ -63,7 +63,7 @@ Ehen, Kindern, Kindersterblichkeit, Ahnenschwund und Datenlücken dargestellt.
 | F-24 | Fokuskind vergrößern und beschriften | 2 |
 | F-25 | Konfigurierbare Ortsanzeige in Personen-Popups: PLAC, lokale historische/heutige _LOC-Hierarchie und optionale GOV-Hierarchie; Quelle/Zeitbezug, datierte Varianten, verzögerter GOV-Abruf, PLAC-Formatwahl und Core-Datenschutz; siehe [Ortsvertrag](places.md) (#21/#60) | 2 |
 | F-26 | Feinrouting einschließlich Rückwärtsankunft und nahezu senkrechter Linien | 2 |
-| F-27 | Optionale Zeitachse nach Abstimmung mit dem Autor | 3 |
+| F-27 | Optionale Zeitachse mit einem Segment je Generation, vom Administrator freigegeben, vom Benutzer wählbar | 3 |
 | F-28 | Freitext-Annotation im Diagramm-Dialog mit Position, Breite und Schriftfaktor; Export/Druck, nur im Arbeitsspeicher der Ansicht, keine Profil-/URL-/Browserablage (#32) | 3 |
 | F-30 | SVG-Export unabhängig vom Zoom, mit Titel und Footer (Baum, Datum, Zitation) | 1 |
 | F-31 | PNG mit Auflösungswahl und Vektor-PDF | 2 |
@@ -106,7 +106,7 @@ Ein generelles `canShow()` allein ersetzt diese Prüfung nicht.
 | E-1 | M nur mit MARR in FAM; ohne MARR keine Ringe und keine Heiratslinie |
 | E-2 | Erstes vollständiges passendes Elternpaar in FAMC-Reihenfolge; PEDI birth und fehlendes PEDI bleiben gleichrangig, bekannte nichtbiologische Verknüpfungen werden ausgeschlossen. Warnungen bei mehreren Zuordnungen benennen die betroffene Person unter Beachtung des Namensschutzes; sie beziehen sich nicht automatisch auf die Root-Person |
 | E-3 | Familienseiten-Button für webtrees 2.2 über ModuleGlobalInterface/JavaScript unabhängig von Gregs Antwort fortsetzen (8. Dezember 2026); Core-Hook für 2.3 separat in #20 abwarten. Spätere Umschaltung anhand des tatsächlich verfügbaren Interfaces, nicht allein anhand der Versionsnummer |
-| E-4 | Zeitachse mit dem Autor abstimmen |
+| E-4 | Zeitachse als Versuch im Modul-Adapter umsetzen; José Borges beurteilt danach das Ergebnis |
 | E-5 | Aktualisiert durch #21: Ortsangaben im vorhandenen Personen-Popup; Quellen und PLAC-Format durch Admin und Nutzer wählbar, kein zusätzliches Orts-Icon |
 | E-6 | Eigenständiges Modul ohne Großfamilien-Verlinkung (6. Dezember 2026); ursprüngliches Arbeitspaket 27 entfällt |
 | E-7 | **Entschieden am 7. Dezember 2026 durch den Maintainer: ausschließlich Variante P.** Gepinnter Original-Code (`compute()`/`paint()`) läuft per lokalem Pyodide im Browser-Worker; kein PHP-/JavaScript-Port von Aufbereitung, Geometrie oder Routing. #9 entfällt; #12–#14/#23 werden durch #37/#38 ersetzt; #10 liefert PeopleMap plus Popover-/Ortsdaten; #15–#17 setzen auf dem Original-SVG auf |

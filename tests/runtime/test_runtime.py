@@ -293,5 +293,65 @@ class RuntimeTest(unittest.TestCase):
         self.assertEqual(rows[0]['focus_child_name'], document['people']['I_ROOT']['name'])
 
 
+class TimeAxisTest(unittest.TestCase):
+    def setUp(self):
+        # Use the reviewed stand-ins even where a system PyGObject is installed.
+        from types import ModuleType
+        from unittest.mock import patch
+        gi = ModuleType('gi')
+        gi.__path__ = [str(RUNTIME / 'gi')]
+        self.enterContext(patch.dict(sys.modules, {'gi': gi}))
+        self.renderer = importlib.import_module('cft_cairo_renderer')
+        self.document = json.loads((ROOT / 'tests/reference/fixtures/sample-people.json').read_text(encoding='utf-8'))
+
+    def render(self, **options):
+        result = adapter.draw({'people_map': self.document, 'tree_name': 'Test',
+                               'renderer': {'visible_generations': 3, 'options': options}}, {})
+        # Clip-path identifiers are unique per drawing, not part of the image.
+        result['svg'] = re.sub(r'\bc\d+_', 'c_', result['svg'])
+        return result
+
+    def test_generations_share_one_calendar_origin_without_overlap(self):
+        renderer = self.renderer
+        rows, _ = adapter.prepare(self.document)
+        layout = renderer.layout_for(rows, 3, reference_year=2026)
+        aligned, segments, unit = adapter.align_generations(renderer, rows, layout, 3, 2026)
+        self.assertEqual([p.x for p in aligned.positions], [p.x for p in layout.positions])
+        self.assertEqual((aligned.box_width, aligned.box_height), (layout.box_width, layout.box_height))
+        checked = 0
+        seen = set()
+        for row, position in zip(rows[:7], aligned.positions):
+            key = renderer.couple_key(row)
+            if not key or key in seen:
+                continue
+            seen.add(key)
+            base = position.y - .4 * layout.box_height
+            ends = [renderer.number(row, 'last_' + side) for side in 'hm' if row.get('id_' + side)]
+            births = [renderer.number(row, 'nasc_' + side) for side in 'hm' if row.get('id_' + side)]
+            if not any(b is not None and e is not None for b, e in zip(births, ends)):
+                continue
+            end = max(value for value in ends if value is not None)
+            # The box base lies exactly at its year on one of the segments.
+            self.assertTrue(any(abs(start + (origin - end) * unit - base) < 1e-9
+                                for start, origin, _ in segments))
+            checked += 1
+        self.assertGreaterEqual(checked, 4)
+        for (low, origin, first), (above, _, _) in zip(segments, segments[1:]):
+            self.assertGreater(above, low + (origin - first) * unit)
+
+    def test_axis_is_scoped_to_one_drawing_and_off_by_default(self):
+        plain = self.render()
+        with_axis = self.render(show_time_axis=True)
+        self.assertNotEqual(with_axis['svg'], plain['svg'])
+        self.assertEqual(self.render(show_time_axis=False)['svg'], plain['svg'])
+        self.assertEqual([region['person_id'] for region in with_axis['regions']],
+                         [region['person_id'] for region in plain['regions']])
+
+    def test_undated_tree_draws_without_axis_segments(self):
+        for person in self.document['people'].values():
+            person['birth'] = person['death'] = None
+        self.assertIn('<svg', self.render(show_time_axis=True)['svg'])
+
+
 if __name__ == '__main__':
     unittest.main()

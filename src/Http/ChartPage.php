@@ -92,7 +92,7 @@ final class ChartPage implements RequestHandlerInterface
             ? 'Fisharebest\\Webtrees\\Http\\Controllers\\IndividualPage'
             : 'Fisharebest\\Webtrees\\Http\\RequestHandlers\\IndividualPage';
         return $this->viewResponse($this->module->name() . '::chart-page', [
-            'settings_options' => $settings->effective(), 'can_configure' => Auth::check(),
+            'settings_options' => $settings->userOptions(), 'can_configure' => Auth::check(),
             'view_namespace' => $this->module->name(),
             'title' => $this->module->title(), 'tree' => $tree, 'individual' => $individual,
             'individual_name' => $visibility->name($individual), 'selection' => $selection,

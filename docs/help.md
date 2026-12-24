@@ -168,6 +168,15 @@ in memory without saving it in the profile. It stays during root changes, but a
 full reload clears it. It is not stored in your profile or browser storage and
 is not sent to the server. Check that the chosen position does not cover people.
 
+## Read the time axis
+
+If the administrator allows time axes, your chart preferences (gear button) offer
+**Display time axes**. Each generation then has its own axis segment, repeated at the
+left and right margins. Years increase downwards: the top of a box is the birth
+year and the bottom the year of death. Compare boxes within one generation, because
+the segments of neighbouring generations overlap in time. Couples without usable
+dates are centred in their generation and have no position on the axis.
+
 ## Choose place sources
 
 In the administrator configuration or your personal gear dialog, choose GEDCOM

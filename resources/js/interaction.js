@@ -39,10 +39,11 @@ export function attachInteraction(scene, svg, regions, payload, labels, navigate
     const person = payload.persons?.[region.person_id];
     if (!person || person.interactive !== true || !localUrl(person.url)) continue;
     const rect = document.createElementNS(ns, 'rect');
-    // At least 18 SVG units for small child glyphs; foreground boxes still use their original extent.
-    for (const [key, value] of Object.entries({x: region.x - Math.max(0, 18 - region.width) / 2,
-      y: region.y - Math.max(0, 18 - region.height) / 2,
-      width: Math.max(18, region.width), height: Math.max(18, region.height)})) rect.setAttribute(key, value);
+    // At least 18 SVG units for small child glyphs; person boxes always use their drawn extent.
+    const least = region.kind === 'child' ? 18 : 0;
+    for (const [key, value] of Object.entries({x: region.x - Math.max(0, least - region.width) / 2,
+      y: region.y - Math.max(0, least - region.height) / 2,
+      width: Math.max(least, region.width), height: Math.max(least, region.height)})) rect.setAttribute(key, value);
     rect.classList.add('cft-hit');
     rect.dataset.person = person.xref;
     rect.dataset.kind = region.kind;

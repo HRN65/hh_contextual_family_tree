@@ -118,8 +118,9 @@ Aktuelle Abnahme: [CFT 1.0.0](upstream-100.md). Frühere datierte Wartestände s
   1.0.0 (Standard 25, Kartenbreitenfaktor) lösen das gemeldete Problem vorerst
   ausreichend; die früheren Offenlassen-Vermerke sind überholt.
 - Die Zeitachsen-Diskussion steht im [Original-Issue #3](https://github.com/jlmborges/ContextualFamilyTrees/issues/3).
-  #31 und #34 enthalten den Verweis. Gemeinsamer Zeitursprung je Generation oder
-  eine kleinere SVG-Metadatenschnittstelle sind Vorschläge, keine Vereinbarung.
+  José Borges ist wegen der Lesbarkeit noch nicht überzeugt. Das Modul erprobt die
+  Achse deshalb als abschaltbare Option (#31): Der Adapter gibt jeder Generation
+  einen gemeinsamen Zeitursprung, die CFT-Originaldateien bleiben unverändert.
 - Der Verlust der Bedeutung von Datumsbereichen ist als Bug im
   [Original-Issue #4](https://github.com/jlmborges/ContextualFamilyTrees/issues/4)
   gemeldet. Beide Grenzen sollen erhalten bleiben, etwa als `[1800,1810]`;

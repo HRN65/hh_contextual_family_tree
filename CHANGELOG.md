@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Add optional time axes (#31): one axis segment per generation at both sides of the
+  chart, with couples aligned to a common calendar scale. Administrators allow time
+  axes in the module settings; users then choose whether to display them.
+- Match the highlight frame to narrow person boxes in charts with many generations.
+
 ## 2.2.6.5 — 2026-12-24
 
 - Show confederations such as Austria-Hungary and the German Confederation in GOV

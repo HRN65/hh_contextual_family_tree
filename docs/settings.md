@@ -89,6 +89,19 @@ their meaning. Any combination is possible; if all are off, PLAC is restored.
 GOV requires an enabled, compatible GOV4Webtrees module and an explicit GOV ID.
 GOV data loads only when opening a person popup, not while preparing the chart.
 
+**Allow time axes in the chart** is a site-wide administrator setting (#31), initially
+off. It decides whether **Display time axes** is offered in the personal chart
+preferences. The administrator's own **Display time axes** default applies to guests
+and to users without a personal choice. If the permission is withdrawn, the axes and
+the option disappear; personal choices are kept.
+
+Time axes apply to the chart page, the person tab, exports and printing. Each
+generation gets its own axis segment, repeated at the left and right margins, with
+years increasing downwards. All segments use the same number of years per height.
+Couples of one generation move vertically so that every box starts and ends at its
+years; couples without usable dates are centred and have no calendar position. The
+tree becomes taller and may therefore be drawn smaller.
+
 **Hidden confederations (GOV identifiers)** is a site-wide administrator setting (#71).
 It lists confederations that GOV hierarchies leave out, by default the League of
 Nations, the United Nations and the European Union. Identifiers or copied GOV

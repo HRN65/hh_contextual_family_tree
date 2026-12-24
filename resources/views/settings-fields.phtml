@@ -9,7 +9,7 @@ use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Settings\ChartSettings;
 /** @var string $prefix */
 ?>
 <div class="row g-3">
-    <?php foreach (ChartSettings::fields() as $key => $field) : ?>
+    <?php foreach (array_intersect_key(ChartSettings::fields(), $options) as $key => $field) : ?>
         <div class="col-12 col-md-6">
             <?php $id = $prefix . '-' . $key; ?>
             <?php if ($key === 'use_gramps_colors') : ?>

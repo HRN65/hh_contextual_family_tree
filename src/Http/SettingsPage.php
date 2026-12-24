@@ -39,6 +39,7 @@ final class SettingsPage
             'control_panel_url' => route(class_exists($controlPanel) ? $controlPanel
                 : 'Fisharebest\\Webtrees\\Http\\RequestHandlers\\ControlPanel'),
             'options' => $settings->defaults(), 'colors' => $settings->colors(),
+            'time_axis' => $settings->timeAxisAllowed(),
             'hidden_confederations' => implode(', ', $settings->hiddenConfederations()),
             'runtime_base' => (new ChartRuntimeConfig($this->module))->baseUrl(),
         ])->withHeader('Cache-Control', 'private, no-store');
@@ -61,6 +62,7 @@ final class SettingsPage
         }
         $this->module->setPreference('show_family_page_button',
             $reset || ($values['show_family_page_button'] ?? '0') === '1' ? '1' : '0');
+        $this->module->setPreference('time_axis', !$reset && ($values['time_axis'] ?? '0') === '1' ? '1' : '0');
         FlashMessages::addMessage(MoreI18N::xlate('The preferences for the module “%s” have been updated.',
             $this->module->title()), 'success');
         return new Response(303, ['Location' => $this->module->getConfigLink(),
